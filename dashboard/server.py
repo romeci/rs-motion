@@ -717,6 +717,27 @@ class Handler(BaseHTTPRequestHandler):
                     else:
                         aviso = "sem falas/voz vinculados a este nome de arquivo"
                 return self.send_json({"ok": True, "deleted": p.name, "apagados": apagados, "aviso": aviso})
+            if path == "/api/videos/delete-batch":
+                body = self.read_json()
+                com_dados = bool(body.get("comDados"))
+                apagados, stems = [], set()
+                for nome in body.get("arquivos") or []:
+                    p = find_video(nome or "")
+                    if not p:
+                        continue
+                    p.unlink(); apagados.append(p.name)
+                    if com_dados:
+                        for prefix, dstem in [("elenco-video", "elenco-final"), ("elenco-chibi-test", "elenco-test"),
+                                              ("beatriz-chibi-test", "beatriz-test"), ("lineup-chibi-test", "lineup-test")]:
+                            if (p.stem == prefix or p.stem.startswith(prefix + "_") or p.stem.startswith(prefix + "-")) and dstem not in stems:
+                                stems.add(dstem)
+                                for cand in (DATA_DIR / f"{dstem}.json", PUBLIC / f"{dstem}.wav"):
+                                    if cand.exists():
+                                        cand.unlink(); apagados.append(cand.name)
+                                for d in PUBLIC.glob(f"_{dstem}*tmp"):
+                                    shutil.rmtree(d, ignore_errors=True)
+                                break
+                return self.send_json({"ok": True, "apagados": apagados})
             if path == "/api/chat":
                 return self.chat()
             return self.send_json({"error": "rota não encontrada"}, 404)

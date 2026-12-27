@@ -28,6 +28,7 @@ header .proj{color:var(--mut);font-size:12px;border:1px solid var(--line);border
 .thumb{border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:#000;position:relative}
 .del{position:absolute;top:4px;right:4px;width:22px;height:22px;padding:0;font-size:11px;line-height:1;background:rgba(10,12,16,.85);border:1px solid var(--line);border-radius:6px;z-index:3;color:var(--txt)}
 .del.arm{background:var(--bad);color:#fff;border-color:var(--bad);width:auto;padding:0 7px}
+.selbox{position:absolute;top:4px;left:4px;width:22px;height:22px;background:rgba(10,12,16,.85);border:1px solid var(--line);border-radius:6px;text-align:center;line-height:20px;z-index:3;font-size:12px;color:var(--acc)}
 .thumb img{width:100%;height:104px;object-fit:contain;display:block;background:#000}
 .thumb .n{font-size:10.5px;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .thumb.sel{border-color:var(--acc)} .thumb.sel .n{color:var(--acc)}
@@ -125,7 +126,12 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
       <h3>Vídeos criados</h3>
       <p class="hint" style="margin-top:0">Clique num vídeo para assistir no monitor (centro) e ver as Propriedades dele à direita.</p>
       <div class="media" id="vidGrid"><div class="hint">carregando…</div></div>
-      <div class="row"><button id="btnRefresh">↻ Atualizar</button></div>
+      <div class="row"><button id="btnRefresh">↻ Atualizar</button><button id="btnSelectMode">Selecionar vários</button></div>
+      <div class="row" id="selBar" style="display:none">
+        <span class="hint" id="selCount"></span>
+        <button class="primary" id="btnDelSelected" style="background:var(--bad);border-color:var(--bad);color:#fff">Excluir selecionados</button>
+        <button id="btnCancelSel">Cancelar</button>
+      </div>
     </div>
     <div class="pane" id="pane-falas" style="display:none">
       <h3>Falas da timeline</h3>
@@ -306,6 +312,19 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
   </div>
 </div>
 
+<div class="modal" id="delModal">
+  <div class="mbox">
+    <h3 style="margin-top:0" id="delTitle">Excluir vídeo</h3>
+    <p class="hint" id="delText" style="font-size:13px"></p>
+    <div class="row" style="justify-content:flex-end">
+      <button id="delCancel">Cancelar</button>
+      <button id="delOnly">Só o vídeo</button>
+      <button id="delFull" style="background:var(--bad);border-color:var(--bad);color:#fff">Vídeo + falas/voz</button>
+    </div>
+    <p class="hint">Personagens nunca são apagados.</p>
+  </div>
+</div>
+
 <div class="modal" id="exportModal">
   <div class="mbox">
     <h3 style="margin-top:0">Exportar vídeo</h3>
@@ -367,25 +386,54 @@ async function loadVideos(){
   grid.innerHTML=videos.length?'':'<div class="hint">nenhum vídeo — renderize um</div>';
   videos.forEach(v=>{
     const d=document.createElement('div');d.className='thumb'+(curVideo===v.name?' sel':'');
-    d.innerHTML=`<button class="del" title="Excluir vídeo">✕</button><img alt=""><div class="n">${v.name}<br><small style="color:var(--mut)">${v.duration?v.duration+'s · ':''}${(v.size/1048576).toFixed(1)} MB</small></div>`;
-    d.onclick=()=>play(v.name);
-    d.querySelector('.del').onclick=e=>{e.stopPropagation();delVideo(v.name,e.currentTarget);};
+    d.innerHTML=`${selMode?`<div class="selbox">${selSet.has(v.name)?'☑':'☐'}</div>`:''}<button class="del" title="Excluir vídeo">✕</button><img alt=""><div class="n">${v.name}<br><small style="color:var(--mut)">${v.duration?v.duration+'s · ':''}${(v.size/1048576).toFixed(1)} MB</small></div>`;
+    d.onclick=()=>{
+      if(selMode){
+        selSet.has(v.name)?selSet.delete(v.name):selSet.add(v.name);
+        const sb=d.querySelector('.selbox');if(sb)sb.textContent=selSet.has(v.name)?'☑':'☐';
+        renderSelBar();return;
+      }
+      play(v.name);
+    };
+    d.querySelector('.del').onclick=e=>{e.stopPropagation();delVideo(v.name);};
     grid.appendChild(d);thumbFor(v,d);
   });
   if(!curVideo&&videos.length)play(videos[0].name);
 }
 $('btnRefresh').onclick=loadVideos;
-let delArm=null;
-async function delVideo(name,btn){
+let selMode=false;const selSet=new Set();
+let delResolve=null;
+function askDelete(title,text){
+  return new Promise(res=>{delResolve=res;$('delTitle').textContent=title;$('delText').textContent=text;$('delModal').classList.add('on');});
+}
+$('delCancel').onclick=()=>{$('delModal').classList.remove('on');delResolve&&delResolve(null);};
+$('delOnly').onclick=()=>{$('delModal').classList.remove('on');delResolve&&delResolve(false);};
+$('delFull').onclick=()=>{$('delModal').classList.remove('on');delResolve&&delResolve(true);};
+function renderSelBar(){
+  $('selBar').style.display=selMode?'flex':'none';
+  $('btnSelectMode').textContent=selMode?'Cancelar seleção':'Selecionar vários';
+  $('selCount').textContent=selSet.size?selSet.size+' selecionado(s)':'toque nos vídeos p/ selecionar';
+}
+$('btnSelectMode').onclick=()=>{selMode=!selMode;selSet.clear();renderSelBar();loadVideos();};
+$('btnCancelSel').onclick=()=>{selMode=false;selSet.clear();renderSelBar();loadVideos();};
+$('btnDelSelected').onclick=async()=>{
+  if(!selSet.size)return;
+  const comDados=await askDelete('Excluir '+selSet.size+' vídeos','Apagar só os MP4s ou também as falas, a voz e as legendas de cada um que tiver dados vinculados?');
+  if(comDados===null)return;
+  const nomes=[...selSet];const tinhaAtual=nomes.includes(curVideo);
+  showLoader('Excluindo vídeos',comDados?'apagando vídeos + dados…':'apagando só os MP4s…');
+  try{
+    await api('/api/videos/delete-batch',{method:'POST',body:JSON.stringify({arquivos:nomes,comDados})});
+    hideLoader();
+    if(tinhaAtual){player.pause();player.removeAttribute('src');player.load();curVideo=null;$('playerName').textContent='';$('clipVideo').innerHTML='';}
+    if(comDados)location.reload();
+    else{selMode=false;selSet.clear();renderSelBar();loadVideos();}
+  }catch(e){hideLoader();$('lineMsg').innerHTML='<span class="err">'+e.message+'</span>';}
+};
+async function delVideo(name){
   if(!name)return;
-  if(delArm!==name){
-    delArm=name;btn.textContent='Apagar?';btn.classList.add('arm');btn.title='Clique de novo para apagar de vez';
-    setTimeout(()=>{if(delArm===name){delArm=null;btn.textContent='✕';btn.classList.remove('arm');}},3000);
-    return;
-  }
-  delArm=null;btn.textContent='✕';btn.classList.remove('arm');
-  const comDados=confirm('Excluir "'+name+'"\n\nOK = apagar também as falas, a voz e as legendas dele (sem deixar lixo)\nCancelar = apagar só o arquivo de vídeo\n\nOs personagens nunca são apagados.');
-  if(comDados&&!confirm('Apagar também falas/voz/legendas de "'+name+'"?\nEsta parte não tem volta (os personagens ficam).'))return;
+  const comDados=await askDelete('Excluir "'+name+'"','Apagar só o MP4 ou também as falas, a voz e as legendas dele?');
+  if(comDados===null)return;
   showLoader('Excluindo vídeo',comDados?'apagando vídeo + falas/voz/legendas…':'apagando só o MP4…');
   try{
     const r=await api('/api/videos/delete',{method:'POST',body:JSON.stringify({arquivo:name,comDados})});
@@ -393,7 +441,7 @@ async function delVideo(name,btn){
     if(curVideo===name){player.pause();player.removeAttribute('src');player.load();curVideo=null;$('playerName').textContent='';$('clipVideo').innerHTML='';}
     if(comDados){location.reload();}
     else loadVideos();
-  }catch(e){hideLoader();alert(e.message);}
+  }catch(e){hideLoader();$('vMsg').innerHTML='<span class="err">'+e.message+'</span>';}
 }
 $('btnDelVideo').onclick=e=>delVideo(curVideo,e.currentTarget);
 
