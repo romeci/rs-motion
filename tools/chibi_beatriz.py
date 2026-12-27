@@ -79,12 +79,7 @@ P("neck_shadow", ellipse(CX, 448, 30, 12), "#E8A37C", "torso", 0)
 # saia (pelve) + corpete (torso) + painéis da jaqueta (torso)
 P("skirt", "M 224 566 C 212 618 198 662 184 702 Q 320 726 456 702 C 442 662 428 618 416 566 Q 320 588 224 566 Z", DRESS, "pelvis")
 P("bodice", "M 232 486 Q 320 454 408 486 C 416 528 422 560 426 594 Q 320 618 214 594 C 218 560 224 528 232 486 Z", DRESS, "torso")
-for side, sgn in (("L", -1), ("R", 1)):
-    x0 = CX + sgn * 58
-    P(f"jacket_{side}",
-      f"M {x0 + sgn * 44} 470 C {x0 + sgn * 78} 486 {x0 + sgn * 84} 530 {x0 + sgn * 80} 584 "
-      f"C {x0 + sgn * 52} 592 {x0 + sgn * 30} 578 {x0 + sgn * 34} 530 C {x0 + sgn * 30} 500 {x0 + sgn * 26} 484 {x0 + sgn * 44} 470 Z",
-      JACKET, "torso")
+# sem painéis laterais da jaqueta: retalho preto pendurado quando o braço sobe (rejeitado)
 # orelhas (atrás das mechas)
 for side, sgn in (("L", -1), ("R", 1)):
     P(f"ear_{side}", ellipse(CX + sgn * 176, 294, 21, 30), SKIN, "head")
@@ -138,8 +133,8 @@ P("tongue_big", "M 302 420 Q 320 436 338 420 Q 320 428 302 420 Z", "#F28B9A", "h
 for side, sgn in (("L", -1), ("R", 1)):
     s_, e_, w_, t_ = SH[side], EL[side], WR[side], TIP[side]
     P(f"arm_upper_{side}", limb(lerp(s_, e_, 0.08)[0], lerp(s_, e_, 0.08)[1], lerp(e_, w_, 0.20)[0], lerp(e_, w_, 0.20)[1], 21, 17, 5), SKIN, f"arm_upper_{side}", 0)
-    mx, my = lerp(s_, e_, 0.38)
-    P(f"sleeve_{side}", limb(s_[0], s_[1] - 10, mx + sgn * 4, my + 6, 30, 24, 5), JACKET, f"arm_upper_{side}")
+    mx, my = lerp(s_, e_, 0.32)
+    P(f"sleeve_{side}", limb(s_[0], s_[1] - 10, mx + sgn * 4, my + 6, 27, 22, 5), JACKET, f"arm_upper_{side}")
     P(f"arm_fore_{side}", limb(lerp(e_, w_, -0.16)[0], lerp(e_, w_, -0.16)[1], lerp(w_, t_, 0.36)[0], lerp(w_, t_, 0.36)[1], 17, 14, 5), SKIN, f"arm_fore_{side}", 0)
     hx, hy = lerp(w_, t_, 0.42)
     # mão mitten: blob com polegar integrado (contorno único)
