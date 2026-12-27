@@ -32,6 +32,27 @@ visual entre todos os vídeos.
 Specs oficiais, safe zones e fontes: **`docs/FORMATOS.md`**. Adaptar um vídeo
 p/ outra plataforma = renderizar a composição dela (mesmos dados/áudio).
 
+## Docker (dashboard completo)
+
+`Dockerfile` único: Node 22 + Remotion (Chromium incluso) + Python 3.11 com
+TTS/Whisper + ffmpeg. O dashboard roda em `/` (porta interna **8787**,
+`GET /health`).
+
+```bash
+docker build -t rsmotion-studio .
+docker compose up -d        # http://127.0.0.1:48731
+```
+
+- **Volumes persistentes**: `outputs/` (vídeos), `public/` (vozes, músicas,
+  rigs e `dashboard-config.json` do provedor), `src/data/` (projetos de falas).
+- **Env**: `TZ`, `PORT`, `HOST`, `RSMOTION_CONFIG`, e do provedor do agente
+  `PROVIDER_URL`, `PROVIDER_TOKEN`, `PROVIDER_MODEL` (opcionais — sem env,
+  configure pela tela; o token salvo fica no volume `public/`).
+- **Easypanel (futuro)**: source `github romeci/rs-motion` + build
+  `dockerfile` (raiz), porta interna 8787 atrás do domínio do template
+  (host só com hífen), volumes `rsmotion_outputs`→`/app/outputs`,
+  `rsmotion_public`→`/app/public`, `rsmotion_falas`→`/app/src/data`.
+
 ## Início rápido
 
 Pré-requisitos: **Node 18+**, **Python 3.12**, **ffmpeg**.

@@ -1,0 +1,35 @@
+# rs-motion Studio — compose de referência (local; no Kiri/Easypanel usar
+# os volumes/env equivalentes — ver README § Docker)
+services:
+  studio:
+    build: .
+    image: rsmotion-studio:local
+    container_name: rsmotion-studio
+    restart: unless-stopped
+    environment:
+      TZ: America/Sao_Paulo
+      PYTHONUNBUFFERED: "1"
+      PORT: "8787"
+      HOST: "0.0.0.0"
+      RSMOTION_CONFIG: /app/public/dashboard-config.json
+      # Provedor do agente (opcionais — podem ficar vazios e ser preenchidos
+      # na tela do dashboard; ficam salvos no volume public/)
+      PROVIDER_URL: ""
+      PROVIDER_TOKEN: ""
+      PROVIDER_MODEL: ""
+    ports:
+      - "127.0.0.1:48731:8787"
+    volumes:
+      - rsmotion_outputs:/app/outputs
+      - rsmotion_public:/app/public
+      - rsmotion_falas:/app/src/data
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://127.0.0.1:8787/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  rsmotion_outputs:
+  rsmotion_public:
+  rsmotion_falas:

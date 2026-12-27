@@ -1,0 +1,4 @@
+edge-tts==7.4.3
+faster-whisper==1.2.1
+numpy==2.2.6
+soundfile==0.14.0

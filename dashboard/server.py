@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DASH = Path(__file__).resolve().parent
-CONFIG_PATH = DASH / "dashboard-config.json"
+CONFIG_PATH = Path(os.environ.get("RSMOTION_CONFIG", DASH / "dashboard-config.json"))
 DATA_DIR = ROOT / "src" / "data"
 PUBLIC = ROOT / "public"
 COMPS = {"ElencoVideo", "ElencoTest", "BeatrizTest", "LineupTest", "DialogoJardim", "BiduSumiu", "Historia"}
@@ -88,12 +88,18 @@ TOOLS = [
 
 
 def load_config():
+    cfg = {"url": "", "token": "", "model": ""}
     if CONFIG_PATH.exists():
         try:
-            return json.loads(CONFIG_PATH.read_text())
+            cfg.update(json.loads(CONFIG_PATH.read_text()))
         except Exception:
             pass
-    return {"url": "", "token": "", "model": ""}
+    for key, envk in (("url", "PROVIDER_URL"), ("token", "PROVIDER_TOKEN"), ("model", "PROVIDER_MODEL")):
+        if os.environ.get(envk):
+            cfg[key] = os.environ[envk]
+    if os.environ.get("PROVIDER_SESSION"):
+        cfg["session"] = os.environ["PROVIDER_SESSION"]
+    return cfg
 
 
 def probe(path: Path):
@@ -490,6 +496,8 @@ class Handler(BaseHTTPRequestHandler):
             body = (DASH / "index.html").read_bytes()
             self.send_response(200); self.send_header("Cache-Control", "no-store"); self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
+        elif path == "/health":
+            self.send_json({"ok": True, "service": "rs-motion-studio"})
         elif path == "/api/videos":
             self.send_json({"videos": list_videos()})
         elif path == "/api/config":
@@ -895,7 +903,8 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--port", type=int, default=8787)
+    ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8787")))
+    ap.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"))
     a = ap.parse_args()
-    print(f"rs-motion dashboard em http://localhost:{a.port}")
-    ThreadingHTTPServer(("127.0.0.1", a.port), Handler).serve_forever()
+    print(f"rs-motion dashboard em http://{a.host}:{a.port}", flush=True)
+    ThreadingHTTPServer((a.host, a.port), Handler).serve_forever()

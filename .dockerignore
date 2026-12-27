@@ -1,0 +1,12 @@
+.git
+node_modules
+.venv
+outputs/**
+exports/**
+public/*.wav
+public/_*_tmp/**
+dashboard/__pycache__
+dashboard/dashboard-config.json
+dashboard/server.log
+tools/__pycache__
+.DS_Store
