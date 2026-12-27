@@ -85,16 +85,16 @@
     {
      "t": "três",
      "startMs": 3780,
-     "endMs": 4240
+     "endMs": 4220
     },
     {
      "t": "desejos.",
-     "startMs": 4240,
+     "startMs": 4220,
      "endMs": 4760
     },
     {
      "t": "E",
-     "startMs": 5700,
+     "startMs": 5540,
      "endMs": 6100
     },
     {
@@ -105,16 +105,16 @@
     {
      "t": "aviso:",
      "startMs": 6240,
-     "endMs": 6680
+     "endMs": 6700
     },
     {
      "t": "todo",
-     "startMs": 7000,
-     "endMs": 7200
+     "startMs": 7020,
+     "endMs": 7220
     },
     {
      "t": "desejo",
-     "startMs": 7200,
+     "startMs": 7220,
      "endMs": 7760
     },
     {
@@ -135,7 +135,7 @@
     {
      "t": "preço.",
      "startMs": 8420,
-     "endMs": 8740
+     "endMs": 8700
     }
    ]
   },
@@ -167,11 +167,11 @@
     {
      "t": "nas",
      "startMs": 940,
-     "endMs": 1160
+     "endMs": 1140
     },
     {
      "t": "janelas",
-     "startMs": 1160,
+     "startMs": 1140,
      "endMs": 1520
     },
     {
@@ -237,22 +237,25 @@
    ]
   },
   {
-   "visual": "dialogue",
+   "visual": "tableau",
    "title": "O VISITANTE",
    "sub": "Morris conta o que viu na Índia",
    "say": "Morris aquecia as mãos na lareira quando contou a história da pata. Ele tinha visto aquilo acontecer.",
-   "lines": [
+   "env": "parlor",
+   "figures": [
     {
-     "from": "user",
      "name": "Sr. Almeida",
      "color": "#2F7FB8",
-     "text": "O senhor acredita nisso, Morris?"
+     "side": "left",
+     "hair": "short",
+     "hairColor": "#6B5A44"
     },
     {
-     "from": "bot",
      "name": "Morris",
      "color": "#8A5A2B",
-     "text": "Eu vi um homem desejar dinheiro... e recebê-lo. Você não vai querer o resto."
+     "side": "right",
+     "hair": "short",
+     "hairColor": "#8C8578"
     }
    ],
    "audDur": 6.624036281179138,
@@ -322,7 +325,7 @@
     },
     {
      "t": "Ele",
-     "startMs": 4200,
+     "startMs": 4180,
      "endMs": 4360
     },
     {
@@ -410,17 +413,17 @@
     },
     {
      "t": "com",
-     "startMs": 2840,
+     "startMs": 2860,
      "endMs": 2920
     },
     {
      "t": "os",
      "startMs": 2920,
-     "endMs": 3080
+     "endMs": 3100
     },
     {
      "t": "dedos",
-     "startMs": 3080,
+     "startMs": 3100,
      "endMs": 3360
     },
     {
@@ -440,12 +443,12 @@
     },
     {
      "t": "Desejos",
-     "startMs": 5660,
-     "endMs": 6087
+     "startMs": 5640,
+     "endMs": 6080
     },
     {
      "t": "têm",
-     "startMs": 6087,
+     "startMs": 6080,
      "endMs": 6300
     },
     {
@@ -496,24 +499,28 @@
    ]
   },
   {
-   "visual": "dialogue",
+   "visual": "tableau",
    "title": "O AVISO",
    "sub": "jogue no fogo",
    "say": "Morris pegou a pata e a atirou na lareira, diante de todos. Mas o velho Almeida foi mais rápido.",
-   "lines": [
+   "env": "parlor",
+   "figures": [
     {
-     "from": "bot",
      "name": "Morris",
      "color": "#8A5A2B",
-     "text": "Agarre-a e jogue no fogo, homem!"
+     "side": "right",
+     "hair": "short",
+     "hairColor": "#8C8578"
     },
     {
-     "from": "user",
      "name": "Sr. Almeida",
      "color": "#2F7FB8",
-     "text": "Eu... eu a peguei. Antes que caísse nas brasas."
+     "side": "left",
+     "hair": "short",
+     "hairColor": "#6B5A44"
     }
    ],
+   "zoom": 1.12,
    "audDur": 6.984036281179138,
    "durSec": 7.384036281179139,
    "startFrame": 1022,
@@ -587,11 +594,11 @@
     {
      "t": "o",
      "startMs": 4520,
-     "endMs": 4700
+     "endMs": 4720
     },
     {
      "t": "velho",
-     "startMs": 4700,
+     "startMs": 4720,
      "endMs": 4940
     },
     {
@@ -607,11 +614,11 @@
     {
      "t": "mais",
      "startMs": 5460,
-     "endMs": 5700
+     "endMs": 5720
     },
     {
      "t": "rápido.",
-     "startMs": 5700,
+     "startMs": 5720,
      "endMs": 6080
     }
    ]
@@ -638,7 +645,7 @@
     },
     {
      "t": "diante",
-     "startMs": 1240,
+     "startMs": 1220,
      "endMs": 1540
     },
     {
@@ -649,31 +656,31 @@
     {
      "t": "fogo,",
      "startMs": 1700,
-     "endMs": 2100
+     "endMs": 2120
     },
     {
      "t": "Almeida",
      "startMs": 2340,
-     "endMs": 2720
+     "endMs": 2740
     },
     {
      "t": "desejou",
-     "startMs": 2720,
+     "startMs": 2740,
      "endMs": 3120
     },
     {
      "t": "duzentas",
      "startMs": 3120,
-     "endMs": 3740
+     "endMs": 3720
     },
     {
      "t": "libras.",
-     "startMs": 3740,
+     "startMs": 3720,
      "endMs": 4200
     },
     {
      "t": "Até",
-     "startMs": 4960,
+     "startMs": 4980,
      "endMs": 5340
     },
     {
@@ -694,7 +701,7 @@
    ]
   },
   {
-   "visual": "dialogue",
+   "visual": "storm-door",
    "title": "A NOTÍCIA",
    "sub": "Herbert não volta para o jantar",
    "phrases": [
@@ -707,14 +714,6 @@
      "fx": "whisper"
     }
    ],
-   "lines": [
-    {
-     "from": "bot",
-     "name": "Dona Clara",
-     "color": "#B84A6B",
-     "text": "Almeida... o Herbert. Ele não vai voltar para o jantar."
-    }
-   ],
    "audDur": 12.443990929705215,
    "durSec": 12.843990929705216,
    "startFrame": 1469,
@@ -723,16 +722,16 @@
     {
      "t": "Às",
      "startMs": 0,
-     "endMs": 193
+     "endMs": 227
     },
     {
      "t": "onze,",
-     "startMs": 193,
-     "endMs": 580
+     "startMs": 227,
+     "endMs": 680
     },
     {
      "t": "bateram",
-     "startMs": 820,
+     "startMs": 680,
      "endMs": 1120
     },
     {
@@ -747,7 +746,7 @@
     },
     {
      "t": "Era",
-     "startMs": 2280,
+     "startMs": 2300,
      "endMs": 2540
     },
     {
@@ -758,11 +757,11 @@
     {
      "t": "mensageiro",
      "startMs": 2640,
-     "endMs": 3100
+     "endMs": 3080
     },
     {
      "t": "da",
-     "startMs": 3100,
+     "startMs": 3080,
      "endMs": 3260
     },
     {
@@ -793,7 +792,7 @@
     {
      "t": "máquinas.",
      "startMs": 6680,
-     "endMs": 7200
+     "endMs": 7220
     },
     {
      "t": "A",
@@ -803,7 +802,7 @@
     {
      "t": "indenização:",
      "startMs": 8400,
-     "endMs": 9000
+     "endMs": 9020
     },
     {
      "t": "exatamente",
@@ -818,7 +817,7 @@
     {
      "t": "libras.",
      "startMs": 10600,
-     "endMs": 11440
+     "endMs": 11460
     }
    ]
   },
@@ -855,11 +854,11 @@
     {
      "t": "o",
      "startMs": 620,
-     "endMs": 760
+     "endMs": 780
     },
     {
      "t": "preço",
-     "startMs": 760,
+     "startMs": 780,
      "endMs": 940
     },
     {
@@ -895,7 +894,7 @@
     {
      "t": "episódio.",
      "startMs": 4040,
-     "endMs": 4640
+     "endMs": 4620
     }
    ]
   }

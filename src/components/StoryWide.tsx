@@ -13,6 +13,7 @@ import {
 import {ArrowRight, Bot, Mail, PencilLine, Quote, Sparkles, Table2, User, Zap} from 'lucide-react';
 import {THEMES, Theme} from '../theme';
 import {Background, Footer, Header, fontFamily} from './Template';
+import {TableauVisual} from './Tableau';
 import timingsStory from '../data/timings-story.json';
 
 type Word = {t: string; startMs: number; endMs: number};
@@ -34,6 +35,9 @@ type Scene = {
   backdrop?: string;
   icon?: string;
   wishesLeft?: number;
+  env?: string;
+  figures?: {name: string; color: string; side?: string; hair?: string; hairColor?: string}[];
+  zoom?: number;
 };
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -187,80 +191,6 @@ const TitleCard: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
       <div style={{fontSize: 44, fontWeight: 700, color: theme.sub, opacity: subS}}>
         {scene.sub}
       </div>
-    </div>
-  );
-};
-
-const Dialogue: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
-  const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const lines = scene.lines ?? [];
-  return (
-    <div style={{width: '100%', maxWidth: 1280, display: 'flex', flexDirection: 'column', gap: 34}}>
-      {lines.map((ln, i) => {
-        const s = spring({frame: frame - (10 + i * 26), fps, config: {damping: 15, stiffness: 120}});
-        const isUser = ln.from === 'user';
-        return (
-          <div
-            key={i}
-            style={{
-              display: 'flex',
-              alignItems: 'flex-end',
-              gap: 20,
-              alignSelf: isUser ? 'flex-start' : 'flex-end',
-              flexDirection: isUser ? 'row' : 'row-reverse',
-              opacity: s,
-              transform: `translateY(${(1 - s) * 44}px) scale(${0.92 + 0.08 * s})`,
-              maxWidth: '78%',
-            }}
-          >
-            <div
-              style={{
-                width: 68,
-                height: 68,
-                borderRadius: '50%',
-                background: ln.color ?? (isUser ? theme.surface : theme.accent),
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-              }}
-            >
-              {ln.name ? (
-                <span style={{fontSize: 30, fontWeight: 900, color: '#FFFFFF'}}>
-                  {ln.name.charAt(0)}
-                </span>
-              ) : isUser ? (
-                <User size={36} color={theme.onSurface} strokeWidth={2} />
-              ) : (
-                <Bot size={38} color="#FFFFFF" strokeWidth={2} />
-              )}
-            </div>
-            <div style={{display: 'flex', flexDirection: 'column', alignItems: isUser ? 'flex-start' : 'flex-end'}}>
-              {ln.name ? (
-                <div style={{fontSize: 25, fontWeight: 800, color: theme.sub, marginBottom: 10, letterSpacing: 0.4}}>
-                  {ln.name}
-                </div>
-              ) : null}
-            <div
-              style={{
-                background: ln.color ?? (isUser ? theme.surface : theme.accent),
-                color: ln.color ? '#FFFFFF' : isUser ? theme.onSurface : '#FFFFFF',
-                fontSize: 42,
-                fontWeight: 700,
-                lineHeight: 1.3,
-                padding: '24px 34px',
-                borderRadius: 32,
-                borderBottomLeftRadius: isUser ? 8 : 32,
-                borderBottomRightRadius: isUser ? 32 : 8,
-              }}
-            >
-              {ln.text}
-            </div>
-            </div>
-          </div>
-        );
-      })}
     </div>
   );
 };
@@ -653,7 +583,7 @@ const DoorHorror: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
   const knobRot = Math.sin(frame * 2.1) * (2 + p * 11);
   return (
     <div style={{position: 'relative', width: '100%', height: 530, display: 'flex', alignItems: 'flex-end', justifyContent: 'center'}}>
-      <div style={{position: 'absolute', top: -140, bottom: -140, left: -260, right: -260, background: 'radial-gradient(ellipse at center, transparent 42%, rgba(0,0,0,0.6) 100%)'}} />
+      <div style={{position: 'absolute', top: -620, bottom: -620, left: -620, right: -620, background: 'radial-gradient(ellipse at center, transparent 42%, rgba(0,0,0,0.6) 100%)'}} />
       <div
         style={{
           position: 'relative',
@@ -723,8 +653,8 @@ const DoorHorror: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
 
 const SceneVisual: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
   switch (scene.visual) {
-    case 'dialogue':
-      return <Dialogue scene={scene} theme={theme} />;
+    case 'tableau':
+      return <TableauVisual scene={scene} theme={theme} />;
     case 'stat':
       return <Stat scene={scene} theme={theme} />;
     case 'quote':

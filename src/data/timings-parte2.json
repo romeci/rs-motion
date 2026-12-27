@@ -40,21 +40,21 @@
     {
      "t": "a",
      "startMs": 1400,
-     "endMs": 1500
+     "endMs": 1480
     },
     {
      "t": "casa",
-     "startMs": 1500,
+     "startMs": 1480,
      "endMs": 1640
     },
     {
      "t": "ainda",
      "startMs": 1640,
-     "endMs": 1980
+     "endMs": 2000
     },
     {
      "t": "chorava",
-     "startMs": 1980,
+     "startMs": 2000,
      "endMs": 2380
     },
     {
@@ -152,16 +152,16 @@
     {
      "t": "a",
      "startMs": 1260,
-     "endMs": 1380
+     "endMs": 1360
     },
     {
      "t": "casa",
-     "startMs": 1380,
-     "endMs": 1600
+     "startMs": 1360,
+     "endMs": 1620
     },
     {
      "t": "ficou",
-     "startMs": 1600,
+     "startMs": 1620,
      "endMs": 1920
     },
     {
@@ -202,52 +202,55 @@
     {
      "t": "posta",
      "startMs": 5020,
-     "endMs": 5440
+     "endMs": 5380
     },
     {
      "t": "à",
-     "startMs": 5440,
-     "endMs": 5580
+     "startMs": 5380,
+     "endMs": 5500
     },
     {
      "t": "mesa,",
-     "startMs": 5580,
-     "endMs": 5820
+     "startMs": 5500,
+     "endMs": 5800
     },
     {
      "t": "todas",
-     "startMs": 5820,
-     "endMs": 6260
+     "startMs": 6120,
+     "endMs": 6320
     },
     {
      "t": "as",
-     "startMs": 6260,
+     "startMs": 6320,
      "endMs": 6620
     },
     {
      "t": "noites.",
      "startMs": 6620,
-     "endMs": 6980
+     "endMs": 7000
     }
    ]
   },
   {
-   "visual": "dialogue",
+   "visual": "tableau",
    "title": "O PEDIDO",
    "sub": "Clara implora",
    "say": "Clara encontrou a pata na gaveta do marido. E implorou, noite após noite, que ele a usasse de novo.",
-   "lines": [
+   "env": "parlor",
+   "figures": [
     {
-     "from": "bot",
      "name": "Dona Clara",
      "color": "#B84A6B",
-     "text": "Use-a outra vez, Almeida. Peça para ele voltar."
+     "side": "right",
+     "hair": "long",
+     "hairColor": "#1E1A16"
     },
     {
-     "from": "user",
      "name": "Sr. Almeida",
      "color": "#2F7FB8",
-     "text": "Clara... você não sabe o que está pedindo."
+     "side": "left",
+     "hair": "short",
+     "hairColor": "#6B5A44"
     }
    ],
    "audDur": 7.248027210884354,
@@ -258,11 +261,11 @@
     {
      "t": "Clara",
      "startMs": 0,
-     "endMs": 460
+     "endMs": 440
     },
     {
      "t": "encontrou",
-     "startMs": 460,
+     "startMs": 440,
      "endMs": 840
     },
     {
@@ -288,21 +291,21 @@
     {
      "t": "do",
      "startMs": 1720,
-     "endMs": 1920
+     "endMs": 1900
     },
     {
      "t": "marido.",
-     "startMs": 1920,
+     "startMs": 1900,
      "endMs": 2300
     },
     {
      "t": "E",
-     "startMs": 2660,
-     "endMs": 2840
+     "startMs": 2670,
+     "endMs": 2855
     },
     {
      "t": "implorou,",
-     "startMs": 3020,
+     "startMs": 3040,
      "endMs": 3700
     },
     {
@@ -328,12 +331,12 @@
     {
      "t": "ele",
      "startMs": 5340,
-     "endMs": 5480
+     "endMs": 5500
     },
     {
      "t": "a",
-     "startMs": 5480,
-     "endMs": 5540
+     "startMs": 5500,
+     "endMs": 5560
     },
     {
      "t": "usasse",
@@ -401,7 +404,7 @@
     {
      "t": "mãos,",
      "startMs": 1140,
-     "endMs": 1560
+     "endMs": 1540
     },
     {
      "t": "Clara",
@@ -416,11 +419,11 @@
     {
      "t": "o",
      "startMs": 2420,
-     "endMs": 2540
+     "endMs": 2560
     },
     {
      "t": "desejo",
-     "startMs": 2540,
+     "startMs": 2560,
      "endMs": 2900
     },
     {
@@ -431,37 +434,37 @@
     {
      "t": "vezes.",
      "startMs": 3120,
-     "endMs": 3520
+     "endMs": 3500
     },
     {
      "t": "Eu",
-     "startMs": 4420,
-     "endMs": 4980
+     "startMs": 4260,
+     "endMs": 4940
     },
     {
      "t": "desejo...",
-     "startMs": 4980,
+     "startMs": 4940,
      "endMs": 5540
     },
     {
      "t": "que",
-     "startMs": 5780,
-     "endMs": 5920
+     "startMs": 5540,
+     "endMs": 5900
     },
     {
      "t": "meu",
-     "startMs": 5920,
+     "startMs": 5900,
      "endMs": 6080
     },
     {
      "t": "filho",
      "startMs": 6080,
-     "endMs": 6380
+     "endMs": 6400
     },
     {
      "t": "volte.",
-     "startMs": 6380,
-     "endMs": 6800
+     "startMs": 6400,
+     "endMs": 6820
     },
     {
      "t": "Eu",
@@ -513,16 +516,16 @@
     {
      "t": "dias,",
      "startMs": 560,
-     "endMs": 1000
+     "endMs": 980
     },
     {
      "t": "nada",
-     "startMs": 1220,
-     "endMs": 1480
+     "startMs": 1240,
+     "endMs": 1500
     },
     {
      "t": "aconteceu.",
-     "startMs": 1480,
+     "startMs": 1500,
      "endMs": 2060
     },
     {
@@ -533,11 +536,11 @@
     {
      "t": "que,",
      "startMs": 3260,
-     "endMs": 3560
+     "endMs": 3540
     },
     {
      "t": "na",
-     "startMs": 3820,
+     "startMs": 3760,
      "endMs": 3940
     },
     {
@@ -552,7 +555,7 @@
     },
     {
      "t": "Clara",
-     "startMs": 5060,
+     "startMs": 5080,
      "endMs": 5200
     },
     {
@@ -587,7 +590,7 @@
     },
     {
      "t": "Como",
-     "startMs": 7720,
+     "startMs": 7740,
      "endMs": 8160
     },
     {
@@ -653,7 +656,7 @@
     },
     {
      "t": "Lentas.",
-     "startMs": 2060,
+     "startMs": 2080,
      "endMs": 2500
     },
     {
@@ -679,11 +682,11 @@
     {
      "t": "alguém",
      "startMs": 5820,
-     "endMs": 6040
+     "endMs": 6020
     },
     {
      "t": "que",
-     "startMs": 6040,
+     "startMs": 6020,
      "endMs": 6280
     },
     {
@@ -709,24 +712,28 @@
    ]
   },
   {
-   "visual": "dialogue",
+   "visual": "tableau",
    "title": "NÃO ABRE ESSA PORTA",
    "sub": "Almeida se lembra do terceiro desejo",
    "say": "Clara correu para a porta. Almeida a segurou — e lembrou, de repente, do terceiro e último desejo.",
-   "lines": [
+   "env": "parlor",
+   "figures": [
     {
-     "from": "bot",
      "name": "Dona Clara",
      "color": "#B84A6B",
-     "text": "Deixe-o entrar! É o meu menino!"
+     "side": "right",
+     "hair": "long",
+     "hairColor": "#1E1A16"
     },
     {
-     "from": "user",
      "name": "Sr. Almeida",
      "color": "#2F7FB8",
-     "text": "Não abra! Se ele voltou uma vez... não entra duas."
+     "side": "left",
+     "hair": "short",
+     "hairColor": "#6B5A44"
     }
    ],
+   "zoom": 1.12,
    "audDur": 7.824036281179138,
    "durSec": 8.224036281179139,
    "startFrame": 1628,
@@ -745,11 +752,11 @@
     {
      "t": "para",
      "startMs": 800,
-     "endMs": 980
+     "endMs": 960
     },
     {
      "t": "a",
-     "startMs": 980,
+     "startMs": 960,
      "endMs": 1160
     },
     {
@@ -774,12 +781,12 @@
     },
     {
      "t": "—",
-     "startMs": 3390,
-     "endMs": 3505
+     "startMs": 3380,
+     "endMs": 3490
     },
     {
      "t": "e",
-     "startMs": 3620,
+     "startMs": 3600,
      "endMs": 3720
     },
     {
@@ -882,11 +889,11 @@
     {
      "t": "a",
      "startMs": 1680,
-     "endMs": 1800
+     "endMs": 1820
     },
     {
      "t": "maçaneta.",
-     "startMs": 1800,
+     "startMs": 1820,
      "endMs": 2240
     },
     {
@@ -902,11 +909,11 @@
     {
      "t": "próximo",
      "startMs": 4060,
-     "endMs": 4480
+     "endMs": 4460
     },
     {
      "t": "episódio.",
-     "startMs": 4480,
+     "startMs": 4460,
      "endMs": 5080
     }
    ]

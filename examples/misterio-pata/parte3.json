@@ -4,8 +4,14 @@
     "title": "O ÚLTIMO DESEJO",
     "sub": "antes que a porta se abra",
     "phrases": [
-      {"t": "As batidas não pararam.", "fx": "reveal"},
-      {"t": "E a maçaneta começou a girar... sozinha.", "fx": "whisper"}
+      {
+        "t": "As batidas não pararam.",
+        "fx": "reveal"
+      },
+      {
+        "t": "E a maçaneta começou a girar... sozinha.",
+        "fx": "whisper"
+      }
     ]
   },
   {
@@ -15,14 +21,10 @@
     "say": "As batidas viraram arranhões. A maçaneta girava devagar, como um punho tentando aprender de novo a abrir portas."
   },
   {
-    "visual": "dialogue",
+    "visual": "storm-door",
     "title": "O LUTO E O TERROR",
     "sub": "Clara implora · Almeida se lembra",
-    "say": "Clara se agarrou à porta, chorando. Almeida vasculhou os bolsos procurando a pata — o terceiro desejo era a única chance.",
-    "lines": [
-      {"from": "bot", "name": "Dona Clara", "color": "#B84A6B", "text": "Abra! É o nosso filho!"},
-      {"from": "user", "name": "Sr. Almeida", "color": "#2F7FB8", "text": "Espera! Espera mais um pouco!"}
-    ]
+    "say": "Clara se agarrou à porta, chorando. Almeida vasculhou os bolsos procurando a pata — o terceiro desejo era a única chance."
   },
   {
     "visual": "object-hero",
@@ -31,8 +33,14 @@
     "icon": "paw",
     "wishesLeft": 1,
     "phrases": [
-      {"t": "Almeida pegou a pata. A mão tremia tanto que mal a segurava.", "fx": "normal"},
-      {"t": "Eu desejo... que tudo volte como era antes.", "fx": "whisper"}
+      {
+        "t": "Almeida pegou a pata. A mão tremia tanto que mal a segurava.",
+        "fx": "normal"
+      },
+      {
+        "t": "Eu desejo... que tudo volte como era antes.",
+        "fx": "whisper"
+      }
     ]
   },
   {
@@ -42,14 +50,28 @@
     "say": "As batidas pararam de repente. Na lareira, a pata se curvou, estalou... e virou cinza."
   },
   {
-    "visual": "dialogue",
+    "visual": "tableau",
     "title": "O SILÊNCIO",
     "sub": "depois daquela noite",
     "say": "A rua estava vazia. Nenhum sinal do filho na porta. Só o vento — e dois velhos abraçados no escuro.",
-    "lines": [
-      {"from": "bot", "name": "Dona Clara", "color": "#B84A6B", "text": "O que foi que fizemos?"},
-      {"from": "user", "name": "Sr. Almeida", "color": "#2F7FB8", "text": "Sobrevivemos."}
-    ]
+    "env": "parlor",
+    "figures": [
+      {
+        "name": "Dona Clara",
+        "color": "#B84A6B",
+        "side": "right",
+        "hair": "long",
+        "hairColor": "#1E1A16"
+      },
+      {
+        "name": "Sr. Almeida",
+        "color": "#2F7FB8",
+        "side": "left",
+        "hair": "short",
+        "hairColor": "#6B5A44"
+      }
+    ],
+    "zoom": 1.12
   },
   {
     "visual": "quote",
@@ -64,8 +86,14 @@
     "title": "O QUE BATEU À PORTA?",
     "sub": "nunca abrimos",
     "phrases": [
-      {"t": "Se alguém bater à sua porta esta noite... não abra.", "fx": "whisper"},
-      {"t": "Continua no próximo episódio.", "fx": "whisper"}
+      {
+        "t": "Se alguém bater à sua porta esta noite... não abra.",
+        "fx": "whisper"
+      },
+      {
+        "t": "Continua no próximo episódio.",
+        "fx": "whisper"
+      }
     ],
     "button": "CONTINUA NO PRÓXIMO EPISÓDIO"
   }

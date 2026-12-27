@@ -4,28 +4,60 @@
     "title": "O FAROL DE SANTO ANTÃO",
     "sub": "O desaparecimento",
     "phrases": [
-      {"t": "Há trinta anos, um farol apagou por exatamente treze minutos.", "fx": "reveal"},
-      {"t": "Na manhã seguinte, o guardião tinha desaparecido.", "fx": "whisper"}
+      {
+        "t": "Há trinta anos, um farol apagou por exatamente treze minutos.",
+        "fx": "reveal"
+      },
+      {
+        "t": "Na manhã seguinte, o guardião tinha desaparecido.",
+        "fx": "whisper"
+      }
     ]
   },
   {
-    "visual": "dialogue",
+    "visual": "tableau",
     "title": "A CHEGADA",
     "sub": "Marina volta à ilha depois de trinta anos",
     "say": "Marina desceu do barco sob neblina espessa. Sem sinal no celular. Só o farol, parado há décadas, observando a ilha.",
-    "lines": [
-      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "O senhor vem aqui todo dia, seu Tomé?"},
-      {"from": "bot", "name": "Tomé", "color": "#2E7D5B", "text": "Todo dia há quarenta anos. Mas hoje... hoje o mar está quieto demais."}
+    "env": "harbor",
+    "figures": [
+      {
+        "name": "Marina Costa",
+        "color": "#2F7FB8",
+        "side": "left",
+        "hair": "long",
+        "hairColor": "#4A2E1F"
+      },
+      {
+        "name": "Tomé",
+        "color": "#2E7D5B",
+        "side": "right",
+        "hair": "cap",
+        "hairColor": "#3A2A1A"
+      }
     ]
   },
   {
-    "visual": "dialogue",
+    "visual": "tableau",
     "title": "O ÚLTIMO GUARDIÃO",
     "sub": "Ernesto Vale guarda a casa do farol",
     "say": "Ernesto recebeu Marina na porta da casa do farol. Os olhos dele fugiram para a torre antes de responder.",
-    "lines": [
-      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "O senhor era assistente do Augusto naquela noite, não era?"},
-      {"from": "bot", "name": "Ernesto Vale", "color": "#8A5A2B", "text": "Era. E nunca contei o que vi quando a luz voltou."}
+    "env": "parlor",
+    "figures": [
+      {
+        "name": "Marina Costa",
+        "color": "#2F7FB8",
+        "side": "left",
+        "hair": "long",
+        "hairColor": "#4A2E1F"
+      },
+      {
+        "name": "Ernesto Vale",
+        "color": "#8A5A2B",
+        "side": "right",
+        "hair": "short",
+        "hairColor": "#B8B4AC"
+      }
     ]
   },
   {
@@ -33,8 +65,14 @@
     "title": "O DIÁRIO",
     "sub": "a última página",
     "phrases": [
-      {"t": "No diário molhado de Augusto Lins, a última página dizia:", "fx": "normal"},
-      {"t": "Às duas e treze, a luz apagou. Às duas e vinte e seis, bateram na porta.", "fx": "whisper"}
+      {
+        "t": "No diário molhado de Augusto Lins, a última página dizia:",
+        "fx": "normal"
+      },
+      {
+        "t": "Às duas e treze, a luz apagou. Às duas e vinte e seis, bateram na porta.",
+        "fx": "whisper"
+      }
     ],
     "text": "“Às 2h13 a luz apagou. Às 2h26, alguém bateu na porta do farol. Eu não abri.”",
     "author": "— diário de Augusto Lins, última página"
@@ -49,35 +87,75 @@
     "label": "de silêncio absoluto"
   },
   {
-    "visual": "dialogue",
+    "visual": "tableau",
     "title": "A MANHÃ SEGUINTE",
     "sub": "a porta já estava aberta",
     "phrases": [
-      {"t": "De manhã, os pescadores encontraram a porta do farol aberta.", "fx": "tense"},
-      {"t": "Por dentro. Trancada por dentro.", "fx": "whisper"}
+      {
+        "t": "De manhã, os pescadores encontraram a porta do farol aberta.",
+        "fx": "tense"
+      },
+      {
+        "t": "Por dentro. Trancada por dentro.",
+        "fx": "whisper"
+      }
     ],
-    "lines": [
-      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "E o senhor não abriu a porta, Ernesto?"},
-      {"from": "bot", "name": "Ernesto Vale", "color": "#8A5A2B", "text": "Não. Mas de manhã, ela já estava aberta... por dentro."}
-    ]
+    "env": "parlor",
+    "figures": [
+      {
+        "name": "Marina Costa",
+        "color": "#2F7FB8",
+        "side": "left",
+        "hair": "long",
+        "hairColor": "#4A2E1F"
+      },
+      {
+        "name": "Ernesto Vale",
+        "color": "#8A5A2B",
+        "side": "right",
+        "hair": "short",
+        "hairColor": "#B8B4AC"
+      }
+    ],
+    "zoom": 1.12
   },
   {
-    "visual": "dialogue",
+    "visual": "tableau",
     "title": "O QUE FALTA",
     "sub": "o sinal que ninguém explica",
     "say": "Ernesto contou que o rádio da ilha capta um sinal às duas e vinte e seis. Sempre no mesmo horário.",
-    "lines": [
-      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "Um sinal? Vindo de onde?"},
-      {"from": "bot", "name": "Ernesto Vale", "color": "#8A5A2B", "text": "De dentro do farol. A torre está selada há trinta anos."}
-    ]
+    "env": "parlor",
+    "figures": [
+      {
+        "name": "Marina Costa",
+        "color": "#2F7FB8",
+        "side": "left",
+        "hair": "long",
+        "hairColor": "#4A2E1F"
+      },
+      {
+        "name": "Ernesto Vale",
+        "color": "#8A5A2B",
+        "side": "right",
+        "hair": "short",
+        "hairColor": "#B8B4AC"
+      }
+    ],
+    "zoom": 1.12
   },
   {
     "visual": "cta-wide",
     "title": "QUEM BATEU NA PORTA?",
     "sub": "a resposta está embaixo do farol",
     "phrases": [
-      {"t": "Quem bateu na porta do farol? E quem a abriu por dentro?", "fx": "tense"},
-      {"t": "Continua no próximo episódio.", "fx": "whisper"}
+      {
+        "t": "Quem bateu na porta do farol? E quem a abriu por dentro?",
+        "fx": "tense"
+      },
+      {
+        "t": "Continua no próximo episódio.",
+        "fx": "whisper"
+      }
     ],
     "button": "CONTINUA NO PRÓXIMO EPISÓDIO"
   }

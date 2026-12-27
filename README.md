@@ -78,7 +78,8 @@ npm run render:short               # ou render:story
 ### Catálogo de visuais
 
 Short (9:16): `hook` · `checklist` · `morph-doc` · `table` · `cta`
-Story (16:9): `title-card` (cenário animado) · `dialogue` (+`lines[]` com `name/color` por personagem) · `stat` (+`value/suffix/label`) ·
+Story (16:9): `title-card` (cenário animado) · `tableau` (ambientes parlor/harbor/stairwell com personagens em cena) ·
+`storm-door` · `fireplace` · `object-hero` · `graveyard` · `door-horror` · `stat` (+`value/suffix/label`) ·
 `quote` (+`text/author`) · `cta-wide` (+`button`)
 
 ### Temas (`src/theme.ts`)

@@ -4,32 +4,69 @@
     "title": "A SALA SECRETA",
     "sub": "o que a luz escondia",
     "phrases": [
-      {"t": "Na terceira noite, Marina abriu a porta que passara trinta anos fechada.", "fx": "reveal"},
-      {"t": "E lá dentro, um rádio ainda estava ligado.", "fx": "whisper"}
+      {
+        "t": "Na terceira noite, Marina abriu a porta que passara trinta anos fechada.",
+        "fx": "reveal"
+      },
+      {
+        "t": "E lá dentro, um rádio ainda estava ligado.",
+        "fx": "whisper"
+      }
     ]
   },
   {
-    "visual": "dialogue",
+    "visual": "tableau",
     "title": "EMBAIXO DO FAROL",
     "sub": "um rádio ligado há trinta anos",
     "say": "Escadas de ferro, cheiro de mofo e sal. No fundo, uma sala — e um rádio chiando no escuro.",
-    "lines": [
-      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "Tem uma sala aqui embaixo... e um rádio ainda ligado."},
-      {"from": "bot", "name": "Ernesto Vale", "color": "#8A5A2B", "text": "Augusto escondia os navios que chegavam no escuro."},
-      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "Ele apagava o farol... para eles passarem?"}
+    "env": "stairwell",
+    "figures": [
+      {
+        "name": "Marina Costa",
+        "color": "#2F7FB8",
+        "side": "left",
+        "hair": "long",
+        "hairColor": "#4A2E1F"
+      },
+      {
+        "name": "Ernesto Vale",
+        "color": "#8A5A2B",
+        "side": "right",
+        "hair": "short",
+        "hairColor": "#B8B4AC"
+      }
     ]
   },
   {
-    "visual": "dialogue",
+    "visual": "tableau",
     "title": "A CONFISSÃO",
     "sub": "Ernesto abre o jogo",
     "phrases": [
-      {"t": "Ernesto demorou a falar. Quando falou, a voz dele falhou.", "fx": "tense"},
-      {"t": "Ele apagava a luz. Os navios passavam. Trinta anos de segredo.", "fx": "reveal"}
+      {
+        "t": "Ernesto demorou a falar. Quando falou, a voz dele falhou.",
+        "fx": "tense"
+      },
+      {
+        "t": "Ele apagava a luz. Os navios passavam. Trinta anos de segredo.",
+        "fx": "reveal"
+      }
     ],
-    "lines": [
-      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "Então foi assim que ele ensinou o senhor a guardar o segredo?"},
-      {"from": "bot", "name": "Ernesto Vale", "color": "#8A5A2B", "text": "Ele apagava a luz... e os navios passavam no escuro."}
+    "env": "parlor",
+    "figures": [
+      {
+        "name": "Marina Costa",
+        "color": "#2F7FB8",
+        "side": "left",
+        "hair": "long",
+        "hairColor": "#4A2E1F"
+      },
+      {
+        "name": "Ernesto Vale",
+        "color": "#8A5A2B",
+        "side": "right",
+        "hair": "short",
+        "hairColor": "#B8B4AC"
+      }
     ]
   },
   {
@@ -37,20 +74,39 @@
     "title": "A CONFISSÃO — CARTA",
     "sub": "encontrada na sala secreta",
     "phrases": [
-      {"t": "Na carta, Augusto confessou:", "fx": "normal"},
-      {"t": "Eu não desapareci. Eu me escondi do único crime que cometi: deixar passar.", "fx": "whisper"}
+      {
+        "t": "Na carta, Augusto confessou:",
+        "fx": "normal"
+      },
+      {
+        "t": "Eu não desapareci. Eu me escondi do único crime que cometi: deixar passar.",
+        "fx": "whisper"
+      }
     ],
     "text": "“Eu não desapareci. Eu me escondi do único crime que cometi: deixar passar.”",
     "author": "— Augusto Lins, carta na sala secreta"
   },
   {
-    "visual": "dialogue",
+    "visual": "tableau",
     "title": "O CAPITÃO CHEGA",
     "sub": "Rui sabia mais do que disse",
     "say": "O capitão Rui apareceu na escada sem ser chamado. E trouxe a última peça.",
-    "lines": [
-      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "Os registros não queimaram, capitão. O senhor os escondeu."},
-      {"from": "bot", "name": "Capitão Rui", "color": "#3B6EA5", "text": "O Augusto salvou meu navio naquela noite. Eu devia a ele o silêncio."}
+    "env": "stairwell",
+    "figures": [
+      {
+        "name": "Marina Costa",
+        "color": "#2F7FB8",
+        "side": "left",
+        "hair": "long",
+        "hairColor": "#4A2E1F"
+      },
+      {
+        "name": "Capitão Rui",
+        "color": "#3B6EA5",
+        "side": "right",
+        "hair": "short",
+        "hairColor": "#2E2A26"
+      }
     ]
   },
   {
@@ -63,25 +119,51 @@
     "label": "navios naquela noite"
   },
   {
-    "visual": "dialogue",
+    "visual": "tableau",
     "title": "O FAROL PISCOU DE NOVO",
     "sub": "ontem à noite, às 2h26",
     "phrases": [
-      {"t": "Ernesto contou o resto em voz baixa, olhando para a torre selada:", "fx": "normal"},
-      {"t": "O farol voltou a piscar sozinho. Ontem à noite.", "fx": "whisper"}
+      {
+        "t": "Ernesto contou o resto em voz baixa, olhando para a torre selada:",
+        "fx": "normal"
+      },
+      {
+        "t": "O farol voltou a piscar sozinho. Ontem à noite.",
+        "fx": "whisper"
+      }
     ],
-    "lines": [
-      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "Por que contar isso depois de trinta anos?"},
-      {"from": "bot", "name": "Ernesto Vale", "color": "#8A5A2B", "text": "Porque o farol voltou a piscar sozinho... ontem à noite."}
-    ]
+    "env": "parlor",
+    "figures": [
+      {
+        "name": "Marina Costa",
+        "color": "#2F7FB8",
+        "side": "left",
+        "hair": "long",
+        "hairColor": "#4A2E1F"
+      },
+      {
+        "name": "Ernesto Vale",
+        "color": "#8A5A2B",
+        "side": "right",
+        "hair": "short",
+        "hairColor": "#B8B4AC"
+      }
+    ],
+    "zoom": 1.12
   },
   {
     "visual": "cta-wide",
     "title": "FIM... OU NÃO?",
     "sub": "o farol ainda pisca sozinho",
     "phrases": [
-      {"t": "Se o farol piscou ontem... quem estava lá dentro?", "fx": "whisper"},
-      {"t": "Continua no próximo episódio.", "fx": "whisper"}
+      {
+        "t": "Se o farol piscou ontem... quem estava lá dentro?",
+        "fx": "whisper"
+      },
+      {
+        "t": "Continua no próximo episódio.",
+        "fx": "whisper"
+      }
     ],
     "button": "CONTINUA NO PRÓXIMO EPISÓDIO"
   }

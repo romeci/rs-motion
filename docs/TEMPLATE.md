@@ -9,7 +9,7 @@ template. O panorama geral está no `README.md` da raiz.
    - `title` / `sub`: textos curtos (quebram sozinhos; não medir nada)
    - `say`: a frase **falada** (mesma regra do karaokê — o texto da legenda
      vem daqui, realinhado pelo Whisper)
-   - extras por visual: `lines[]` (dialogue), `value/suffix/label` (stat),
+   - extras por visual: `env/figures[]` (tableau), `value/suffix/label` (stat),
      `text/author` (quote), `button` (cta-wide)
 2. Voz: a que o usuário escolher — `pt-BR-FranciscaNeural` (padrão) ou
    `pt-BR-AntonioNeural`. Nunca voz `say` do macOS como padrão.
@@ -27,8 +27,9 @@ template. O panorama geral está no `README.md` da raiz.
 Cada parte = um `scenes.json` próprio → `prep.py --scenes <arquivo> --name parteN`
 → registrar uma composição por parte em `Root.tsx` passando
 `data: timings.scenes`, `narrationFile` e `sfxFile` via `defaultProps`
-(ver `MisterioParte1/2/3`). Personagens no `dialogue`: cada linha aceita
-`name` + `color` (avatar = inicial, etiqueta com o nome, balão na cor).
+(ver `MisterioParte1/2/3`). Personagens em cena via `tableau`
+(`env`: parlor/harbor/stairwell + `figures[]` com name/color/hair) —
+sem balões de chat e sem dots de progresso (removidos por design).
 
 - **Ênfases de voz:** troque `say` por `phrases: [{t, fx}]` (`whisper`/`tense`/`reveal`)
   p/ sussurros, tensão e revelações — **só ritmo** (rate), nunca pitch/volume

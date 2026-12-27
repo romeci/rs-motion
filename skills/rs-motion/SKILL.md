@@ -15,7 +15,8 @@ vídeos — o rs-motion é a fonte única (PIL/Manim foram protótipos aposentad
 ## Fluxo obrigatório
 1. **Cenas declarativas** em `data/scenes.json` (ou `examples/<nome>/scenes.json`):
    `{visual, title, sub, say, ...extras}`. Visuais Short: `hook checklist morph-doc table cta`;
-   Story: `title-card dialogue stat quote cta-wide`.
+   Story: `title-card tableau(+env/figures) storm-door fireplace object-hero graveyard door-horror stat quote cta-wide`.
+   Sem balões de chat e sem dots de progresso (removidos por design).
 2. **Voz**: uma das duas registradas — `pt-BR-FranciscaNeural` (padrão) ou
    `pt-BR-AntonioNeural`, **a que o usuário escolher** no pedido (`--rate=+5%`).
    Nunca voz `say` do macOS como padrão (só fallback offline).

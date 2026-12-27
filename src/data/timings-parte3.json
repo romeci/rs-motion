@@ -44,7 +44,7 @@
     },
     {
      "t": "E",
-     "startMs": 1920,
+     "startMs": 1940,
      "endMs": 2680
     },
     {
@@ -70,12 +70,12 @@
     {
      "t": "girar...",
      "startMs": 4120,
-     "endMs": 4280
+     "endMs": 4260
     },
     {
      "t": "sozinha.",
-     "startMs": 4280,
-     "endMs": 5120
+     "startMs": 4260,
+     "endMs": 5140
     }
    ]
   },
@@ -111,7 +111,7 @@
     },
     {
      "t": "A",
-     "startMs": 2260,
+     "startMs": 2580,
      "endMs": 2860
     },
     {
@@ -127,11 +127,11 @@
     {
      "t": "devagar,",
      "startMs": 3620,
-     "endMs": 4120
+     "endMs": 4220
     },
     {
      "t": "como",
-     "startMs": 4420,
+     "startMs": 4400,
      "endMs": 4660
     },
     {
@@ -142,11 +142,11 @@
     {
      "t": "punho",
      "startMs": 4840,
-     "endMs": 4980
+     "endMs": 5000
     },
     {
      "t": "tentando",
-     "startMs": 4980,
+     "startMs": 5000,
      "endMs": 5420
     },
     {
@@ -162,16 +162,16 @@
     {
      "t": "novo",
      "startMs": 5980,
-     "endMs": 6200
+     "endMs": 6220
     },
     {
      "t": "a",
-     "startMs": 6200,
-     "endMs": 6260
+     "startMs": 6220,
+     "endMs": 6280
     },
     {
      "t": "abrir",
-     "startMs": 6201,
+     "startMs": 6221,
      "endMs": 6560
     },
     {
@@ -182,24 +182,10 @@
    ]
   },
   {
-   "visual": "dialogue",
+   "visual": "storm-door",
    "title": "O LUTO E O TERROR",
    "sub": "Clara implora · Almeida se lembra",
    "say": "Clara se agarrou à porta, chorando. Almeida vasculhou os bolsos procurando a pata — o terceiro desejo era a única chance.",
-   "lines": [
-    {
-     "from": "bot",
-     "name": "Dona Clara",
-     "color": "#B84A6B",
-     "text": "Abra! É o nosso filho!"
-    },
-    {
-     "from": "user",
-     "name": "Sr. Almeida",
-     "color": "#2F7FB8",
-     "text": "Espera! Espera mais um pouco!"
-    }
-   ],
    "audDur": 8.52,
    "durSec": 8.92,
    "startFrame": 447,
@@ -258,11 +244,11 @@
     {
      "t": "procurando",
      "startMs": 4400,
-     "endMs": 4860
+     "endMs": 4880
     },
     {
      "t": "a",
-     "startMs": 4860,
+     "startMs": 4880,
      "endMs": 5060
     },
     {
@@ -303,11 +289,11 @@
     {
      "t": "única",
      "startMs": 6940,
-     "endMs": 7160
+     "endMs": 7180
     },
     {
      "t": "chance.",
-     "startMs": 7160,
+     "startMs": 7180,
      "endMs": 7600
     }
    ]
@@ -376,22 +362,22 @@
     {
      "t": "que",
      "startMs": 2980,
-     "endMs": 3240
+     "endMs": 3220
     },
     {
      "t": "mal",
-     "startMs": 3240,
+     "startMs": 3220,
      "endMs": 3400
     },
     {
      "t": "a",
      "startMs": 3400,
-     "endMs": 3513
+     "endMs": 3510
     },
     {
      "t": "segurava.",
-     "startMs": 3513,
-     "endMs": 4080
+     "startMs": 3510,
+     "endMs": 4060
     },
     {
      "t": "Eu",
@@ -472,7 +458,7 @@
     },
     {
      "t": "Na",
-     "startMs": 2640,
+     "startMs": 2580,
      "endMs": 2880
     },
     {
@@ -502,7 +488,7 @@
     },
     {
      "t": "estalou...",
-     "startMs": 4880,
+     "startMs": 4860,
      "endMs": 5240
     },
     {
@@ -518,29 +504,33 @@
     {
      "t": "cinza.",
      "startMs": 5920,
-     "endMs": 6380
+     "endMs": 6360
     }
    ]
   },
   {
-   "visual": "dialogue",
+   "visual": "tableau",
    "title": "O SILÊNCIO",
    "sub": "depois daquela noite",
    "say": "A rua estava vazia. Nenhum sinal do filho na porta. Só o vento — e dois velhos abraçados no escuro.",
-   "lines": [
+   "env": "parlor",
+   "figures": [
     {
-     "from": "bot",
      "name": "Dona Clara",
      "color": "#B84A6B",
-     "text": "O que foi que fizemos?"
+     "side": "right",
+     "hair": "long",
+     "hairColor": "#1E1A16"
     },
     {
-     "from": "user",
      "name": "Sr. Almeida",
      "color": "#2F7FB8",
-     "text": "Sobrevivemos."
+     "side": "left",
+     "hair": "short",
+     "hairColor": "#6B5A44"
     }
    ],
+   "zoom": 1.12,
    "audDur": 8.448027210884353,
    "durSec": 8.848027210884354,
    "startFrame": 1224,
@@ -559,21 +549,21 @@
     {
      "t": "estava",
      "startMs": 440,
-     "endMs": 740
+     "endMs": 760
     },
     {
      "t": "vazia.",
-     "startMs": 740,
+     "startMs": 760,
      "endMs": 1300
     },
     {
      "t": "Nenhum",
      "startMs": 2080,
-     "endMs": 2440
+     "endMs": 2460
     },
     {
      "t": "sinal",
-     "startMs": 2440,
+     "startMs": 2460,
      "endMs": 2820
     },
     {
@@ -663,11 +653,11 @@
     {
      "t": "Morris",
      "startMs": 0,
-     "endMs": 540
+     "endMs": 520
     },
     {
      "t": "tinha",
-     "startMs": 540,
+     "startMs": 520,
      "endMs": 780
     },
     {
@@ -693,11 +683,11 @@
     {
      "t": "noite.",
      "startMs": 1900,
-     "endMs": 2300
+     "endMs": 2320
     },
     {
      "t": "Tarde",
-     "startMs": 3200,
+     "startMs": 3180,
      "endMs": 3580
     },
     {
@@ -760,11 +750,11 @@
     {
      "t": "à",
      "startMs": 920,
-     "endMs": 1120
+     "endMs": 1100
     },
     {
      "t": "sua",
-     "startMs": 1120,
+     "startMs": 1100,
      "endMs": 1240
     },
     {

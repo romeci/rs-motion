@@ -144,24 +144,7 @@ export const Footer: React.FC<{scene: SceneData; idx: number; theme: Theme; tota
   const count = total ?? (timingsData as unknown as {scenes: SceneData[]}).scenes.length;
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-      <div style={{display: 'flex', gap: 14, marginBottom: 26}}>
-        {Array.from({length: count}, (_, i) => {
-          const s = spring({frame: frame - i * 4, fps, config: {damping: 18}});
-          return (
-            <div
-              key={i}
-              style={{
-                width: i === idx ? 42 : 13,
-                height: 12,
-                borderRadius: 6,
-                background: i === idx ? theme.accent : theme.muted,
-                opacity: i === idx ? 1 : 0.55,
-                transform: `scale(${0.6 + 0.4 * s})`,
-              }}
-            />
-          );
-        })}
-      </div>
+      {/* Sem dots de progresso por design: nada de "bolinhas de slide". */}
       <div
         style={{
           display: 'flex',
