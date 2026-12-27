@@ -62,7 +62,10 @@ SYSTEM = (
     "indicar, both p/ falar calmo) e entonação fx onde couber (whisper=segredo, tense=clímax, "
     "reveal=revelação; padrão normal). NUNCA escreva 'Nome:' dentro do texto (quem fala vai no "
     "speaker). A fonética pt-BR é aplicada automaticamente na síntese (data/pronunciacao.json) — "
-    "escreva o texto correto, a legenda sai fiel. PARTES SÃO VÍDEOS SEPARADOS: história longa = "
+    "escreva o texto correto, a legenda sai fiel. ORATÓRIA (docs/ORATORIA.md): uma ideia por "
+    "frase (8 a 15 palavras), fluxo único por fala — NUNCA fragmento solto tipo 'Calma, Beatriz.' "
+    "isolado (pausa artificial no TTS); vocativo integrado à frase. Sem vírgula antes de 'e' "
+    "aditivo. Frases curtas, pontuação natural, números por extenso. PARTES SÃO VÍDEOS SEPARADOS: história longa = "
     "vários projetos (nome-parte1, nome-parte2...), cada um seu MP4; nunca 'Parte 1/2/3' dentro "
     "de um vídeo só nem no texto das falas. Fim de cada parte (exceto a última): a última fala é "
     "gancho que instiga o próximo episódio (pergunta ou revelação parcial), sem concluir. Última "
@@ -279,6 +282,20 @@ def run_render_job(job, comp, nome, escala=1, arquivo=None):
         set_job(job, state="error", stage="erro", error=str(e))
 
 
+def normalize_tts(text):
+    """Higiene prosódica SÓ do áudio (legenda mantém o texto): tira vírgula antes
+    de 'e' aditivo e costura fragmento inicial de vocativo na frase seguinte
+    ('Calma, Beatriz. Eu vou…' -> 'Calma, Beatriz, eu vou…'), que falaria com
+    pausa de fim de frase falsa. Ver docs/ORATORIA.md."""
+    t = re.sub(r",\s+e\s+", " e ", text)
+    m = re.match(r"^([^.!?]{2,40}),\s*([^.!?]{2,30})\.\s+(Eu|Ele|Ela|Isso|Mas|E)\b", t)
+    if m and m.group(1).count(",") == 0 and "," not in m.group(2):
+        pron = m.group(3)
+        pron = pron[0].lower() + pron[1:] if pron not in ("Ele", "Ela") else pron.lower()
+        t = f"{m.group(1)}, {m.group(2)}, {pron}" + t[m.end(3):]
+    return t
+
+
 def tool_regen_audio(fname, progress=None):
     data = load_lines(fname)
     stem = fname[:-5]
@@ -299,11 +316,12 @@ def tool_regen_audio(fname, progress=None):
         rate, pitch, volume = fxmap.get(fx, fxmap["normal"])
         if speaker == "lia":
             rate = "+38%" if fx == "normal" else "+24%"
-        h = hashlib.md5(f"{text}|{voice}|{rate}|{pitch}|{volume}".encode()).hexdigest()[:8]
+        tts_text = normalize_tts(text)
+        h = hashlib.md5(f"{tts_text}|{voice}|{rate}|{pitch}|{volume}".encode()).hexdigest()[:8]
         mp3, wav = tmp / f"l{i}_{h}.mp3", tmp / f"l{i}_{h}.wav"
         if not wav.exists():
             import asyncio
-            asyncio.run(prep.gen(text, voice, mp3, rate=rate, pitch=pitch, volume=volume))
+            asyncio.run(prep.gen(tts_text, voice, mp3, rate=rate, pitch=pitch, volume=volume))
             prep.ff("-i", str(mp3), "-ar", "22050", "-ac", "1", str(wav))
         aud = prep.wav_dur(wav)
         if progress:
