@@ -662,6 +662,37 @@ class Handler(BaseHTTPRequestHandler):
                 job = new_job("convert", f"Converter {arquivo}")
                 threading.Thread(target=run_convert_job, args=(job, arquivo), daemon=True).start()
                 return self.send_json({"jobId": job["id"]})
+            if path == "/api/musicas/upload":
+                ctype = self.headers.get("Content-Type", "")
+                m = re.search(r"boundary=(.+)", ctype)
+                if not m:
+                    return self.send_json({"error": "upload sem boundary"}, 400)
+                boundary = m.group(1).strip().strip('"').encode()
+                body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+                filename, content = None, None
+                for part in body.split(b"--" + boundary):
+                    if b'filename="' in part:
+                        head, _, rest = part.partition(b"\r\n\r\n")
+                        fm = re.search(rb'filename="([^"]+)"', head)
+                        if fm:
+                            filename = fm.group(1).decode("utf-8", "replace")
+                            content = rest.rstrip(b"\r\n")
+                        break
+                if not filename or content is None:
+                    return self.send_json({"error": "nenhum arquivo no upload"}, 400)
+                vdir = PUBLIC / "music"; vdir.mkdir(exist_ok=True)
+                slug = slugify(Path(filename).stem) or "musica"
+                out = vdir / f"{slug}.mp3"
+                raw = vdir / f"{slug}_upload{Path(filename).suffix.lower() or '.bin'}"
+                raw.write_bytes(content)
+                r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-vn",
+                                    "-c:a", "libmp3lame", "-b:a", "192k", "-ar", "44100", str(out)],
+                                   capture_output=True, text=True, timeout=300)
+                if raw != out:
+                    raw.unlink(missing_ok=True)
+                if r.returncode != 0 or not out.exists():
+                    return self.send_json({"error": "ffmpeg não conseguiu converter este áudio"}, 400)
+                return self.send_json({"ok": True, "file": out.name})
             if path == "/api/chat":
                 return self.chat()
             return self.send_json({"error": "rota não encontrada"}, 404)

@@ -204,12 +204,16 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
         </div>
         <div id="propMusica" style="display:none">
           <h3 style="font-size:11px;color:var(--mut);letter-spacing:.08em">TRILHA DE MÚSICA</h3>
-          <label>Arquivo (pasta public/music do projeto)</label>
+          <label>Arquivo de música</label>
           <select id="mFile"><option value="">Nenhuma</option></select>
+          <div class="row" style="margin:-4px 0 8px"><button id="btnRefreshMusic">↻ Atualizar lista</button></div>
+          <label>Enviar música do computador (MP3, WAV, etc.)</label>
+          <input type="file" id="mUpload" accept="audio/*">
+          <div class="row" style="margin-top:0"><button id="btnUploadMusic" class="primary" style="flex:1">Enviar e converter p/ MP3</button></div>
           <label>Volume da música <span id="mVolVal">18%</span></label>
           <input type="range" id="mVolume" min="0" max="100" value="18">
           <div class="row"><button class="primary" id="btnApplyMusic" style="flex:1">Aplicar música e gerar vídeo</button></div>
-          <div class="hint">A música toca em loop baixinho sob as falas, com fade no final. Coloque MP3/WAV em <span style="font-family:monospace">public/music/</span> e clique em Atualizar.</div>
+          <div class="hint">A música toca em loop baixinho sob as falas, com fade no final. Enviou, converteu, já entra na lista acima — é só Aplicar.</div>
         </div>
         <div id="propPersonagem" style="display:none">
           <h3 style="font-size:11px;color:var(--mut);letter-spacing:.08em">PERSONAGEM SELECIONADO</h3>
@@ -423,8 +427,37 @@ function selectMusic(){
   $('mVolume').value=Math.round((musicState.volume??0.18)*100);
   $('mVolVal').textContent=$('mVolume').value+'%';
 }
-$('muteFalas').onclick=()=>{tracksState.falas.muted=!tracksState.falas.muted;updateMuteBtns();markDirty();};
-$('muteMusica').onclick=()=>{tracksState.musica.muted=!tracksState.musica.muted;updateMuteBtns();renderMusicTrack();markDirty();};
+$('muteFalas').onclick=()=>{
+  tracksState.falas.muted=!tracksState.falas.muted;updateMuteBtns();markDirty();
+  player.muted=tracksState.falas.muted;
+  $('lineMsg').innerHTML=tracksState.falas.muted
+    ?'<span class="ok">Falas mutadas.</span> A prévia já silenciou; vale no próximo “Aplicar e gerar vídeo”.'
+    :'<span class="ok">Falas liberadas.</span>';
+};
+$('muteMusica').onclick=()=>{
+  tracksState.musica.muted=!tracksState.musica.muted;updateMuteBtns();renderMusicTrack();markDirty();
+  $('lineMsg').innerHTML=tracksState.musica.muted
+    ?'<span class="ok">Música mutada.</span> Vale no próximo “Aplicar e gerar vídeo” (a prévia atual já foi mixada com ela).'
+    :'<span class="ok">Música liberada.</span>';
+};
+$('btnRefreshMusic').onclick=()=>loadMusicas();
+$('btnUploadMusic').onclick=async()=>{
+  const f=$('mUpload').files[0];
+  if(!f){$('vMsg').textContent='escolha um arquivo de áudio primeiro';return;}
+  showLoader('Enviando e convertendo música','convertendo '+f.name+' para MP3…');
+  try{
+    const fd=new FormData();fd.append('file',f);
+    const r=await fetch('/api/musicas/upload',{method:'POST',body:fd});
+    const j=await r.json().catch(()=>({}));
+    hideLoader();
+    if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
+    await loadMusicas();
+    $('mFile').value=j.file;musicState.file=j.file;
+    $('mVolume').value=Math.round((musicState.volume??0.18)*100);$('mVolVal').textContent=$('mVolume').value+'%';
+    renderMusicTrack();markDirty();
+    $('vMsg').innerHTML='<span class="ok">música pronta: '+j.file+'</span> — clique em “Aplicar música e gerar vídeo”.';
+  }catch(e){hideLoader();$('vMsg').innerHTML='<span class="err">'+e.message+'</span>';}
+};
 $('mVolume').oninput=e=>{$('mVolVal').textContent=e.target.value+'%';};
 $('btnApplyMusic').onclick=async()=>{
   musicState={file:$('mFile').value,volume:+$('mVolume').value/100};
