@@ -1,0 +1,12 @@
+STYLE LOCK do elenco (usar VERBATIM em todo prompt de personagem novo):
+"2000s western cartoon TV series style, thick bold black outlines around every shape, simple flat colors, pure solid white background, no text, full body front view, standing straight, arms slightly away from the body"
+
+Regras de consistência (mesmo estilo p/ todo o elenco, sem exceção):
+1. Sufixo de estilo IDÊNTICO nos prompts; variar só identidade (sexo/idade/físico/roupa/cabelo).
+2. Mesma linguagem de rosto: olhos de ponto, traço grosso, cores chapadas, sem gradiente realista.
+3. Proporção por idade DENTRO do estilo: criança = cabeça maior que o dobro da do adulto;
+   adulto = cabeça grande (cartoon) mas corpo mais alto; idoso = corpo baixo/largo + barba grisalha.
+4. Seed/base iguais quando possível; conferir os 4 lado a lado ANTES de fatiar —
+   se um destoar (contorno fino, rosto realista), regenerar só esse.
+5. Animal/objeto do elenco entra com o mesmo sufixo de estilo.
+Elenco travado: beatriz-cn, ernesto-cn, lia-cn, bidu-cn (public/chars/).

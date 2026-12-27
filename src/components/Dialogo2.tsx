@@ -75,7 +75,7 @@ const Bidu: React.FC<{x: number; y: number; frame: number; excited: boolean; ton
   );
 };
 
-const RoseBush: React.FC = () => (
+export const RoseBush: React.FC = () => (
   <g>
     <circle cx={1642} cy={818} r={78} fill="#3E6B4B" />
     <circle cx={1762} cy={792} r={94} fill="#4E7D5B" />

@@ -101,6 +101,11 @@ fatiar em peças animáveis:
   with long dark brown hair and a cute smiling face…", "elderly man with
   gray hair and short gray beard…", "little girl of seven with two
   pigtails…"). Braços afastados do corpo = fatia limpa depois.
+- **Style lock do elenco:** o sufixo de estilo é VERBATIM e único por
+  produção (`assets/prompts/style-lock.txt`); mesmo traço/linguagem de rosto
+  p/ todos — se um personagem destoar, regenerar só ele com o mesmo sufixo
+  (conferir o elenco lado a lado antes de fatiar). Elenco cartoon travado:
+  beatriz-cn/ernesto-cn/lia-cn/bidu-cn (composição `BiduCartoon`).
 - Medido neste Mac: ~17s/imagem após o cache do modelo, pico 4,2 GB RAM
   (`--low-ram`). Se sair sem rosto/proporção errada, trocar seed/prompt e
   regenerar (barato) — conferir a imagem ANTES de fatiar.
