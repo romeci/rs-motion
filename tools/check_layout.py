@@ -28,7 +28,7 @@ VISUAL_HEIGHTS = {
     "wide": {
         "storm-door": 520, "fireplace": 500, "object-hero": 430, "graveyard": 500,
         "door-horror": 420, "window-bird": 400, "yarn-chase": 410, "stat": 330,
-        "quote": 380, "cta-wide": 320,
+        "quote": 380, "cta-wide": 320, "peep-hero": 430,
     },
 }
 # tableau/title-card ocupam 100% do palco por construção (responsivos) — isentos.

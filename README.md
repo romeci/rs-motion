@@ -114,6 +114,9 @@ src/components/StoryWide.tsx (Story: shell/veruais 16:9) ─┴─► Remotion r
   reprova estouro de palco (escala <55%), chat/dots, “continua no próximo
   episódio” e heterófona sem dicionário. O Shell escala cada visual pela
   altura disponível da cena (`FitHeight`) — nada é ajustado à mão por vídeo.
+- **Assets sem GPU/paga:** personagens Open Peeps (CC0, montáveis por peças),
+  ícones Lucide, cenários SVG animados e footage gratuito (Pexels) —
+  estratégia completa, licenças e pipeline em **`docs/ASSETS.md`**.
 - **Gramática/oratória sempre:** frases completas e variadas, pontuação
   guiando as pausas, legenda quebrada por sintaxe. Conto fechado **nunca**
   termina com “continua no próximo episódio”.

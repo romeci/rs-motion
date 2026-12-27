@@ -60,6 +60,13 @@ sem balões de chat e sem dots de progresso (removidos por design).
 - Antes de renderizar formato ≠ padrão, rode o pré-voo:
   `python3 tools/check_layout.py --format <chave> src/data/<timings>.json`.
 
+## Assets (objetos/personagens/cenários)
+- Preferir **biblioteca livre** (Open Peeps CC0 p/ personagens via
+  `PeepFigure`/`peep-hero`, Lucide p/ objetos, Lottie/footage quando houver)
+  a desenhar forma nova à mão. Licenças e pipeline: `docs/ASSETS.md`.
+- Asset novo entra com: licença anotada, altura registrada nos dois
+  `VISUAL_HEIGHTS` e still de QA.
+
 ## Regras visuais inegociáveis
 - **Nunca sobrepor elementos**: objeto/visual sobre texto (ou texto sobre
   objeto) é proibido — zoom só dentro da moldura do palco; palco com

@@ -13,7 +13,7 @@ import {
 import {ArrowRight, Bot, Cat, Mail, PencilLine, Quote, Sparkles, Table2, User, Zap} from 'lucide-react';
 import {FORMATS, FormatKey, THEMES, Theme} from '../theme';
 import {Background, FitHeight, Footer, Header, StageContext, VISUAL_HEIGHTS, estimateStageH, fontFamily} from './Template';
-import {TableauVisual} from './Tableau';
+import {PeepFigure, TableauVisual} from './Tableau';
 import timingsStory from '../data/timings-story.json';
 
 type Word = {t: string; startMs: number; endMs: number};
@@ -38,6 +38,7 @@ type Scene = {
   env?: string;
   figures?: {name: string; color: string; side?: string; hair?: string; hairColor?: string}[];
   zoom?: number;
+  peep?: string;
 };
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -823,6 +824,9 @@ const SceneVisual: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => 
       break;
     case 'yarn-chase':
       content = <YarnChase theme={theme} />;
+      break;
+    case 'peep-hero':
+      content = <PeepFigure preset={scene.peep ?? 'marina'} height={430} />;
       break;
     default:
       return <TitleCard scene={scene} theme={theme} />;

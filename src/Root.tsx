@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {TutorialVideo} from './components/Template';
 import {StoryWideVideo} from './components/StoryWide';
+import {CharacterDemo} from './components/CharacterDemo';
 import timings from './data/timings.json';
 import timingsStory from './data/timings-story.json';
 import timingsParte1 from './data/timings-parte1.json';
@@ -147,6 +148,15 @@ export const RemotionRoot: React.FC = () => (
         narrationFile: 'gato-narration.wav',
         sfxFile: 'gato-sfx.wav',
       }}
+    />
+    <Composition
+      id="CharacterDemo"
+      component={CharacterDemo}
+      durationInFrames={240}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{themeName: 'dark'}}
     />
   </>
 );

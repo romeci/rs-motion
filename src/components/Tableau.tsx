@@ -1,5 +1,6 @@
 import React, {useMemo} from 'react';
-import {useCurrentFrame} from 'remotion';
+import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Effigy} from '@opeepsfun/open-peeps';
 import {Theme} from '../theme';
 
 export type TableauFigure = {
@@ -26,6 +27,71 @@ function mulberry32(seed: number) {
 }
 
 const SKIN = '#F2C49B';
+
+/* Personagens profissionais via Open Peeps (CC0, @opeepsfun/open-peeps):
+   peças montáveis (corpo/cabeça/rosto) com cores por personagem. */
+type PeepPreset = {body: string; head: string; face: string; skin: string; top: string; hair: string};
+const PEEP_PRESETS: Record<string, PeepPreset> = {
+  marina: {body: 'Explaining', head: 'Bun', face: 'Smile', skin: '#D9A066', top: '#2F7FB8', hair: '#4A2E1F'},
+  almeida: {body: 'ShirtCoat', head: 'GrayShort', face: 'Serious', skin: '#E8B48C', top: '#2F7FB8', hair: '#8C8578'},
+  morris: {body: 'BlazerBlackTee', head: 'GrayShort', face: 'Calm', skin: '#C98A5B', top: '#8A5A2B', hair: '#8C8578'},
+  clara: {body: 'Dress', head: 'BunTwo', face: 'Concerned', skin: '#F2C49B', top: '#B84A6B', hair: '#1E1A16'},
+  rafael: {body: 'Hoodie', head: 'FlatTop', face: 'Smile', skin: '#D9A066', top: '#2F7FB8', hair: '#241A12'},
+  beatriz: {body: 'PolkadotJacket', head: 'ColorMedium', face: 'Cheeky', skin: '#F2C49B', top: '#2E7D5B', hair: '#4A2E1F'},
+  tome: {body: 'Tee', head: 'Beanie', face: 'BigSmile', skin: '#B97A4A', top: '#2E7D5B', hair: '#2E7D5B'},
+  rui: {body: 'ButtonPocketShirt', head: 'FlatTop', face: 'Serious', skin: '#E8B48C', top: '#3B6EA5', hair: '#241A12'},
+  marta: {body: 'Dress', head: 'Bun', face: 'Smile', skin: '#F2C49B', top: '#B84A6B', hair: '#8C8578'},
+};
+function presetFor(fig: TableauFigure): PeepPreset {
+  const n = fig.name.toLowerCase();
+  for (const [k, v] of Object.entries(PEEP_PRESETS)) {
+    if (n.includes(k)) return v;
+  }
+  return {body: 'Explaining', head: 'Bun', face: 'Smile', skin: '#D9A066', top: fig.color, hair: '#3A2418'};
+}
+
+export const PeepFigure: React.FC<{preset: string; height?: number}> = ({preset, height = 380}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const p0 = PEEP_PRESETS[preset.toLowerCase()] ?? PEEP_PRESETS.marina;
+  const s = spring({frame: frame - 6, fps, config: {damping: 13, stiffness: 120}});
+  return (
+    <div
+      style={{
+        transform: `scale(${s}) rotate(${Math.sin(frame * 0.045) * 1.6}deg) translateY(${Math.sin(frame * 0.06) * 5}px)`,
+      }}
+    >
+      <Effigy
+        body={{type: p0.body, options: {skinColor: p0.skin, topColor: p0.top, outlineColor: '#241A12'}}}
+        head={{type: p0.head, options: {skinColor: p0.skin, outlineColor: p0.hair}}}
+        face={{type: p0.face, options: {outlineColor: '#241A12'}}}
+        style={{width: height * 0.83, height: 'auto', overflow: 'visible'}}
+      />
+    </div>
+  );
+};
+
+const PeepGroup: React.FC<{fig: TableauFigure; x: number; y: number; s: number; frame: number; phase: number}> = ({
+  fig,
+  x,
+  y,
+  s,
+  frame,
+  phase,
+}) => {
+  const p0 = presetFor(fig);
+  const sway = Math.sin(frame * 0.045 + phase) * 1.6;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${sway} 470 750) scale(${s})`}>
+      <Effigy
+        body={{type: p0.body, options: {skinColor: p0.skin, topColor: p0.top, outlineColor: '#241A12'}}}
+        head={{type: p0.head, options: {skinColor: p0.skin, outlineColor: p0.hair}}}
+        face={{type: p0.face, options: {outlineColor: '#241A12'}}}
+        style={{overflow: 'visible'}}
+      />
+    </g>
+  );
+};
 
 /** Personagem flat desenhado em SVG (origem = chão/pés, virado p/ +x; flip espelha). */
 const Figure: React.FC<{
@@ -164,8 +230,8 @@ const Parlor: React.FC<{theme: Theme; figs: TableauFigure[]; frame: number}> = (
       <circle cx={700} cy={162} r={13} fill="#FFD98A" />
       <circle cx={700} cy={162} r={66} fill="#FFD98A" opacity={0.13 + 0.02 * Math.sin(frame * 0.3)} />
       {/* personagens sentados (atrás da mesa) */}
-      {figs[0] ? <Figure x={432} y={522} color={figs[0].color} hair={figs[0].hair ?? 'short'} hairColor={figs[0].hairColor ?? '#3A2418'} pose="seated" /> : null}
-      {figs[1] ? <Figure x={968} y={522} flip color={figs[1].color} hair={figs[1].hair ?? 'short'} hairColor={figs[1].hairColor ?? '#3A2418'} pose="seated" /> : null}
+      {figs[0] ? <PeepGroup fig={figs[0]} x={238} y={205} s={0.30} frame={frame} phase={0} /> : null}
+      {figs[1] ? <PeepGroup fig={figs[1]} x={758} y={205} s={0.30} frame={frame} phase={2} /> : null}
       {/* mesa por cima dos torsos */}
       <rect x={362} y={512} width={676} height={28} rx={12} fill="#3A2418" />
       <rect x={402} y={540} width={24} height={92} fill="#2A1A10" />
