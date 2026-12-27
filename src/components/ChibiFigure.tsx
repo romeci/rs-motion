@@ -116,8 +116,8 @@ export const ChibiFigure: React.FC<{rig: ChibiRig; gesture: Gesture; env: number
       let wristD = 0;
       if (gesture === 'wave' && side === 'R') {
         const seg = Math.floor(tLine / 1.1);
-        const tx = 478 + (seg % 2 === 0 ? -16 : 16);
-        target = [restW[0] + (tx - restW[0]) * env, restW[1] + (300 - restW[1]) * env];
+        const tx = 502 + (seg % 2 === 0 ? -16 : 16);
+        target = [restW[0] + (tx - restW[0]) * env, restW[1] + (282 - restW[1]) * env];
         wristD = 20 * Math.sin(2 * Math.PI * tLine / 0.55) * env;
       } else if (gesture === 'point' && side === 'R') {
         target = [restW[0] + (578 - restW[0]) * env, restW[1] + (512 - restW[1]) * env];

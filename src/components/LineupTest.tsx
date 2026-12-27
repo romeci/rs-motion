@@ -72,14 +72,14 @@ export const LineupTest: React.FC = () => {
       {/* etiquetas de altura sobre cada cabeça */}
       {CAST.map((c, i) => (
         <div key={c.name} style={{position: 'absolute', top: `${headTopPct(c.topY) - 4.2}%`, left: `${centers[i]}%`, transform: 'translateX(-50%)', zIndex: 5}}>
-          <div style={{backgroundColor: 'rgba(12,14,34,0.85)', color: '#FFD94D', fontSize: W * 0.021, fontWeight: 900, padding: `${H * 0.004}px ${W * 0.012}px`, borderRadius: 999, whiteSpace: 'nowrap'}}>
+          <div style={{backgroundColor: active === i ? '#FFD94D' : 'rgba(12,14,34,0.85)', color: active === i ? '#14182E' : '#FFD94D', fontSize: W * 0.021, fontWeight: 900, padding: `${H * 0.004}px ${W * 0.012}px`, borderRadius: 999, whiteSpace: 'nowrap'}}>
             {c.name} · {c.pct}
           </div>
         </div>
       ))}
       <div style={{position: 'absolute', left: 0, right: 0, bottom: '14%', display: 'flex', justifyContent: 'center', alignItems: 'flex-end'}}>
         {figs.map((f, i) => (
-          <div key={i} style={{width: '30%', marginLeft: i === 0 ? 0 : '-9%', transform: `scale(${1 + 0.22 * envs[i]})`, transformOrigin: '50% 100%', zIndex: active === i ? 4 : i}}>
+          <div key={i} style={{width: '30%', marginLeft: i === 0 ? 0 : '-9%', zIndex: active === i ? 4 : i}}>
             {f}
           </div>
         ))}
