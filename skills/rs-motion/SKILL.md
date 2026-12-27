@@ -41,6 +41,9 @@ vídeos — o rs-motion é a fonte única (PIL/Manim foram protótipos aposentad
   dentro da moldura. Sem dots/bolinhas de slide, sem balões de chat.
 - Gramática/oratória corretas **sempre** (frases completas, pontuação guia
   as pausas). Conto fechado **nunca** termina com "continua no próximo episódio".
+- Pronúncia pt-BR: heterófonas (preze, sede, molho…) entram em
+  `data/pronunciacao.json` **antes** de ir ao ar — o prep aplica o respelling
+  só no áudio; a legenda mantém o texto original.
 - Flex/grid p/ layout — nunca posicionar objeto por coordenada solta.
 - Springs físicos com stagger; código **determinístico** (sem `Math.random`).
 - Ícones Lucide React; tipografia Montserrat; temas por tokens (`dark/light/bold`).

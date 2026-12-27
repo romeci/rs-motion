@@ -34,9 +34,24 @@ IMPACTS = {
     "cta-wide": [(0.5, "pop"), (0.9, "pop"), (1.3, "pop"), (2.2, "pop"), (3.2, "whoosh")],
 }
 
+_PRONUN_PATH = ROOT / "data" / "pronunciacao.json"
+PRONUN = json.loads(_PRONUN_PATH.read_text()) if _PRONUN_PATH.exists() else {}
+PRONUN.pop("_doc", None)
+
+def apply_pronunciation(text):
+    """Respelling pt-BR antes da síntese (só áudio; legenda mantém o original)."""
+    import re
+    for key in sorted(PRONUN, key=len, reverse=True):
+        repl = PRONUN[key]
+        def _sub(m, repl=repl):
+            s = m.group(0)
+            return repl[0].upper() + repl[1:] if s[:1].isupper() else repl
+        text = re.sub(r"\b" + re.escape(key) + r"\b", _sub, text, flags=re.IGNORECASE)
+    return text
+
 async def gen(text, voice, mp3path, rate="+5%", pitch="+0Hz", volume="+0%"):
     import edge_tts
-    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, volume=volume)
+    comm = edge_tts.Communicate(apply_pronunciation(text), voice, rate=rate, pitch=pitch, volume=volume)
     sents, audio = [], bytearray()
     async for chunk in comm.stream():
         if chunk.get("type") == "audio":

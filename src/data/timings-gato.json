@@ -1,7 +1,7 @@
 {
  "voice": "pt-BR-FranciscaNeural",
- "totalSec": 72.09011337868482,
- "totalFrames": 2163,
+ "totalSec": 72.13814058956918,
+ "totalFrames": 2164,
  "scenes": [
   {
    "visual": "title-card",
@@ -65,16 +65,16 @@
     {
      "t": "e",
      "startMs": 2461,
-     "endMs": 2660
+     "endMs": 2680
     },
     {
      "t": "um",
-     "startMs": 2660,
-     "endMs": 2800
+     "startMs": 2680,
+     "endMs": 2780
     },
     {
      "t": "gato",
-     "startMs": 2800,
+     "startMs": 2780,
      "endMs": 3020
     },
     {
@@ -213,7 +213,7 @@
     },
     {
      "t": "Segundo",
-     "startMs": 3260,
+     "startMs": 3220,
      "endMs": 3620
     },
     {
@@ -229,21 +229,21 @@
     {
      "t": "cuidara",
      "startMs": 4340,
-     "endMs": 4760
+     "endMs": 4740
     },
     {
      "t": "dela",
-     "startMs": 4760,
+     "startMs": 4740,
      "endMs": 4960
     },
     {
      "t": "melhor",
      "startMs": 4960,
-     "endMs": 5320
+     "endMs": 5340
     },
     {
      "t": "do",
-     "startMs": 5320,
+     "startMs": 5340,
      "endMs": 5560
     },
     {
@@ -416,10 +416,10 @@
    "sub": "dono oficial do sofá",
    "icon": "cat",
    "say": "Os filhos protestaram, mas o cartório foi direto: o gato era o herdeiro. E herdeiro que se preze não divide o território com ninguém.",
-   "audDur": 8.04,
-   "durSec": 8.44,
+   "audDur": 8.088027210884354,
+   "durSec": 8.488027210884354,
    "startFrame": 802,
-   "durFrames": 253,
+   "durFrames": 255,
    "words": [
     {
      "t": "Os",
@@ -439,11 +439,11 @@
     {
      "t": "mas",
      "startMs": 1500,
-     "endMs": 1600
+     "endMs": 1620
     },
     {
      "t": "o",
-     "startMs": 1600,
+     "startMs": 1620,
      "endMs": 1760
     },
     {
@@ -463,27 +463,27 @@
     },
     {
      "t": "o",
-     "startMs": 3040,
-     "endMs": 3160
+     "startMs": 3020,
+     "endMs": 3180
     },
     {
      "t": "gato",
-     "startMs": 3160,
+     "startMs": 3180,
      "endMs": 3420
     },
     {
      "t": "era",
      "startMs": 3420,
-     "endMs": 3560
+     "endMs": 3580
     },
     {
      "t": "o",
-     "startMs": 3560,
-     "endMs": 3680
+     "startMs": 3580,
+     "endMs": 3660
     },
     {
      "t": "herdeiro.",
-     "startMs": 3680,
+     "startMs": 3660,
      "endMs": 4080
     },
     {
@@ -494,11 +494,11 @@
     {
      "t": "herdeiro",
      "startMs": 4440,
-     "endMs": 4840
+     "endMs": 4860
     },
     {
      "t": "que",
-     "startMs": 4840,
+     "startMs": 4860,
      "endMs": 4960
     },
     {
@@ -509,37 +509,37 @@
     {
      "t": "preze",
      "startMs": 5100,
-     "endMs": 5460
+     "endMs": 5540
     },
     {
      "t": "não",
-     "startMs": 5460,
-     "endMs": 5600
+     "startMs": 5540,
+     "endMs": 5640
     },
     {
      "t": "divide",
-     "startMs": 5600,
+     "startMs": 5640,
      "endMs": 5980
     },
     {
      "t": "o",
      "startMs": 5980,
-     "endMs": 6160
+     "endMs": 6200
     },
     {
      "t": "território",
-     "startMs": 6160,
-     "endMs": 6640
+     "startMs": 6200,
+     "endMs": 6680
     },
     {
      "t": "com",
-     "startMs": 6640,
-     "endMs": 6800
+     "startMs": 6680,
+     "endMs": 6840
     },
     {
      "t": "ninguém.",
-     "startMs": 6800,
-     "endMs": 7100
+     "startMs": 6840,
+     "endMs": 7160
     }
    ]
   },
@@ -550,7 +550,7 @@
    "say": "A primeira providência de Frederico foi declarar guerra ao rolo de lã da vizinha. Aposentou-se o aspirador. Fraturou-se a paz da rua inteira.",
    "audDur": 8.856009070294785,
    "durSec": 9.256009070294786,
-   "startFrame": 1055,
+   "startFrame": 1056,
    "durFrames": 278,
    "words": [
     {
@@ -611,21 +611,21 @@
     {
      "t": "lã",
      "startMs": 3420,
-     "endMs": 3621
+     "endMs": 3550
     },
     {
      "t": "da",
-     "startMs": 3621,
-     "endMs": 3823
+     "startMs": 3550,
+     "endMs": 3680
     },
     {
      "t": "vizinha.",
-     "startMs": 3823,
-     "endMs": 4427
+     "startMs": 3680,
+     "endMs": 4260
     },
     {
      "t": "Aposentou-se",
-     "startMs": 4427,
+     "startMs": 4560,
      "endMs": 5300
     },
     {
@@ -695,17 +695,17 @@
    "say": "Rafael e Beatriz tentaram negociar. Ofereceram peixe, cama nova e um arranhador de três andares. Frederico olhou por dois segundos — e dormiu.",
    "audDur": 9.576009070294784,
    "durSec": 9.976009070294785,
-   "startFrame": 1333,
+   "startFrame": 1334,
    "durFrames": 299,
    "words": [
     {
      "t": "Rafael",
      "startMs": 0,
-     "endMs": 520
+     "endMs": 540
     },
     {
      "t": "e",
-     "startMs": 520,
+     "startMs": 540,
      "endMs": 780
     },
     {
@@ -735,7 +735,7 @@
     },
     {
      "t": "cama",
-     "startMs": 3660,
+     "startMs": 3680,
      "endMs": 3820
     },
     {
@@ -825,7 +825,7 @@
    "label": "de puro desprezo",
    "audDur": 9.36,
    "durSec": 9.76,
-   "startFrame": 1632,
+   "startFrame": 1633,
    "durFrames": 293,
    "words": [
     {
@@ -846,36 +846,36 @@
     {
      "t": "arranhador,",
      "startMs": 960,
-     "endMs": 1460
+     "endMs": 1440
     },
     {
      "t": "ignorados",
-     "startMs": 1460,
+     "startMs": 1440,
      "endMs": 2180
     },
     {
      "t": "por",
      "startMs": 2180,
-     "endMs": 2380
+     "endMs": 2400
     },
     {
      "t": "completo.",
-     "startMs": 2380,
+     "startMs": 2400,
      "endMs": 2940
     },
     {
      "t": "Frederico",
-     "startMs": 3340,
+     "startMs": 3300,
      "endMs": 3780
     },
     {
      "t": "preferiu",
      "startMs": 3780,
-     "endMs": 4260
+     "endMs": 4240
     },
     {
      "t": "a",
-     "startMs": 4260,
+     "startMs": 4240,
      "endMs": 4400
     },
     {
@@ -891,11 +891,11 @@
     {
      "t": "papelão",
      "startMs": 4860,
-     "endMs": 5320
+     "endMs": 5340
     },
     {
      "t": "onde",
-     "startMs": 5320,
+     "startMs": 5340,
      "endMs": 5580
     },
     {
@@ -926,11 +926,11 @@
     {
      "t": "peritos",
      "startMs": 7620,
-     "endMs": 7960
+     "endMs": 7940
     },
     {
      "t": "da",
-     "startMs": 7960,
+     "startMs": 7940,
      "endMs": 8120
     },
     {
@@ -948,7 +948,7 @@
    "button": "ASSISTIR DE NOVO",
    "audDur": 7.536009070294784,
    "durSec": 7.9360090702947845,
-   "startFrame": 1925,
+   "startFrame": 1926,
    "durFrames": 238,
    "words": [
     {
@@ -978,7 +978,7 @@
     },
     {
      "t": "casa",
-     "startMs": 820,
+     "startMs": 800,
      "endMs": 1000
     },
     {
@@ -1024,21 +1024,21 @@
     {
      "t": "visita",
      "startMs": 3520,
-     "endMs": 4000
+     "endMs": 3980
     },
     {
      "t": "—",
-     "startMs": 4100,
-     "endMs": 4160
+     "startMs": 3980,
+     "endMs": 4040
     },
     {
      "t": "e",
-     "startMs": 4200,
-     "endMs": 4280
+     "startMs": 3981,
+     "endMs": 4260
     },
     {
      "t": "o",
-     "startMs": 4280,
+     "startMs": 4260,
      "endMs": 4340
     },
     {
@@ -1049,11 +1049,11 @@
     {
      "t": "absoluto,",
      "startMs": 4880,
-     "endMs": 5540
+     "endMs": 5560
     },
     {
      "t": "por",
-     "startMs": 5540,
+     "startMs": 5560,
      "endMs": 5700
     },
     {

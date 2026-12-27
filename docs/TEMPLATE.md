@@ -45,6 +45,13 @@ sem balões de chat e sem dots de progresso (removidos por design).
   Legenda quebra **por sintaxe** (nunca no meio de uma locução nem deixando
   palavra órfã sozinha na última linha).
 
+## Pronúncia pt-BR (dicionário padrão)
+- `data/pronunciacao.json` é aplicado **automaticamente** pelo prep antes de
+  sintetizar (frases antes de palavras; acento guia a vogal: é=aberto, ê=fechado).
+  A legenda mantém a ortografia original do roteiro.
+- Heterófona nova (ex.: `preze` → `prése`, `sede`, `molho`, `afeto`) entra no
+  dicionário **no mesmo commit** da cena que a usa — nunca confiar só na ortografia.
+
 ## Regras visuais inegociáveis
 - **Nunca sobrepor elementos**: objeto/visual sobre texto (ou texto sobre
   objeto) é proibido — zoom só dentro da moldura do palco; conferir nos stills.

@@ -63,6 +63,7 @@ const WideShell: React.FC<{scene: Scene; idx: number; theme: Theme; total?: numb
       padding: '72px 110px 120px',
       display: 'flex',
       flexDirection: 'column',
+      gap: 36,
       fontFamily,
     }}
   >
@@ -75,6 +76,7 @@ const WideShell: React.FC<{scene: Scene; idx: number; theme: Theme; total?: numb
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
+        overflow: 'hidden',
       }}
     >
       {children}
@@ -206,12 +208,16 @@ const Stat: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
   });
   const ringS = spring({frame: frame - 4, fps, config: {damping: 14}});
   const labelS = spring({frame: frame - 52, fps, config: {damping: 15}});
+  const suffix = scene.suffix ?? '';
+  const display = `${Math.round(n)}${suffix}`;
+  const inline = suffix.length <= 2;
+  const mainSize = inline ? Math.min(170, 430 / Math.max(1, display.length)) : 170;
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center'}}>
       <div
         style={{
-          width: 420,
-          height: 420,
+          width: 340,
+          height: 340,
           borderRadius: '50%',
           border: `5px solid ${theme.accent}`,
           display: 'flex',
@@ -222,14 +228,19 @@ const Stat: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
           background: 'rgba(255,255,255,0.04)',
         }}
       >
-        <div style={{fontSize: 200, fontWeight: 900, lineHeight: 1, color: theme.accent}}>
+        <div style={{fontSize: mainSize, fontWeight: 900, lineHeight: 1, color: theme.accent}}>
           {Math.round(n)}
-          {scene.suffix ?? ''}
+          {inline ? suffix : ''}
         </div>
+        {!inline && suffix ? (
+          <div style={{fontSize: 52, fontWeight: 800, lineHeight: 1.1, color: theme.accent, marginTop: 2}}>
+            {suffix.trim()}
+          </div>
+        ) : null}
       </div>
       <div
         style={{
-          marginTop: 40,
+          marginTop: 28,
           fontSize: 48,
           fontWeight: 800,
           color: theme.text,

@@ -110,6 +110,9 @@ src/components/StoryWide.tsx (Story: shell/veruais 16:9) ─┴─► Remotion r
 - **Ênfases de voz:** qualquer cena pode trocar `say` por
   `phrases: [{t, fx}]` — `whisper`/`tense`/`reveal` variam **só o ritmo**
   por frase no Edge TTS (pitch/volume intocados: a voz nunca "troca de corpo").
+- **Pronúncia pt-BR:** `data/pronunciacao.json` corrige heterófonas antes da
+  síntese (ex.: “que se **prése**”, “**sêde**” de sede) — só no áudio; a legenda
+  mantém a grafia original. Palavra nova ambígua entra no dicionário junto da cena.
 
 ## Estrutura do repositório
 

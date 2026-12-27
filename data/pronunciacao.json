@@ -1,0 +1,13 @@
+{
+  "_doc": "Dicionário de pronúncia pt-BR p/ TTS (data-driven, aplicado em tools/prep.py antes da síntese; a legenda continua com o texto original do roteiro). Chave = frase/palavra do roteiro; valor = respelling com acento que força a vogal correta no fonemizador do Edge TTS (é=aberto/ɛ, ê=fechado/e, ó=aberto/ɔ, ô=fechado/o). Frases têm prioridade sobre palavras (match mais longo primeiro). Adicione toda heterófona nova aqui ANTES de usá-la em falas.",
+  "que se preze": "que se prése",
+  "preze": "prése",
+  "com sede": "com sêde",
+  "muita sede": "muita sêde",
+  "a sede": "a séde",
+  "o molho": "o môlho",
+  "eu molho": "eu mólho",
+  "o afeto": "o afêto",
+  "eu afeto": "eu aféto",
+  "gesto": "gésto"
+}

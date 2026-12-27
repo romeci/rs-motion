@@ -220,6 +220,7 @@ const Shell: React.FC<{scene: SceneData; idx: number; theme: Theme; children: Re
       padding: `${SAFE.top}px ${SAFE.right}px ${SAFE.bottom}px ${SAFE.left}px`,
       display: 'flex',
       flexDirection: 'column',
+      gap: 36,
       fontFamily,
     }}
   >
@@ -232,6 +233,7 @@ const Shell: React.FC<{scene: SceneData; idx: number; theme: Theme; children: Re
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
+        overflow: 'hidden',
       }}
     >
       {children}
