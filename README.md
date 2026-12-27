@@ -103,6 +103,10 @@ src/components/StoryWide.tsx (Story: shell/veruais 16:9) ─┴─► Remotion r
 - **Sem sobreposição:** visual nunca cobre texto nem o contrário (zoom só
   dentro da moldura do palco); **sem bolinhas de slide/dots** e **sem balões
   de chat** — salvo pedido explícito do usuário.
+- **Padrões verificáveis:** `tools/check_layout.py` roda no fim do prep e
+  reprova estouro de palco (escala <55%), chat/dots, “continua no próximo
+  episódio” e heterófona sem dicionário. O Shell escala cada visual pela
+  altura disponível da cena (`FitHeight`) — nada é ajustado à mão por vídeo.
 - **Gramática/oratória sempre:** frases completas e variadas, pontuação
   guiando as pausas, legenda quebrada por sintaxe. Conto fechado **nunca**
   termina com “continua no próximo episódio”.

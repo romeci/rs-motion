@@ -57,6 +57,12 @@ sem balões de chat e sem dots de progresso (removidos por design).
   objeto) é proibido — zoom só dentro da moldura do palco; palco com
   `overflow: hidden` + gap de 36px. Componente deve caber no palco **com a
   legenda mais longa possível** (altura total ≤ ~70% do palco); conferir nos stills.
+- **Padrão verificável (não ajuste manual):** `tools/check_layout.py` roda no
+  fim do `prep.py` e **reprova o build** se algum visual estourar o palco
+  (escala <55%), usar chat/dots, ter "continua no próximo episódio" ou
+  heterófona sem dicionário. Todo visual novo entra na tabela de alturas
+  (`VISUAL_HEIGHTS` nos dois lugares) junto do componente; o Shell escala
+  tudo via `FitHeight` pela altura disponível **daquela cena**.
 - **Sem bolinhas de slide/dots** e **sem balões de chat** — nunca, salvo pedido explícito.
 - **Conto fechado não termina com "continua no próximo episódio"** — final conclusivo,
   com gancho temático quando for série (sem numeração de episódio).

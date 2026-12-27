@@ -6,13 +6,26 @@
     "say": "O futuro chegou. E cabe em dois minutos."
   },
   {
-    "visual": "dialogue",
+    "visual": "tableau",
     "title": "VOCÊ PEDE",
     "sub": "a IA executa",
     "say": "Você pede. A IA executa. E entrega tudo pronto.",
-    "lines": [
-      {"from": "user", "text": "Quero automatizar meu trabalho"},
-      {"from": "bot", "text": "Já cuidei disso. Confira o relatório."}
+    "env": "parlor",
+    "figures": [
+      {
+        "name": "Você",
+        "color": "#2F7FB8",
+        "side": "left",
+        "hair": "short",
+        "hairColor": "#3A2418"
+      },
+      {
+        "name": "Assistente",
+        "color": "#FF8C28",
+        "side": "right",
+        "hair": "short",
+        "hairColor": "#3A2418"
+      }
     ]
   },
   {

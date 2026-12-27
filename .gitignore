@@ -7,3 +7,4 @@ build/
 public/_prep_tmp/
 public/*.wav
 !public/.gitkeep
+tools/__pycache__/

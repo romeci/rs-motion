@@ -248,6 +248,12 @@ def main():
     data = {"voice": a.voice, "totalSec": acc, "totalFrames": round(acc * FPS), "scenes": scenes}
     tname = "timings.json" if a.name == "short" else f"timings-{a.name}.json"
     (ROOT / "src" / "data" / tname).write_text(json.dumps(data, ensure_ascii=False, indent=1))
+    try:
+        import check_layout
+        if not check_layout.check_file(ROOT / "src" / "data" / tname, "short" if a.name == "short" else "wide"):
+            raise SystemExit("check_layout falhou — corrija a cena (altura/escala) antes de renderizar")
+    except ImportError:
+        print("aviso: check_layout não encontrado, pulando verificação", flush=True)
     print(f"total {round(acc, 2)}s -> public/{prefix}narration.wav, public/{prefix}sfx.wav, src/data/{tname}")
 
 if __name__ == "__main__":

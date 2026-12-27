@@ -1,7 +1,7 @@
 {
  "voice": "pt-BR-FranciscaNeural",
- "totalSec": 23.078072562358276,
- "totalFrames": 692,
+ "totalSec": 22.328072562358276,
+ "totalFrames": 670,
  "scenes": [
   {
    "visual": "title-card",
@@ -9,9 +9,9 @@
    "sub": "e cabe em dois minutos",
    "say": "O futuro chegou. E cabe em dois minutos.",
    "audDur": 3.528027210884354,
-   "durSec": 4.078027210884354,
+   "durSec": 3.9280272108843537,
    "startFrame": 0,
-   "durFrames": 122,
+   "durFrames": 118,
    "words": [
     {
      "t": "O",
@@ -26,54 +26,61 @@
     {
      "t": "chegou.",
      "startMs": 520,
-     "endMs": 920
+     "endMs": 900
     },
     {
      "t": "E",
-     "startMs": 1300,
+     "startMs": 1320,
      "endMs": 1420
     },
     {
      "t": "cabe",
      "startMs": 1420,
-     "endMs": 1680
+     "endMs": 1674
     },
     {
      "t": "em",
-     "startMs": 1680,
-     "endMs": 1860
+     "startMs": 1674,
+     "endMs": 1826
     },
     {
      "t": "dois",
-     "startMs": 1860,
+     "startMs": 1826,
      "endMs": 2080
     },
     {
      "t": "minutos.",
      "startMs": 2080,
-     "endMs": 2460
+     "endMs": 2440
     }
    ]
   },
   {
-   "visual": "dialogue",
+   "visual": "tableau",
    "title": "VOCÊ PEDE",
    "sub": "a IA executa",
    "say": "Você pede. A IA executa. E entrega tudo pronto.",
-   "lines": [
+   "env": "parlor",
+   "figures": [
     {
-     "from": "user",
-     "text": "Quero automatizar meu trabalho"
+     "name": "Você",
+     "color": "#2F7FB8",
+     "side": "left",
+     "hair": "short",
+     "hairColor": "#3A2418"
     },
     {
-     "from": "bot",
-     "text": "Já cuidei disso. Confira o relatório."
+     "name": "Assistente",
+     "color": "#FF8C28",
+     "side": "right",
+     "hair": "short",
+     "hairColor": "#3A2418"
     }
    ],
    "audDur": 5.424036281179139,
-   "durSec": 5.9740362811791385,
-   "startFrame": 122,
-   "durFrames": 179,
+   "durSec": 5.824036281179139,
+   "startFrame": 118,
+   "durFrames": 175,
    "words": [
     {
      "t": "Você",
@@ -87,7 +94,7 @@
     },
     {
      "t": "A",
-     "startMs": 1180,
+     "startMs": 1200,
      "endMs": 1300
     },
     {
@@ -131,9 +138,9 @@
    "suffix": "×",
    "label": "mais rápido",
    "audDur": 4.128027210884354,
-   "durSec": 4.678027210884354,
-   "startFrame": 302,
-   "durFrames": 140,
+   "durSec": 4.528027210884354,
+   "startFrame": 293,
+   "durFrames": 136,
    "words": [
     {
      "t": "Dez",
@@ -143,11 +150,11 @@
     {
      "t": "vezes",
      "startMs": 440,
-     "endMs": 660
+     "endMs": 640
     },
     {
      "t": "mais",
-     "startMs": 660,
+     "startMs": 640,
      "endMs": 940
     },
     {
@@ -195,9 +202,9 @@
    "text": "“Qualidade não é sorte. É sistema.”",
    "author": "— método rs-motion",
    "audDur": 3.311972789115646,
-   "durSec": 3.8619727891156463,
-   "startFrame": 442,
-   "durFrames": 116,
+   "durSec": 3.711972789115646,
+   "startFrame": 428,
+   "durFrames": 111,
    "words": [
     {
      "t": "Qualidade",
@@ -227,7 +234,7 @@
     {
      "t": "sistema.",
      "startMs": 1900,
-     "endMs": 2360
+     "endMs": 2340
     }
    ]
   },
@@ -238,9 +245,9 @@
    "say": "Comece hoje. O seu próximo vídeo leva minutos.",
    "button": "COMEÇAR AGORA",
    "audDur": 3.9360090702947845,
-   "durSec": 4.486009070294784,
-   "startFrame": 558,
-   "durFrames": 135,
+   "durSec": 4.336009070294785,
+   "startFrame": 540,
+   "durFrames": 130,
    "words": [
     {
      "t": "Comece",
@@ -260,16 +267,16 @@
     {
      "t": "seu",
      "startMs": 1320,
-     "endMs": 1480
+     "endMs": 1460
     },
     {
      "t": "próximo",
-     "startMs": 1480,
-     "endMs": 1900
+     "startMs": 1460,
+     "endMs": 1880
     },
     {
      "t": "vídeo",
-     "startMs": 1900,
+     "startMs": 1880,
      "endMs": 2220
     },
     {

@@ -26,7 +26,7 @@ FORBIDDEN = {"dialogue"}
 VISUAL_HEIGHTS = {
     "short": {"hook": 560, "checklist": 460, "morph-doc": 493, "table": 650, "cta": 560, "stat": 330},
     "wide": {
-        "storm-door": 450, "fireplace": 500, "object-hero": 400, "graveyard": 500,
+        "storm-door": 520, "fireplace": 500, "object-hero": 430, "graveyard": 500,
         "door-horror": 420, "window-bird": 400, "yarn-chase": 410, "stat": 330,
         "quote": 380, "cta-wide": 320,
     },
@@ -98,7 +98,7 @@ def check_file(path, fmt=None):
     for k in pron:
         pron_words.update(re.sub(r"[^a-zà-ÿ]", "", w.lower()) for w in k.split())
     fails = []
-    worst = 0.0
+    worst = 1.0
     for idx, sc in enumerate(data["scenes"]):
         visual = sc.get("visual", "?")
         label = f"{Path(path).name} cena{idx} [{visual}] {sc.get('title','')!r}"
@@ -126,12 +126,12 @@ def check_file(path, fmt=None):
         header_h = wrap_count(sc.get("title", ""), F["titleCPL"]) * 66 + 14 + wrap_count(sc.get("sub", ""), F["subCPL"]) * 44
         footer_h = len(lines) * 45 + max(0, len(lines) - 1) * 6 + max(0, nsent - 1) * 12
         avail = F["h"] - F["padTop"] - F["padBottom"] - header_h - footer_h - 72
-        usage = budget / avail if avail > 0 else 99
-        worst = max(worst, usage)
-        if budget > avail:
-            fails.append(f"{label}: visual {budget}px > palco {avail}px (estoura c/ esta legenda)")
+        scale = avail / budget if budget else 1
+        worst = min(worst, scale)
+        if scale < 0.55:
+            fails.append(f"{label}: visual {budget}px encolhe p/ {scale:.0%} do palco {avail}px (mínimo legível: 55%)")
     status = "OK " if not fails else "FALHA"
-    print(f"[{status}] {Path(path).name} ({fmt}) pior uso do palco: {worst:.0%}")
+    print(f"[{status}] {Path(path).name} ({fmt}) menor escala do palco: {worst:.0%}")
     for f in fails:
         print(f"  - {f}")
     return not fails

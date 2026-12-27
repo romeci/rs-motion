@@ -37,6 +37,10 @@ vídeos — o rs-motion é a fonte única (PIL/Manim foram protótipos aposentad
 
 ## Regras de qualidade (inegociáveis)
 - Layout **centrado** (padding simétrico); safe areas do `src/theme.ts`.
+- **Padrão verificável:** `tools/check_layout.py` roda no fim do prep e
+  reprova estouro de palco/chat/dots/"continua"/heterófona sem dicionário.
+  Visual novo entra na tabela de alturas junto do componente; o Shell
+  escala via `FitHeight` — nunca corrigir tamanho na mão por cena.
 - **Nunca sobrepor** elementos (visual sobre texto ou vice-versa); zoom só
   dentro da moldura. Sem dots/bolinhas de slide, sem balões de chat.
 - Gramática/oratória corretas **sempre** (frases completas, pontuação guia
