@@ -11,3 +11,7 @@ assets/voices/
 assets/footage/
 !public/.gitkeep
 tools/__pycache__/
+
+# dashboard
+/dashboard/dashboard-config.json
+/dashboard/*.log

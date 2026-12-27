@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rs-motion — Dashboard do Agente de Vídeos</title>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--line:#2a3446;--txt:#e6edf3;--mut:#8b98a9;--acc:#f5c542;--acc2:#58a6ff;--ok:#3fb950;--bad:#f85149;--rad:12px}
+*{box-sizing:border-box} body{margin:0;font:14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--txt)}
+header{display:flex;align-items:center;gap:14px;padding:12px 18px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0} header .sub{color:var(--mut);font-size:12px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--bad)} .dot.on{background:var(--ok)}
+main{display:grid;grid-template-columns:300px 1fr 360px;gap:14px;padding:14px;max-width:1720px;margin:auto;align-items:start}
+@media(max-width:1200px){main{grid-template-columns:1fr 1fr}} @media(max-width:760px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:14px;margin-bottom:14px}
+.card h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+button{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600}
+button:hover{border-color:var(--acc2)} button.primary{background:var(--acc);color:#14182e;border-color:var(--acc)} button:disabled{opacity:.5;cursor:wait}
+input,select,textarea{width:100%;background:#0b0f16;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:4px 0 10px}
+label{font-size:12px;color:var(--mut);font-weight:600}
+video{width:100%;border-radius:10px;background:#000;max-height:560px}
+.vidlist{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto}
+.vid{padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--panel2)}
+.vid:hover{border-color:var(--acc2)} .vid.sel{border-color:var(--acc);color:var(--acc)}
+.vid small{color:var(--mut);display:block}
+table{width:100%;border-collapse:collapse} th{color:var(--mut);font-size:11px;text-align:left;padding:4px}
+td{padding:4px;vertical-align:top} td input,td select{margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+#chat{display:flex;flex-direction:column;gap:8px;height:340px;overflow:auto;padding-right:4px}
+.msg{padding:9px 12px;border-radius:12px;max-width:92%;white-space:pre-wrap}
+.msg.user{background:#1f3a5f;align-self:flex-end} .msg.bot{background:var(--panel2);align-self:flex-start}
+.tool{font-size:11px;color:var(--acc2);border:1px dashed var(--line);border-radius:8px;padding:5px 8px;align-self:stretch}
+.err{color:var(--bad);font-size:12px} .ok{color:var(--ok);font-size:12px}
+.hint{color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🎬 rs-motion Dashboard</h1><div class="sub">Agente exclusivo de criação de vídeos — player, biblioteca, timeline, exportação e chat</div></div>
+  <div style="margin-left:auto;display:flex;gap:8px;align-items:center"><span class="dot" id="provDot"></span><span class="hint" id="provStatus">provedor não configurado</span></div>
+</header>
+<main>
+  <section>
+    <div class="card">
+      <h2>Biblioteca de vídeos</h2>
+      <div class="vidlist" id="vidList"><div class="hint">carregando…</div></div>
+      <div class="row"><button id="btnRefresh">↻ Atualizar lista</button></div>
+    </div>
+    <div class="card">
+      <h2>Exportar / renderizar</h2>
+      <label>Composição</label>
+      <select id="expComp"><option>ElencoVideo</option><option>ElencoTest</option><option>BeatrizTest</option><option>LineupTest</option><option>DialogoJardim</option><option>BiduSumiu</option></select>
+      <label>Formato</label>
+      <select id="expFmt"><option value="reels">Reels 1080×1920 (Full HD)</option><option value="700p">Prévia 540×960</option><option value="tiktok">TikTok/Shorts 1080×1920</option></select>
+      <label>Nome do arquivo</label><input id="expName" value="elenco-video.mp4">
+      <div class="row"><button class="primary" id="btnRender">▶ Renderizar / exportar</button></div>
+      <div id="renderMsg" class="hint"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>Player</h2>
+      <video id="player" controls preload="metadata"></video>
+      <div class="hint" id="playerName">selecione um vídeo da biblioteca</div>
+    </div>
+    <div class="card">
+      <h2>Timeline — falas (texto, voz, gesto)</h2>
+      <label>Arquivo de falas</label>
+      <select id="lineFile"><option>elenco-final.json</option><option>elenco-test.json</option><option>beatriz-test.json</option><option>lineup-test.json</option></select>
+      <table><thead><tr><th style="width:26px">#</th><th style="width:120px">Quem fala</th><th>Texto da fala</th><th style="width:110px">Gesto</th><th style="width:34px"></th></tr></thead>
+      <tbody id="lineBody"></tbody></table>
+      <div class="row">
+        <button id="btnAddLine">+ Fala</button>
+        <button id="btnSaveLines">💾 Salvar falas</button>
+        <button id="btnRegen">🎙 Regenerar áudio/vozes</button>
+        <button class="primary" id="btnRerender">🎬 Renderizar vídeo</button>
+      </div>
+      <div id="lineMsg" class="hint">Edite textos/voz/gesto, salve, regenere o áudio e renderize. O agente no chat também pode fazer isso por você.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>Provedor (OpenAI-compatível)</h2>
+      <label>URL do provedor (base, ex.: https://api.exemplo.com/v1)</label>
+      <input id="cfgUrl" placeholder="https://…/v1">
+      <label>Token</label>
+      <input id="cfgToken" type="password" placeholder="vl… (deixe vazio p/ manter)">
+      <div class="row"><button id="btnDiscover">🔍 Descobrir modelos</button><button id="btnSaveCfg">💾 Salvar provedor</button></div>
+      <label>Modelo</label>
+      <select id="cfgModel"><option value="">— descubra ou digite abaixo —</option></select>
+      <input id="cfgModelTxt" placeholder="ou digite o id do modelo manualmente">
+      <div id="cfgMsg" class="hint"></div>
+    </div>
+    <div class="card">
+      <h2>Agente de vídeos — chat</h2>
+      <div id="chat"></div>
+      <div class="row" style="margin-top:10px">
+        <input id="chatIn" placeholder="Ex.: mude a fala 2 para …, regenere o áudio e renderize" style="flex:1;margin:0">
+        <button class="primary" id="btnSend">Enviar</button>
+      </div>
+      <div class="hint">O agente só cria/edita vídeos deste projeto (ferramentas: listar, renderizar, still, editar fala, regenerar áudio).</div>
+      <div id="chatErr" class="err"></div>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const api=async(p,o={})=>{const r=await fetch(p,{headers:{'Content-Type':'application/json'},...o});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);return j};
+let curVideo=null;
+
+/* biblioteca + player */
+async function loadVideos(){
+  const {videos}=await api('/api/videos');
+  $('vidList').innerHTML=videos.length?videos.map(v=>`<div class="vid${curVideo===v.name?' sel':''}" data-n="${v.name}">${v.name}<small>${v.duration?v.duration+'s · ':''}${(v.size/1048576).toFixed(1)} MB</small></div>`).join(''):'<div class="hint">nenhum vídeo — renderize um</div>';
+  document.querySelectorAll('.vid').forEach(el=>el.onclick=()=>play(el.dataset.n));
+  if(!curVideo&&videos.length)play(videos[0].name);
+}
+function play(n){curVideo=n;const p=$('player');p.src='/media/'+encodeURIComponent(n);p.load();$('playerName').textContent=n;loadVideos();}
+$('btnRefresh').onclick=loadVideos;
+
+/* timeline */
+const SPEAKERS=['beatriz','ernesto','clara','lia'];
+const GESTURES=['wave','point','both','idle','cat'];
+async function loadLines(){
+  const f=$('lineFile').value; const d=await api('/api/lines?file='+f);
+  $('lineBody').innerHTML=d.lines.map((l,i)=>`<tr data-i="${i}">
+    <td>${i+1}</td>
+    <td><select class="sp">${SPEAKERS.map(s=>`<option ${s===l.speaker?'selected':''}>${s}</option>`).join('')}</select></td>
+    <td><input class="tx" value="${(l.text||'').replace(/"/g,'&quot;')}"></td>
+    <td><select class="gs">${GESTURES.map(g=>`<option ${g===l.gesture?'selected':''}>${g}</option>`).join('')}</select></td>
+    <td><button class="rm" title="remover">✕</button></td></tr>`).join('');
+  document.querySelectorAll('#lineBody .rm').forEach(b=>b.onclick=()=>b.closest('tr').remove());
+}
+function collectLines(){return [...document.querySelectorAll('#lineBody tr')].map(tr=>({speaker:tr.querySelector('.sp').value,text:tr.querySelector('.tx').value,gesture:tr.querySelector('.gs').value}));}
+$('lineFile').onchange=loadLines;
+$('btnAddLine').onclick=async()=>{const d=await api('/api/lines?file='+$('lineFile').value);d.lines.push({speaker:'clara',text:'nova fala',gesture:'wave'});await api('/api/lines',{method:'POST',body:JSON.stringify({file:$('lineFile').value,lines:d.lines.map(l=>({speaker:l.speaker,text:l.text,gesture:l.gesture}))})});loadLines();};
+$('btnSaveLines').onclick=async()=>{try{await api('/api/lines',{method:'POST',body:JSON.stringify({file:$('lineFile').value,lines:collectLines()})});$('lineMsg').innerHTML='<span class="ok">falas salvas</span>';}catch(e){$('lineMsg').innerHTML='<span class="err">'+e.message+'</span>';}};
+$('btnRegen').onclick=async()=>{$('lineMsg').textContent='regenerando vozes…';try{const r=await api('/api/regen',{method:'POST',body:JSON.stringify({file:$('lineFile').value})});$('lineMsg').innerHTML='<span class="ok">'+r.msg+'</span>';}catch(e){$('lineMsg').innerHTML='<span class="err">'+e.message+'</span>';}};
+$('btnRerender').onclick=async()=>{await $('btnSaveLines').onclick?.();render($('expComp').value,$('expName').value,$('expFmt').value==='700p'?0.5:1);};
+
+/* render/export */
+async function render(comp,nome,escala){
+  $('renderMsg').textContent='renderizando '+comp+'… (pode levar minutos)';
+  try{const r=await api('/api/render',{method:'POST',body:JSON.stringify({composicao:comp,nome,escala})});$('renderMsg').innerHTML='<span class="ok">'+r.msg+'</span>';curVideo=null;loadVideos();}
+  catch(e){$('renderMsg').innerHTML='<span class="err">'+e.message+'</span>';}
+}
+$('btnRender').onclick=()=>render($('expComp').value,$('expName').value,$('expFmt').value==='700p'?0.5:1);
+
+/* provedor */
+async function loadCfg(){
+  const c=await api('/api/config');
+  $('cfgUrl').value=c.url||''; if(c.model){$('cfgModelTxt').value=c.model;}
+  $('provDot').className='dot'+(c.url&&c.hasToken&&c.model?' on':'');
+  $('provStatus').textContent=c.hasToken?('token '+c.masked+' · modelo '+(c.model||'—')):'provedor não configurado';
+}
+$('btnSaveCfg').onclick=async()=>{
+  const body={url:$('cfgUrl').value,model:$('cfgModelTxt').value||$('cfgModel').value};const t=$('cfgToken').value;if(t)body.token=t;
+  try{await api('/api/config',{method:'POST',body:JSON.stringify(body)});$('cfgMsg').innerHTML='<span class="ok">salvo</span>';loadCfg();}catch(e){$('cfgMsg').innerHTML='<span class="err">'+e.message+'</span>';}
+};
+$('btnDiscover').onclick=async()=>{
+  $('cfgMsg').textContent='descobrindo modelos…';
+  try{
+    await $('btnSaveCfg').onclick?.();
+    const {models}=await api('/api/models');
+    $('cfgModel').innerHTML=models.map(m=>`<option>${m}</option>`).join('')||'<option value="">(nenhum modelo retornado)</option>';
+    $('cfgMsg').innerHTML='<span class="ok">'+models.length+' modelos encontrados</span>';
+  }catch(e){$('cfgMsg').innerHTML='<span class="err">'+e.message+'</span>';}
+};
+$('cfgModel').onchange=()=>{$('cfgModelTxt').value=$('cfgModel').value;};
+
+/* chat com o agente */
+let hist=[];
+function bubble(role,text){const d=document.createElement('div');d.className='msg '+role;d.textContent=text;$('chat').appendChild(d);$('chat').scrollTop=1e9;return d;}
+$('btnSend').onclick=sendChat;
+$('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
+async function sendChat(){
+  const inp=$('chatIn');const text=inp.value.trim();if(!text)return;inp.value='';
+  bubble('user',text);hist.push({role:'user',content:text});
+  $('chatErr').textContent='';$('btnSend').disabled=true;
+  try{
+    await $('btnSaveCfg').onclick?.();
+    const r=await api('/api/chat',{method:'POST',body:JSON.stringify({messages:hist})});
+    (r.tools||[]).forEach(t=>{const d=document.createElement('div');d.className='tool';d.textContent='🔧 '+t.name+' '+JSON.stringify(t.args)+' → '+String(t.result).slice(0,180);$('chat').appendChild(d);});
+    bubble('bot',r.reply||'(sem resposta)');hist.push({role:'assistant',content:r.reply||''});
+    loadVideos();loadLines();loadCfg();
+  }catch(e){$('chatErr').textContent=e.message;}
+  $('btnSend').disabled=false;$('chat').scrollTop=1e9;
+}
+loadVideos();loadLines();loadCfg();
+bubble('bot','Olá! Sou o agente exclusivo de vídeos do rs-motion. Peça: “mude a fala 3”, “regenere o áudio”, “renderize o ElencoVideo em Full HD” — eu executo aqui no dashboard.');
+</script>
+</body>
+</html>
