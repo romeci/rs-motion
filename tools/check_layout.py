@@ -12,7 +12,8 @@ Falha (exit 1) se qualquer cena violar:
  5. Heterófona ambígua de `AMBIGUOUS` presente no texto sem cobertura em
     data/pronunciacao.json;
  6. Personagem/voz de cena (`peep`/`speaker`) fora do elenco fixo
-    (src/data/personagens.json) ou elenco sem esquema completo.
+    (src/data/personagens.json), elenco sem esquema completo, ou
+    incoerência sexo/idade/barba × voz (ex.: voz feminina em homem).
 
 A tabela VISUAL_HEIGHTS é a fonte única dos orçamentos de altura por visual
 (altura máxima do conteúdo, não do container). Componente novo entra aqui
@@ -113,6 +114,21 @@ def load_registry():
             for eng in ("edge", "piper", "kokoro"):
                 if eng not in (per.get("voz") or {}):
                     fails.append(f"personagens.json: '{pid}' sem voz '{eng}'")
+            # coerência sexo/idade/físico × voz (regra do projeto)
+            sexo, idade = per.get("sexo"), per.get("idade")
+            if sexo not in ("f", "m"):
+                fails.append(f"personagens.json: '{pid}' sem sexo (f/m)")
+            if idade not in ("crianca", "jovem", "adulto", "idoso"):
+                fails.append(f"personagens.json: '{pid}' sem idade válida")
+            voz = per.get("voz") or {}
+            edge_ok = ("Francisca" in voz.get("edge", "")) if sexo == "f" else ("Antonio" in voz.get("edge", ""))
+            kok_ok = voz.get("kokoro", "").startswith("pf_") if sexo == "f" else voz.get("kokoro", "").startswith("pm_")
+            if sexo in ("f", "m") and not edge_ok:
+                fails.append(f"personagens.json: '{pid}' voz edge incoerente com sexo {sexo} ({voz.get('edge')})")
+            if sexo in ("f", "m") and not kok_ok:
+                fails.append(f"personagens.json: '{pid}' voz kokoro incoerente com sexo {sexo} ({voz.get('kokoro')})")
+            if per.get("barba") and sexo != "m":
+                fails.append(f"personagens.json: '{pid}' com barba mas sexo != m")
     else:
         fails.append("src/data/personagens.json não encontrado (elenco fixo)")
     _REGISTRY = (ids, fails)

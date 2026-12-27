@@ -1,75 +1,245 @@
 {
-  "_doc": "Elenco FIXO do rs-motion — fonte única de coerência entre episódios. Cada personagem tem aparência (rig Character + Open Peeps), figurino e voz nos 3 engines (edge/piper/kokoro). Cena referencia por id (peep/speaker) ou por nome (figures[].name). Personagem novo = entrada aqui + still de QA. NUNCA mude cores/voz de personagem já publicado sem registrar a mudança.",
+  "_doc": "Elenco FIXO do rs-motion — fonte única de coerência entre episódios. Cada personagem tem aparência (rig Character + Open Peeps), figurino e voz nos 3 engines (edge/piper/kokoro). Cena referencia por id (peep/speaker) ou por nome (figures[].name). Personagem novo = entrada aqui + still de QA. NUNCA mude cores/voz de personagem já publicado sem registrar a mudança. Coerência obrigatória: sexo/idade/barba declarados; voz edge/kokoro condizente com o sexo (f=Francisca/pf_dora, m=Antonio/pm_alex); barba só em homem; cabelo longo NUNCA cobre queixo/mandíbula.",
   "personagens": {
     "marina": {
       "nome": "Marina",
       "papel": "Protagonista/narradora das histórias de mistério",
-      "aparencia": {"pele": "#D9A066", "cabelo": "#4A2E1F", "estiloCabelo": "long", "roupa": "#2F7FB8", "calca": "#232A45"},
-      "peep": {"body": "Explaining", "head": "Bun", "face": "Smile"},
-      "voz": {"edge": "pt-BR-FranciscaNeural", "piper": "pt_BR-faber-medium", "kokoro": "pf_dora"}
+      "aparencia": {
+        "pele": "#D9A066",
+        "cabelo": "#4A2E1F",
+        "estiloCabelo": "long",
+        "roupa": "#2F7FB8",
+        "calca": "#232A45"
+      },
+      "peep": {
+        "body": "Explaining",
+        "head": "Bun",
+        "face": "Smile"
+      },
+      "voz": {
+        "edge": "pt-BR-FranciscaNeural",
+        "piper": "pt_BR-faber-medium",
+        "kokoro": "pf_dora"
+      },
+      "sexo": "f",
+      "idade": "adulto",
+      "barba": false
     },
     "ernesto": {
       "nome": "Ernesto",
       "papel": "Amigo confidente da Marina (motoqueiro veterano)",
-      "aparencia": {"pele": "#C98A5B", "cabelo": "#B8B4AC", "estiloCabelo": "short", "roupa": "#8A5A2B", "calca": "#2A2A3A"},
-      "peep": {"body": "BlazerBlackTee", "head": "GrayShort", "face": "Calm"},
-      "voz": {"edge": "pt-BR-AntonioNeural", "piper": "pt_BR-faber-medium", "kokoro": "pm_alex"}
+      "aparencia": {
+        "pele": "#C98A5B",
+        "cabelo": "#B8B4AC",
+        "estiloCabelo": "short",
+        "roupa": "#8A5A2B",
+        "calca": "#2A2A3A"
+      },
+      "peep": {
+        "body": "BlazerBlackTee",
+        "head": "GrayShort",
+        "face": "Calm"
+      },
+      "voz": {
+        "edge": "pt-BR-AntonioNeural",
+        "piper": "pt_BR-faber-medium",
+        "kokoro": "pm_alex"
+      },
+      "sexo": "m",
+      "idade": "idoso",
+      "barba": false
     },
     "almeida": {
       "nome": "Sr. Almeida",
       "papel": "Guardião do farol de Santo Antão",
-      "aparencia": {"pele": "#E8B48C", "cabelo": "#8C8578", "estiloCabelo": "short", "roupa": "#2F7FB8", "calca": "#232A45"},
-      "peep": {"body": "ShirtCoat", "head": "GrayShort", "face": "Serious"},
-      "voz": {"edge": "pt-BR-AntonioNeural", "piper": "pt_BR-faber-medium", "kokoro": "pm_alex"}
+      "aparencia": {
+        "pele": "#E8B48C",
+        "cabelo": "#8C8578",
+        "estiloCabelo": "short",
+        "roupa": "#2F7FB8",
+        "calca": "#232A45"
+      },
+      "peep": {
+        "body": "ShirtCoat",
+        "head": "GrayShort",
+        "face": "Serious"
+      },
+      "voz": {
+        "edge": "pt-BR-AntonioNeural",
+        "piper": "pt_BR-faber-medium",
+        "kokoro": "pm_alex"
+      },
+      "sexo": "m",
+      "idade": "idoso",
+      "barba": true
     },
     "morris": {
       "nome": "Capitão Morris",
       "papel": "Capitão do cargueiro afundado (memória)",
-      "aparencia": {"pele": "#C98A5B", "cabelo": "#8C8578", "estiloCabelo": "short", "roupa": "#8A5A2B", "calca": "#1E2438"},
-      "peep": {"body": "BlazerBlackTee", "head": "GrayShort", "face": "Calm"},
-      "voz": {"edge": "pt-BR-AntonioNeural", "piper": "pt_BR-faber-medium", "kokoro": "pm_alex"}
+      "aparencia": {
+        "pele": "#C98A5B",
+        "cabelo": "#8C8578",
+        "estiloCabelo": "short",
+        "roupa": "#8A5A2B",
+        "calca": "#1E2438"
+      },
+      "peep": {
+        "body": "BlazerBlackTee",
+        "head": "GrayShort",
+        "face": "Calm"
+      },
+      "voz": {
+        "edge": "pt-BR-AntonioNeural",
+        "piper": "pt_BR-faber-medium",
+        "kokoro": "pm_alex"
+      },
+      "sexo": "m",
+      "idade": "adulto",
+      "barba": true
     },
     "clara": {
       "nome": "Clara",
       "papel": "Viúva do capitão",
-      "aparencia": {"pele": "#F2C49B", "cabelo": "#1E1A16", "estiloCabelo": "bun", "roupa": "#B84A6B", "calca": "#3A2430"},
-      "peep": {"body": "Dress", "head": "BunTwo", "face": "Concerned"},
-      "voz": {"edge": "pt-BR-FranciscaNeural", "piper": "pt_BR-faber-medium", "kokoro": "pf_dora"}
+      "aparencia": {
+        "pele": "#F2C49B",
+        "cabelo": "#1E1A16",
+        "estiloCabelo": "bun",
+        "roupa": "#B84A6B",
+        "calca": "#3A2430"
+      },
+      "peep": {
+        "body": "Dress",
+        "head": "BunTwo",
+        "face": "Concerned"
+      },
+      "voz": {
+        "edge": "pt-BR-FranciscaNeural",
+        "piper": "pt_BR-faber-medium",
+        "kokoro": "pf_dora"
+      },
+      "sexo": "f",
+      "idade": "adulto",
+      "barba": false
     },
     "rafael": {
       "nome": "Rafael",
       "papel": "Jovem vizinho investigativo",
-      "aparencia": {"pele": "#D9A066", "cabelo": "#241A12", "estiloCabelo": "short", "roupa": "#2F7FB8", "calca": "#2E4A6B"},
-      "peep": {"body": "Hoodie", "head": "FlatTop", "face": "Smile"},
-      "voz": {"edge": "pt-BR-AntonioNeural", "piper": "pt_BR-faber-medium", "kokoro": "pm_alex"}
+      "aparencia": {
+        "pele": "#D9A066",
+        "cabelo": "#241A12",
+        "estiloCabelo": "short",
+        "roupa": "#2F7FB8",
+        "calca": "#2E4A6B"
+      },
+      "peep": {
+        "body": "Hoodie",
+        "head": "FlatTop",
+        "face": "Smile"
+      },
+      "voz": {
+        "edge": "pt-BR-AntonioNeural",
+        "piper": "pt_BR-faber-medium",
+        "kokoro": "pm_alex"
+      },
+      "sexo": "m",
+      "idade": "jovem",
+      "barba": false
     },
     "beatriz": {
       "nome": "Beatriz",
       "papel": "Amiga bem-humorada da Vila Esperança",
-      "aparencia": {"pele": "#F2C49B", "cabelo": "#4A2E1F", "estiloCabelo": "long", "roupa": "#2E7D5B", "calca": "#232A45"},
-      "peep": {"body": "PolkadotJacket", "head": "ColorMedium", "face": "Cheeky"},
-      "voz": {"edge": "pt-BR-FranciscaNeural", "piper": "pt_BR-faber-medium", "kokoro": "pf_dora"}
+      "aparencia": {
+        "pele": "#F2C49B",
+        "cabelo": "#4A2E1F",
+        "estiloCabelo": "long",
+        "roupa": "#2E7D5B",
+        "calca": "#232A45"
+      },
+      "peep": {
+        "body": "PolkadotJacket",
+        "head": "ColorMedium",
+        "face": "Cheeky"
+      },
+      "voz": {
+        "edge": "pt-BR-FranciscaNeural",
+        "piper": "pt_BR-faber-medium",
+        "kokoro": "pf_dora"
+      },
+      "sexo": "f",
+      "idade": "adulto",
+      "barba": false
     },
     "tome": {
       "nome": "Tomé",
       "papel": "Adolescente da Vila (gorro verde)",
-      "aparencia": {"pele": "#B97A4A", "cabelo": "#2E7D5B", "estiloCabelo": "cap", "roupa": "#2E7D5B", "calca": "#2E4A6B"},
-      "peep": {"body": "Tee", "head": "Beanie", "face": "BigSmile"},
-      "voz": {"edge": "pt-BR-AntonioNeural", "piper": "pt_BR-faber-medium", "kokoro": "pm_alex"}
+      "aparencia": {
+        "pele": "#B97A4A",
+        "cabelo": "#2E7D5B",
+        "estiloCabelo": "cap",
+        "roupa": "#2E7D5B",
+        "calca": "#2E4A6B"
+      },
+      "peep": {
+        "body": "Tee",
+        "head": "Beanie",
+        "face": "BigSmile"
+      },
+      "voz": {
+        "edge": "pt-BR-AntonioNeural",
+        "piper": "pt_BR-faber-medium",
+        "kokoro": "pm_alex"
+      },
+      "sexo": "m",
+      "idade": "jovem",
+      "barba": false
     },
     "rui": {
       "nome": "Rui",
       "papel": "Pescador cético do porto",
-      "aparencia": {"pele": "#E8B48C", "cabelo": "#241A12", "estiloCabelo": "short", "roupa": "#3B6EA5", "calca": "#232A45"},
-      "peep": {"body": "ButtonPocketShirt", "head": "FlatTop", "face": "Serious"},
-      "voz": {"edge": "pt-BR-AntonioNeural", "piper": "pt_BR-faber-medium", "kokoro": "pm_alex"}
+      "aparencia": {
+        "pele": "#E8B48C",
+        "cabelo": "#241A12",
+        "estiloCabelo": "short",
+        "roupa": "#3B6EA5",
+        "calca": "#232A45"
+      },
+      "peep": {
+        "body": "ButtonPocketShirt",
+        "head": "FlatTop",
+        "face": "Serious"
+      },
+      "voz": {
+        "edge": "pt-BR-AntonioNeural",
+        "piper": "pt_BR-faber-medium",
+        "kokoro": "pm_alex"
+      },
+      "sexo": "m",
+      "idade": "adulto",
+      "barba": false
     },
     "marta": {
       "nome": "Dona Marta",
       "papel": "Vizinha idosa solidária",
-      "aparencia": {"pele": "#F2C49B", "cabelo": "#8C8578", "estiloCabelo": "bun", "roupa": "#B84A6B", "calca": "#3A2A3A"},
-      "peep": {"body": "Dress", "head": "Bun", "face": "Smile"},
-      "voz": {"edge": "pt-BR-FranciscaNeural", "piper": "pt_BR-faber-medium", "kokoro": "pf_dora"}
+      "aparencia": {
+        "pele": "#F2C49B",
+        "cabelo": "#8C8578",
+        "estiloCabelo": "bun",
+        "roupa": "#B84A6B",
+        "calca": "#3A2A3A"
+      },
+      "peep": {
+        "body": "Dress",
+        "head": "Bun",
+        "face": "Smile"
+      },
+      "voz": {
+        "edge": "pt-BR-FranciscaNeural",
+        "piper": "pt_BR-faber-medium",
+        "kokoro": "pf_dora"
+      },
+      "sexo": "f",
+      "idade": "idoso",
+      "barba": false
     }
   }
 }

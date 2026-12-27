@@ -67,6 +67,11 @@ vídeos — o rs-motion é a fonte única (PIL/Manim foram protótipos aposentad
   → publish; cena `rive`); asset CC BY/sem licença verificada não entra
   (só como referência de estudo). Asset novo: licença anotada + altura
   registrada + still de QA.
+- **Coerência de personagem:** sexo/idade/físico/personalidade andam juntos
+  e condizem com a voz (voz feminina ⇒ personagem feminino, etc.); o
+  registro declara `sexo`/`idade`/`barba` e o check reprova incoerência.
+  Cabelo longo nunca sobre queixo/mandíbula (lê-se como barba). Conferir o
+  rosto de cada personagem nos frames do verify antes de entregar.
 - **Vídeo entregue = vídeo verificado:** `tools/verify_video.py --expect
   <WxH> --max-dur <teto>` (dimensões/fps/SAR anti-achatamento/duração +
   frames p/ olhar) antes de copiar/enviar; cópia de chat nunca com scale

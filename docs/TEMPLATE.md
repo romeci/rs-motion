@@ -66,6 +66,14 @@ sem balões de chat e sem dots de progresso (removidos por design).
   Cena referencia por `figures[].name`, `peep` ou `speaker`; fora do elenco
   o `check_layout` reprova. Nunca mude cor/voz de quem já publicou sem
   registrar.
+- **Coerência de personagem (obrigatória):** sexo, idade (criança/jovem/
+  adulto/idoso), físico (barba, cabelo, corpo) e personalidade (gestos,
+  entonação) andam juntos — voz feminina exige personagem feminino, voz
+  de idoso corpo/energia de idoso, criança proporção/voz de criança.
+  O registro declara `sexo`/`idade`/`barba`; o `check_layout` reprova voz
+  incoerente com o sexo e barba em mulher. Cabelo longo NUNCA desce sobre
+  queixo/mandíbula (lê-se como barba — erro já cometido e corrigido).
+  Antes de publicar, conferir o still do rosto de cada personagem.
 - Preferir **biblioteca livre** (Open Peeps CC0 via elenco, Lucide p/
   objetos, Lottie, footage Wikimedia sem chave) a desenhar forma nova à
   mão. Gestos/expressões: rig `Character` (biblioteca de poses) antes de

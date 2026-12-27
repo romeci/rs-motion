@@ -15,6 +15,10 @@ export type Aparencia = {
 export type Personagem = {
   nome: string;
   papel: string;
+  /** coerência obrigatória: sexo condiz com a voz; barba só em homem */
+  sexo: 'f' | 'm';
+  idade: 'crianca' | 'jovem' | 'adulto' | 'idoso';
+  barba: boolean;
   aparencia: Aparencia;
   peep: {body: string; head: string; face: string};
   voz: {edge: string; piper: string; kokoro: string};

@@ -83,6 +83,8 @@ export const Character: React.FC<{
   skin?: string;
   hairColor?: string;
   hair?: 'long' | 'short' | 'bun' | 'cap';
+  /** barba: traço EXPLÍCITO (masculino) — nunca inferir de cabelo comprido */
+  beard?: boolean;
   shirt: string;
   pants?: string;
   pose: CharacterPose;
@@ -97,6 +99,7 @@ export const Character: React.FC<{
   skin = '#F2C49B',
   hairColor = '#3A2418',
   hair = 'short',
+  beard = false,
   shirt,
   pants = '#232A45',
   pose,
@@ -164,10 +167,19 @@ export const Character: React.FC<{
         <rect x={-9} y={-254} width={18} height={24} fill="#E0AC82" />
         {/* cabeça */}
         <g transform={`rotate(${pose.headTilt} 0 -252)`}>
-          {hair === 'long' ? <rect x={-41} y={-312} width={82} height={106} rx={36} fill={hairColor} /> : null}
+          {/* cabelo longo: massa ATRÁS termina acima do queixo (nunca cobre a
+              mandíbula — senão lê-se como barba); mechas laterais à frente. */}
+          {hair === 'long' ? <rect x={-44} y={-308} width={88} height={64} rx={30} fill={hairColor} /> : null}
           <circle cx={0} cy={-272} r={36} fill={skin} stroke="#C98F5F" strokeWidth={2} />
           <circle cx={-35} cy={-272} r={8} fill={skin} stroke="#C98F5F" strokeWidth={2} />
           <circle cx={35} cy={-272} r={8} fill={skin} stroke="#C98F5F" strokeWidth={2} />
+          {beard ? <path d="M-33,-250 A36,36 0 0 0 33,-250 L27,-231 Q0,-219 -27,-231 Z" fill={hairColor} /> : null}
+          {hair === 'long' ? (
+            <>
+              <rect x={-61} y={-266} width={22} height={132} rx={11} fill={hairColor} />
+              <rect x={39} y={-266} width={22} height={132} rx={11} fill={hairColor} />
+            </>
+          ) : null}
           {hair === 'long' || hair === 'short' ? (
             <path d="M-36,-280 A36,36 0 0 1 36,-280 L31,-290 Q0,-308 -31,-290 Z" fill={hairColor} />
           ) : hair === 'bun' ? (

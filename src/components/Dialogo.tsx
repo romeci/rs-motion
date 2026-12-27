@@ -169,8 +169,8 @@ export const Dialogo: React.FC = () => {
         <GardenBackdrop frame={frame} />
         <svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}>
           <g transform={`translate(0 ${-18 * (1 - entry)})`}>
-            <Character x={640} y={880} s={1.12} frame={frame} seed={1} skin={MARINA.aparencia.pele} hairColor={MARINA.aparencia.cabelo} hair={MARINA.aparencia.estiloCabelo} shirt={MARINA.aparencia.roupa} pants={MARINA.aparencia.calca} pose={marinaPose} />
-            <Character x={1290} y={880} s={1.12} flip frame={frame} seed={2} skin={ERNESTO.aparencia.pele} hairColor={ERNESTO.aparencia.cabelo} hair={ERNESTO.aparencia.estiloCabelo} shirt={ERNESTO.aparencia.roupa} pants={ERNESTO.aparencia.calca} pose={ernestoPose} />
+            <Character x={640} y={880} s={1.12} frame={frame} seed={1} skin={MARINA.aparencia.pele} hairColor={MARINA.aparencia.cabelo} hair={MARINA.aparencia.estiloCabelo} beard={MARINA.barba} shirt={MARINA.aparencia.roupa} pants={MARINA.aparencia.calca} pose={marinaPose} />
+            <Character x={1290} y={880} s={1.12} flip frame={frame} seed={2} skin={ERNESTO.aparencia.pele} hairColor={ERNESTO.aparencia.cabelo} hair={ERNESTO.aparencia.estiloCabelo} beard={ERNESTO.barba} shirt={ERNESTO.aparencia.roupa} pants={ERNESTO.aparencia.calca} pose={ernestoPose} />
           </g>
         </svg>
       </div>

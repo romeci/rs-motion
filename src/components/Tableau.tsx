@@ -106,6 +106,7 @@ const RigFigure: React.FC<{
       skin={p?.aparencia.pele ?? SKIN}
       hairColor={p?.aparencia.cabelo ?? fig.hairColor ?? '#3A2418'}
       hair={hairStyle}
+      beard={p?.barba ?? false}
       shirt={p?.aparencia.roupa ?? fig.color}
       pants={p?.aparencia.calca}
       pose={pose ?? IDLE_POSE}
