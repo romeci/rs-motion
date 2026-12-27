@@ -5,21 +5,16 @@ import {StoryWideVideo} from './components/StoryWide';
 import {CharacterDemo} from './components/CharacterDemo';
 import {AssetsDemo} from './components/AssetsDemo';
 import {RiveDemo} from './components/RiveDemo';
-import {Dialogo} from './components/Dialogo';
-import {Dialogo2} from './components/Dialogo2';
+import {Dialogo, dialogoMetadata} from './components/Dialogo';
+import {Dialogo2, dialogo2Metadata} from './components/Dialogo2';
 import {GenDemo} from './components/GenDemo';
-import {BeatrizTest} from './components/BeatrizTest';
-import {ElencoTest} from './components/ElencoTest';
-import {LineupTest} from './components/LineupTest';
-import {ElencoVideo} from './components/ElencoVideo';
+import {BeatrizTest, beatrizMetadata} from './components/BeatrizTest';
+import {ElencoTest, elencoMetadata} from './components/ElencoTest';
+import {LineupTest, lineupMetadata} from './components/LineupTest';
+import {ElencoVideo, elencoVideoMetadata} from './components/ElencoVideo';
+import {Historia, historiaMetadata} from './components/Historia';
 import {StylesDemo} from './components/StylesDemo';
 import stylesData from './data/styles.json';
-import dialogoData from './data/dialogo.json';
-import dialogo2Data from './data/dialogo2.json';
-import beatrizTestData from './data/beatriz-test.json';
-import elencoTestData from './data/elenco-test.json';
-import lineupTestData from './data/lineup-test.json';
-import elencoFinalData from './data/elenco-final.json';
 import timings from './data/timings.json';
 import timingsStory from './data/timings-story.json';
 import timingsParte1 from './data/timings-parte1.json';
@@ -196,7 +191,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition
       id="DialogoJardim"
       component={Dialogo}
-      durationInFrames={(dialogoData as {totalFrames: number}).totalFrames}
+      durationInFrames={600}
+      calculateMetadata={dialogoMetadata}
+      defaultProps={{lines: [], totalFrames: 600, audioFile: ''}}
       fps={30}
       width={1920}
       height={1080}
@@ -204,7 +201,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition
       id="BiduSumiu"
       component={Dialogo2}
-      durationInFrames={(dialogo2Data as {totalFrames: number}).totalFrames}
+      durationInFrames={600}
+      calculateMetadata={dialogo2Metadata}
+      defaultProps={{lines: [], totalFrames: 600, audioFile: ''}}
       fps={30}
       width={1920}
       height={1080}
@@ -212,7 +211,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition
       id="BeatrizTest"
       component={BeatrizTest}
-      durationInFrames={(beatrizTestData as {totalFrames: number}).totalFrames}
+      durationInFrames={410}
+      calculateMetadata={beatrizMetadata}
       fps={30}
       width={1080}
       height={1920}
@@ -220,7 +220,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition
       id="ElencoTest"
       component={ElencoTest}
-      durationInFrames={(elencoTestData as {totalFrames: number}).totalFrames}
+      durationInFrames={499}
+      calculateMetadata={elencoMetadata}
       fps={30}
       width={1080}
       height={1920}
@@ -228,7 +229,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition
       id="LineupTest"
       component={LineupTest}
-      durationInFrames={(lineupTestData as {totalFrames: number}).totalFrames}
+      durationInFrames={259}
+      calculateMetadata={lineupMetadata}
       fps={30}
       width={1080}
       height={1920}
@@ -236,7 +238,18 @@ export const RemotionRoot: React.FC = () => (
     <Composition
       id="ElencoVideo"
       component={ElencoVideo}
-      durationInFrames={(elencoFinalData as {totalFrames: number}).totalFrames}
+      durationInFrames={613}
+      calculateMetadata={elencoVideoMetadata}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Historia"
+      component={Historia}
+      durationInFrames={600}
+      calculateMetadata={historiaMetadata}
+      defaultProps={{lines: [], totalFrames: 600, audioFile: '', title: 'HISTÓRIA', names: {}}}
       fps={30}
       width={1080}
       height={1920}

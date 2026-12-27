@@ -5,7 +5,8 @@ import ernestoRig from '../../assets/chibi/ernesto-rig.json';
 import claraRig from '../../assets/chibi/clara-rig.json';
 import liaRig from '../../assets/chibi/lia-rig.json';
 import biduRig from '../../assets/chibi/bidu-rig.json';
-import testData from '../data/lineup-test.json';
+export type LineupProps = {lines?: Line[]; totalFrames?: number; audioFile?: string};
+export const lineupMetadata = ({props}: {props: LineupProps}) => ({durationInFrames: props.totalFrames || 259});
 import {CatFigure, ChibiFigure, type ChibiRig, type Gesture} from './ChibiFigure';
 
 const FONT = "'Baloo 2', 'Arial Rounded MT Bold', Arial, sans-serif";
@@ -29,13 +30,13 @@ const CAST = [
 
 /** Os 5 alinhados pela base dos pés (mesma escala de canvas): 3 adultos,
  * 1 criança (72%) e o gato sentado (48%). Cada um acena na sua vez. */
-export const LineupTest: React.FC = () => {
+export const LineupTest: React.FC<LineupProps> = ({lines = [], audioFile = 'lineup-test.wav'}) => {
   const frame = useCurrentFrame();
   const {width: W, height: H, fps} = useVideoConfig();
-  const lines = testData.lines as Line[];
+
   const t = frame / fps;
 
-  const line = lines[0];
+  const line: Line = lines[0] || {speaker: 'clara', text: '', gesture: 'idle', startFrame: 0, durFrames: 1, words: [], amps: [0]};
   const local = frame - line.startFrame;
   const inLine = local >= 0 && local < line.durFrames;
   const amp = inLine ? line.amps[Math.min(local, line.amps.length - 1)] ?? 0 : 0;
@@ -60,7 +61,7 @@ export const LineupTest: React.FC = () => {
 
   return (
     <AbsoluteFill style={{fontFamily: FONT, background: 'linear-gradient(#6FA3DC 0%, #A8C8EE 62%, #DCEBF9 100%)', overflow: 'hidden'}}>
-      <Audio src={staticFile('lineup-test.wav')} />
+      {lines.length > 0 && audioFile ? <Audio src={staticFile(audioFile)} /> : null}
       <div style={{position: 'absolute', top: '4%', left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
         <div style={{backgroundColor: 'rgba(12,14,34,0.88)', color: '#fff', fontSize: W * 0.03, fontWeight: 900, letterSpacing: 2, padding: `${H * 0.008}px ${W * 0.03}px`, borderRadius: 999}}>
           ELENCO — COMPARATIVO DE TAMANHO

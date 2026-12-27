@@ -135,7 +135,12 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
     </div>
     <div class="pane" id="pane-falas" style="display:none">
       <h3>Falas da timeline</h3>
-      <select id="lineFile"><option>elenco-final.json</option><option>elenco-test.json</option><option>beatriz-test.json</option><option>lineup-test.json</option></select>
+      <select id="lineFile"></select>
+      <div class="row"><button id="btnNewProj">Novo projeto de falas</button><button id="btnDelProj" style="color:var(--bad)">Excluir falas atuais</button></div>
+      <div id="projForm" style="display:none">
+        <input id="newProjName" placeholder="nome-do-projeto (ex.: misterio-casa)">
+        <div class="row"><button class="primary" id="btnCreateProj">Criar projeto</button><button id="btnCancelProj">Cancelar</button></div>
+      </div>
       <div id="falaList"></div>
       <div class="row"><button id="btnAddLine">+ Fala</button></div>
       <p class="hint">Clique numa fala da lista ou da timeline para editar nas Propriedades.</p>
@@ -254,7 +259,7 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
           <label>Voz</label>
           <select id="cVoz"><option value="pt-BR-FranciscaNeural">Francisca (feminina)</option><option value="pt-BR-AntonioNeural">Antônio (masculina)</option></select>
           <label>Papel</label><input id="cPapel" placeholder="ex.: Vizinho pescador">
-          <div class="row"><button class="primary" id="btnCastSave">Salvar personagem</button><button id="btnHearVoice">▶ Ouvir voz</button><button id="btnCastDelete" style="color:var(--bad)">Excluir</button></div>
+          <div class="row"><button class="primary" id="btnCastSave">Salvar personagem</button><button id="btnHearVoice">▶ Ouvir voz</button><button id="btnGenRig">Gerar rig animado</button><button id="btnCastDelete" style="color:var(--bad)">Excluir</button></div>
           <div id="castMsg" class="hint"></div>
           <p class="hint">Salvo, o personagem aparece na hora em “Quem fala” nas histórias.</p>
         </div>
@@ -329,7 +334,7 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
   <div class="mbox">
     <h3 style="margin-top:0">Exportar vídeo</h3>
     <label>Composição</label>
-    <select id="expComp2"><option>ElencoVideo</option><option>ElencoTest</option><option>BeatrizTest</option><option>LineupTest</option><option>DialogoJardim</option><option>BiduSumiu</option></select>
+    <select id="expComp2"><option>Historia</option><option>ElencoVideo</option><option>ElencoTest</option><option>BeatrizTest</option><option>LineupTest</option><option>DialogoJardim</option><option>BiduSumiu</option></select>
     <div class="fmt sel" data-fmt="reels" data-scale="1"><span>Reels / YouTube Shorts</span><b>1080×1920 · 30fps</b></div>
     <div class="fmt" data-fmt="tiktok" data-scale="1"><span>TikTok</span><b>1080×1920 · 30fps</b></div>
     <div class="fmt" data-fmt="700p" data-scale="0.5"><span>Prévia leve</span><b>540×960 · 30fps</b></div>
@@ -537,7 +542,7 @@ $('btnApplyMusic').onclick=async()=>{
   renderMusicTrack();markDirty();
   try{await saveLines();}catch(e){$('lineMsg').innerHTML='<span class="err">'+e.message+'</span>';return;}
   startJob('Regenerar áudio','/api/regen',{file:$('lineFile').value},()=>{
-    startJob('Renderizar '+compForFile(),'/api/render',{composicao:compForFile(),nome:$('expName').value,escala:1},()=>{curVideo=null;loadVideos();play($('expName').value);loadLines();});
+    startJob('Renderizar '+compForFile(),'/api/render',{composicao:compForFile(),nome:$('expName').value,escala:1,arquivo:$('lineFile').value},()=>{curVideo=null;loadVideos();play($('expName').value);loadLines();});
   });
 };
 async function loadMusicas(){
@@ -591,7 +596,7 @@ function buildTimeline(){
 function drawWave(){
   const cv=$('waveCv');const Wpx=Math.max(1,totalSec*pxPerSec);
   cv.width=Wpx;cv.height=38;const g=cv.getContext('2d');g.fillStyle='#5b84b8';
-  if(!linesData)return;
+  if(!linesData){g.clearRect(0,0,cv.width,cv.height);return;}
   linesData.lines.forEach(l=>{
     const x0=l.startFrame/30*pxPerSec,w=l.durFrames/30*pxPerSec,amps=l.amps||[];
     const step=Math.max(1,Math.floor(amps.length/Math.max(1,w/2)));
@@ -629,13 +634,13 @@ function applyProps(){
   markDirty();selectLine(selIdx,false);
 }
 const COMP_BY_FILE={'elenco-final.json':'ElencoVideo','elenco-test.json':'ElencoTest','beatriz-test.json':'BeatrizTest','lineup-test.json':'LineupTest'};
-function compForFile(){return COMP_BY_FILE[$('lineFile').value]||'ElencoVideo';}
+function compForFile(){return COMP_BY_FILE[$('lineFile').value]||'Historia';}
 async function applyAndGenerate(){
   if(selIdx<0)return;
   applyProps();
   try{await saveLines();}catch(e){$('lineMsg').innerHTML='<span class="err">'+e.message+'</span>';return;}
   startJob('Regenerar áudio','/api/regen',{file:$('lineFile').value},()=>{
-    startJob('Renderizar '+compForFile(),'/api/render',{composicao:compForFile(),nome:$('expName').value,escala:1},()=>{
+    startJob('Renderizar '+compForFile(),'/api/render',{composicao:compForFile(),nome:$('expName').value,escala:1,arquivo:$('lineFile').value},()=>{
       curVideo=null;loadVideos();play($('expName').value);loadLines();
     });
   });
@@ -662,15 +667,63 @@ document.addEventListener('keydown',e=>{
 });
 function markDirty(){$('saveState').textContent='● alterações não salvas';$('saveState').style.color='var(--acc)';}
 function markClean(){$('saveState').textContent='';}
+async function loadLineFiles(){
+  try{
+    const r=await api('/api/lines-files');
+    const files=r.files||[];
+    const cur=$('lineFile').value;
+    $('lineFile').innerHTML=files.map(f=>`<option>${f}</option>`).join('');
+    if(files.includes(cur))$('lineFile').value=cur;
+    return files;
+  }catch(e){return [];}
+}
 async function loadLines(){
   const f=$('lineFile').value;
-  linesData=await api('/api/lines?file='+f);
+  if(!f){
+    linesData=null;selIdx=-1;
+    $('trkFalas').innerHTML='';
+    $('falaList').innerHTML='<div class="hint">Nenhum arquivo de falas no projeto. Crie um novo projeto acima.</div>';
+    $('projName').textContent='sem projeto';$('projFile').textContent='—';
+    drawWave();renderMusicTrack();return;
+  }
+  try{
+    linesData=await api('/api/lines?file='+f);
+  }catch(e){
+    linesData=null;selIdx=-1;
+    $('trkFalas').innerHTML='';
+    $('falaList').innerHTML='<div class="hint">“'+f+'” não existe mais (foi apagado). Escolha outro arquivo acima ou crie um novo projeto.</div>';
+    $('projName').textContent=f;$('projFile').textContent='arquivo excluído';
+    drawWave();renderMusicTrack();return;
+  }
   musicState=linesData.music||{file:'',volume:0.18};
   tracksState=linesData.tracks||{falas:{muted:false},musica:{muted:false}};
   updateMuteBtns();
   $('projName').textContent=f;$('projFile').textContent=f+' · '+linesData.lines.length+' falas · '+fmtT(linesData.totalSec);
   selIdx=-1;buildTimeline();markClean();
 }
+$('btnNewProj').onclick=()=>{const p=$('projForm');p.style.display=p.style.display==='none'?'block':'none';$('newProjName').focus();};
+$('btnCancelProj').onclick=()=>{$('projForm').style.display='none';};
+$('btnCreateProj').onclick=async()=>{
+  const nome=$('newProjName').value.trim();
+  if(!nome)return;
+  showLoader('Criando projeto de falas','criando '+nome+'…');
+  try{
+    const r=await api('/api/lines/new',{method:'POST',body:JSON.stringify({nome})});
+    hideLoader();$('projForm').style.display='none';$('newProjName').value='';
+    await loadLineFiles();$('lineFile').value=r.file;await loadLines();
+  }catch(e){hideLoader();$('lineMsg').innerHTML='<span class="err">'+e.message+'</span>';}
+};
+$('btnDelProj').onclick=async()=>{
+  const f=$('lineFile').value;if(!f)return;
+  const ok=await askDelete('Excluir falas "'+f+'"','Apagar o arquivo de falas, a voz e as legendas dele? Os personagens ficam.');
+  if(ok===null)return;
+  showLoader('Excluindo falas','apagando '+f+' e a voz…');
+  try{
+    await api('/api/lines/delete',{method:'POST',body:JSON.stringify({file:f})});
+    hideLoader();
+    await loadLineFiles();await loadLines();
+  }catch(e){hideLoader();$('lineMsg').innerHTML='<span class="err">'+e.message+'</span>';}
+};
 $('lineFile').onchange=loadLines;
 $('btnAddLine').onclick=()=>{
   if(!linesData)return;
@@ -733,7 +786,7 @@ $('btnExportOpen').onclick=()=>{$('expComp2').value=compForFile();$('exportModal
 $('btnExportCancel').onclick=()=>$('exportModal').classList.remove('on');
 $('btnExportGo').onclick=()=>{
   const f=document.querySelector('.fmt.sel');
-  startJob('Exportar '+f.dataset.fmt,'/api/export',{composicao:$('expComp2').value,format:f.dataset.fmt,source:$('expName').value},()=>{curVideo=null;loadVideos();});
+  startJob('Exportar '+f.dataset.fmt,'/api/export',{composicao:$('expComp2').value,format:f.dataset.fmt,source:$('expName').value,arquivo:$('lineFile').value},()=>{curVideo=null;loadVideos();});
 };
 
 /* provedor */
@@ -976,6 +1029,16 @@ $('btnCastSave').onclick=async()=>{
     $('castMsg').innerHTML='<span class="ok">salvo: '+r.id+' — já aparece em “Quem fala”</span>';await loadCast();fillCastForm(r.id);}
   catch(e){$('castMsg').innerHTML='<span class="err">'+e.message+'</span>';}
 };
+$('btnGenRig').onclick=async()=>{
+  const id=editingId||$('cId').value;
+  if(!id){$('castMsg').textContent='selecione um personagem da lista (salve antes, se for novo)';return;}
+  showLoader('Gerando rig animado','desenhando o personagem articulado…');
+  try{
+    const r=await api('/api/rig/gerar',{method:'POST',body:JSON.stringify({id})});
+    hideLoader();$('castMsg').innerHTML='<span class="ok">'+r.msg+'</span>';
+    loadRigPreview(id);
+  }catch(e){hideLoader();$('castMsg').innerHTML='<span class="err">'+e.message+'</span>';}
+};
 $('btnCastDelete').onclick=async()=>{
   const id=editingId||$('cId').value;if(!id){$('castMsg').textContent='selecione um personagem da lista';return;}
   try{await api('/api/personagens/delete',{method:'POST',body:JSON.stringify({id})});$('castMsg').innerHTML='<span class="ok">excluído: '+id+'</span>';clearCastForm();loadCast();}
@@ -983,7 +1046,7 @@ $('btnCastDelete').onclick=async()=>{
 };
 
 showLoader('Carregando dashboard','vídeos, falas, elenco e provedor…');
-Promise.allSettled([loadVideos(),loadLines(),loadCfg(),loadCast(),loadMusicas()]).then(()=>hideLoader());
+(async()=>{await loadLineFiles();await Promise.allSettled([loadVideos(),loadLines(),loadCfg(),loadCast(),loadMusicas()]);hideLoader();})();
 bubble('bot','Olá! Sou o agente exclusivo do rs-motion Studio. Me peça, por exemplo: “troque a fala 3”, “regenere o áudio” ou “renderize o ElencoVideo Full HD” — eu executo e mostro aqui.');
 </script>
 </body>

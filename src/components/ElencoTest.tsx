@@ -3,7 +3,8 @@ import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from '
 import ernestoRig from '../../assets/chibi/ernesto-rig.json';
 import claraRig from '../../assets/chibi/clara-rig.json';
 import biduRig from '../../assets/chibi/bidu-rig.json';
-import testData from '../data/elenco-test.json';
+export type ElencoTestProps = {lines?: Line[]; totalFrames?: number; audioFile?: string};
+export const elencoMetadata = ({props}: {props: ElencoTestProps}) => ({durationInFrames: props.totalFrames || 499});
 import {CatFigure, ChibiFigure, type ChibiRig, type Gesture} from './ChibiFigure';
 
 const FONT = "'Baloo 2', 'Arial Rounded MT Bold', Arial, sans-serif";
@@ -17,10 +18,10 @@ type Line = {speaker: string; text: string; gesture: string; startFrame: number;
 
 /** Teste do elenco novo (Ernesto + Clara + Bidu gato) no padrão Beatriz v3:
  * os três no palco, cada um fala/gestualiza na sua vez, gato acena a patinha. */
-export const ElencoTest: React.FC = () => {
+export const ElencoTest: React.FC<ElencoTestProps> = ({lines = [], audioFile = 'elenco-test.wav'}) => {
   const frame = useCurrentFrame();
   const {width: W, height: H, fps} = useVideoConfig();
-  const lines = testData.lines as Line[];
+
   const t = frame / fps;
 
   let curIdx = -1;
@@ -46,7 +47,7 @@ export const ElencoTest: React.FC = () => {
 
   return (
     <AbsoluteFill style={{fontFamily: FONT, background: 'linear-gradient(#6FA3DC 0%, #A8C8EE 62%, #DCEBF9 100%)', overflow: 'hidden'}}>
-      <Audio src={staticFile('elenco-test.wav')} />
+      {lines.length > 0 && audioFile ? <Audio src={staticFile(audioFile)} /> : null}
       <div style={{position: 'absolute', left: '4%', right: '4%', bottom: '9%', height: '7%', background: 'rgba(84,140,90,0.55)', borderRadius: '50%'}} />
       <div style={{position: 'absolute', top: '4%', left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
         <div style={{backgroundColor: 'rgba(12,14,34,0.88)', color: '#fff', fontSize: W * 0.032, fontWeight: 900, letterSpacing: 2, padding: `${H * 0.008}px ${W * 0.03}px`, borderRadius: 999}}>

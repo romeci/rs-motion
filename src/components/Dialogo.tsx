@@ -3,11 +3,12 @@ import {AbsoluteFill, Audio, interpolate, spring, staticFile, useCurrentFrame, u
 import {Character, CharacterPose, IDLE_POSE, wavePose} from './Character';
 import {fontFamily} from './Template';
 import {getPersonagem} from '../personagens';
-import dialogoData from '../data/dialogo.json';
+export type DialogoProps = {lines?: DLine[]; totalFrames?: number; audioFile?: string};
+export const dialogoMetadata = ({props}: {props: DialogoProps}) => ({durationInFrames: props.totalFrames || 600});
 
 type DWord = {t: string; startMs: number; endMs: number};
 type DLine = {speaker: string; text: string; startFrame: number; durFrames: number; audSec: number; words: DWord[]; amps: number[]};
-const DATA = dialogoData as unknown as {totalSec: number; totalFrames: number; lines: DLine[]};
+
 
 const MARINA = getPersonagem('marina')!;
 const ERNESTO = getPersonagem('ernesto')!;
@@ -124,7 +125,8 @@ function listenerPose(idx: number, localFrame: number, frame: number): Character
   return p;
 }
 
-export const Dialogo: React.FC = () => {
+export const Dialogo: React.FC<DialogoProps> = ({lines: linesProp = [], totalFrames = 600, audioFile = 'dialogo-narration.wav'}) => {
+  const DATA = {lines: linesProp, totalFrames};
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const lines = DATA.lines;
@@ -164,7 +166,7 @@ export const Dialogo: React.FC = () => {
 
   return (
     <AbsoluteFill style={{fontFamily, backgroundColor: '#7FA8D8', overflow: 'hidden'}}>
-      <Audio src={staticFile('dialogo-narration.wav')} />
+      {linesProp.length > 0 && audioFile ? <Audio src={staticFile(audioFile)} /> : null}
       <div style={{position: 'absolute', inset: -40, transform: `scale(${pushIn}) translateX(${pan}px)`, transformOrigin: '50% 62%'}}>
         <GardenBackdrop frame={frame} />
         <svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}>

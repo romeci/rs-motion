@@ -15,7 +15,30 @@ DASH = Path(__file__).resolve().parent
 CONFIG_PATH = DASH / "dashboard-config.json"
 DATA_DIR = ROOT / "src" / "data"
 PUBLIC = ROOT / "public"
-COMPS = {"ElencoVideo", "ElencoTest", "BeatrizTest", "LineupTest", "DialogoJardim", "BiduSumiu"}
+COMPS = {"ElencoVideo", "ElencoTest", "BeatrizTest", "LineupTest", "DialogoJardim", "BiduSumiu", "Historia"}
+COMP_DATA = {"ElencoVideo": "elenco-final.json", "ElencoTest": "elenco-test.json",
+             "BeatrizTest": "beatriz-test.json", "LineupTest": "lineup-test.json",
+             "DialogoJardim": "dialogo.json", "BiduSumiu": "dialogo2.json"}
+AUDIO_FILE = {"dialogo.json": "dialogo-narration.wav", "dialogo2.json": "dialogo2-narration.wav"}
+
+
+def render_props(comp, arquivo=None):
+    if comp != "Historia" and comp not in COMP_DATA:
+        return None
+    fname = arquivo or COMP_DATA.get(comp, "elenco-final.json")
+    if not is_line_file(fname):
+        fname = COMP_DATA.get(comp, "elenco-final.json")
+    try:
+        data = load_lines(fname)
+        lines, total = data.get("lines", []), data.get("totalFrames", 600)
+    except Exception:
+        lines, total = [], 600
+    props = {"lines": lines, "totalFrames": total,
+             "audioFile": (AUDIO_FILE.get(fname, fname[:-5] + ".wav")) if lines else "",
+             "names": {k: v.get("nome", k) for k, v in CAST.items()}}
+    if comp == "Historia":
+        props["title"] = "HISTÓRIA"
+    return props
 LINE_FILES = {"elenco-final.json", "elenco-test.json", "beatriz-test.json", "lineup-test.json"}
 CAST = json.loads((DATA_DIR / "personagens.json").read_text())["personagens"]
 
@@ -34,7 +57,7 @@ TOOLS = [
         "parameters": {"type": "object", "properties": {}, "required": []}}},
     {"type": "function", "function": {"name": "renderizar_video", "description": "Renderiza uma composição Remotion em MP4.",
         "parameters": {"type": "object", "properties": {"composicao": {"type": "string", "enum": sorted(COMPS)},
-            "nome": {"type": "string", "description": "nome do arquivo .mp4 de saída"}, "escala": {"type": "number", "description": "1 = Full HD, 0.5 = prévia 540p"}},
+            "nome": {"type": "string", "description": "nome do arquivo .mp4 de saída"}, "escala": {"type": "number", "description": "1 = Full HD, 0.5 = prévia 540p"}, "arquivo": {"type": "string", "description": "arquivo de falas em src/data (p/ Historia e ElencoVideo)"}},
             "required": ["composicao", "nome"]}}},
     {"type": "function", "function": {"name": "gerar_still", "description": "Gera um frame PNG de uma composição para QA.",
         "parameters": {"type": "object", "properties": {"composicao": {"type": "string", "enum": sorted(COMPS)},
@@ -53,6 +76,8 @@ TOOLS = [
             "pele": {"type": "string"}, "cabelo": {"type": "string"}, "estiloCabelo": {"type": "string", "enum": ["long", "short", "bun", "cap", "pigtails"]},
             "roupa": {"type": "string"}, "calca": {"type": "string"}, "voz": {"type": "string", "enum": ["pt-BR-FranciscaNeural", "pt-BR-AntonioNeural"]},
             "papel": {"type": "string"}}, "required": ["id"]}}},
+    {"type": "function", "function": {"name": "gerar_rig", "description": "Gera o rig animado (boneco articulado) de um personagem do elenco, a partir do cadastro dele.",
+        "parameters": {"type": "object", "properties": {"personagemId": {"type": "string"}}, "required": ["personagemId"]}}},
     {"type": "function", "function": {"name": "criar_personagem", "description": "Cria um personagem novo no elenco; ele passa a poder falar nas histórias.",
         "parameters": {"type": "object", "properties": {"nome": {"type": "string"}, "sexo": {"type": "string", "enum": ["f", "m"]}, "tipo": {"type": "string", "enum": ["humano", "animal", "fantastico"]},
             "idade": {"type": "string", "enum": ["crianca", "jovem", "adulto", "idoso"]}, "pele": {"type": "string"}, "cabelo": {"type": "string"},
@@ -113,7 +138,7 @@ def run_remotion(args, timeout=900):
     return tail
 
 
-def tool_render(comp, nome, escala=1):
+def tool_render(comp, nome, escala=1, arquivo=None):
     if comp not in COMPS:
         raise ValueError(f"composição não permitida: {comp}")
     nome = Path(nome or "video.mp4").name
@@ -123,6 +148,9 @@ def tool_render(comp, nome, escala=1):
     args = ["npx", "remotion", "render", "src/index.ts", comp, str(out.relative_to(ROOT))]
     if escala and float(escala) != 1:
         args += [f"--scale={escala}"]
+    props = render_props(comp, arquivo)
+    if props is not None:
+        args += ["--props=" + json.dumps(props, ensure_ascii=False)]
     run_remotion(args)
     return f"renderizado: outputs/{nome} ({out.stat().st_size//1024} KB)"
 
@@ -136,9 +164,13 @@ def tool_still(comp, frame):
     return f"still gerado: outputs/{nome}"
 
 
+def is_line_file(fname):
+    return bool(re.fullmatch(r"[a-z0-9][a-z0-9-]*\.json", fname or ""))
+
+
 def load_lines(fname):
-    if fname not in LINE_FILES:
-        raise ValueError(f"arquivo de falas não permitido: {fname}")
+    if not is_line_file(fname):
+        raise ValueError(f"arquivo de falas inválido: {fname}")
     return json.loads((DATA_DIR / fname).read_text())
 
 
@@ -183,7 +215,7 @@ def set_job(job, stage=None, percent=None, log=None, state=None, result=None, er
             job["error"] = error
 
 
-def run_render_job(job, comp, nome, escala=1):
+def run_render_job(job, comp, nome, escala=1, arquivo=None):
     try:
         nome = Path(nome or "video.mp4").name
         if not nome.endswith(".mp4"):
@@ -191,6 +223,9 @@ def run_render_job(job, comp, nome, escala=1):
         args = ["npx", "remotion", "render", "src/index.ts", comp, str(ROOT / "outputs" / nome)]
         if escala and float(escala) != 1:
             args += [f"--scale={escala}"]
+        props = render_props(comp, arquivo)
+        if props is not None:
+            args += ["--props=" + json.dumps(props, ensure_ascii=False)]
         set_job(job, stage=f"Renderizando {comp} → {nome}", percent=1)
         proc = subprocess.Popen(args, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         for line in proc.stdout:
@@ -392,7 +427,7 @@ def run_tool(name, args):
         if name == "listar_videos":
             return "\n".join(f"- {v['name']} ({v['duration']}s)" for v in list_videos()[:20]) or "nenhum vídeo ainda"
         if name == "renderizar_video":
-            return tool_render(args.get("composicao"), args.get("nome"), args.get("escala", 1))
+            return tool_render(args.get("composicao"), args.get("nome"), args.get("escala", 1), args.get("arquivo"))
         if name == "gerar_still":
             return tool_still(args.get("composicao"), args.get("frame", 10))
         if name == "editar_fala":
@@ -417,6 +452,13 @@ def run_tool(name, args):
                 merged["voz"] = {"edge": args["voz"]}
             save_personagem(pid, merged)
             return f"personagem atualizado: {pid} ({CAST[pid]['nome']})"
+        if name == "gerar_rig":
+            pid = args.get("personagemId", "")
+            r = subprocess.run([sys.executable, str(ROOT / "tools" / "chibi_generic.py"), "--id", pid],
+                               cwd=ROOT, capture_output=True, text=True, timeout=180)
+            if r.returncode != 0:
+                return f"ERRO em gerar_rig: {(r.stdout + r.stderr)[-500:]}"
+            return f"rig gerado p/ {pid}: public/rigs/{pid}.json — já pode aparecer nas histórias"
         if name == "criar_personagem":
             pid = save_personagem(slugify(args.get("nome", "")), args)
             v = CAST[pid]["voz"]["edge"]
@@ -467,6 +509,19 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json({"models": ids})
             except Exception as e:
                 self.send_json({"error": f"Discovery falhou: {e}"}, 502)
+        elif path == "/api/lines-files":
+            files = []
+            for p in sorted(DATA_DIR.glob("*.json")):
+                if not is_line_file(p.name):
+                    continue
+                try:
+                    d = json.loads(p.read_text())
+                    ln = d.get("lines") if isinstance(d, dict) else None
+                    if isinstance(ln, list) and (not ln or (isinstance(ln[0], dict) and "speaker" in ln[0] and "text" in ln[0])):
+                        files.append(p.name)
+                except Exception:
+                    pass
+            self.send_json({"files": files})
         elif path.startswith("/api/lines"):
             from urllib.parse import urlparse, parse_qs
             fname = parse_qs(urlparse(self.path).query).get("file", ["elenco-final.json"])[0]
@@ -603,7 +658,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/render":
                 body = self.read_json()
                 job = new_job("render", f"Renderizar {body.get('composicao')}")
-                threading.Thread(target=run_render_job, args=(job, body.get("composicao"), body.get("nome"), body.get("escala", 1)), daemon=True).start()
+                threading.Thread(target=run_render_job, args=(job, body.get("composicao"), body.get("nome"), body.get("escala", 1), body.get("arquivo")), daemon=True).start()
                 return self.send_json({"jobId": job["id"]})
             if path == "/api/export":
                 body = self.read_json()
@@ -612,7 +667,7 @@ class Handler(BaseHTTPRequestHandler):
                 p = presets.get(fmt, presets["reels"])
                 stem = Path(body.get("source", "elenco-video.mp4")).stem
                 job = new_job("export", f"Exportar {fmt} · {stem}")
-                threading.Thread(target=run_render_job, args=(job, body.get("composicao", "ElencoVideo"), f"{stem}_{fmt}.mp4", p["escala"]), daemon=True).start()
+                threading.Thread(target=run_render_job, args=(job, body.get("composicao", "ElencoVideo"), f"{stem}_{fmt}.mp4", p["escala"], body.get("arquivo")), daemon=True).start()
                 return self.send_json({"jobId": job["id"]})
             if path == "/api/personagens":
                 body = self.read_json()
@@ -621,10 +676,13 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/personagens/delete":
                 pid = self.read_json().get("id", "")
                 used = []
-                for fn in LINE_FILES:
+                for fp in sorted(DATA_DIR.glob("*.json")):
+                    if not is_line_file(fp.name):
+                        continue
                     try:
-                        if any(l.get("speaker") == pid for l in load_lines(fn)["lines"]):
-                            used.append(fn)
+                        d = json.loads(fp.read_text())
+                        if any(l.get("speaker") == pid for l in d.get("lines") or []):
+                            used.append(fp.name)
                     except Exception:
                         pass
                 if used:
@@ -703,13 +761,13 @@ class Handler(BaseHTTPRequestHandler):
                 aviso = ""
                 if body.get("comDados"):
                     comp_map = [("elenco-video", "elenco-final"), ("elenco-chibi-test", "elenco-test"),
-                                ("beatriz-chibi-test", "beatriz-test"), ("lineup-chibi-test", "lineup-test")]
+                                ("beatriz-chibi-test", "beatriz-test"), ("lineup-chibi-test", "lineup-test"), ("dialogo_jardim", "dialogo"), ("bidu_sumiu", "dialogo2")]
                     stem = None
                     for prefix, dstem in comp_map:
                         if p.stem == prefix or p.stem.startswith(prefix + "_") or p.stem.startswith(prefix + "-"):
                             stem = dstem; break
                     if stem:
-                        for cand in (DATA_DIR / f"{stem}.json", PUBLIC / f"{stem}.wav"):
+                        for cand in (DATA_DIR / f"{stem}.json", PUBLIC / AUDIO_FILE.get(f"{stem}.json", f"{stem}.wav")):
                             if cand.exists():
                                 cand.unlink(); apagados.append(cand.name)
                         for d in PUBLIC.glob(f"_{stem}*tmp"):
@@ -717,6 +775,28 @@ class Handler(BaseHTTPRequestHandler):
                     else:
                         aviso = "sem falas/voz vinculados a este nome de arquivo"
                 return self.send_json({"ok": True, "deleted": p.name, "apagados": apagados, "aviso": aviso})
+            if path == "/api/lines/new":
+                nome = slugify(self.read_json().get("nome") or "")
+                if not nome:
+                    return self.send_json({"error": "informe um nome p/ o projeto"}, 400)
+                fp = DATA_DIR / f"{nome}.json"
+                if fp.exists():
+                    return self.send_json({"error": f"já existe: {fp.name}"}, 409)
+                fp.write_text(json.dumps({"totalSec": 0, "totalFrames": 0, "lines": []}, ensure_ascii=False, indent=1))
+                return self.send_json({"ok": True, "file": fp.name})
+            if path == "/api/lines/delete":
+                fname = Path(self.read_json().get("file") or "").name
+                if not is_line_file(fname):
+                    return self.send_json({"error": "arquivo de falas inválido"}, 400)
+                fp = DATA_DIR / fname
+                if fp.exists():
+                    fp.unlink()
+                wav = PUBLIC / (fname[:-5] + ".wav")
+                if wav.exists():
+                    wav.unlink()
+                for d in PUBLIC.glob(f"_{fname[:-5]}*tmp"):
+                    shutil.rmtree(d, ignore_errors=True)
+                return self.send_json({"ok": True})
             if path == "/api/videos/delete-batch":
                 body = self.read_json()
                 com_dados = bool(body.get("comDados"))
@@ -728,16 +808,25 @@ class Handler(BaseHTTPRequestHandler):
                     p.unlink(); apagados.append(p.name)
                     if com_dados:
                         for prefix, dstem in [("elenco-video", "elenco-final"), ("elenco-chibi-test", "elenco-test"),
-                                              ("beatriz-chibi-test", "beatriz-test"), ("lineup-chibi-test", "lineup-test")]:
+                                              ("beatriz-chibi-test", "beatriz-test"), ("lineup-chibi-test", "lineup-test"), ("dialogo_jardim", "dialogo"), ("bidu_sumiu", "dialogo2")]:
                             if (p.stem == prefix or p.stem.startswith(prefix + "_") or p.stem.startswith(prefix + "-")) and dstem not in stems:
                                 stems.add(dstem)
-                                for cand in (DATA_DIR / f"{dstem}.json", PUBLIC / f"{dstem}.wav"):
+                                for cand in (DATA_DIR / f"{dstem}.json", PUBLIC / AUDIO_FILE.get(f"{dstem}.json", f"{dstem}.wav")):
                                     if cand.exists():
                                         cand.unlink(); apagados.append(cand.name)
                                 for d in PUBLIC.glob(f"_{dstem}*tmp"):
                                     shutil.rmtree(d, ignore_errors=True)
                                 break
                 return self.send_json({"ok": True, "apagados": apagados})
+            if path == "/api/rig/gerar":
+                pid = self.read_json().get("id", "")
+                if pid not in CAST:
+                    return self.send_json({"error": f"personagem não encontrado: {pid}"}, 400)
+                r = subprocess.run([sys.executable, str(ROOT / "tools" / "chibi_generic.py"), "--id", pid],
+                                   cwd=ROOT, capture_output=True, text=True, timeout=180)
+                if r.returncode != 0:
+                    return self.send_json({"error": (r.stdout + r.stderr)[-600:]}, 500)
+                return self.send_json({"ok": True, "msg": f"rig gerado: public/rigs/{pid}.json"})
             if path == "/api/chat":
                 return self.chat()
             return self.send_json({"error": "rota não encontrada"}, 404)

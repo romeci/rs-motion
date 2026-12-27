@@ -3,11 +3,12 @@ import {AbsoluteFill, Audio, interpolate, spring, staticFile, useCurrentFrame, u
 import {Character, CharacterPose, IDLE_POSE, hugPose, wavePose} from './Character';
 import {fontFamily} from './Template';
 import {getPersonagem} from '../personagens';
-import dialogoData from '../data/dialogo2.json';
+export type Dialogo2Props = {lines?: DLine[]; totalFrames?: number; audioFile?: string};
+export const dialogo2Metadata = ({props}: {props: Dialogo2Props}) => ({durationInFrames: props.totalFrames || 600});
 
 type DWord = {t: string; startMs: number; endMs: number};
 type DLine = {speaker: string; text: string; startFrame: number; durFrames: number; audSec: number; words: DWord[]; amps: number[]};
-const DATA = dialogoData as unknown as {totalSec: number; totalFrames: number; lines: DLine[]};
+
 
 const BEATRIZ = getPersonagem('beatriz')!;
 const ERNESTO = getPersonagem('ernesto')!;
@@ -162,7 +163,8 @@ function speakerGesture(id: string, idx: number, localT: number, frame: number):
   return {};
 }
 
-export const Dialogo2: React.FC = () => {
+export const Dialogo2: React.FC<Dialogo2Props> = ({lines: linesProp = [], totalFrames = 600, audioFile = 'dialogo2-narration.wav'}) => {
+  const DATA = {lines: linesProp, totalFrames};
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const lines = DATA.lines;
@@ -219,7 +221,7 @@ export const Dialogo2: React.FC = () => {
 
   return (
     <AbsoluteFill style={{fontFamily, backgroundColor: '#7FA8D8', overflow: 'hidden'}}>
-      <Audio src={staticFile('dialogo2-narration.wav')} />
+      {linesProp.length > 0 && audioFile ? <Audio src={staticFile(audioFile)} /> : null}
       <div style={{position: 'absolute', inset: -40, transform: `scale(${pushIn}) translateX(${pan}px)`, transformOrigin: '50% 62%'}}>
         <Backdrop frame={frame} />
         <svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}>

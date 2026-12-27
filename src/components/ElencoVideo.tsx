@@ -5,7 +5,8 @@ import ernestoRig from '../../assets/chibi/ernesto-rig.json';
 import claraRig from '../../assets/chibi/clara-rig.json';
 import liaRig from '../../assets/chibi/lia-rig.json';
 import biduRig from '../../assets/chibi/bidu-rig.json';
-import testData from '../data/elenco-final.json';
+export type ElencoVideoProps = {lines?: Line[]; totalFrames?: number; audioFile?: string};
+export const elencoVideoMetadata = ({props}: {props: ElencoVideoProps}) => ({durationInFrames: props.totalFrames || 613});
 import {CatFigure, ChibiFigure, type ChibiRig, type Gesture} from './ChibiFigure';
 
 const FONT = "'Baloo 2', 'Arial Rounded MT Bold', Arial, sans-serif";
@@ -24,10 +25,10 @@ const TOPY = [26, 30, 4, 265, 470];
 /** Vídeo do elenco: os 5 no palco em tamanho proporcional (base alinhada),
  * cada um fala e gestualiza na sua vez; o Bidu acena a patinha. Sem zoom —
  * o destaque de quem fala é a etiqueta acesa. */
-export const ElencoVideo: React.FC = () => {
+export const ElencoVideo: React.FC<ElencoVideoProps> = ({lines = [], audioFile = 'elenco-final.wav'}) => {
   const frame = useCurrentFrame();
   const {width: W, height: H, fps} = useVideoConfig();
-  const lines = testData.lines as Line[];
+
   const t = frame / fps;
 
   let curIdx = -1;
@@ -69,7 +70,7 @@ export const ElencoVideo: React.FC = () => {
 
   return (
     <AbsoluteFill style={{fontFamily: FONT, background: 'linear-gradient(#6FA3DC 0%, #A8C8EE 62%, #DCEBF9 100%)', overflow: 'hidden'}}>
-      <Audio src={staticFile('elenco-final.wav')} />
+      {lines.length > 0 && audioFile ? <Audio src={staticFile(audioFile)} /> : null}
       <div style={{position: 'absolute', top: '4%', left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
         <div style={{backgroundColor: 'rgba(12,14,34,0.88)', color: '#fff', fontSize: W * 0.032, fontWeight: 900, letterSpacing: 2, padding: `${H * 0.008}px ${W * 0.03}px`, borderRadius: 999}}>
           ELENCO DA VILA ESPERANÇA

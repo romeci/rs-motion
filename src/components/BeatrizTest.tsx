@@ -1,7 +1,8 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import rigData from '../../assets/chibi/beatriz-rig.json';
-import testData from '../data/beatriz-test.json';
+export type BeatrizProps = {lines?: Line[]; totalFrames?: number; audioFile?: string};
+export const beatrizMetadata = ({props}: {props: BeatrizProps}) => ({durationInFrames: props.totalFrames || 410});
 
 const FONT = "'Baloo 2', 'Arial Rounded MT Bold', Arial, sans-serif";
 type Bone = {parent: string | null; x: number; y: number; rest: number; len: number};
@@ -25,10 +26,10 @@ type Line = {text: string; gesture: string; startFrame: number; durFrames: numbe
 /** Beatriz chibi AUTORADA v3: FK direto em paths SVG (sem malha, sem foto).
  * Ombro/cotovelo/punho por IK2 em px; marcha frontal; boca redesenhada
  * por estado (fechada/aberta/aberta grande) conforme amplitude da voz. */
-export const BeatrizTest: React.FC = () => {
+export const BeatrizTest: React.FC<BeatrizProps> = ({lines = [], audioFile = 'beatriz-test.wav'}) => {
   const frame = useCurrentFrame();
   const {width: W, height: H, fps} = useVideoConfig();
-  const lines = testData.lines as Line[];
+
   const t = frame / fps;
 
   const {transforms, mouthState} = useMemo(() => {
@@ -161,7 +162,7 @@ export const BeatrizTest: React.FC = () => {
   const allMouth = new Set(Object.values(rig.mouthStates).flat());
   return (
     <AbsoluteFill style={{fontFamily: FONT, background: 'linear-gradient(#6FA3DC 0%, #A8C8EE 62%, #DCEBF9 100%)', overflow: 'hidden'}}>
-      <Audio src={staticFile('beatriz-test.wav')} />
+      {lines.length > 0 && audioFile ? <Audio src={staticFile(audioFile)} /> : null}
       <div style={{position: 'absolute', left: '8%', right: '8%', bottom: '10%', height: '7%', background: 'rgba(84,140,90,0.55)', borderRadius: '50%'}} />
       <div style={{position: 'absolute', top: '4%', left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
         <div style={{backgroundColor: 'rgba(12,14,34,0.88)', color: '#fff', fontSize: W * 0.032, fontWeight: 900, letterSpacing: 2, padding: `${H * 0.008}px ${W * 0.03}px`, borderRadius: 999}}>
