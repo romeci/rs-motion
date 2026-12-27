@@ -190,6 +190,7 @@ def tool_render(comp, nome, escala=1, arquivo=None):
     if props is not None:
         args += ["--props=" + json.dumps(props, ensure_ascii=False)]
     run_remotion(args)
+    record_render(nome, arquivo or COMP_DATA.get(comp, ""))
     return f"renderizado: outputs/{nome} ({out.stat().st_size//1024} KB)"
 
 
@@ -280,6 +281,7 @@ def run_render_job(job, comp, nome, escala=1, arquivo=None):
         if rc != 0:
             raise RuntimeError(f"Remotion falhou (rc={rc})")
         out = ROOT / "outputs" / nome
+        record_render(nome, arquivo or COMP_DATA.get(comp, ""))
         set_job(job, state="done", percent=100, stage="concluído",
                 result=f"renderizado: outputs/{nome} ({out.stat().st_size//1024} KB)")
     except Exception as e:
@@ -391,6 +393,54 @@ def tool_regen_audio(fname, progress=None):
 
 
 BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+
+
+def load_manifest():
+    p = PUBLIC / "render-manifest.json"
+    if p.exists():
+        try:
+            return json.loads(p.read_text())
+        except Exception:
+            pass
+    return {}
+
+
+def record_render(video_name, arquivo):
+    if not arquivo:
+        return
+    man = load_manifest()
+    man[video_name] = arquivo
+    (PUBLIC / "render-manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1))
+
+
+def data_stem_for_video(video_name, man):
+    if video_name in man:
+        v = man[video_name]
+        return v[:-5] if v.endswith(".json") else v
+    stem = Path(video_name).stem
+    legacy = {"elenco-video": "elenco-final", "elenco-chibi-test": "elenco-test",
+              "beatriz-chibi-test": "beatriz-test", "lineup-chibi-test": "lineup-test",
+              "dialogo_jardim": "dialogo", "bidu_sumiu": "dialogo2"}
+    for prefix, dstem in legacy.items():
+        if stem == prefix or stem.startswith(prefix + "_") or stem.startswith(prefix + "-"):
+            return dstem
+    base = re.sub(r"_(540p|reels|tiktok|700p)$", "", stem)
+    if (DATA_DIR / f"{base}.json").exists():
+        return base
+    return None
+
+
+def delete_project_data(stem, apagados):
+    if not stem:
+        return
+    for cand in (DATA_DIR / f"{stem}.json", PUBLIC / AUDIO_FILE.get(f"{stem}.json", f"{stem}.wav")):
+        if cand.exists():
+            cand.unlink(); apagados.append(cand.name)
+    for d in PUBLIC.glob(f"_{stem}*tmp"):
+        shutil.rmtree(d, ignore_errors=True)
+    mp = mem_path(stem + ".json")
+    if mp.exists():
+        mp.unlink(); apagados.append(mp.name)
 
 
 def mem_path(projeto):
@@ -909,23 +959,20 @@ class Handler(BaseHTTPRequestHandler):
                 apagados = [p.name]
                 aviso = ""
                 if body.get("comDados"):
-                    comp_map = [("elenco-video", "elenco-final"), ("elenco-chibi-test", "elenco-test"),
-                                ("beatriz-chibi-test", "beatriz-test"), ("lineup-chibi-test", "lineup-test"), ("dialogo_jardim", "dialogo"), ("bidu_sumiu", "dialogo2")]
-                    stem = None
-                    for prefix, dstem in comp_map:
-                        if p.stem == prefix or p.stem.startswith(prefix + "_") or p.stem.startswith(prefix + "-"):
-                            stem = dstem; break
+                    man = load_manifest()
+                    stem = data_stem_for_video(p.name, man)
                     if stem:
-                        for cand in (DATA_DIR / f"{stem}.json", PUBLIC / AUDIO_FILE.get(f"{stem}.json", f"{stem}.wav")):
-                            if cand.exists():
-                                cand.unlink(); apagados.append(cand.name)
-                        for d in PUBLIC.glob(f"_{stem}*tmp"):
-                            shutil.rmtree(d, ignore_errors=True)
-                        mp = mem_path(stem + ".json")
-                        if mp.exists():
-                            mp.unlink(); apagados.append(mp.name)
+                        delete_project_data(stem, apagados)
                     else:
                         aviso = "sem falas/voz vinculados a este nome de arquivo"
+                    for suf in ("_540p", "_reels", "_tiktok", "_700p"):
+                        for d in (ROOT / "outputs", ROOT / "exports"):
+                            cand = d / (p.stem + suf + ".mp4")
+                            if cand.exists():
+                                cand.unlink(); apagados.append(cand.name)
+                    if p.name in man:
+                        del man[p.name]
+                        (PUBLIC / "render-manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1))
                 return self.send_json({"ok": True, "deleted": p.name, "apagados": apagados, "aviso": aviso})
             if path == "/api/lines/new":
                 nome = slugify(self.read_json().get("nome") or "")
@@ -962,25 +1009,26 @@ class Handler(BaseHTTPRequestHandler):
                         continue
                     p.unlink(); apagados.append(p.name)
                     if com_dados:
-                        for prefix, dstem in [("elenco-video", "elenco-final"), ("elenco-chibi-test", "elenco-test"),
-                                              ("beatriz-chibi-test", "beatriz-test"), ("lineup-chibi-test", "lineup-test"), ("dialogo_jardim", "dialogo"), ("bidu_sumiu", "dialogo2")]:
-                            if (p.stem == prefix or p.stem.startswith(prefix + "_") or p.stem.startswith(prefix + "-")) and dstem not in stems:
-                                stems.add(dstem)
-                                for cand in (DATA_DIR / f"{dstem}.json", PUBLIC / AUDIO_FILE.get(f"{dstem}.json", f"{dstem}.wav")):
-                                    if cand.exists():
-                                        cand.unlink(); apagados.append(cand.name)
-                                for d in PUBLIC.glob(f"_{dstem}*tmp"):
-                                    shutil.rmtree(d, ignore_errors=True)
-                                mp = mem_path(dstem + ".json")
-                                if mp.exists():
-                                    mp.unlink(); apagados.append(mp.name)
-                                break
+                        man = load_manifest()
+                        dstem = data_stem_for_video(p.name, man)
+                        if dstem and dstem not in stems:
+                            stems.add(dstem)
+                            delete_project_data(dstem, apagados)
+                        for suf in ("_540p", "_reels", "_tiktok", "_700p"):
+                            for d in (ROOT / "outputs", ROOT / "exports"):
+                                cand = d / (p.stem + suf + ".mp4")
+                                if cand.exists():
+                                    cand.unlink(); apagados.append(cand.name)
+                        if p.name in man:
+                            del man[p.name]
+                            (PUBLIC / "render-manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1))
                 return self.send_json({"ok": True, "apagados": apagados})
             if path == "/api/rig/gerar":
-                pid = self.read_json().get("id", "")
+                rbody = self.read_json()
+                pid = rbody.get("id", "")
                 if pid not in CAST:
                     return self.send_json({"error": f"personagem não encontrado: {pid}"}, 400)
-                if pid in AUTHORED_RIGS and not body.get("forcar"):
+                if pid in AUTHORED_RIGS and not rbody.get("forcar"):
                     return self.send_json({"ok": True, "msg": f"rig autorado de {pid} protegido — original mantido"})
                 r = subprocess.run([sys.executable, str(ROOT / "tools" / "chibi_generic.py"), "--id", pid],
                                    cwd=ROOT, capture_output=True, text=True, timeout=180)
@@ -1013,6 +1061,9 @@ class Handler(BaseHTTPRequestHandler):
                 memdir = PUBLIC / "agent-memory"
                 if memdir.exists():
                     shutil.rmtree(memdir, ignore_errors=True)
+                mf = PUBLIC / "render-manifest.json"
+                if mf.exists():
+                    mf.unlink()
                 return self.send_json({"ok": True, "apagados": apagados})
             if path == "/api/chat":
                 return self.chat()
