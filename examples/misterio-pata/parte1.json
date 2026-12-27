@@ -1,0 +1,76 @@
+[
+  {
+    "visual": "title-card",
+    "title": "A PATA DO MACACO",
+    "sub": "três desejos · nenhum final feliz",
+    "phrases": [
+      {"t": "Numa noite de tempestade, um visitante trouxe uma pata capaz de realizar três desejos.", "fx": "reveal"},
+      {"t": "E um aviso: todo desejo cobra o seu preço.", "fx": "whisper"}
+    ]
+  },
+  {
+    "visual": "storm-door",
+    "title": "A TEMPESTADE",
+    "sub": "quem bateu à porta?",
+    "say": "A chuva batia nas janelas quando a porta abriu. Era Morris, encharcado, com uma caixa de madeira."
+  },
+  {
+    "visual": "dialogue",
+    "title": "O VISITANTE",
+    "sub": "Morris conta o que viu na Índia",
+    "say": "Morris aquecia as mãos na lareira quando contou a história da pata. Ele tinha visto aquilo acontecer.",
+    "lines": [
+      {"from": "user", "name": "Sr. Almeida", "color": "#2F7FB8", "text": "O senhor acredita nisso, Morris?"},
+      {"from": "bot", "name": "Morris", "color": "#8A5A2B", "text": "Eu vi um homem desejar dinheiro... e recebê-lo. Você não vai querer o resto."}
+    ]
+  },
+  {
+    "visual": "object-hero",
+    "title": "O OBJETO",
+    "sub": "uma pata mumificada de macaco",
+    "icon": "paw",
+    "wishesLeft": 3,
+    "phrases": [
+      {"t": "Dentro da caixa, uma pata seca de macaco, com os dedos curvados como garras.", "fx": "normal"},
+      {"t": "Desejos têm um preço que ninguém vê até pagar a conta.", "fx": "tense"}
+    ]
+  },
+  {
+    "visual": "dialogue",
+    "title": "O AVISO",
+    "sub": "jogue no fogo",
+    "say": "Morris pegou a pata e a atirou na lareira, diante de todos. Mas o velho Almeida foi mais rápido.",
+    "lines": [
+      {"from": "bot", "name": "Morris", "color": "#8A5A2B", "text": "Agarre-a e jogue no fogo, homem!"},
+      {"from": "user", "name": "Sr. Almeida", "color": "#2F7FB8", "text": "Eu... eu a peguei. Antes que caísse nas brasas."}
+    ]
+  },
+  {
+    "visual": "fireplace",
+    "title": "A LAREIRA",
+    "sub": "o primeiro pedido",
+    "say": "Naquela noite, diante do fogo, Almeida desejou duzentas libras. Até a manhã seguinte."
+  },
+  {
+    "visual": "dialogue",
+    "title": "A NOTÍCIA",
+    "sub": "Herbert não volta para o jantar",
+    "phrases": [
+      {"t": "Às onze, bateram na porta. Era o mensageiro da fábrica.", "fx": "tense"},
+      {"t": "Herbert morrera esmagado pelas máquinas. A indenização: exatamente duzentas libras.", "fx": "whisper"}
+    ],
+    "lines": [
+      {"from": "bot", "name": "Dona Clara", "color": "#B84A6B", "text": "Almeida... o Herbert. Ele não vai voltar para o jantar."}
+    ]
+  },
+  {
+    "visual": "cta-wide",
+    "title": "O PREÇO DO DESEJO",
+    "sub": "duzentas libras exatas",
+    "phrases": [
+      {"t": "Quem pagou o preço do primeiro desejo?", "fx": "tense"},
+      {"t": "Continua no próximo episódio.", "fx": "whisper"}
+    ],
+    "button": "CONTINUA NO PRÓXIMO EPISÓDIO"
+  }
+]

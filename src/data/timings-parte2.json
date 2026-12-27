@@ -1,742 +1,836 @@
 {
  "voice": "pt-BR-AntonioNeural",
- "totalSec": 65.21600907029479,
- "totalFrames": 1956,
+ "totalSec": 69.00802721088436,
+ "totalFrames": 2070,
  "scenes": [
   {
    "visual": "title-card",
-   "title": "A PORTA DE SERVIÇO",
-   "sub": "o que a ilha esconde",
+   "title": "O SEGUNDO DESEJO",
+   "sub": "trazer de volta quem partiu",
    "phrases": [
     {
-     "t": "Marina voltou à ilha com o diário nas mãos.",
+     "t": "Dez dias depois, a casa ainda chorava em silêncio.",
      "fx": "reveal"
     },
     {
-     "t": "E achou o que ninguém procurara em trinta anos.",
+     "t": "E Clara não parava de olhar para a pata na gaveta.",
      "fx": "whisper"
     }
    ],
-   "audDur": 7.116009070294784,
-   "durSec": 7.516009070294785,
+   "audDur": 7.691972789115646,
+   "durSec": 8.091972789115646,
    "startFrame": 0,
-   "durFrames": 225,
+   "durFrames": 243,
    "words": [
     {
-     "t": "Marina",
-     "startMs": 0,
-     "endMs": 460
-    },
-    {
-     "t": "voltou",
-     "startMs": 460,
-     "endMs": 920
-    },
-    {
-     "t": "à",
-     "startMs": 920,
-     "endMs": 1100
-    },
-    {
-     "t": "ilha",
-     "startMs": 1100,
-     "endMs": 1300
-    },
-    {
-     "t": "com",
-     "startMs": 1300,
-     "endMs": 1480
-    },
-    {
-     "t": "o",
-     "startMs": 1480,
-     "endMs": 1600
-    },
-    {
-     "t": "diário",
-     "startMs": 1600,
-     "endMs": 1820
-    },
-    {
-     "t": "nas",
-     "startMs": 1820,
-     "endMs": 2000
-    },
-    {
-     "t": "mãos.",
-     "startMs": 2000,
-     "endMs": 2420
-    },
-    {
-     "t": "E",
-     "startMs": 2740,
-     "endMs": 3680
-    },
-    {
-     "t": "achou",
-     "startMs": 3680,
-     "endMs": 4060
-    },
-    {
-     "t": "o",
-     "startMs": 4060,
-     "endMs": 4120
-    },
-    {
-     "t": "que",
-     "startMs": 4061,
-     "endMs": 4260
-    },
-    {
-     "t": "ninguém",
-     "startMs": 4260,
-     "endMs": 4500
-    },
-    {
-     "t": "procurara",
-     "startMs": 4500,
-     "endMs": 5200
-    },
-    {
-     "t": "em",
-     "startMs": 5200,
-     "endMs": 5340
-    },
-    {
-     "t": "trinta",
-     "startMs": 5340,
-     "endMs": 5680
-    },
-    {
-     "t": "anos.",
-     "startMs": 5680,
-     "endMs": 6060
-    }
-   ]
-  },
-  {
-   "visual": "dialogue",
-   "title": "O ARQUIVO",
-   "sub": "capitão Rui e os registros queimados",
-   "say": "No porto, o capitão Rui guardava os registros em caixas de papelão. Caixas que estavam vazias.",
-   "lines": [
-    {
-     "from": "user",
-     "name": "Marina Costa",
-     "color": "#2F7FB8",
-     "text": "Capitão, e os registros marítimos daquela noite?"
-    },
-    {
-     "from": "bot",
-     "name": "Capitão Rui",
-     "color": "#3B6EA5",
-     "text": "Queimaram num incêndio em 1995. Um ano depois daquela noite."
-    }
-   ],
-   "audDur": 7.176009070294785,
-   "durSec": 7.576009070294785,
-   "startFrame": 225,
-   "durFrames": 227,
-   "words": [
-    {
-     "t": "No",
-     "startMs": 0,
-     "endMs": 280
-    },
-    {
-     "t": "porto,",
-     "startMs": 280,
-     "endMs": 760
-    },
-    {
-     "t": "o",
-     "startMs": 1020,
-     "endMs": 1120
-    },
-    {
-     "t": "capitão",
-     "startMs": 1120,
-     "endMs": 1560
-    },
-    {
-     "t": "Rui",
-     "startMs": 1560,
-     "endMs": 1860
-    },
-    {
-     "t": "guardava",
-     "startMs": 1860,
-     "endMs": 2220
-    },
-    {
-     "t": "os",
-     "startMs": 2220,
-     "endMs": 2280
-    },
-    {
-     "t": "registros",
-     "startMs": 2221,
-     "endMs": 2860
-    },
-    {
-     "t": "em",
-     "startMs": 2860,
-     "endMs": 3080
-    },
-    {
-     "t": "caixas",
-     "startMs": 3080,
-     "endMs": 3380
-    },
-    {
-     "t": "de",
-     "startMs": 3380,
-     "endMs": 3540
-    },
-    {
-     "t": "papelão.",
-     "startMs": 3540,
-     "endMs": 4000
-    },
-    {
-     "t": "Caixas",
-     "startMs": 4840,
-     "endMs": 5220
-    },
-    {
-     "t": "que",
-     "startMs": 5220,
-     "endMs": 5380
-    },
-    {
-     "t": "estavam",
-     "startMs": 5380,
-     "endMs": 5680
-    },
-    {
-     "t": "vazias.",
-     "startMs": 5680,
-     "endMs": 6260
-    }
-   ]
-  },
-  {
-   "visual": "dialogue",
-   "title": "A PORTA SELADA",
-   "sub": "fechada com tijolos em 1994",
-   "say": "Embaixo da torre, Marina achou uma porta de ferro coberta de tijolos novos demais.",
-   "lines": [
-    {
-     "from": "user",
-     "name": "Marina Costa",
-     "color": "#2F7FB8",
-     "text": "Existe uma porta de serviço embaixo do farol?"
-    },
-    {
-     "from": "bot",
-     "name": "Ernesto Vale",
-     "color": "#8A5A2B",
-     "text": "Existia. O Augusto mandou fechá-la com tijolos em 1994. Disse que era só manutenção."
-    }
-   ],
-   "audDur": 5.616009070294784,
-   "durSec": 6.016009070294785,
-   "startFrame": 453,
-   "durFrames": 180,
-   "words": [
-    {
-     "t": "Embaixo",
-     "startMs": 0,
-     "endMs": 620
-    },
-    {
-     "t": "da",
-     "startMs": 620,
-     "endMs": 760
-    },
-    {
-     "t": "torre,",
-     "startMs": 760,
-     "endMs": 1100
-    },
-    {
-     "t": "Marina",
-     "startMs": 1400,
-     "endMs": 1600
-    },
-    {
-     "t": "achou",
-     "startMs": 1600,
-     "endMs": 1940
-    },
-    {
-     "t": "uma",
-     "startMs": 1940,
-     "endMs": 2080
-    },
-    {
-     "t": "porta",
-     "startMs": 2080,
-     "endMs": 2340
-    },
-    {
-     "t": "de",
-     "startMs": 2340,
-     "endMs": 2520
-    },
-    {
-     "t": "ferro",
-     "startMs": 2520,
-     "endMs": 2820
-    },
-    {
-     "t": "coberta",
-     "startMs": 2820,
-     "endMs": 3300
-    },
-    {
-     "t": "de",
-     "startMs": 3300,
-     "endMs": 3440
-    },
-    {
-     "t": "tijolos",
-     "startMs": 3440,
-     "endMs": 3720
-    },
-    {
-     "t": "novos",
-     "startMs": 3720,
-     "endMs": 4280
-    },
-    {
-     "t": "demais.",
-     "startMs": 4280,
-     "endMs": 4560
-    }
-   ]
-  },
-  {
-   "visual": "stat",
-   "title": "TRINTA ANOS",
-   "sub": "ninguém voltou àquela sala",
-   "say": "Trinta anos de silêncio. Nenhuma autoridade desceu até aquela sala. Nenhuma.",
-   "value": 30,
-   "suffix": " anos",
-   "label": "de silêncio",
-   "audDur": 6.911972789115646,
-   "durSec": 7.3119727891156465,
-   "startFrame": 633,
-   "durFrames": 219,
-   "words": [
-    {
-     "t": "Trinta",
-     "startMs": 0,
-     "endMs": 460
-    },
-    {
-     "t": "anos",
-     "startMs": 460,
-     "endMs": 780
-    },
-    {
-     "t": "de",
-     "startMs": 780,
-     "endMs": 980
-    },
-    {
-     "t": "silêncio.",
-     "startMs": 980,
-     "endMs": 1440
-    },
-    {
-     "t": "Nenhuma",
-     "startMs": 2040,
-     "endMs": 2640
-    },
-    {
-     "t": "autoridade",
-     "startMs": 2640,
-     "endMs": 3140
-    },
-    {
-     "t": "desceu",
-     "startMs": 3140,
-     "endMs": 3680
-    },
-    {
-     "t": "até",
-     "startMs": 3680,
-     "endMs": 3900
-    },
-    {
-     "t": "aquela",
-     "startMs": 3900,
-     "endMs": 4240
-    },
-    {
-     "t": "sala.",
-     "startMs": 4240,
-     "endMs": 4620
-    },
-    {
-     "t": "Nenhuma.",
-     "startMs": 5320,
-     "endMs": 6020
-    }
-   ]
-  },
-  {
-   "visual": "quote",
-   "title": "O REGISTRO PERDIDO",
-   "sub": "uma folha esquecida numa caixa",
-   "phrases": [
-    {
-     "t": "Numa caixa esquecida, uma folha sobreviveu ao fogo:",
-     "fx": "normal"
-    },
-    {
-     "t": "Navio sem nome. Maré alta. Nenhuma luz na costa.",
-     "fx": "whisper"
-    }
-   ],
-   "text": "“Navio sem nome. Maré alta. Nenhuma luz na costa.”",
-   "author": "— registro encontrado, sem assinatura",
-   "audDur": 10.33201814058957,
-   "durSec": 10.73201814058957,
-   "startFrame": 853,
-   "durFrames": 322,
-   "words": [
-    {
-     "t": "Numa",
-     "startMs": 0,
-     "endMs": 360
-    },
-    {
-     "t": "caixa",
-     "startMs": 360,
-     "endMs": 640
-    },
-    {
-     "t": "esquecida,",
-     "startMs": 640,
-     "endMs": 1180
-    },
-    {
-     "t": "uma",
-     "startMs": 1440,
-     "endMs": 1620
-    },
-    {
-     "t": "folha",
-     "startMs": 1620,
-     "endMs": 1920
-    },
-    {
-     "t": "sobreviveu",
-     "startMs": 1920,
-     "endMs": 2500
-    },
-    {
-     "t": "ao",
-     "startMs": 2500,
-     "endMs": 2600
-    },
-    {
-     "t": "fogo:",
-     "startMs": 2600,
-     "endMs": 3060
-    },
-    {
-     "t": "Navio",
-     "startMs": 4020,
-     "endMs": 4580
-    },
-    {
-     "t": "sem",
-     "startMs": 4580,
-     "endMs": 4860
-    },
-    {
-     "t": "nome.",
-     "startMs": 4860,
-     "endMs": 5200
-    },
-    {
-     "t": "Maré",
-     "startMs": 6160,
-     "endMs": 6680
-    },
-    {
-     "t": "alta.",
-     "startMs": 6680,
-     "endMs": 7040
-    },
-    {
-     "t": "Nenhuma",
-     "startMs": 8060,
-     "endMs": 8540
-    },
-    {
-     "t": "luz",
-     "startMs": 8540,
-     "endMs": 8720
-    },
-    {
-     "t": "na",
-     "startMs": 8720,
-     "endMs": 8920
-    },
-    {
-     "t": "costa.",
-     "startMs": 8920,
-     "endMs": 9420
-    }
-   ]
-  },
-  {
-   "visual": "dialogue",
-   "title": "O BARQUEIRO",
-   "sub": "Tomé lembra das luzes",
-   "say": "Tomé guardava um caderno de quarenta anos. Naquela semana, havia três marcações a lápis.",
-   "lines": [
-    {
-     "from": "user",
-     "name": "Marina Costa",
-     "color": "#2F7FB8",
-     "text": "O senhor viu alguma coisa no mar naquela semana, seu Tomé?"
-    },
-    {
-     "from": "bot",
-     "name": "Tomé",
-     "color": "#2E7D5B",
-     "text": "Vi luzes no mar, dona Marina. Três noites seguidas. Depois parou... até ontem."
-    }
-   ],
-   "audDur": 7.008027210884354,
-   "durSec": 7.408027210884354,
-   "startFrame": 1175,
-   "durFrames": 222,
-   "words": [
-    {
-     "t": "Tomé",
-     "startMs": 0,
-     "endMs": 380
-    },
-    {
-     "t": "guardava",
-     "startMs": 380,
-     "endMs": 800
-    },
-    {
-     "t": "um",
-     "startMs": 800,
-     "endMs": 940
-    },
-    {
-     "t": "caderno",
-     "startMs": 940,
-     "endMs": 1340
-    },
-    {
-     "t": "de",
-     "startMs": 1340,
-     "endMs": 1460
-    },
-    {
-     "t": "quarenta",
-     "startMs": 1460,
-     "endMs": 1760
-    },
-    {
-     "t": "anos.",
-     "startMs": 1760,
-     "endMs": 2260
-    },
-    {
-     "t": "Naquela",
-     "startMs": 3220,
-     "endMs": 3540
-    },
-    {
-     "t": "semana,",
-     "startMs": 3540,
-     "endMs": 4100
-    },
-    {
-     "t": "havia",
-     "startMs": 4360,
-     "endMs": 4560
-    },
-    {
-     "t": "três",
-     "startMs": 4560,
-     "endMs": 4960
-    },
-    {
-     "t": "marcações",
-     "startMs": 4960,
-     "endMs": 5580
-    },
-    {
-     "t": "a",
-     "startMs": 5580,
-     "endMs": 5709
-    },
-    {
-     "t": "lápis.",
-     "startMs": 5709,
-     "endMs": 6160
-    }
-   ]
-  },
-  {
-   "visual": "dialogue",
-   "title": "A CONFRONTAÇÃO",
-   "sub": "Ernesto finalmente fala",
-   "phrases": [
-    {
-     "t": "Marina colocou o diário sobre a mesa da cozinha.",
-     "fx": "tense"
-    },
-    {
-     "t": "Ernesto, o Augusto não fugiu. Ele se escondeu. E o senhor sabia.",
-     "fx": "whisper"
-    }
-   ],
-   "lines": [
-    {
-     "from": "user",
-     "name": "Marina Costa",
-     "color": "#2F7FB8",
-     "text": "O Augusto não fugiu, Ernesto. Ele se escondeu."
-    },
-    {
-     "from": "bot",
-     "name": "Ernesto Vale",
-     "color": "#8A5A2B",
-     "text": "Ele me fez jurar... por trinta anos."
-    }
-   ],
-   "audDur": 10.691972789115646,
-   "durSec": 11.091972789115646,
-   "startFrame": 1397,
-   "durFrames": 333,
-   "words": [
-    {
-     "t": "Marina",
+     "t": "Dez",
      "startMs": 0,
      "endMs": 400
     },
     {
-     "t": "colocou",
+     "t": "dias",
      "startMs": 400,
-     "endMs": 860
+     "endMs": 640
     },
     {
-     "t": "o",
-     "startMs": 860,
-     "endMs": 1040
-    },
-    {
-     "t": "diário",
-     "startMs": 1040,
-     "endMs": 1180
-    },
-    {
-     "t": "sobre",
-     "startMs": 1180,
-     "endMs": 1400
+     "t": "depois,",
+     "startMs": 640,
+     "endMs": 1000
     },
     {
      "t": "a",
      "startMs": 1400,
-     "endMs": 1520
+     "endMs": 1500
     },
     {
-     "t": "mesa",
-     "startMs": 1520,
-     "endMs": 1660
+     "t": "casa",
+     "startMs": 1500,
+     "endMs": 1640
     },
     {
-     "t": "da",
-     "startMs": 1660,
-     "endMs": 1840
+     "t": "ainda",
+     "startMs": 1640,
+     "endMs": 1980
     },
     {
-     "t": "cozinha.",
-     "startMs": 1840,
-     "endMs": 2340
+     "t": "chorava",
+     "startMs": 1980,
+     "endMs": 2380
     },
     {
-     "t": "Ernesto,",
-     "startMs": 3360,
-     "endMs": 3920
+     "t": "em",
+     "startMs": 2380,
+     "endMs": 2520
     },
     {
-     "t": "o",
-     "startMs": 4200,
-     "endMs": 4360
-    },
-    {
-     "t": "Augusto",
-     "startMs": 4360,
-     "endMs": 4940
-    },
-    {
-     "t": "não",
-     "startMs": 4940,
-     "endMs": 5120
-    },
-    {
-     "t": "fugiu.",
-     "startMs": 5120,
-     "endMs": 5640
-    },
-    {
-     "t": "Ele",
-     "startMs": 6620,
-     "endMs": 6860
-    },
-    {
-     "t": "se",
-     "startMs": 6860,
-     "endMs": 7060
-    },
-    {
-     "t": "escondeu.",
-     "startMs": 7060,
-     "endMs": 7580
+     "t": "silêncio.",
+     "startMs": 2520,
+     "endMs": 2960
     },
     {
      "t": "E",
-     "startMs": 8620,
-     "endMs": 8720
+     "startMs": 3700,
+     "endMs": 4180
+    },
+    {
+     "t": "Clara",
+     "startMs": 4180,
+     "endMs": 4480
+    },
+    {
+     "t": "não",
+     "startMs": 4480,
+     "endMs": 4720
+    },
+    {
+     "t": "parava",
+     "startMs": 4720,
+     "endMs": 5080
+    },
+    {
+     "t": "de",
+     "startMs": 5080,
+     "endMs": 5240
+    },
+    {
+     "t": "olhar",
+     "startMs": 5240,
+     "endMs": 5520
+    },
+    {
+     "t": "para",
+     "startMs": 5520,
+     "endMs": 5800
+    },
+    {
+     "t": "a",
+     "startMs": 5800,
+     "endMs": 5860
+    },
+    {
+     "t": "pata",
+     "startMs": 5801,
+     "endMs": 6180
+    },
+    {
+     "t": "na",
+     "startMs": 6180,
+     "endMs": 6280
+    },
+    {
+     "t": "gaveta.",
+     "startMs": 6280,
+     "endMs": 6720
+    }
+   ]
+  },
+  {
+   "visual": "fireplace",
+   "title": "A CASA EM SILÊNCIO",
+   "sub": "a cadeira de Herbert ainda posta",
+   "say": "Por dez dias, a casa ficou em silêncio. A cadeira de Herbert continuava posta à mesa, todas as noites.",
+   "audDur": 7.944036281179138,
+   "durSec": 8.344036281179138,
+   "startFrame": 243,
+   "durFrames": 250,
+   "words": [
+    {
+     "t": "Por",
+     "startMs": 0,
+     "endMs": 300
+    },
+    {
+     "t": "dez",
+     "startMs": 300,
+     "endMs": 580
+    },
+    {
+     "t": "dias,",
+     "startMs": 580,
+     "endMs": 980
+    },
+    {
+     "t": "a",
+     "startMs": 1260,
+     "endMs": 1380
+    },
+    {
+     "t": "casa",
+     "startMs": 1380,
+     "endMs": 1600
+    },
+    {
+     "t": "ficou",
+     "startMs": 1600,
+     "endMs": 1920
+    },
+    {
+     "t": "em",
+     "startMs": 1920,
+     "endMs": 2072
+    },
+    {
+     "t": "silêncio.",
+     "startMs": 2072,
+     "endMs": 2580
+    },
+    {
+     "t": "A",
+     "startMs": 3220,
+     "endMs": 3540
+    },
+    {
+     "t": "cadeira",
+     "startMs": 3540,
+     "endMs": 3920
+    },
+    {
+     "t": "de",
+     "startMs": 3920,
+     "endMs": 4080
+    },
+    {
+     "t": "Herbert",
+     "startMs": 4080,
+     "endMs": 4360
+    },
+    {
+     "t": "continuava",
+     "startMs": 4360,
+     "endMs": 5020
+    },
+    {
+     "t": "posta",
+     "startMs": 5020,
+     "endMs": 5440
+    },
+    {
+     "t": "à",
+     "startMs": 5440,
+     "endMs": 5580
+    },
+    {
+     "t": "mesa,",
+     "startMs": 5580,
+     "endMs": 5820
+    },
+    {
+     "t": "todas",
+     "startMs": 5820,
+     "endMs": 6260
+    },
+    {
+     "t": "as",
+     "startMs": 6260,
+     "endMs": 6620
+    },
+    {
+     "t": "noites.",
+     "startMs": 6620,
+     "endMs": 6980
+    }
+   ]
+  },
+  {
+   "visual": "dialogue",
+   "title": "O PEDIDO",
+   "sub": "Clara implora",
+   "say": "Clara encontrou a pata na gaveta do marido. E implorou, noite após noite, que ele a usasse de novo.",
+   "lines": [
+    {
+     "from": "bot",
+     "name": "Dona Clara",
+     "color": "#B84A6B",
+     "text": "Use-a outra vez, Almeida. Peça para ele voltar."
+    },
+    {
+     "from": "user",
+     "name": "Sr. Almeida",
+     "color": "#2F7FB8",
+     "text": "Clara... você não sabe o que está pedindo."
+    }
+   ],
+   "audDur": 7.248027210884354,
+   "durSec": 7.648027210884354,
+   "startFrame": 493,
+   "durFrames": 229,
+   "words": [
+    {
+     "t": "Clara",
+     "startMs": 0,
+     "endMs": 460
+    },
+    {
+     "t": "encontrou",
+     "startMs": 460,
+     "endMs": 840
+    },
+    {
+     "t": "a",
+     "startMs": 840,
+     "endMs": 1020
+    },
+    {
+     "t": "pata",
+     "startMs": 1020,
+     "endMs": 1300
+    },
+    {
+     "t": "na",
+     "startMs": 1300,
+     "endMs": 1400
+    },
+    {
+     "t": "gaveta",
+     "startMs": 1400,
+     "endMs": 1720
+    },
+    {
+     "t": "do",
+     "startMs": 1720,
+     "endMs": 1920
+    },
+    {
+     "t": "marido.",
+     "startMs": 1920,
+     "endMs": 2300
+    },
+    {
+     "t": "E",
+     "startMs": 2660,
+     "endMs": 2840
+    },
+    {
+     "t": "implorou,",
+     "startMs": 3020,
+     "endMs": 3700
+    },
+    {
+     "t": "noite",
+     "startMs": 3700,
+     "endMs": 4160
+    },
+    {
+     "t": "após",
+     "startMs": 4160,
+     "endMs": 4560
+    },
+    {
+     "t": "noite,",
+     "startMs": 4560,
+     "endMs": 4940
+    },
+    {
+     "t": "que",
+     "startMs": 4940,
+     "endMs": 5340
+    },
+    {
+     "t": "ele",
+     "startMs": 5340,
+     "endMs": 5480
+    },
+    {
+     "t": "a",
+     "startMs": 5480,
+     "endMs": 5540
+    },
+    {
+     "t": "usasse",
+     "startMs": 5520,
+     "endMs": 5920
+    },
+    {
+     "t": "de",
+     "startMs": 5920,
+     "endMs": 6080
+    },
+    {
+     "t": "novo.",
+     "startMs": 6080,
+     "endMs": 6360
+    }
+   ]
+  },
+  {
+   "visual": "object-hero",
+   "title": "O SEGUNDO DESEJO",
+   "sub": "devagar... eu desejo que ele volte",
+   "icon": "paw",
+   "wishesLeft": 2,
+   "phrases": [
+    {
+     "t": "Com a pata tremendo nas mãos, Clara repetiu o desejo três vezes.",
+     "fx": "normal"
+    },
+    {
+     "t": "Eu desejo... que meu filho volte. Eu desejo que ele volte.",
+     "fx": "whisper"
+    }
+   ],
+   "audDur": 10.356009070294785,
+   "durSec": 10.756009070294786,
+   "startFrame": 723,
+   "durFrames": 323,
+   "words": [
+    {
+     "t": "Com",
+     "startMs": 0,
+     "endMs": 260
+    },
+    {
+     "t": "a",
+     "startMs": 260,
+     "endMs": 380
+    },
+    {
+     "t": "pata",
+     "startMs": 380,
+     "endMs": 640
+    },
+    {
+     "t": "tremendo",
+     "startMs": 640,
+     "endMs": 1000
+    },
+    {
+     "t": "nas",
+     "startMs": 1000,
+     "endMs": 1140
+    },
+    {
+     "t": "mãos,",
+     "startMs": 1140,
+     "endMs": 1560
+    },
+    {
+     "t": "Clara",
+     "startMs": 1780,
+     "endMs": 1940
+    },
+    {
+     "t": "repetiu",
+     "startMs": 1940,
+     "endMs": 2420
     },
     {
      "t": "o",
-     "startMs": 8720,
-     "endMs": 8820
+     "startMs": 2420,
+     "endMs": 2540
     },
     {
-     "t": "senhor",
-     "startMs": 8820,
-     "endMs": 9100
+     "t": "desejo",
+     "startMs": 2540,
+     "endMs": 2900
     },
     {
-     "t": "sabia.",
-     "startMs": 9100,
-     "endMs": 9560
+     "t": "três",
+     "startMs": 2900,
+     "endMs": 3120
+    },
+    {
+     "t": "vezes.",
+     "startMs": 3120,
+     "endMs": 3520
+    },
+    {
+     "t": "Eu",
+     "startMs": 4420,
+     "endMs": 4980
+    },
+    {
+     "t": "desejo...",
+     "startMs": 4980,
+     "endMs": 5540
+    },
+    {
+     "t": "que",
+     "startMs": 5780,
+     "endMs": 5920
+    },
+    {
+     "t": "meu",
+     "startMs": 5920,
+     "endMs": 6080
+    },
+    {
+     "t": "filho",
+     "startMs": 6080,
+     "endMs": 6380
+    },
+    {
+     "t": "volte.",
+     "startMs": 6380,
+     "endMs": 6800
+    },
+    {
+     "t": "Eu",
+     "startMs": 7900,
+     "endMs": 8060
+    },
+    {
+     "t": "desejo",
+     "startMs": 8060,
+     "endMs": 8640
+    },
+    {
+     "t": "que",
+     "startMs": 8640,
+     "endMs": 8800
+    },
+    {
+     "t": "ele",
+     "startMs": 8800,
+     "endMs": 8940
+    },
+    {
+     "t": "volte.",
+     "startMs": 8940,
+     "endMs": 9320
+    }
+   ]
+  },
+  {
+   "visual": "graveyard",
+   "title": "DEZ DIAS DEPOIS",
+   "sub": "o quintal, à meia-noite",
+   "say": "Por dez dias, nada aconteceu. Até que, na décima noite, Clara acordou ouvindo um barulho no quintal. Como se algo estivesse cavando.",
+   "audDur": 10.391972789115647,
+   "durSec": 10.791972789115647,
+   "startFrame": 1045,
+   "durFrames": 324,
+   "words": [
+    {
+     "t": "Por",
+     "startMs": 0,
+     "endMs": 320
+    },
+    {
+     "t": "dez",
+     "startMs": 320,
+     "endMs": 560
+    },
+    {
+     "t": "dias,",
+     "startMs": 560,
+     "endMs": 1000
+    },
+    {
+     "t": "nada",
+     "startMs": 1220,
+     "endMs": 1480
+    },
+    {
+     "t": "aconteceu.",
+     "startMs": 1480,
+     "endMs": 2060
+    },
+    {
+     "t": "Até",
+     "startMs": 2740,
+     "endMs": 3260
+    },
+    {
+     "t": "que,",
+     "startMs": 3260,
+     "endMs": 3560
+    },
+    {
+     "t": "na",
+     "startMs": 3820,
+     "endMs": 3940
+    },
+    {
+     "t": "décima",
+     "startMs": 3940,
+     "endMs": 4360
+    },
+    {
+     "t": "noite,",
+     "startMs": 4360,
+     "endMs": 4720
+    },
+    {
+     "t": "Clara",
+     "startMs": 5060,
+     "endMs": 5200
+    },
+    {
+     "t": "acordou",
+     "startMs": 5200,
+     "endMs": 5620
+    },
+    {
+     "t": "ouvindo",
+     "startMs": 5620,
+     "endMs": 6000
+    },
+    {
+     "t": "um",
+     "startMs": 6000,
+     "endMs": 6160
+    },
+    {
+     "t": "barulho",
+     "startMs": 6160,
+     "endMs": 6440
+    },
+    {
+     "t": "no",
+     "startMs": 6440,
+     "endMs": 6580
+    },
+    {
+     "t": "quintal.",
+     "startMs": 6580,
+     "endMs": 7040
+    },
+    {
+     "t": "Como",
+     "startMs": 7720,
+     "endMs": 8160
+    },
+    {
+     "t": "se",
+     "startMs": 8160,
+     "endMs": 8380
+    },
+    {
+     "t": "algo",
+     "startMs": 8380,
+     "endMs": 8600
+    },
+    {
+     "t": "estivesse",
+     "startMs": 8600,
+     "endMs": 8960
+    },
+    {
+     "t": "cavando.",
+     "startMs": 8960,
+     "endMs": 9540
+    }
+   ]
+  },
+  {
+   "visual": "storm-door",
+   "title": "AS BATIDAS",
+   "sub": "não era a chuva",
+   "phrases": [
+    {
+     "t": "Eram batidas na porta. Lentas. Pesadas.",
+     "fx": "tense"
+    },
+    {
+     "t": "Como punhos de alguém que já não tem dedos.",
+     "fx": "whisper"
+    }
+   ],
+   "audDur": 8.243990929705216,
+   "durSec": 8.643990929705216,
+   "startFrame": 1369,
+   "durFrames": 259,
+   "words": [
+    {
+     "t": "Eram",
+     "startMs": 0,
+     "endMs": 300
+    },
+    {
+     "t": "batidas",
+     "startMs": 300,
+     "endMs": 700
+    },
+    {
+     "t": "na",
+     "startMs": 700,
+     "endMs": 880
+    },
+    {
+     "t": "porta.",
+     "startMs": 880,
+     "endMs": 1180
+    },
+    {
+     "t": "Lentas.",
+     "startMs": 2060,
+     "endMs": 2500
+    },
+    {
+     "t": "Pesadas.",
+     "startMs": 3060,
+     "endMs": 3800
+    },
+    {
+     "t": "Como",
+     "startMs": 4180,
+     "endMs": 5200
+    },
+    {
+     "t": "punhos",
+     "startMs": 5200,
+     "endMs": 5720
+    },
+    {
+     "t": "de",
+     "startMs": 5720,
+     "endMs": 5820
+    },
+    {
+     "t": "alguém",
+     "startMs": 5820,
+     "endMs": 6040
+    },
+    {
+     "t": "que",
+     "startMs": 6040,
+     "endMs": 6280
+    },
+    {
+     "t": "já",
+     "startMs": 6280,
+     "endMs": 6440
+    },
+    {
+     "t": "não",
+     "startMs": 6440,
+     "endMs": 6600
+    },
+    {
+     "t": "tem",
+     "startMs": 6600,
+     "endMs": 6800
+    },
+    {
+     "t": "dedos.",
+     "startMs": 6800,
+     "endMs": 7320
+    }
+   ]
+  },
+  {
+   "visual": "dialogue",
+   "title": "NÃO ABRE ESSA PORTA",
+   "sub": "Almeida se lembra do terceiro desejo",
+   "say": "Clara correu para a porta. Almeida a segurou — e lembrou, de repente, do terceiro e último desejo.",
+   "lines": [
+    {
+     "from": "bot",
+     "name": "Dona Clara",
+     "color": "#B84A6B",
+     "text": "Deixe-o entrar! É o meu menino!"
+    },
+    {
+     "from": "user",
+     "name": "Sr. Almeida",
+     "color": "#2F7FB8",
+     "text": "Não abra! Se ele voltou uma vez... não entra duas."
+    }
+   ],
+   "audDur": 7.824036281179138,
+   "durSec": 8.224036281179139,
+   "startFrame": 1628,
+   "durFrames": 247,
+   "words": [
+    {
+     "t": "Clara",
+     "startMs": 0,
+     "endMs": 520
+    },
+    {
+     "t": "correu",
+     "startMs": 520,
+     "endMs": 800
+    },
+    {
+     "t": "para",
+     "startMs": 800,
+     "endMs": 980
+    },
+    {
+     "t": "a",
+     "startMs": 980,
+     "endMs": 1160
+    },
+    {
+     "t": "porta.",
+     "startMs": 1160,
+     "endMs": 1360
+    },
+    {
+     "t": "Almeida",
+     "startMs": 2140,
+     "endMs": 2620
+    },
+    {
+     "t": "a",
+     "startMs": 2620,
+     "endMs": 2740
+    },
+    {
+     "t": "segurou",
+     "startMs": 2740,
+     "endMs": 3160
+    },
+    {
+     "t": "—",
+     "startMs": 3390,
+     "endMs": 3505
+    },
+    {
+     "t": "e",
+     "startMs": 3620,
+     "endMs": 3720
+    },
+    {
+     "t": "lembrou,",
+     "startMs": 3720,
+     "endMs": 4100
+    },
+    {
+     "t": "de",
+     "startMs": 4460,
+     "endMs": 4520
+    },
+    {
+     "t": "repente,",
+     "startMs": 4520,
+     "endMs": 4860
+    },
+    {
+     "t": "do",
+     "startMs": 5340,
+     "endMs": 5400
+    },
+    {
+     "t": "terceiro",
+     "startMs": 5400,
+     "endMs": 5960
+    },
+    {
+     "t": "e",
+     "startMs": 5960,
+     "endMs": 6140
+    },
+    {
+     "t": "último",
+     "startMs": 6140,
+     "endMs": 6440
+    },
+    {
+     "t": "desejo.",
+     "startMs": 6440,
+     "endMs": 6980
     }
    ]
   },
   {
    "visual": "cta-wide",
-   "title": "QUEM APAGOU A LUZ?",
-   "sub": "a verdade está embaixo do farol",
+   "title": "O QUE ESTÁ LÁ FORA?",
+   "sub": "a maçaneta está girando",
    "phrases": [
     {
-     "t": "Quem apagou a luz do farol naquela noite? E por quê?",
+     "t": "Algo do lado de fora está girando a maçaneta.",
      "fx": "tense"
     },
     {
@@ -745,85 +839,75 @@
     }
    ],
    "button": "CONTINUA NO PRÓXIMO EPISÓDIO",
-   "audDur": 7.163990929705215,
-   "durSec": 7.5639909297052155,
-   "startFrame": 1730,
-   "durFrames": 227,
+   "audDur": 6.1079818594104305,
+   "durSec": 6.507981859410431,
+   "startFrame": 1875,
+   "durFrames": 195,
    "words": [
     {
-     "t": "Quem",
+     "t": "Algo",
      "startMs": 0,
-     "endMs": 280
-    },
-    {
-     "t": "apagou",
-     "startMs": 280,
-     "endMs": 680
-    },
-    {
-     "t": "a",
-     "startMs": 680,
-     "endMs": 820
-    },
-    {
-     "t": "luz",
-     "startMs": 820,
-     "endMs": 960
+     "endMs": 380
     },
     {
      "t": "do",
-     "startMs": 960,
-     "endMs": 1140
+     "startMs": 380,
+     "endMs": 520
     },
     {
-     "t": "farol",
-     "startMs": 1140,
-     "endMs": 1380
+     "t": "lado",
+     "startMs": 520,
+     "endMs": 740
     },
     {
-     "t": "naquela",
-     "startMs": 1380,
-     "endMs": 1660
+     "t": "de",
+     "startMs": 740,
+     "endMs": 940
     },
     {
-     "t": "noite?",
-     "startMs": 1660,
-     "endMs": 1980
+     "t": "fora",
+     "startMs": 940,
+     "endMs": 1120
     },
     {
-     "t": "E",
-     "startMs": 2740,
-     "endMs": 2940
+     "t": "está",
+     "startMs": 1120,
+     "endMs": 1360
     },
     {
-     "t": "por",
-     "startMs": 2940,
-     "endMs": 3100
+     "t": "girando",
+     "startMs": 1360,
+     "endMs": 1680
     },
     {
-     "t": "quê?",
-     "startMs": 3100,
-     "endMs": 3300
+     "t": "a",
+     "startMs": 1680,
+     "endMs": 1800
+    },
+    {
+     "t": "maçaneta.",
+     "startMs": 1800,
+     "endMs": 2240
     },
     {
      "t": "Continua",
-     "startMs": 4480,
-     "endMs": 4960
+     "startMs": 3260,
+     "endMs": 3900
     },
     {
      "t": "no",
-     "startMs": 4960,
-     "endMs": 5120
+     "startMs": 3900,
+     "endMs": 4060
     },
     {
      "t": "próximo",
-     "startMs": 5120,
-     "endMs": 5520
+     "startMs": 4060,
+     "endMs": 4480
     },
     {
      "t": "episódio.",
-     "startMs": 5520,
-     "endMs": 6100
+     "startMs": 4480,
+     "endMs": 5080
     }
    ]
   }

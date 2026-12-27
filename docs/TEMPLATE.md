@@ -31,8 +31,9 @@ Cada parte = um `scenes.json` próprio → `prep.py --scenes <arquivo> --name pa
 `name` + `color` (avatar = inicial, etiqueta com o nome, balão na cor).
 
 - **Ênfases de voz:** troque `say` por `phrases: [{t, fx}]` (`whisper`/`tense`/`reveal`)
-  p/ sussurros, tensão e revelações — a prosódia muda por frase e o karaokê
-  continua sincronizado (alinhamento sobre o áudio final da cena).
+  p/ sussurros, tensão e revelações — **só ritmo** (rate), nunca pitch/volume
+  (mudar timbre soa como outra voz). O karaokê continua sincronizado
+  (alinhamento sobre o áudio final da cena).
 
 ## Regras visuais inegociáveis
 - Tudo **centrado** (padding simétrico), larguras ≤700px no Short.

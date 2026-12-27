@@ -1,842 +1,834 @@
 {
  "voice": "pt-BR-AntonioNeural",
- "totalSec": 67.49596371882086,
- "totalFrames": 2025,
+ "totalSec": 67.88013605442177,
+ "totalFrames": 2036,
  "scenes": [
   {
    "visual": "title-card",
-   "title": "O FAROL DE SANTO ANTÃO",
-   "sub": "O desaparecimento",
+   "title": "A PATA DO MACACO",
+   "sub": "três desejos · nenhum final feliz",
    "phrases": [
     {
-     "t": "Há trinta anos, um farol apagou por exatamente treze minutos.",
+     "t": "Numa noite de tempestade, um visitante trouxe uma pata capaz de realizar três desejos.",
      "fx": "reveal"
     },
     {
-     "t": "Na manhã seguinte, o guardião tinha desaparecido.",
+     "t": "E um aviso: todo desejo cobra o seu preço.",
      "fx": "whisper"
     }
    ],
-   "audDur": 8.651972789115646,
-   "durSec": 9.051972789115647,
+   "audDur": 9.756009070294784,
+   "durSec": 10.156009070294784,
    "startFrame": 0,
-   "durFrames": 272,
+   "durFrames": 305,
    "words": [
     {
-     "t": "Há",
+     "t": "Numa",
      "startMs": 0,
-     "endMs": 240
+     "endMs": 400
     },
     {
-     "t": "trinta",
-     "startMs": 240,
-     "endMs": 540
+     "t": "noite",
+     "startMs": 400,
+     "endMs": 640
     },
     {
-     "t": "anos,",
-     "startMs": 540,
-     "endMs": 900
+     "t": "de",
+     "startMs": 640,
+     "endMs": 820
+    },
+    {
+     "t": "tempestade,",
+     "startMs": 820,
+     "endMs": 1440
     },
     {
      "t": "um",
-     "startMs": 1200,
-     "endMs": 1320
+     "startMs": 1680,
+     "endMs": 1760
     },
     {
-     "t": "farol",
-     "startMs": 1320,
-     "endMs": 1620
-    },
-    {
-     "t": "apagou",
-     "startMs": 1620,
-     "endMs": 1980
-    },
-    {
-     "t": "por",
-     "startMs": 1980,
-     "endMs": 2160
-    },
-    {
-     "t": "exatamente",
-     "startMs": 2160,
-     "endMs": 2440
-    },
-    {
-     "t": "treze",
-     "startMs": 2440,
-     "endMs": 3060
-    },
-    {
-     "t": "minutos.",
-     "startMs": 3060,
-     "endMs": 3380
-    },
-    {
-     "t": "Na",
-     "startMs": 4200,
-     "endMs": 4860
-    },
-    {
-     "t": "manhã",
-     "startMs": 4860,
-     "endMs": 5140
-    },
-    {
-     "t": "seguinte,",
-     "startMs": 5140,
-     "endMs": 5500
-    },
-    {
-     "t": "o",
-     "startMs": 6020,
-     "endMs": 6120
-    },
-    {
-     "t": "guardião",
-     "startMs": 6120,
-     "endMs": 6540
-    },
-    {
-     "t": "tinha",
-     "startMs": 6540,
-     "endMs": 6880
-    },
-    {
-     "t": "desaparecido.",
-     "startMs": 6880,
-     "endMs": 7700
-    }
-   ]
-  },
-  {
-   "visual": "dialogue",
-   "title": "A CHEGADA",
-   "sub": "Marina volta à ilha depois de trinta anos",
-   "say": "Marina desceu do barco sob neblina espessa. Sem sinal no celular. Só o farol, parado há décadas, observando a ilha.",
-   "lines": [
-    {
-     "from": "user",
-     "name": "Marina Costa",
-     "color": "#2F7FB8",
-     "text": "O senhor vem aqui todo dia, seu Tomé?"
-    },
-    {
-     "from": "bot",
-     "name": "Tomé",
-     "color": "#2E7D5B",
-     "text": "Todo dia há quarenta anos. Mas hoje... hoje o mar está quieto demais."
-    }
-   ],
-   "audDur": 9.744036281179138,
-   "durSec": 10.144036281179138,
-   "startFrame": 272,
-   "durFrames": 304,
-   "words": [
-    {
-     "t": "Marina",
-     "startMs": 0,
-     "endMs": 500
-    },
-    {
-     "t": "desceu",
-     "startMs": 500,
-     "endMs": 880
-    },
-    {
-     "t": "do",
-     "startMs": 880,
-     "endMs": 1020
-    },
-    {
-     "t": "barco",
-     "startMs": 1020,
-     "endMs": 1380
-    },
-    {
-     "t": "sob",
-     "startMs": 1380,
-     "endMs": 1587
-    },
-    {
-     "t": "neblina",
-     "startMs": 1587,
-     "endMs": 2000
-    },
-    {
-     "t": "espessa.",
-     "startMs": 2000,
-     "endMs": 2520
-    },
-    {
-     "t": "Sem",
-     "startMs": 3220,
-     "endMs": 3620
-    },
-    {
-     "t": "sinal",
-     "startMs": 3620,
-     "endMs": 4000
-    },
-    {
-     "t": "no",
-     "startMs": 4000,
-     "endMs": 4200
-    },
-    {
-     "t": "celular.",
-     "startMs": 4200,
-     "endMs": 4580
-    },
-    {
-     "t": "Só",
-     "startMs": 5480,
-     "endMs": 5650
-    },
-    {
-     "t": "o",
-     "startMs": 5650,
-     "endMs": 5763
-    },
-    {
-     "t": "farol,",
-     "startMs": 5763,
-     "endMs": 6160
-    },
-    {
-     "t": "parado",
-     "startMs": 6620,
-     "endMs": 6960
-    },
-    {
-     "t": "há",
-     "startMs": 6960,
-     "endMs": 7080
-    },
-    {
-     "t": "décadas,",
-     "startMs": 7080,
-     "endMs": 7500
-    },
-    {
-     "t": "observando",
-     "startMs": 7920,
-     "endMs": 8500
-    },
-    {
-     "t": "a",
-     "startMs": 8500,
-     "endMs": 8620
-    },
-    {
-     "t": "ilha.",
-     "startMs": 8620,
-     "endMs": 8880
-    }
-   ]
-  },
-  {
-   "visual": "dialogue",
-   "title": "O ÚLTIMO GUARDIÃO",
-   "sub": "Ernesto Vale guarda a casa do farol",
-   "say": "Ernesto recebeu Marina na porta da casa do farol. Os olhos dele fugiram para a torre antes de responder.",
-   "lines": [
-    {
-     "from": "user",
-     "name": "Marina Costa",
-     "color": "#2F7FB8",
-     "text": "O senhor era assistente do Augusto naquela noite, não era?"
-    },
-    {
-     "from": "bot",
-     "name": "Ernesto Vale",
-     "color": "#8A5A2B",
-     "text": "Era. E nunca contei o que vi quando a luz voltou."
-    }
-   ],
-   "audDur": 7.176009070294785,
-   "durSec": 7.576009070294785,
-   "startFrame": 576,
-   "durFrames": 227,
-   "words": [
-    {
-     "t": "Ernesto",
-     "startMs": 0,
-     "endMs": 580
-    },
-    {
-     "t": "recebeu",
-     "startMs": 580,
-     "endMs": 1020
-    },
-    {
-     "t": "Marina",
-     "startMs": 1020,
-     "endMs": 1360
-    },
-    {
-     "t": "na",
-     "startMs": 1360,
-     "endMs": 1500
-    },
-    {
-     "t": "porta",
-     "startMs": 1500,
-     "endMs": 1780
-    },
-    {
-     "t": "da",
-     "startMs": 1780,
-     "endMs": 2020
-    },
-    {
-     "t": "casa",
-     "startMs": 2020,
+     "t": "visitante",
+     "startMs": 1760,
      "endMs": 2240
     },
     {
-     "t": "do",
+     "t": "trouxe",
      "startMs": 2240,
-     "endMs": 2460
+     "endMs": 2560
     },
     {
-     "t": "farol.",
-     "startMs": 2460,
-     "endMs": 2780
+     "t": "uma",
+     "startMs": 2560,
+     "endMs": 2740
     },
     {
-     "t": "Os",
-     "startMs": 3440,
-     "endMs": 3880
+     "t": "pata",
+     "startMs": 2740,
+     "endMs": 3000
     },
     {
-     "t": "olhos",
-     "startMs": 3880,
-     "endMs": 4140
-    },
-    {
-     "t": "dele",
-     "startMs": 4140,
-     "endMs": 4480
-    },
-    {
-     "t": "fugiram",
-     "startMs": 4480,
-     "endMs": 4860
-    },
-    {
-     "t": "para",
-     "startMs": 4860,
-     "endMs": 5060
-    },
-    {
-     "t": "a",
-     "startMs": 5060,
-     "endMs": 5120
-    },
-    {
-     "t": "torre",
-     "startMs": 5061,
-     "endMs": 5440
-    },
-    {
-     "t": "antes",
-     "startMs": 5440,
-     "endMs": 5700
+     "t": "capaz",
+     "startMs": 3000,
+     "endMs": 3260
     },
     {
      "t": "de",
-     "startMs": 5700,
-     "endMs": 5860
+     "startMs": 3260,
+     "endMs": 3520
     },
     {
-     "t": "responder.",
-     "startMs": 5860,
-     "endMs": 6260
+     "t": "realizar",
+     "startMs": 3520,
+     "endMs": 3780
+    },
+    {
+     "t": "três",
+     "startMs": 3780,
+     "endMs": 4240
+    },
+    {
+     "t": "desejos.",
+     "startMs": 4240,
+     "endMs": 4760
+    },
+    {
+     "t": "E",
+     "startMs": 5700,
+     "endMs": 6100
+    },
+    {
+     "t": "um",
+     "startMs": 6100,
+     "endMs": 6240
+    },
+    {
+     "t": "aviso:",
+     "startMs": 6240,
+     "endMs": 6680
+    },
+    {
+     "t": "todo",
+     "startMs": 7000,
+     "endMs": 7200
+    },
+    {
+     "t": "desejo",
+     "startMs": 7200,
+     "endMs": 7760
+    },
+    {
+     "t": "cobra",
+     "startMs": 7760,
+     "endMs": 8140
+    },
+    {
+     "t": "o",
+     "startMs": 8140,
+     "endMs": 8280
+    },
+    {
+     "t": "seu",
+     "startMs": 8280,
+     "endMs": 8420
+    },
+    {
+     "t": "preço.",
+     "startMs": 8420,
+     "endMs": 8740
     }
    ]
   },
   {
-   "visual": "quote",
-   "title": "O DIÁRIO",
-   "sub": "a última página",
-   "phrases": [
-    {
-     "t": "No diário molhado de Augusto Lins, a última página dizia:",
-     "fx": "normal"
-    },
-    {
-     "t": "Às duas e treze, a luz apagou. Às duas e vinte e seis, bateram na porta.",
-     "fx": "whisper"
-    }
-   ],
-   "text": "“Às 2h13 a luz apagou. Às 2h26, alguém bateu na porta do farol. Eu não abri.”",
-   "author": "— diário de Augusto Lins, última página",
-   "audDur": 11.243990929705216,
-   "durSec": 11.643990929705216,
-   "startFrame": 803,
-   "durFrames": 349,
+   "visual": "storm-door",
+   "title": "A TEMPESTADE",
+   "sub": "quem bateu à porta?",
+   "say": "A chuva batia nas janelas quando a porta abriu. Era Morris, encharcado, com uma caixa de madeira.",
+   "audDur": 7.2,
+   "durSec": 7.6000000000000005,
+   "startFrame": 305,
+   "durFrames": 228,
    "words": [
     {
-     "t": "No",
+     "t": "A",
      "startMs": 0,
-     "endMs": 280
+     "endMs": 320
     },
     {
-     "t": "diário",
-     "startMs": 280,
-     "endMs": 520
+     "t": "chuva",
+     "startMs": 320,
+     "endMs": 600
     },
     {
-     "t": "molhado",
-     "startMs": 520,
-     "endMs": 920
+     "t": "batia",
+     "startMs": 600,
+     "endMs": 940
     },
     {
-     "t": "de",
-     "startMs": 920,
-     "endMs": 1060
+     "t": "nas",
+     "startMs": 940,
+     "endMs": 1160
     },
     {
-     "t": "Augusto",
-     "startMs": 1060,
-     "endMs": 1480
+     "t": "janelas",
+     "startMs": 1160,
+     "endMs": 1520
     },
     {
-     "t": "Lins,",
-     "startMs": 1480,
-     "endMs": 1720
+     "t": "quando",
+     "startMs": 1520,
+     "endMs": 1780
     },
     {
      "t": "a",
-     "startMs": 2080,
-     "endMs": 2140
+     "startMs": 1780,
+     "endMs": 1880
     },
     {
-     "t": "última",
-     "startMs": 2120,
+     "t": "porta",
+     "startMs": 1880,
+     "endMs": 2100
+    },
+    {
+     "t": "abriu.",
+     "startMs": 2100,
      "endMs": 2440
     },
     {
-     "t": "página",
-     "startMs": 2440,
-     "endMs": 2820
+     "t": "Era",
+     "startMs": 3220,
+     "endMs": 3500
     },
     {
-     "t": "dizia:",
-     "startMs": 2820,
-     "endMs": 3360
+     "t": "Morris,",
+     "startMs": 3500,
+     "endMs": 4044
     },
     {
-     "t": "Às",
-     "startMs": 4340,
-     "endMs": 4640
+     "t": "encharcado,",
+     "startMs": 4044,
+     "endMs": 4860
     },
     {
-     "t": "duas",
-     "startMs": 4640,
-     "endMs": 4940
+     "t": "com",
+     "startMs": 5140,
+     "endMs": 5280
     },
     {
-     "t": "e",
-     "startMs": 4940,
-     "endMs": 5160
+     "t": "uma",
+     "startMs": 5280,
+     "endMs": 5460
     },
     {
-     "t": "treze,",
-     "startMs": 5160,
-     "endMs": 5520
+     "t": "caixa",
+     "startMs": 5460,
+     "endMs": 5760
     },
     {
-     "t": "a",
-     "startMs": 5680,
-     "endMs": 5980
+     "t": "de",
+     "startMs": 5760,
+     "endMs": 5900
     },
     {
-     "t": "luz",
-     "startMs": 5980,
-     "endMs": 6180
-    },
-    {
-     "t": "apagou.",
-     "startMs": 6180,
-     "endMs": 6700
-    },
-    {
-     "t": "Às",
-     "startMs": 7640,
-     "endMs": 7900
-    },
-    {
-     "t": "duas",
-     "startMs": 7900,
-     "endMs": 8200
-    },
-    {
-     "t": "e",
-     "startMs": 8200,
-     "endMs": 8460
-    },
-    {
-     "t": "vinte",
-     "startMs": 8460,
-     "endMs": 8600
-    },
-    {
-     "t": "e",
-     "startMs": 8600,
-     "endMs": 8700
-    },
-    {
-     "t": "seis,",
-     "startMs": 8700,
-     "endMs": 9040
-    },
-    {
-     "t": "bateram",
-     "startMs": 9360,
-     "endMs": 9740
-    },
-    {
-     "t": "na",
-     "startMs": 9740,
-     "endMs": 9860
-    },
-    {
-     "t": "porta.",
-     "startMs": 9860,
-     "endMs": 10220
+     "t": "madeira.",
+     "startMs": 5900,
+     "endMs": 6320
     }
    ]
   },
   {
-   "visual": "stat",
-   "title": "TREZE MINUTOS",
-   "sub": "sem rádio, sem luz, sem testemunhas",
-   "say": "Treze minutos sem luz, sem rádio e sem uma única testemunha disposta a falar.",
-   "value": 13,
-   "suffix": " min",
-   "label": "de silêncio absoluto",
-   "audDur": 5.28,
-   "durSec": 5.680000000000001,
-   "startFrame": 1152,
-   "durFrames": 170,
+   "visual": "dialogue",
+   "title": "O VISITANTE",
+   "sub": "Morris conta o que viu na Índia",
+   "say": "Morris aquecia as mãos na lareira quando contou a história da pata. Ele tinha visto aquilo acontecer.",
+   "lines": [
+    {
+     "from": "user",
+     "name": "Sr. Almeida",
+     "color": "#2F7FB8",
+     "text": "O senhor acredita nisso, Morris?"
+    },
+    {
+     "from": "bot",
+     "name": "Morris",
+     "color": "#8A5A2B",
+     "text": "Eu vi um homem desejar dinheiro... e recebê-lo. Você não vai querer o resto."
+    }
+   ],
+   "audDur": 6.624036281179138,
+   "durSec": 7.024036281179138,
+   "startFrame": 533,
+   "durFrames": 211,
    "words": [
     {
-     "t": "Treze",
+     "t": "Morris",
      "startMs": 0,
      "endMs": 420
     },
     {
-     "t": "minutos",
+     "t": "aquecia",
      "startMs": 420,
-     "endMs": 700
+     "endMs": 900
     },
     {
-     "t": "sem",
-     "startMs": 700,
-     "endMs": 1060
+     "t": "as",
+     "startMs": 900,
+     "endMs": 1080
     },
     {
-     "t": "luz,",
-     "startMs": 1060,
-     "endMs": 1260
+     "t": "mãos",
+     "startMs": 1080,
+     "endMs": 1340
     },
     {
-     "t": "sem",
-     "startMs": 1720,
-     "endMs": 1860
+     "t": "na",
+     "startMs": 1340,
+     "endMs": 1440
     },
     {
-     "t": "rádio",
-     "startMs": 1860,
-     "endMs": 2260
-    },
-    {
-     "t": "e",
-     "startMs": 2260,
-     "endMs": 2360
-    },
-    {
-     "t": "sem",
-     "startMs": 2360,
-     "endMs": 2500
-    },
-    {
-     "t": "uma",
-     "startMs": 2500,
-     "endMs": 2660
-    },
-    {
-     "t": "única",
-     "startMs": 2660,
-     "endMs": 2940
-    },
-    {
-     "t": "testemunha",
-     "startMs": 2940,
-     "endMs": 3560
-    },
-    {
-     "t": "disposta",
-     "startMs": 3560,
-     "endMs": 4020
-    },
-    {
-     "t": "a",
-     "startMs": 4020,
-     "endMs": 4200
-    },
-    {
-     "t": "falar.",
-     "startMs": 4200,
-     "endMs": 4440
-    }
-   ]
-  },
-  {
-   "visual": "dialogue",
-   "title": "A MANHÃ SEGUINTE",
-   "sub": "a porta já estava aberta",
-   "phrases": [
-    {
-     "t": "De manhã, os pescadores encontraram a porta do farol aberta.",
-     "fx": "tense"
-    },
-    {
-     "t": "Por dentro. Trancada por dentro.",
-     "fx": "whisper"
-    }
-   ],
-   "lines": [
-    {
-     "from": "user",
-     "name": "Marina Costa",
-     "color": "#2F7FB8",
-     "text": "E o senhor não abriu a porta, Ernesto?"
-    },
-    {
-     "from": "bot",
-     "name": "Ernesto Vale",
-     "color": "#8A5A2B",
-     "text": "Não. Mas de manhã, ela já estava aberta... por dentro."
-    }
-   ],
-   "audDur": 7.931972789115647,
-   "durSec": 8.331972789115646,
-   "startFrame": 1323,
-   "durFrames": 250,
-   "words": [
-    {
-     "t": "De",
-     "startMs": 0,
-     "endMs": 280
-    },
-    {
-     "t": "manhã,",
-     "startMs": 280,
-     "endMs": 620
-    },
-    {
-     "t": "os",
-     "startMs": 820,
-     "endMs": 940
-    },
-    {
-     "t": "pescadores",
-     "startMs": 940,
-     "endMs": 1360
-    },
-    {
-     "t": "encontraram",
-     "startMs": 1360,
-     "endMs": 1980
-    },
-    {
-     "t": "a",
-     "startMs": 1980,
-     "endMs": 2060
-    },
-    {
-     "t": "porta",
-     "startMs": 2060,
-     "endMs": 2280
-    },
-    {
-     "t": "do",
-     "startMs": 2280,
-     "endMs": 2440
-    },
-    {
-     "t": "farol",
-     "startMs": 2440,
-     "endMs": 2700
-    },
-    {
-     "t": "aberta.",
-     "startMs": 2700,
-     "endMs": 3120
-    },
-    {
-     "t": "Por",
-     "startMs": 4080,
-     "endMs": 4340
-    },
-    {
-     "t": "dentro.",
-     "startMs": 4340,
-     "endMs": 4740
-    },
-    {
-     "t": "Trancada",
-     "startMs": 5680,
-     "endMs": 6300
-    },
-    {
-     "t": "por",
-     "startMs": 6300,
-     "endMs": 6540
-    },
-    {
-     "t": "dentro.",
-     "startMs": 6540,
-     "endMs": 6980
-    }
-   ]
-  },
-  {
-   "visual": "dialogue",
-   "title": "O QUE FALTA",
-   "sub": "o sinal que ninguém explica",
-   "say": "Ernesto contou que o rádio da ilha capta um sinal às duas e vinte e seis. Sempre no mesmo horário.",
-   "lines": [
-    {
-     "from": "user",
-     "name": "Marina Costa",
-     "color": "#2F7FB8",
-     "text": "Um sinal? Vindo de onde?"
-    },
-    {
-     "from": "bot",
-     "name": "Ernesto Vale",
-     "color": "#8A5A2B",
-     "text": "De dentro do farol. A torre está selada há trinta anos."
-    }
-   ],
-   "audDur": 6.9360090702947845,
-   "durSec": 7.336009070294785,
-   "startFrame": 1573,
-   "durFrames": 220,
-   "words": [
-    {
-     "t": "Ernesto",
-     "startMs": 0,
-     "endMs": 580
-    },
-    {
-     "t": "contou",
-     "startMs": 580,
-     "endMs": 940
-    },
-    {
-     "t": "que",
-     "startMs": 940,
-     "endMs": 1100
-    },
-    {
-     "t": "o",
-     "startMs": 1100,
-     "endMs": 1200
-    },
-    {
-     "t": "rádio",
-     "startMs": 1200,
-     "endMs": 1480
-    },
-    {
-     "t": "da",
-     "startMs": 1480,
-     "endMs": 1600
-    },
-    {
-     "t": "ilha",
-     "startMs": 1600,
+     "t": "lareira",
+     "startMs": 1440,
      "endMs": 1820
     },
     {
-     "t": "capta",
+     "t": "quando",
      "startMs": 1820,
-     "endMs": 2280
+     "endMs": 2040
+    },
+    {
+     "t": "contou",
+     "startMs": 2040,
+     "endMs": 2380
+    },
+    {
+     "t": "a",
+     "startMs": 2380,
+     "endMs": 2500
+    },
+    {
+     "t": "história",
+     "startMs": 2500,
+     "endMs": 2780
+    },
+    {
+     "t": "da",
+     "startMs": 2780,
+     "endMs": 2960
+    },
+    {
+     "t": "pata.",
+     "startMs": 2960,
+     "endMs": 3360
+    },
+    {
+     "t": "Ele",
+     "startMs": 4200,
+     "endMs": 4360
+    },
+    {
+     "t": "tinha",
+     "startMs": 4360,
+     "endMs": 4620
+    },
+    {
+     "t": "visto",
+     "startMs": 4620,
+     "endMs": 4900
+    },
+    {
+     "t": "aquilo",
+     "startMs": 4900,
+     "endMs": 5200
+    },
+    {
+     "t": "acontecer.",
+     "startMs": 5200,
+     "endMs": 5620
+    }
+   ]
+  },
+  {
+   "visual": "object-hero",
+   "title": "O OBJETO",
+   "sub": "uma pata mumificada de macaco",
+   "icon": "paw",
+   "wishesLeft": 3,
+   "phrases": [
+    {
+     "t": "Dentro da caixa, uma pata seca de macaco, com os dedos curvados como garras.",
+     "fx": "normal"
+    },
+    {
+     "t": "Desejos têm um preço que ninguém vê até pagar a conta.",
+     "fx": "tense"
+    }
+   ],
+   "audDur": 8.892018140589569,
+   "durSec": 9.292018140589569,
+   "startFrame": 743,
+   "durFrames": 279,
+   "words": [
+    {
+     "t": "Dentro",
+     "startMs": 0,
+     "endMs": 440
+    },
+    {
+     "t": "da",
+     "startMs": 440,
+     "endMs": 560
+    },
+    {
+     "t": "caixa,",
+     "startMs": 560,
+     "endMs": 920
+    },
+    {
+     "t": "uma",
+     "startMs": 1200,
+     "endMs": 1340
+    },
+    {
+     "t": "pata",
+     "startMs": 1340,
+     "endMs": 1660
+    },
+    {
+     "t": "seca",
+     "startMs": 1660,
+     "endMs": 1960
+    },
+    {
+     "t": "de",
+     "startMs": 1960,
+     "endMs": 2080
+    },
+    {
+     "t": "macaco,",
+     "startMs": 2080,
+     "endMs": 2520
+    },
+    {
+     "t": "com",
+     "startMs": 2840,
+     "endMs": 2920
+    },
+    {
+     "t": "os",
+     "startMs": 2920,
+     "endMs": 3080
+    },
+    {
+     "t": "dedos",
+     "startMs": 3080,
+     "endMs": 3360
+    },
+    {
+     "t": "curvados",
+     "startMs": 3360,
+     "endMs": 3800
+    },
+    {
+     "t": "como",
+     "startMs": 3800,
+     "endMs": 4080
+    },
+    {
+     "t": "garras.",
+     "startMs": 4080,
+     "endMs": 4560
+    },
+    {
+     "t": "Desejos",
+     "startMs": 5660,
+     "endMs": 6087
+    },
+    {
+     "t": "têm",
+     "startMs": 6087,
+     "endMs": 6300
     },
     {
      "t": "um",
-     "startMs": 2280,
-     "endMs": 2480
+     "startMs": 6300,
+     "endMs": 6440
     },
     {
-     "t": "sinal",
-     "startMs": 2480,
-     "endMs": 2620
+     "t": "preço",
+     "startMs": 6440,
+     "endMs": 6600
     },
     {
-     "t": "às",
-     "startMs": 2620,
-     "endMs": 2900
+     "t": "que",
+     "startMs": 6600,
+     "endMs": 6820
     },
     {
-     "t": "duas",
-     "startMs": 2900,
-     "endMs": 3060
+     "t": "ninguém",
+     "startMs": 6820,
+     "endMs": 6980
+    },
+    {
+     "t": "vê",
+     "startMs": 6980,
+     "endMs": 7280
+    },
+    {
+     "t": "até",
+     "startMs": 7280,
+     "endMs": 7480
+    },
+    {
+     "t": "pagar",
+     "startMs": 7480,
+     "endMs": 7720
+    },
+    {
+     "t": "a",
+     "startMs": 7720,
+     "endMs": 7840
+    },
+    {
+     "t": "conta.",
+     "startMs": 7840,
+     "endMs": 8080
+    }
+   ]
+  },
+  {
+   "visual": "dialogue",
+   "title": "O AVISO",
+   "sub": "jogue no fogo",
+   "say": "Morris pegou a pata e a atirou na lareira, diante de todos. Mas o velho Almeida foi mais rápido.",
+   "lines": [
+    {
+     "from": "bot",
+     "name": "Morris",
+     "color": "#8A5A2B",
+     "text": "Agarre-a e jogue no fogo, homem!"
+    },
+    {
+     "from": "user",
+     "name": "Sr. Almeida",
+     "color": "#2F7FB8",
+     "text": "Eu... eu a peguei. Antes que caísse nas brasas."
+    }
+   ],
+   "audDur": 6.984036281179138,
+   "durSec": 7.384036281179139,
+   "startFrame": 1022,
+   "durFrames": 222,
+   "words": [
+    {
+     "t": "Morris",
+     "startMs": 0,
+     "endMs": 520
+    },
+    {
+     "t": "pegou",
+     "startMs": 520,
+     "endMs": 860
+    },
+    {
+     "t": "a",
+     "startMs": 860,
+     "endMs": 1020
+    },
+    {
+     "t": "pata",
+     "startMs": 1020,
+     "endMs": 1360
     },
     {
      "t": "e",
-     "startMs": 3060,
+     "startMs": 1360,
+     "endMs": 1620
+    },
+    {
+     "t": "a",
+     "startMs": 1620,
+     "endMs": 1680
+    },
+    {
+     "t": "atirou",
+     "startMs": 1621,
+     "endMs": 1740
+    },
+    {
+     "t": "na",
+     "startMs": 1740,
+     "endMs": 1880
+    },
+    {
+     "t": "lareira,",
+     "startMs": 1880,
+     "endMs": 2280
+    },
+    {
+     "t": "diante",
+     "startMs": 2560,
+     "endMs": 2860
+    },
+    {
+     "t": "de",
+     "startMs": 2860,
+     "endMs": 3020
+    },
+    {
+     "t": "todos.",
+     "startMs": 3020,
      "endMs": 3320
     },
     {
-     "t": "vinte",
-     "startMs": 3320,
-     "endMs": 3500
+     "t": "Mas",
+     "startMs": 4240,
+     "endMs": 4520
     },
     {
-     "t": "e",
-     "startMs": 3500,
-     "endMs": 3600
+     "t": "o",
+     "startMs": 4520,
+     "endMs": 4700
     },
     {
-     "t": "seis.",
-     "startMs": 3600,
-     "endMs": 3900
+     "t": "velho",
+     "startMs": 4700,
+     "endMs": 4940
     },
     {
-     "t": "Sempre",
-     "startMs": 4820,
+     "t": "Almeida",
+     "startMs": 4940,
      "endMs": 5260
     },
     {
-     "t": "no",
+     "t": "foi",
      "startMs": 5260,
-     "endMs": 5400
+     "endMs": 5460
     },
     {
-     "t": "mesmo",
-     "startMs": 5400,
-     "endMs": 5680
+     "t": "mais",
+     "startMs": 5460,
+     "endMs": 5700
     },
     {
-     "t": "horário.",
-     "startMs": 5680,
+     "t": "rápido.",
+     "startMs": 5700,
+     "endMs": 6080
+    }
+   ]
+  },
+  {
+   "visual": "fireplace",
+   "title": "A LAREIRA",
+   "sub": "o primeiro pedido",
+   "say": "Naquela noite, diante do fogo, Almeida desejou duzentas libras. Até a manhã seguinte.",
+   "audDur": 7.104036281179138,
+   "durSec": 7.504036281179139,
+   "startFrame": 1244,
+   "durFrames": 225,
+   "words": [
+    {
+     "t": "Naquela",
+     "startMs": 0,
+     "endMs": 480
+    },
+    {
+     "t": "noite,",
+     "startMs": 480,
+     "endMs": 900
+    },
+    {
+     "t": "diante",
+     "startMs": 1240,
+     "endMs": 1540
+    },
+    {
+     "t": "do",
+     "startMs": 1540,
+     "endMs": 1700
+    },
+    {
+     "t": "fogo,",
+     "startMs": 1700,
+     "endMs": 2100
+    },
+    {
+     "t": "Almeida",
+     "startMs": 2340,
+     "endMs": 2720
+    },
+    {
+     "t": "desejou",
+     "startMs": 2720,
+     "endMs": 3120
+    },
+    {
+     "t": "duzentas",
+     "startMs": 3120,
+     "endMs": 3740
+    },
+    {
+     "t": "libras.",
+     "startMs": 3740,
+     "endMs": 4200
+    },
+    {
+     "t": "Até",
+     "startMs": 4960,
+     "endMs": 5340
+    },
+    {
+     "t": "a",
+     "startMs": 5340,
+     "endMs": 5430
+    },
+    {
+     "t": "manhã",
+     "startMs": 5430,
+     "endMs": 5700
+    },
+    {
+     "t": "seguinte.",
+     "startMs": 5840,
      "endMs": 6060
     }
    ]
   },
   {
-   "visual": "cta-wide",
-   "title": "QUEM BATEU NA PORTA?",
-   "sub": "a resposta está embaixo do farol",
+   "visual": "dialogue",
+   "title": "A NOTÍCIA",
+   "sub": "Herbert não volta para o jantar",
    "phrases": [
     {
-     "t": "Quem bateu na porta do farol? E quem a abriu por dentro?",
+     "t": "Às onze, bateram na porta. Era o mensageiro da fábrica.",
+     "fx": "tense"
+    },
+    {
+     "t": "Herbert morrera esmagado pelas máquinas. A indenização: exatamente duzentas libras.",
+     "fx": "whisper"
+    }
+   ],
+   "lines": [
+    {
+     "from": "bot",
+     "name": "Dona Clara",
+     "color": "#B84A6B",
+     "text": "Almeida... o Herbert. Ele não vai voltar para o jantar."
+    }
+   ],
+   "audDur": 12.443990929705215,
+   "durSec": 12.843990929705216,
+   "startFrame": 1469,
+   "durFrames": 385,
+   "words": [
+    {
+     "t": "Às",
+     "startMs": 0,
+     "endMs": 193
+    },
+    {
+     "t": "onze,",
+     "startMs": 193,
+     "endMs": 580
+    },
+    {
+     "t": "bateram",
+     "startMs": 820,
+     "endMs": 1120
+    },
+    {
+     "t": "na",
+     "startMs": 1120,
+     "endMs": 1240
+    },
+    {
+     "t": "porta.",
+     "startMs": 1240,
+     "endMs": 1560
+    },
+    {
+     "t": "Era",
+     "startMs": 2280,
+     "endMs": 2540
+    },
+    {
+     "t": "o",
+     "startMs": 2540,
+     "endMs": 2640
+    },
+    {
+     "t": "mensageiro",
+     "startMs": 2640,
+     "endMs": 3100
+    },
+    {
+     "t": "da",
+     "startMs": 3100,
+     "endMs": 3260
+    },
+    {
+     "t": "fábrica.",
+     "startMs": 3260,
+     "endMs": 3700
+    },
+    {
+     "t": "Herbert",
+     "startMs": 4880,
+     "endMs": 5140
+    },
+    {
+     "t": "morrera",
+     "startMs": 5140,
+     "endMs": 5700
+    },
+    {
+     "t": "esmagado",
+     "startMs": 5700,
+     "endMs": 6260
+    },
+    {
+     "t": "pelas",
+     "startMs": 6260,
+     "endMs": 6680
+    },
+    {
+     "t": "máquinas.",
+     "startMs": 6680,
+     "endMs": 7200
+    },
+    {
+     "t": "A",
+     "startMs": 8060,
+     "endMs": 8400
+    },
+    {
+     "t": "indenização:",
+     "startMs": 8400,
+     "endMs": 9000
+    },
+    {
+     "t": "exatamente",
+     "startMs": 9460,
+     "endMs": 10080
+    },
+    {
+     "t": "duzentas",
+     "startMs": 10080,
+     "endMs": 10600
+    },
+    {
+     "t": "libras.",
+     "startMs": 10600,
+     "endMs": 11440
+    }
+   ]
+  },
+  {
+   "visual": "cta-wide",
+   "title": "O PREÇO DO DESEJO",
+   "sub": "duzentas libras exatas",
+   "phrases": [
+    {
+     "t": "Quem pagou o preço do primeiro desejo?",
      "fx": "tense"
     },
     {
@@ -845,90 +837,65 @@
     }
    ],
    "button": "CONTINUA NO PRÓXIMO EPISÓDIO",
-   "audDur": 7.331972789115646,
-   "durSec": 7.7319727891156464,
-   "startFrame": 1793,
-   "durFrames": 232,
+   "audDur": 5.676009070294785,
+   "durSec": 6.076009070294785,
+   "startFrame": 1854,
+   "durFrames": 182,
    "words": [
     {
      "t": "Quem",
      "startMs": 0,
-     "endMs": 260
+     "endMs": 280
     },
     {
-     "t": "bateu",
-     "startMs": 260,
+     "t": "pagou",
+     "startMs": 280,
      "endMs": 620
     },
     {
-     "t": "na",
+     "t": "o",
      "startMs": 620,
-     "endMs": 720
+     "endMs": 760
     },
     {
-     "t": "porta",
-     "startMs": 720,
-     "endMs": 980
+     "t": "preço",
+     "startMs": 760,
+     "endMs": 940
     },
     {
      "t": "do",
-     "startMs": 980,
-     "endMs": 1200
+     "startMs": 940,
+     "endMs": 1120
     },
     {
-     "t": "farol?",
-     "startMs": 1200,
-     "endMs": 1480
+     "t": "primeiro",
+     "startMs": 1120,
+     "endMs": 1340
     },
     {
-     "t": "E",
-     "startMs": 2160,
-     "endMs": 2400
-    },
-    {
-     "t": "quem",
-     "startMs": 2400,
-     "endMs": 2560
-    },
-    {
-     "t": "a",
-     "startMs": 2560,
-     "endMs": 2620
-    },
-    {
-     "t": "abriu",
-     "startMs": 2561,
-     "endMs": 3000
-    },
-    {
-     "t": "por",
-     "startMs": 3000,
-     "endMs": 3120
-    },
-    {
-     "t": "dentro?",
-     "startMs": 3120,
-     "endMs": 3440
+     "t": "desejo?",
+     "startMs": 1340,
+     "endMs": 1880
     },
     {
      "t": "Continua",
-     "startMs": 4560,
-     "endMs": 5120
+     "startMs": 2780,
+     "endMs": 3460
     },
     {
      "t": "no",
-     "startMs": 5120,
-     "endMs": 5280
+     "startMs": 3460,
+     "endMs": 3620
     },
     {
      "t": "próximo",
-     "startMs": 5280,
-     "endMs": 5680
+     "startMs": 3620,
+     "endMs": 4040
     },
     {
      "t": "episódio.",
-     "startMs": 5680,
-     "endMs": 6280
+     "startMs": 4040,
+     "endMs": 4640
     }
    ]
   }

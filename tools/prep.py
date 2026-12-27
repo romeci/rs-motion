@@ -6,8 +6,8 @@ Uso:
   python tools/prep.py [--voice pt-BR-FranciscaNeural] [--scenes data/scenes.json] [--name short]
 
 Cena: {visual, title, sub, say} ou {phrases: [{t, fx}]}.
-fx por frase: normal | whisper | tense | reveal (prosódia do Edge TTS —
-pitch/rate/volume por frase; sussurro = voz baixa/lenta).
+fx por frase: normal | whisper | tense | reveal — SÓ ritmo (rate ±; pitch e
+volume NUNCA mudam, p/ não trocar a voz no meio da narração).
 
 Saídas (prefixo conforme --name; "short" = sem prefixo):
   public/<p>narration.wav, public/<p>sfx.wav, src/data/timings<p>.json
@@ -21,9 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 FPS = 30
 FX = {
     "normal": {"rate": "+12%", "pitch": "+0Hz", "volume": "+0%"},
-    "whisper": {"rate": "-6%", "pitch": "-8Hz", "volume": "-35%"},
-    "tense": {"rate": "+18%", "pitch": "+4Hz", "volume": "+6%"},
-    "reveal": {"rate": "+10%", "pitch": "+6Hz", "volume": "+10%"},
+    "whisper": {"rate": "-6%", "pitch": "+0Hz", "volume": "-6%"},
+    "tense": {"rate": "+18%", "pitch": "+0Hz", "volume": "+0%"},
+    "reveal": {"rate": "+10%", "pitch": "+0Hz", "volume": "+0%"},
 }
 IMPACTS = {
     "hook": [(0.25, "pop"), (1.0, "pop"), (1.9, "pop"), (2.3, "pop"), (2.7, "pop"), (4.2, "whoosh")],

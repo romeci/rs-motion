@@ -101,8 +101,8 @@ src/components/StoryWide.tsx (Story: shell/veruais 16:9) ─┴─► Remotion r
 - **Movimento:** `spring()` físico com stagger; **determinístico** (sem `Math.random`).
 - **Áudio:** narração + música (loop, ducking) + SFX sintetizados por tipo de cena.
 - **Ênfases de voz:** qualquer cena pode trocar `say` por
-  `phrases: [{t, fx}]` — `whisper` (sussurro baixo/lento), `tense` (tensão),
-  `reveal` (revelação) aplicam prosódia (pitch/rate/volume) por frase no Edge TTS.
+  `phrases: [{t, fx}]` — `whisper`/`tense`/`reveal` variam **só o ritmo**
+  por frase no Edge TTS (pitch/volume intocados: a voz nunca "troca de corpo").
 
 ## Estrutura do repositório
 

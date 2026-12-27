@@ -19,7 +19,9 @@ vídeos — o rs-motion é a fonte única (PIL/Manim foram protótipos aposentad
 2. **Voz**: uma das duas registradas — `pt-BR-FranciscaNeural` (padrão) ou
    `pt-BR-AntonioNeural`, **a que o usuário escolher** no pedido (`--rate=+5%`).
    Nunca voz `say` do macOS como padrão (só fallback offline).
-3. **Prep**: `.venv/bin/python tools/prep.py --scenes <arquivo> --name <short|story> --voice <voz>`
+3. **Prep**: `.venv/bin/python tools/prep.py --scenes <arquivo> --name <short|story|parteN> --voice <voz>`
+   Ênfases: `phrases: [{t, fx}]` com `whisper|tense|reveal` variam **só o ritmo**
+   (rate) — nunca pitch/volume, senão parece outra voz no meio da narração.
    → narração + karaokê alinhado por Whisper (tempos reais) + SFX. Legenda é
    **progressiva** (palavra aparece ao ser falada) — nunca pré-exibir o texto todo.
 4. **QA com stills ANTES do render cheio**: meio de cada cena

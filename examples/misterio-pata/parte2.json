@@ -1,0 +1,73 @@
+[
+  {
+    "visual": "title-card",
+    "title": "O SEGUNDO DESEJO",
+    "sub": "trazer de volta quem partiu",
+    "phrases": [
+      {"t": "Dez dias depois, a casa ainda chorava em silêncio.", "fx": "reveal"},
+      {"t": "E Clara não parava de olhar para a pata na gaveta.", "fx": "whisper"}
+    ]
+  },
+  {
+    "visual": "fireplace",
+    "title": "A CASA EM SILÊNCIO",
+    "sub": "a cadeira de Herbert ainda posta",
+    "say": "Por dez dias, a casa ficou em silêncio. A cadeira de Herbert continuava posta à mesa, todas as noites."
+  },
+  {
+    "visual": "dialogue",
+    "title": "O PEDIDO",
+    "sub": "Clara implora",
+    "say": "Clara encontrou a pata na gaveta do marido. E implorou, noite após noite, que ele a usasse de novo.",
+    "lines": [
+      {"from": "bot", "name": "Dona Clara", "color": "#B84A6B", "text": "Use-a outra vez, Almeida. Peça para ele voltar."},
+      {"from": "user", "name": "Sr. Almeida", "color": "#2F7FB8", "text": "Clara... você não sabe o que está pedindo."}
+    ]
+  },
+  {
+    "visual": "object-hero",
+    "title": "O SEGUNDO DESEJO",
+    "sub": "devagar... eu desejo que ele volte",
+    "icon": "paw",
+    "wishesLeft": 2,
+    "phrases": [
+      {"t": "Com a pata tremendo nas mãos, Clara repetiu o desejo três vezes.", "fx": "normal"},
+      {"t": "Eu desejo... que meu filho volte. Eu desejo que ele volte.", "fx": "whisper"}
+    ]
+  },
+  {
+    "visual": "graveyard",
+    "title": "DEZ DIAS DEPOIS",
+    "sub": "o quintal, à meia-noite",
+    "say": "Por dez dias, nada aconteceu. Até que, na décima noite, Clara acordou ouvindo um barulho no quintal. Como se algo estivesse cavando."
+  },
+  {
+    "visual": "storm-door",
+    "title": "AS BATIDAS",
+    "sub": "não era a chuva",
+    "phrases": [
+      {"t": "Eram batidas na porta. Lentas. Pesadas.", "fx": "tense"},
+      {"t": "Como punhos de alguém que já não tem dedos.", "fx": "whisper"}
+    ]
+  },
+  {
+    "visual": "dialogue",
+    "title": "NÃO ABRE ESSA PORTA",
+    "sub": "Almeida se lembra do terceiro desejo",
+    "say": "Clara correu para a porta. Almeida a segurou — e lembrou, de repente, do terceiro e último desejo.",
+    "lines": [
+      {"from": "bot", "name": "Dona Clara", "color": "#B84A6B", "text": "Deixe-o entrar! É o meu menino!"},
+      {"from": "user", "name": "Sr. Almeida", "color": "#2F7FB8", "text": "Não abra! Se ele voltou uma vez... não entra duas."}
+    ]
+  },
+  {
+    "visual": "cta-wide",
+    "title": "O QUE ESTÁ LÁ FORA?",
+    "sub": "a maçaneta está girando",
+    "phrases": [
+      {"t": "Algo do lado de fora está girando a maçaneta.", "fx": "tense"},
+      {"t": "Continua no próximo episódio.", "fx": "whisper"}
+    ],
+    "button": "CONTINUA NO PRÓXIMO EPISÓDIO"
+  }
+]
