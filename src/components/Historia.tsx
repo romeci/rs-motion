@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {AbsoluteFill, Audio, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, continueRender, delayRender, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {CatFigure, ChibiFigure, type ChibiRig, type Gesture} from './ChibiFigure';
 
 const FONT = "'Baloo 2', 'Arial Rounded MT Bold', Arial, sans-serif";
@@ -135,8 +135,6 @@ export const Historia: React.FC<HistoriaProps> = ({lines = [], audioFile = '', t
   const amp = curLine ? curLine.amps[Math.min(curLocal, curLine.amps.length - 1)] ?? 0 : 0;
   const speakerRig = curLine ? rigs[curLine.speaker] : null;
   const isCat = !!(speakerRig && speakerRig.bones && speakerRig.bones.paw_R);
-  const showTitle = curLine?.titulo && sceneLocal < 55;
-  const titleOp = showTitle ? interpolate(sceneLocal, [0, 10, 42, 55], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
 
   return (
     <AbsoluteFill style={{fontFamily: FONT, background: BG[cenario] || BG.dia, overflow: 'hidden'}}>
@@ -166,13 +164,6 @@ export const Historia: React.FC<HistoriaProps> = ({lines = [], audioFile = '', t
         <div style={{position: 'absolute', top: '10.5%', left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: enter}}>
           <div style={{backgroundColor: '#FFD94D', color: '#14182E', fontSize: W * 0.03, fontWeight: 900, padding: `${H * 0.006}px ${W * 0.03}px`, borderRadius: 999}}>
             {names[curLine.speaker] || curLine.speaker}
-          </div>
-        </div>
-      ) : null}
-      {showTitle ? (
-        <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: `rgba(8,10,18,${0.45 * titleOp})`, opacity: titleOp}}>
-          <div style={{color: '#fff', fontSize: W * 0.075, fontWeight: 900, textAlign: 'center', padding: '0 8%', textShadow: '0 4px 24px rgba(0,0,0,.6)'}}>
-            {curLine?.titulo}
           </div>
         </div>
       ) : null}

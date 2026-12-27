@@ -62,7 +62,13 @@ SYSTEM = (
     "indicar, both p/ falar calmo) e entonação fx onde couber (whisper=segredo, tense=clímax, "
     "reveal=revelação; padrão normal). NUNCA escreva 'Nome:' dentro do texto (quem fala vai no "
     "speaker). A fonética pt-BR é aplicada automaticamente na síntese (data/pronunciacao.json) — "
-    "escreva o texto correto, a legenda sai fiel."
+    "escreva o texto correto, a legenda sai fiel. PARTES SÃO VÍDEOS SEPARADOS: história longa = "
+    "vários projetos (nome-parte1, nome-parte2...), cada um seu MP4; nunca 'Parte 1/2/3' dentro "
+    "de um vídeo só nem no texto das falas. Fim de cada parte (exceto a última): a última fala é "
+    "gancho que instiga o próximo episódio (pergunta ou revelação parcial), sem concluir. Última "
+    "parte: só o fecho, sem gancho e sem 'continua no próximo episódio'. ORATÓRIA: frases curtas "
+    "e completas, pontuação natural; evite vírgula antes de vocativo no meio da frase (pausa errada "
+    "no TTS) — use frase separada ou reescreva sem o vocativo."
 )
 
 TOOLS = [

@@ -646,7 +646,6 @@ function syncCharFalas(){
     l.fadeIn=+row.querySelector('.cf-fi').value;
     l.fadeOut=+row.querySelector('.cf-fo').value;
     l.fx=row.querySelector('.cf-fx').value;
-    l.titulo=row.querySelector('.cf-titulo').value;
     l.muted=row.querySelector('.cf-mute').checked;
   });
 }
@@ -662,7 +661,6 @@ function renderCharFalas(){
         <select class="cf-gesto" style="width:88px;margin:0">${['wave','point','both','idle','cat'].map(g=>`<option ${g===l.gesture?'selected':''}>${g}</option>`).join('')}</select>
         <button class="cf-del" title="Excluir fala" style="color:var(--bad);padding:3px 8px">✕</button>
       </div>
-      <input class="cf-titulo" placeholder="título da parte (opcional — cartela)" value="${(l.titulo||'').replace(/"/g,'&quot;')}" style="margin:5px 0 0">
       <div class="row" style="margin:5px 0 0">
         <span class="hint">Vol</span>
         <input type="range" class="cf-vol" min="0" max="150" value="${Math.round((l.volume??1)*100)}" style="flex:1;margin:0">
