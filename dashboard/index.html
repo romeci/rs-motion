@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rs-motion Studio — Editor de Vídeos</title>
 <style>
-:root{--bg:#0b0e13;--panel:#131720;--panel2:#1a2029;--panel3:#222a38;--line:#2a3242;--txt:#e8edf4;--mut:#8b98ab;--acc:#f5c542;--acc2:#4dabff;--ok:#3fb950;--bad:#f85149;--rad:10px}
+:root{--bg:#101216;--panel:#16191f;--panel2:#1b1f26;--panel3:#232833;--line:#272d36;--txt:#cfd4dc;--mut:#7e8894;--acc:#4da3ff;--acc2:#6cb2ff;--ok:#4caf7d;--bad:#e5534b;--rad:6px}
 *{box-sizing:border-box} html,body{height:100%}
-body{margin:0;font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--txt);display:flex;flex-direction:column;overflow:hidden}
+body{margin:0;font:12.5px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;background:var(--bg);color:var(--txt);display:flex;flex-direction:column;overflow:hidden}
 button{background:var(--panel3);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer;font-weight:600;font-size:12px}
-button:hover{border-color:var(--acc2)} button.primary{background:var(--acc);color:#161a26;border-color:var(--acc)} button:disabled{opacity:.5;cursor:wait}
+button:hover{border-color:var(--acc2)} button.primary{background:#2f6fed;color:#fff;border-color:#2f6fed} button.primary:hover{background:#3b7bff} button:disabled{opacity:.5;cursor:wait}
+#tools svg{width:19px;height:19px;stroke:#9aa7b8;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#tools button.sel svg{stroke:var(--acc)}
 input,select,textarea{width:100%;background:#0a0d12;color:var(--txt);border:1px solid var(--line);border-radius:7px;padding:7px 9px;margin:3px 0 9px;font-size:13px}
 label{font-size:11px;color:var(--mut);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 header{height:48px;display:flex;align-items:center;gap:14px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line);flex:0 0 auto}
@@ -67,6 +69,19 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
 .fmt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer;display:flex;justify-content:space-between}
 .fmt.sel{border-color:var(--acc);color:var(--acc)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+@media(max-width:1320px){#work{grid-template-columns:48px 248px 1fr 292px}}
+@media(max-width:1024px){
+  body{overflow:auto}
+  #work{display:flex;flex-direction:column;flex:none}
+  #tools{flex-direction:row;justify-content:flex-start;padding:6px 10px;border-right:none;border-bottom:1px solid var(--line)}
+  #center{order:1;min-height:54vh}
+  #left{order:2;border-right:none;border-top:1px solid var(--line);max-height:340px}
+  #right{order:3;border-left:none;border-top:1px solid var(--line);max-height:480px}
+  #timeline{flex-basis:224px}
+  header{flex-wrap:wrap;height:auto;padding:8px 12px;row-gap:6px}
+  #monitorWrap{max-height:52vh}
+}
+@media(max-width:560px){#tlHead .hint{display:none}.media{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -76,16 +91,16 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
   <span class="hint" id="saveState"></span>
   <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
     <span class="dot" id="provDot"></span><span class="hint" id="provStatus">provedor não configurado</span>
-    <button class="primary" id="btnExportOpen">⬆ Exportar</button>
+    <button class="primary" id="btnExportOpen">Exportar</button>
   </div>
 </header>
 
 <div id="work">
   <nav id="tools">
-    <button data-pane="media" class="sel" title="Mídia">🎞</button>
-    <button data-pane="falas" title="Falas">💬</button>
-    <button data-pane="audio" title="Áudio">🎵</button>
-    <button data-pane="cfg" title="Provedor">⚙️</button>
+    <button data-pane="media" class="sel" title="Mídia"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></button>
+    <button data-pane="falas" title="Falas"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
+    <button data-pane="audio" title="Áudio"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+    <button data-pane="cfg" title="Provedor"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </nav>
 
   <aside id="left">
@@ -107,7 +122,7 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
     <div class="pane" id="pane-audio" style="display:none">
       <h3>Áudio / vozes</h3>
       <p class="hint">Vozes Edge: Beatriz, Clara e Lia = FranciscaNeural (Lia mais rápida); Ernesto = AntonioNeural.</p>
-      <div class="row"><button id="btnRegen2">🎙 Regenerar áudio das falas</button></div>
+      <div class="row"><button id="btnRegen2">Regenerar áudio das falas</button></div>
       <div id="audioMsg" class="hint" style="margin-top:8px"></div>
     </div>
     <div class="pane" id="pane-cfg" style="display:none">
@@ -116,7 +131,7 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
       <input id="cfgUrl" placeholder="https://…/v1">
       <label>Token</label>
       <input id="cfgToken" type="password" placeholder="deixe vazio p/ manter">
-      <div class="row"><button id="btnDiscover">🔍 Descobrir modelos</button><button id="btnSaveCfg">💾 Salvar</button></div>
+      <div class="row"><button id="btnDiscover">Descobrir modelos</button><button id="btnSaveCfg">Salvar</button></div>
       <label>Modelo</label>
       <select id="cfgModel"><option value="">— descubra ou digite abaixo —</option></select>
       <input id="cfgModelTxt" placeholder="ou digite o id manualmente">
@@ -163,9 +178,9 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
         <label>Arquivo de falas</label>
         <div class="hint" id="projFile" style="margin-bottom:8px"></div>
         <div class="row">
-          <button id="btnSaveLines">💾 Salvar falas</button>
-          <button id="btnRegen">🎙 Regenerar áudio</button>
-          <button class="primary" id="btnRerender">🎬 Renderizar</button>
+          <button id="btnSaveLines">Salvar falas</button>
+          <button id="btnRegen">Regenerar áudio</button>
+          <button class="primary" id="btnRerender">Renderizar</button>
         </div>
         <div id="lineMsg" class="hint" style="margin-top:8px"></div>
       </div>
@@ -227,7 +242,7 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
 const $=id=>document.getElementById(id);
 const api=async(p,o={})=>{const r=await fetch(p,{headers:{'Content-Type':'application/json'},...o});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);return j};
 const fmtT=s=>{s=Math.max(0,s||0);const m=Math.floor(s/60),x=s-m*60;return m+':'+String(Math.floor(x)).padStart(2,'0')+'.'+Math.floor((x%1)*10)};
-const COLORS={beatriz:'#1f9d74',ernesto:'#b07a3f',clara:'#c2496b',lia:'#e5738c'};
+const COLORS={beatriz:'#3d6b5c',ernesto:'#6e5a3d',clara:'#6e3d50',lia:'#7d4a5c'};
 let curVideo=null, linesData=null, selIdx=-1, pxPerSec=46, totalSec=20;
 
 /* painéis laterais */
@@ -310,7 +325,7 @@ function buildTimeline(){
 }
 function drawWave(){
   const cv=$('waveCv');const Wpx=Math.max(1,totalSec*pxPerSec);
-  cv.width=Wpx;cv.height=38;const g=cv.getContext('2d');g.fillStyle='#58a6ff';
+  cv.width=Wpx;cv.height=38;const g=cv.getContext('2d');g.fillStyle='#5b84b8';
   if(!linesData)return;
   linesData.lines.forEach(l=>{
     const x0=l.startFrame/30*pxPerSec,w=l.durFrames/30*pxPerSec,amps=l.amps||[];
@@ -422,7 +437,7 @@ async function sendChat(){
   try{
     await saveCfg();
     const r=await api('/api/chat',{method:'POST',body:JSON.stringify({messages:hist})});
-    (r.tools||[]).forEach(t=>{const d=document.createElement('div');d.className='tool';d.textContent='🔧 '+t.name+' '+JSON.stringify(t.args)+' → '+String(t.result).slice(0,180);$('chat').appendChild(d);});
+    (r.tools||[]).forEach(t=>{const d=document.createElement('div');d.className='tool';d.textContent='▸ '+t.name+' '+JSON.stringify(t.args)+' → '+String(t.result).slice(0,180);$('chat').appendChild(d);});
     bubble('bot',r.reply||'(sem resposta)');hist.push({role:'assistant',content:r.reply||''});
     loadVideos();loadLines();loadCfg();
   }catch(e){$('chatErr').textContent=e.message;}
