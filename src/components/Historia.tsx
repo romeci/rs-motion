@@ -108,7 +108,6 @@ const ObjLayer: React.FC<{names: string[]; frame: number; sceneLocal: number; du
   const hy = 560 - Math.sin(prog * Math.PI) * 300 + prog * (1330 - 560);
   return (
     <svg style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
-      {has('sombra') ? <path d="M800 1420 C860 1380 940 1400 955 1480 C965 1540 930 1600 860 1610 C790 1620 740 1550 760 1480 C765 1455 780 1435 800 1420 Z" fill="#141824" opacity=".88" transform="translate(855 1560) scale(1.6) translate(-855 -1560)" /> : null}
       {has('roseira') ? (
         <g transform="translate(880 1770) scale(1.45) translate(-880 -1770)">
           <rect x="838" y="1620" width="26" height="150" fill="#5d3a22" />
@@ -116,6 +115,7 @@ const ObjLayer: React.FC<{names: string[]; frame: number; sceneLocal: number; du
           {[[800, 1500], [870, 1460], [930, 1560], [840, 1600], [900, 1660], [790, 1580]].map(([x, y], i) => (<circle key={i} cx={x} cy={y} r="17" fill={i % 2 ? '#d94f70' : '#e87a9a'} stroke="#33231B" strokeWidth="3" />))}
         </g>
       ) : null}
+      {has('sombra') ? <path d="M800 1420 C860 1380 940 1400 955 1480 C965 1540 930 1600 860 1610 C790 1620 740 1550 760 1480 C765 1455 780 1435 800 1420 Z" fill="#141824" opacity=".88" transform="translate(855 1560) scale(1.6) translate(-855 -1560)" /> : null}
       {has('porta') ? (
         <g>
           <rect x="104" y="950" width="34" height="800" fill="#7a4a2b" />
@@ -138,8 +138,10 @@ const ObjLayer: React.FC<{names: string[]; frame: number; sceneLocal: number; du
       {has('bidu') ? (
         <g transform="translate(839 1700) scale(0.72) translate(-839 -1700)">
           <ellipse cx="838" cy="1620" rx="95" ry="105" fill="#C98A5B" stroke="#33231B" strokeWidth="5" />
-          <ellipse cx="772" cy="1560" rx="34" ry="62" fill="#8a5a3b" stroke="#33231B" strokeWidth="4" transform="rotate(18 772 1560)" />
-          <ellipse cx="906" cy="1562" rx="34" ry="62" fill="#8a5a3b" stroke="#33231B" strokeWidth="4" transform="rotate(-18 906 1562)" />
+          <path d="M736 1600 L752 1492 L810 1564 Z" fill="#8a5a3b" stroke="#33231B" strokeWidth="4" strokeLinejoin="round" />
+          <path d="M868 1564 L926 1492 L942 1600 Z" fill="#8a5a3b" stroke="#33231B" strokeWidth="4" strokeLinejoin="round" />
+          <path d="M758 1578 L765 1522 L790 1558 Z" fill="#e87a9a" />
+          <path d="M888 1558 L913 1522 L920 1578 Z" fill="#e87a9a" />
           <ellipse cx="839" cy="1662" rx="52" ry="36" fill="#FBE8C8" />
           <ellipse cx="806" cy="1602" rx="11" ry="15" fill="#14100E" /><ellipse cx="872" cy="1602" rx="11" ry="15" fill="#14100E" />
           <ellipse cx="839" cy="1646" rx="17" ry="12" fill="#14100E" />
