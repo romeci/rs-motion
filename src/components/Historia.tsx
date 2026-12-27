@@ -86,11 +86,15 @@ const ScenarioBg: React.FC<{name: string; frame: number}> = ({name, frame}) => {
   );
 };
 
+// Métrica do mundo (unidades do viewBox; adulto = 855 ≈ 1,6 m; rosto chibi ~340 larg.):
+// chapéu de sol Ø350 (1,0× o rosto; aba passa um pouco das bochechas) · porta de jardim
+// 430×650 · Bidu sentado ~250 alt. · chave ~45 · carta ~120 larg. · lamparina ~135 alt.
+// Objeto fora disso = miniatura ou gigante errado.
 const hatSVG = (x: number, y: number, rot: number, s = 1) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-    <ellipse cx="0" cy="0" rx="105" ry="26" fill="#e8c33c" stroke="#33231B" strokeWidth="5" />
-    <path d="M-58 0 C-50 -54 50 -54 58 0 Z" fill="#e8c33c" stroke="#33231B" strokeWidth="5" />
-    <rect x="-58" y="-14" width="116" height="13" fill="#b45a32" />
+    <ellipse cx="0" cy="0" rx="175" ry="80" fill="#e8c33c" stroke="#33231B" strokeWidth="6" />
+    <path d="M-95 0 C-82 -128 82 -128 95 0 Z" fill="#e8c33c" stroke="#33231B" strokeWidth="6" />
+    <rect x="-95" y="-34" width="190" height="30" fill="#b45a32" />
   </g>
 );
 
@@ -100,13 +104,13 @@ const ObjLayer: React.FC<{names: string[]; frame: number; sceneLocal: number; du
   if (!names.length) return null;
   const has = (n: string) => names.includes(n);
   const prog = Math.min(1, sceneLocal / Math.max(1, durFrames * 0.97));
-  const hx = 150 + prog * (862 - 150);
-  const hy = 560 - Math.sin(prog * Math.PI) * 300 + prog * (1448 - 560);
+  const hx = 150 + prog * (880 - 150);
+  const hy = 560 - Math.sin(prog * Math.PI) * 300 + prog * (1330 - 560);
   return (
     <svg style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
-      {has('sombra') ? <path d="M800 1420 C860 1380 940 1400 955 1480 C965 1540 930 1600 860 1610 C790 1620 740 1550 760 1480 C765 1455 780 1435 800 1420 Z" fill="#141824" opacity=".88" /> : null}
+      {has('sombra') ? <path d="M800 1420 C860 1380 940 1400 955 1480 C965 1540 930 1600 860 1610 C790 1620 740 1550 760 1480 C765 1455 780 1435 800 1420 Z" fill="#141824" opacity=".88" transform="translate(855 1560) scale(1.6) translate(-855 -1560)" /> : null}
       {has('roseira') ? (
-        <g>
+        <g transform="translate(880 1770) scale(1.45) translate(-880 -1770)">
           <rect x="838" y="1620" width="26" height="150" fill="#5d3a22" />
           <circle cx="830" cy="1560" r="120" fill="#2e6b34" /><circle cx="930" cy="1520" r="95" fill="#35793d" /><circle cx="880" cy="1640" r="105" fill="#2e6b34" />
           {[[800, 1500], [870, 1460], [930, 1560], [840, 1600], [900, 1660], [790, 1580]].map(([x, y], i) => (<circle key={i} cx={x} cy={y} r="17" fill={i % 2 ? '#d94f70' : '#e87a9a'} stroke="#33231B" strokeWidth="3" />))}
@@ -114,10 +118,11 @@ const ObjLayer: React.FC<{names: string[]; frame: number; sceneLocal: number; du
       ) : null}
       {has('porta') ? (
         <g>
-          <rect x="108" y="1360" width="30" height="340" fill="#7a4a2b" />
-          <g transform="rotate(-24 138 1700)">
-            <rect x="138" y="1390" width="190" height="310" fill="#8a5a35" stroke="#33231B" strokeWidth="5" />
-            <rect x="138" y="1460" width="190" height="22" fill="#6e4525" /><rect x="138" y="1580" width="190" height="22" fill="#6e4525" />
+          <rect x="104" y="950" width="34" height="800" fill="#7a4a2b" />
+          <rect x="540" y="950" width="34" height="800" fill="#7a4a2b" />
+          <g transform="rotate(-24 140 1750)">
+            <rect x="140" y="1060" width="400" height="690" fill="#8a5a35" stroke="#33231B" strokeWidth="6" />
+            <rect x="140" y="1180" width="400" height="34" fill="#6e4525" /><rect x="140" y="1420" width="400" height="34" fill="#6e4525" /><rect x="140" y="1640" width="400" height="34" fill="#6e4525" />
           </g>
         </g>
       ) : null}
@@ -127,12 +132,11 @@ const ObjLayer: React.FC<{names: string[]; frame: number; sceneLocal: number; du
         </g>
       ) : null}
       {has('chapeu-voando') ? hatSVG(hx, hy, -18 + prog * 30, 1) : null}
-      {has('chapeu-roseira') ? hatSVG(862, 1448, -14, 1.05) : null}
+      {has('chapeu-roseira') ? hatSVG(880, 1330, -14, 1) : null}
       {has('chapeu-mao') ? hatSVG(735, 1530, 16, 0.95) : null}
-      {has('chapeu-cabeca') ? hatSVG(540, 985, -6, 1.15) : null}
       {has('chapeu') && !has('chapeu-roseira') && !has('chapeu-mao') && !has('chapeu-voando') ? hatSVG(845, 1745, -8, 1) : null}
       {has('bidu') ? (
-        <g>
+        <g transform="translate(839 1700) scale(0.72) translate(-839 -1700)">
           <ellipse cx="838" cy="1620" rx="95" ry="105" fill="#C98A5B" stroke="#33231B" strokeWidth="5" />
           <ellipse cx="772" cy="1560" rx="34" ry="62" fill="#8a5a3b" stroke="#33231B" strokeWidth="4" transform="rotate(18 772 1560)" />
           <ellipse cx="906" cy="1562" rx="34" ry="62" fill="#8a5a3b" stroke="#33231B" strokeWidth="4" transform="rotate(-18 906 1562)" />
@@ -151,13 +155,13 @@ const ObjLayer: React.FC<{names: string[]; frame: number; sceneLocal: number; du
         </g>
       ) : null}
       {has('carta') ? (
-        <g transform="rotate(-12 250 1580)">
+        <g transform="translate(255 1575) rotate(-12) scale(0.72) translate(-255 -1575)">
           <rect x="170" y="1520" width="170" height="115" rx="8" fill="#fffaf0" stroke="#33231B" strokeWidth="5" />
           <path d="M170 1528 L255 1595 L340 1528" fill="none" stroke="#33231B" strokeWidth="4" />
         </g>
       ) : null}
       {has('chave') ? (
-        <g transform="rotate(24 300 1520)" stroke="#b45a32" strokeWidth="13" fill="none" strokeLinecap="round">
+        <g transform="translate(325 1545) rotate(24) scale(0.55) translate(-325 -1545)" stroke="#b45a32" strokeWidth="13" fill="none" strokeLinecap="round">
           <circle cx="265" cy="1495" r="30" /><path d="M292 1518 L372 1598" /><path d="M348 1574 L378 1566 M362 1588 L392 1580" />
         </g>
       ) : null}
@@ -238,6 +242,11 @@ export const Historia: React.FC<HistoriaProps> = ({lines = [], audioFile = '', t
               <ChibiFigure rig={speakerRig} gesture={(curLine.gesture as Gesture) || 'idle'} env={env} amp={amp} t={t} tLine={curLocal / fps} />
             )}
           </div>
+          {(curLine.objetos || []).includes('chapeu-cabeca') ? (
+            <svg style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+              {hatSVG(540, 1028, -6, 1.08)}
+            </svg>
+          ) : null}
         </div>
       ) : null}
       {curLine && speakerRig ? (

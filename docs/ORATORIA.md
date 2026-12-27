@@ -120,3 +120,23 @@ aditivo). Antes de “mas/porém” a vírgula adversativa é a normal.
 
 Correção pendente de aplicação: fundir as duas frases da fala 2 da parte 1
 (efeito no texto da legenda e no áudio — regenerar só essa parte).
+
+## 8. Proporção de objetos (métrica obrigatória)
+
+Base: adulto = 855 unidades do mundo ≈ 1,6 m. Todo objeto nasce dessa
+régua — miniatura ou gigante sem motivo quebra a cena:
+
+| Objeto | Tamanho real | No mundo |
+|---|---|---|
+| Chapéu de sol | aba Ø ~35 cm | Ø 350 (1,0× o rosto chibi ~340; aba um pouco além das bochechas) |
+| Porta de jardim | ~115 cm alt. × 90 larg. | 650 × 430 |
+| Roseira | arbusto ~1,2 m larg. | ~470 × 380 |
+| Bidu sentado | ~45 cm alt. | ~250 |
+| Lamparina | ~25 cm | ~135 |
+| Carta/envelope | 23 × 16 cm | ~120 × 85 |
+| Chave | ~8 cm | ~45 |
+
+Regras: (a) o mesmo objeto tem o **mesmo tamanho em todas as cenas**
+(perspectiva só no voo/chegada); (b) trajetória termina **no** objeto
+destino (chapéu pousa no topo da roseira, não perto); (c) objeto “na mão/
+na cabeça” ancora na posição real do corpo em quadro.
