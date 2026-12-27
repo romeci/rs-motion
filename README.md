@@ -153,7 +153,8 @@ src/components/StoryWide.tsx (Story: shell/veruais 16:9) ─┴─► Remotion r
    registrar no `switch` da composição → impactos SFX em `tools/prep.py` (`IMPACTS`).
 2. Novo tema: objeto em `THEMES` (`src/theme.ts`) + still de QA.
 3. Nova composição/formato: registrar em `Root.tsx` + `FORMATS`.
-4. **Atualizar este README + `docs/TEMPLATE.md` no mesmo commit.**
+4. **Entrega em 3 passos, sempre:** atualizar este README (+ `docs/TEMPLATE.md`
+   se o método mudar) → commit → push. Nada fica só no disco local.
 5. QA: stills no meio de cada cena (alinhamento, respiros, legenda) antes do render cheio.
 
 ## Roadmap

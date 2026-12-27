@@ -64,5 +64,7 @@ vídeos — o rs-motion é a fonte única (PIL/Manim foram protótipos aposentad
 - Visual novo: componente em `src/components/` + registro no `switch` +
   impactos em `tools/prep.py` (`IMPACTS`) + still de QA.
 - Tema novo: objeto em `THEMES` (`src/theme.ts`) + still nos dois formatos.
-- **Toda feature nova atualiza `README.md` + `docs/TEMPLATE.md` no mesmo commit.**
+- **Nunca esquecer os 3 passos de entrega:** (1) atualizar `README.md`
+  (+ `docs/TEMPLATE.md` se o método mudar), (2) commit, (3) push — nesta
+  ordem, em toda entrega. Nada fica só local.
 - Commits no fork pessoal com autor `Romeci Santos <git@romeci.com.br>`.

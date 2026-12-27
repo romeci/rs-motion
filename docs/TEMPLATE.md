@@ -80,5 +80,6 @@ sem balões de chat e sem dots de progresso (removidos por design).
 - Legenda karaokê **progressiva** com tempos Whisper reais (nunca proporcional).
 
 ## Adicionar visual/tema/composição
-Ver "Adicionar recursos" no README. Regra de ouro: **atualizar README +
-este doc no mesmo commit** — o repositório é a fonte da verdade do método.
+Ver "Adicionar recursos" no README. Regra de ouro — **os 3 passos de entrega
+de toda mudança:** (1) atualizar README + este doc, (2) commit, (3) push.
+Nada fica só local; o repositório é a fonte da verdade do método.
