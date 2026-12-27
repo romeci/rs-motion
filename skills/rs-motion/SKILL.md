@@ -23,6 +23,8 @@ vídeos — o rs-motion é a fonte única (PIL/Manim foram protótipos aposentad
 3. **Prep**: `.venv/bin/python tools/prep.py --scenes <arquivo> --name <short|story|parteN> --voice <voz>`
    Ênfases: `phrases: [{t, fx}]` com `whisper|tense|reveal` variam **só o ritmo**
    (rate) — nunca pitch/volume, senão parece outra voz no meio da narração.
+   Cadência: frases curtas, `...` = pausa real (0,42s); legenda por frase
+   com respiro entre blocos. Sem flash branco quadrado nem dots/chat.
    → narração + karaokê alinhado por Whisper (tempos reais) + SFX. Legenda é
    **progressiva** (palavra aparece ao ser falada) — nunca pré-exibir o texto todo.
 4. **QA com stills ANTES do render cheio**: meio de cada cena

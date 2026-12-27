@@ -119,7 +119,7 @@ const CaptionWord: React.FC<{w: Word; theme: Theme}> = ({w, theme}) => {
       style={{
         fontSize: TYPE.caption,
         fontWeight: 800,
-        lineHeight: 1.3,
+        lineHeight: 1.45,
         color: active ? theme.accent : theme.text,
         borderBottom: active ? `5px solid ${theme.accent}` : '5px solid transparent',
         paddingBottom: 2,
@@ -142,21 +142,29 @@ export const Footer: React.FC<{scene: SceneData; idx: number; theme: Theme; tota
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const count = total ?? (timingsData as unknown as {scenes: SceneData[]}).scenes.length;
+  const sentences: Word[][] = [];
+  let curS: Word[] = [];
+  for (const w of scene.words) {
+    curS.push(w);
+    if (/[.!?…]+$/.test(w.t)) {
+      sentences.push(curS);
+      curS = [];
+    }
+  }
+  if (curS.length) sentences.push(curS);
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
       {/* Sem dots de progresso por design: nada de "bolinhas de slide". */}
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'center',
-          gap: '2px 14px',
-          maxWidth: 760,
-          textAlign: 'center',
-        }}
-      >
-        {scene.words.map((w, i) => (
-          <CaptionWord key={i} w={w} theme={theme} />
+      <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, maxWidth: 700}}>
+        {sentences.map((sent, si) => (
+          <div
+            key={si}
+            style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '2px 13px'}}
+          >
+            {sent.map((w, i) => (
+              <CaptionWord key={i} w={w} theme={theme} />
+            ))}
+          </div>
         ))}
       </div>
     </div>

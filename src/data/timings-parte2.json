@@ -1,7 +1,7 @@
 {
  "voice": "pt-BR-AntonioNeural",
- "totalSec": 69.00802721088436,
- "totalFrames": 2070,
+ "totalSec": 68.85605442176872,
+ "totalFrames": 2066,
  "scenes": [
   {
    "visual": "title-card",
@@ -9,118 +9,108 @@
    "sub": "trazer de volta quem partiu",
    "phrases": [
     {
-     "t": "Dez dias depois, a casa ainda chorava em silêncio.",
+     "t": "Dez dias depois... a casa ainda chorava em silêncio.",
      "fx": "reveal"
     },
     {
-     "t": "E Clara não parava de olhar para a pata na gaveta.",
+     "t": "E Clara não parava de olhar para a gaveta.",
      "fx": "whisper"
     }
    ],
-   "audDur": 7.691972789115646,
-   "durSec": 8.091972789115646,
+   "audDur": 8.283990929705215,
+   "durSec": 8.683990929705216,
    "startFrame": 0,
-   "durFrames": 243,
+   "durFrames": 261,
    "words": [
     {
      "t": "Dez",
      "startMs": 0,
-     "endMs": 400
+     "endMs": 420
     },
     {
      "t": "dias",
-     "startMs": 400,
-     "endMs": 640
+     "startMs": 420,
+     "endMs": 700
     },
     {
-     "t": "depois,",
-     "startMs": 640,
-     "endMs": 1000
+     "t": "depois...",
+     "startMs": 700,
+     "endMs": 1100
     },
     {
      "t": "a",
-     "startMs": 1400,
-     "endMs": 1480
+     "startMs": 1620,
+     "endMs": 2540
     },
     {
      "t": "casa",
-     "startMs": 1480,
-     "endMs": 1640
+     "startMs": 2540,
+     "endMs": 2800
     },
     {
      "t": "ainda",
-     "startMs": 1640,
-     "endMs": 2000
+     "startMs": 2800,
+     "endMs": 3100
     },
     {
      "t": "chorava",
-     "startMs": 2000,
-     "endMs": 2380
+     "startMs": 3100,
+     "endMs": 3480
     },
     {
      "t": "em",
-     "startMs": 2380,
-     "endMs": 2520
+     "startMs": 3480,
+     "endMs": 3660
     },
     {
      "t": "silêncio.",
-     "startMs": 2520,
-     "endMs": 2960
+     "startMs": 3660,
+     "endMs": 4100
     },
     {
      "t": "E",
-     "startMs": 3700,
-     "endMs": 4180
+     "startMs": 4900,
+     "endMs": 5500
     },
     {
      "t": "Clara",
-     "startMs": 4180,
-     "endMs": 4480
+     "startMs": 5500,
+     "endMs": 5780
     },
     {
      "t": "não",
-     "startMs": 4480,
-     "endMs": 4720
+     "startMs": 5780,
+     "endMs": 5980
     },
     {
      "t": "parava",
-     "startMs": 4720,
-     "endMs": 5080
+     "startMs": 5980,
+     "endMs": 6320
     },
     {
      "t": "de",
-     "startMs": 5080,
-     "endMs": 5240
+     "startMs": 6320,
+     "endMs": 6500
     },
     {
      "t": "olhar",
-     "startMs": 5240,
-     "endMs": 5520
+     "startMs": 6500,
+     "endMs": 6740
     },
     {
      "t": "para",
-     "startMs": 5520,
-     "endMs": 5800
+     "startMs": 6740,
+     "endMs": 6960
     },
     {
      "t": "a",
-     "startMs": 5800,
-     "endMs": 5860
-    },
-    {
-     "t": "pata",
-     "startMs": 5801,
-     "endMs": 6180
-    },
-    {
-     "t": "na",
-     "startMs": 6180,
-     "endMs": 6280
+     "startMs": 6960,
+     "endMs": 7100
     },
     {
      "t": "gaveta.",
-     "startMs": 6280,
-     "endMs": 6720
+     "startMs": 7100,
+     "endMs": 7400
     }
    ]
   },
@@ -128,106 +118,106 @@
    "visual": "fireplace",
    "title": "A CASA EM SILÊNCIO",
    "sub": "a cadeira de Herbert ainda posta",
-   "say": "Por dez dias, a casa ficou em silêncio. A cadeira de Herbert continuava posta à mesa, todas as noites.",
-   "audDur": 7.944036281179138,
-   "durSec": 8.344036281179138,
-   "startFrame": 243,
-   "durFrames": 250,
+   "say": "Por dez dias... a casa ficou em silêncio. A cadeira de Herbert continuava posta à mesa. Todas as noites.",
+   "audDur": 8.992018140589568,
+   "durSec": 9.392018140589569,
+   "startFrame": 261,
+   "durFrames": 282,
    "words": [
     {
      "t": "Por",
      "startMs": 0,
-     "endMs": 300
+     "endMs": 280
     },
     {
      "t": "dez",
-     "startMs": 300,
-     "endMs": 580
+     "startMs": 280,
+     "endMs": 540
     },
     {
-     "t": "dias,",
-     "startMs": 580,
-     "endMs": 980
+     "t": "dias...",
+     "startMs": 540,
+     "endMs": 940
     },
     {
      "t": "a",
-     "startMs": 1260,
-     "endMs": 1360
+     "startMs": 1440,
+     "endMs": 2380
     },
     {
      "t": "casa",
-     "startMs": 1360,
-     "endMs": 1620
+     "startMs": 2380,
+     "endMs": 2660
     },
     {
      "t": "ficou",
-     "startMs": 1620,
-     "endMs": 1920
+     "startMs": 2660,
+     "endMs": 2940
     },
     {
      "t": "em",
-     "startMs": 1920,
-     "endMs": 2072
+     "startMs": 2940,
+     "endMs": 3080
     },
     {
      "t": "silêncio.",
-     "startMs": 2072,
-     "endMs": 2580
+     "startMs": 3080,
+     "endMs": 3560
     },
     {
      "t": "A",
-     "startMs": 3220,
-     "endMs": 3540
+     "startMs": 3860,
+     "endMs": 4440
     },
     {
      "t": "cadeira",
-     "startMs": 3540,
-     "endMs": 3920
+     "startMs": 4440,
+     "endMs": 4780
     },
     {
      "t": "de",
-     "startMs": 3920,
-     "endMs": 4080
+     "startMs": 4780,
+     "endMs": 4920
     },
     {
      "t": "Herbert",
-     "startMs": 4080,
-     "endMs": 4360
+     "startMs": 4920,
+     "endMs": 5180
     },
     {
      "t": "continuava",
-     "startMs": 4360,
-     "endMs": 5020
+     "startMs": 5180,
+     "endMs": 5780
     },
     {
      "t": "posta",
-     "startMs": 5020,
-     "endMs": 5380
+     "startMs": 5780,
+     "endMs": 6240
     },
     {
      "t": "à",
-     "startMs": 5380,
-     "endMs": 5500
+     "startMs": 6240,
+     "endMs": 6300
     },
     {
-     "t": "mesa,",
-     "startMs": 5500,
-     "endMs": 5800
+     "t": "mesa.",
+     "startMs": 6300,
+     "endMs": 6520
     },
     {
-     "t": "todas",
-     "startMs": 6120,
-     "endMs": 6320
+     "t": "Todas",
+     "startMs": 7280,
+     "endMs": 7500
     },
     {
      "t": "as",
-     "startMs": 6320,
-     "endMs": 6620
+     "startMs": 7500,
+     "endMs": 7800
     },
     {
      "t": "noites.",
-     "startMs": 6620,
-     "endMs": 7000
+     "startMs": 7800,
+     "endMs": 8120
     }
    ]
   },
@@ -235,123 +225,113 @@
    "visual": "tableau",
    "title": "O PEDIDO",
    "sub": "Clara implora",
-   "say": "Clara encontrou a pata na gaveta do marido. E implorou, noite após noite, que ele a usasse de novo.",
    "env": "parlor",
    "figures": [
     {
      "name": "Dona Clara",
      "color": "#B84A6B",
-     "side": "right",
+     "side": "left",
      "hair": "long",
      "hairColor": "#1E1A16"
     },
     {
      "name": "Sr. Almeida",
      "color": "#2F7FB8",
-     "side": "left",
+     "side": "right",
      "hair": "short",
      "hairColor": "#6B5A44"
     }
    ],
-   "audDur": 7.248027210884354,
-   "durSec": 7.648027210884354,
-   "startFrame": 493,
-   "durFrames": 229,
+   "say": "Clara encontrou a pata na gaveta. E implorou... noite após noite... que ele a usasse de novo.",
+   "audDur": 8.19201814058957,
+   "durSec": 8.59201814058957,
+   "startFrame": 542,
+   "durFrames": 258,
    "words": [
     {
      "t": "Clara",
      "startMs": 0,
-     "endMs": 440
+     "endMs": 400
     },
     {
      "t": "encontrou",
-     "startMs": 440,
-     "endMs": 840
+     "startMs": 400,
+     "endMs": 760
     },
     {
      "t": "a",
-     "startMs": 840,
-     "endMs": 1020
+     "startMs": 760,
+     "endMs": 940
     },
     {
      "t": "pata",
-     "startMs": 1020,
-     "endMs": 1300
+     "startMs": 940,
+     "endMs": 1160
     },
     {
      "t": "na",
-     "startMs": 1300,
-     "endMs": 1400
+     "startMs": 1160,
+     "endMs": 1240
     },
     {
-     "t": "gaveta",
-     "startMs": 1400,
-     "endMs": 1720
-    },
-    {
-     "t": "do",
-     "startMs": 1720,
-     "endMs": 1900
-    },
-    {
-     "t": "marido.",
-     "startMs": 1900,
-     "endMs": 2300
+     "t": "gaveta.",
+     "startMs": 1240,
+     "endMs": 1620
     },
     {
      "t": "E",
-     "startMs": 2670,
-     "endMs": 2855
+     "startMs": 2040,
+     "endMs": 2250
     },
     {
-     "t": "implorou,",
-     "startMs": 3040,
-     "endMs": 3700
+     "t": "implorou...",
+     "startMs": 2460,
+     "endMs": 2940
     },
     {
      "t": "noite",
-     "startMs": 3700,
-     "endMs": 4160
+     "startMs": 2940,
+     "endMs": 4380
     },
     {
      "t": "após",
-     "startMs": 4160,
-     "endMs": 4560
+     "startMs": 4380,
+     "endMs": 4720
     },
     {
-     "t": "noite,",
-     "startMs": 4560,
-     "endMs": 4940
+     "t": "noite...",
+     "startMs": 4720,
+     "endMs": 5100
     },
     {
      "t": "que",
-     "startMs": 4940,
-     "endMs": 5340
+     "startMs": 5340,
+     "endMs": 6440
     },
     {
      "t": "ele",
-     "startMs": 5340,
-     "endMs": 5500
+     "startMs": 6440,
+     "endMs": 6560
     },
     {
      "t": "a",
-     "startMs": 5500,
-     "endMs": 5560
+     "startMs": 6560,
+     "endMs": 6620
     },
     {
      "t": "usasse",
-     "startMs": 5520,
-     "endMs": 5920
+     "startMs": 6620,
+     "endMs": 6980
     },
     {
      "t": "de",
-     "startMs": 5920,
-     "endMs": 6080
+     "startMs": 6980,
+     "endMs": 7140
     },
     {
      "t": "novo.",
-     "startMs": 6080,
-     "endMs": 6360
+     "startMs": 7140,
+     "endMs": 7400
     }
    ]
   },
@@ -363,7 +343,7 @@
    "wishesLeft": 2,
    "phrases": [
     {
-     "t": "Com a pata tremendo nas mãos, Clara repetiu o desejo três vezes.",
+     "t": "Com a pata tremendo nas mãos, Clara repetiu o desejo.",
      "fx": "normal"
     },
     {
@@ -371,10 +351,10 @@
      "fx": "whisper"
     }
    ],
-   "audDur": 10.356009070294785,
-   "durSec": 10.756009070294786,
-   "startFrame": 723,
-   "durFrames": 323,
+   "audDur": 10.492018140589568,
+   "durSec": 10.892018140589569,
+   "startFrame": 800,
+   "durFrames": 327,
    "words": [
     {
      "t": "Com",
@@ -389,107 +369,97 @@
     {
      "t": "pata",
      "startMs": 380,
-     "endMs": 640
+     "endMs": 660
     },
     {
      "t": "tremendo",
-     "startMs": 640,
+     "startMs": 660,
      "endMs": 1000
     },
     {
      "t": "nas",
      "startMs": 1000,
-     "endMs": 1140
+     "endMs": 1160
     },
     {
      "t": "mãos,",
-     "startMs": 1140,
-     "endMs": 1540
+     "startMs": 1160,
+     "endMs": 1520
     },
     {
      "t": "Clara",
-     "startMs": 1780,
-     "endMs": 1940
+     "startMs": 1760,
+     "endMs": 1980
     },
     {
      "t": "repetiu",
-     "startMs": 1940,
-     "endMs": 2420
+     "startMs": 1980,
+     "endMs": 2400
     },
     {
      "t": "o",
-     "startMs": 2420,
-     "endMs": 2560
+     "startMs": 2400,
+     "endMs": 2520
     },
     {
-     "t": "desejo",
-     "startMs": 2560,
-     "endMs": 2900
-    },
-    {
-     "t": "três",
-     "startMs": 2900,
-     "endMs": 3120
-    },
-    {
-     "t": "vezes.",
-     "startMs": 3120,
-     "endMs": 3500
+     "t": "desejo.",
+     "startMs": 2520,
+     "endMs": 2940
     },
     {
      "t": "Eu",
-     "startMs": 4260,
-     "endMs": 4940
+     "startMs": 3680,
+     "endMs": 4340
     },
     {
      "t": "desejo...",
-     "startMs": 4940,
-     "endMs": 5540
+     "startMs": 4340,
+     "endMs": 4900
     },
     {
      "t": "que",
-     "startMs": 5540,
-     "endMs": 5900
+     "startMs": 6140,
+     "endMs": 6480
     },
     {
      "t": "meu",
-     "startMs": 5900,
-     "endMs": 6080
+     "startMs": 6480,
+     "endMs": 6640
     },
     {
      "t": "filho",
-     "startMs": 6080,
-     "endMs": 6400
+     "startMs": 6640,
+     "endMs": 6960
     },
     {
      "t": "volte.",
-     "startMs": 6400,
-     "endMs": 6820
+     "startMs": 6960,
+     "endMs": 7280
     },
     {
      "t": "Eu",
-     "startMs": 7900,
-     "endMs": 8060
+     "startMs": 8320,
+     "endMs": 8440
     },
     {
      "t": "desejo",
-     "startMs": 8060,
-     "endMs": 8640
+     "startMs": 8440,
+     "endMs": 8960
     },
     {
      "t": "que",
-     "startMs": 8640,
-     "endMs": 8800
+     "startMs": 8960,
+     "endMs": 9100
     },
     {
      "t": "ele",
-     "startMs": 8800,
-     "endMs": 8940
+     "startMs": 9100,
+     "endMs": 9220
     },
     {
      "t": "volte.",
-     "startMs": 8940,
-     "endMs": 9320
+     "startMs": 9220,
+     "endMs": 9560
     }
    ]
   },
@@ -497,121 +467,91 @@
    "visual": "graveyard",
    "title": "DEZ DIAS DEPOIS",
    "sub": "o quintal, à meia-noite",
-   "say": "Por dez dias, nada aconteceu. Até que, na décima noite, Clara acordou ouvindo um barulho no quintal. Como se algo estivesse cavando.",
-   "audDur": 10.391972789115647,
-   "durSec": 10.791972789115647,
-   "startFrame": 1045,
-   "durFrames": 324,
+   "say": "Por dez dias, nada. Na décima noite, Clara ouviu o quintal... como se algo estivesse cavando.",
+   "audDur": 7.743990929705215,
+   "durSec": 8.143990929705215,
+   "startFrame": 1127,
+   "durFrames": 244,
    "words": [
     {
      "t": "Por",
      "startMs": 0,
-     "endMs": 320
+     "endMs": 280
     },
     {
      "t": "dez",
-     "startMs": 320,
+     "startMs": 280,
      "endMs": 560
     },
     {
      "t": "dias,",
      "startMs": 560,
-     "endMs": 980
+     "endMs": 880
     },
     {
-     "t": "nada",
-     "startMs": 1240,
-     "endMs": 1500
+     "t": "nada.",
+     "startMs": 1160,
+     "endMs": 1420
     },
     {
-     "t": "aconteceu.",
-     "startMs": 1500,
-     "endMs": 2060
-    },
-    {
-     "t": "Até",
-     "startMs": 2740,
-     "endMs": 3260
-    },
-    {
-     "t": "que,",
-     "startMs": 3260,
-     "endMs": 3540
-    },
-    {
-     "t": "na",
-     "startMs": 3760,
-     "endMs": 3940
+     "t": "Na",
+     "startMs": 2140,
+     "endMs": 2380
     },
     {
      "t": "décima",
-     "startMs": 3940,
-     "endMs": 4360
+     "startMs": 2380,
+     "endMs": 2800
     },
     {
      "t": "noite,",
-     "startMs": 4360,
-     "endMs": 4720
+     "startMs": 2800,
+     "endMs": 3100
     },
     {
      "t": "Clara",
-     "startMs": 5080,
-     "endMs": 5200
+     "startMs": 3360,
+     "endMs": 3500
     },
     {
-     "t": "acordou",
-     "startMs": 5200,
-     "endMs": 5620
+     "t": "ouviu",
+     "startMs": 3500,
+     "endMs": 3840
     },
     {
-     "t": "ouvindo",
-     "startMs": 5620,
-     "endMs": 6000
+     "t": "o",
+     "startMs": 3840,
+     "endMs": 3920
     },
     {
-     "t": "um",
-     "startMs": 6000,
-     "endMs": 6160
+     "t": "quintal...",
+     "startMs": 3920,
+     "endMs": 4280
     },
     {
-     "t": "barulho",
-     "startMs": 6160,
-     "endMs": 6440
-    },
-    {
-     "t": "no",
-     "startMs": 6440,
-     "endMs": 6580
-    },
-    {
-     "t": "quintal.",
-     "startMs": 6580,
-     "endMs": 7040
-    },
-    {
-     "t": "Como",
-     "startMs": 7740,
-     "endMs": 8160
+     "t": "como",
+     "startMs": 5300,
+     "endMs": 5700
     },
     {
      "t": "se",
-     "startMs": 8160,
-     "endMs": 8380
+     "startMs": 5700,
+     "endMs": 5900
     },
     {
      "t": "algo",
-     "startMs": 8380,
-     "endMs": 8600
+     "startMs": 5900,
+     "endMs": 6100
     },
     {
      "t": "estivesse",
-     "startMs": 8600,
-     "endMs": 8960
+     "startMs": 6100,
+     "endMs": 6420
     },
     {
      "t": "cavando.",
-     "startMs": 8960,
-     "endMs": 9540
+     "startMs": 6420,
+     "endMs": 6940
     }
    ]
   },
@@ -621,7 +561,7 @@
    "sub": "não era a chuva",
    "phrases": [
     {
-     "t": "Eram batidas na porta. Lentas. Pesadas.",
+     "t": "Eram batidas na porta. Lentas... pesadas.",
      "fx": "tense"
     },
     {
@@ -629,10 +569,10 @@
      "fx": "whisper"
     }
    ],
-   "audDur": 8.243990929705216,
-   "durSec": 8.643990929705216,
-   "startFrame": 1369,
-   "durFrames": 259,
+   "audDur": 8.763990929705216,
+   "durSec": 9.163990929705216,
+   "startFrame": 1371,
+   "durFrames": 275,
    "words": [
     {
      "t": "Eram",
@@ -642,72 +582,72 @@
     {
      "t": "batidas",
      "startMs": 300,
-     "endMs": 700
+     "endMs": 680
     },
     {
      "t": "na",
-     "startMs": 700,
-     "endMs": 880
+     "startMs": 680,
+     "endMs": 860
     },
     {
      "t": "porta.",
-     "startMs": 880,
-     "endMs": 1180
+     "startMs": 860,
+     "endMs": 1160
     },
     {
-     "t": "Lentas.",
-     "startMs": 2080,
-     "endMs": 2500
+     "t": "Lentas...",
+     "startMs": 2000,
+     "endMs": 2480
     },
     {
-     "t": "Pesadas.",
-     "startMs": 3060,
-     "endMs": 3800
+     "t": "pesadas.",
+     "startMs": 2740,
+     "endMs": 4100
     },
     {
      "t": "Como",
-     "startMs": 4180,
-     "endMs": 5200
+     "startMs": 4340,
+     "endMs": 6060
     },
     {
      "t": "punhos",
-     "startMs": 5200,
-     "endMs": 5720
+     "startMs": 6060,
+     "endMs": 6520
     },
     {
      "t": "de",
-     "startMs": 5720,
-     "endMs": 5820
-    },
-    {
-     "t": "alguém",
-     "startMs": 5820,
-     "endMs": 6020
-    },
-    {
-     "t": "que",
-     "startMs": 6020,
-     "endMs": 6280
-    },
-    {
-     "t": "já",
-     "startMs": 6280,
-     "endMs": 6440
-    },
-    {
-     "t": "não",
-     "startMs": 6440,
+     "startMs": 6520,
      "endMs": 6600
     },
     {
-     "t": "tem",
+     "t": "alguém",
      "startMs": 6600,
      "endMs": 6800
     },
     {
-     "t": "dedos.",
+     "t": "que",
      "startMs": 6800,
-     "endMs": 7320
+     "endMs": 7020
+    },
+    {
+     "t": "já",
+     "startMs": 7020,
+     "endMs": 7160
+    },
+    {
+     "t": "não",
+     "startMs": 7160,
+     "endMs": 7300
+    },
+    {
+     "t": "tem",
+     "startMs": 7300,
+     "endMs": 7500
+    },
+    {
+     "t": "dedos.",
+     "startMs": 7500,
+     "endMs": 7940
     }
    ]
   },
@@ -715,29 +655,29 @@
    "visual": "tableau",
    "title": "NÃO ABRE ESSA PORTA",
    "sub": "Almeida se lembra do terceiro desejo",
-   "say": "Clara correu para a porta. Almeida a segurou — e lembrou, de repente, do terceiro e último desejo.",
    "env": "parlor",
+   "zoom": 1.12,
    "figures": [
     {
      "name": "Dona Clara",
      "color": "#B84A6B",
-     "side": "right",
+     "side": "left",
      "hair": "long",
      "hairColor": "#1E1A16"
     },
     {
      "name": "Sr. Almeida",
      "color": "#2F7FB8",
-     "side": "left",
+     "side": "right",
      "hair": "short",
      "hairColor": "#6B5A44"
     }
    ],
-   "zoom": 1.12,
-   "audDur": 7.824036281179138,
-   "durSec": 8.224036281179139,
-   "startFrame": 1628,
-   "durFrames": 247,
+   "say": "Clara correu para a porta. Almeida a segurou — e lembrou, de repente, do último desejo.",
+   "audDur": 7.248027210884354,
+   "durSec": 7.648027210884354,
+   "startFrame": 1646,
+   "durFrames": 229,
    "words": [
     {
      "t": "Clara",
@@ -752,11 +692,11 @@
     {
      "t": "para",
      "startMs": 800,
-     "endMs": 960
+     "endMs": 980
     },
     {
      "t": "a",
-     "startMs": 960,
+     "startMs": 980,
      "endMs": 1160
     },
     {
@@ -767,67 +707,57 @@
     {
      "t": "Almeida",
      "startMs": 2140,
-     "endMs": 2620
+     "endMs": 2636
     },
     {
      "t": "a",
-     "startMs": 2620,
-     "endMs": 2740
+     "startMs": 2636,
+     "endMs": 2760
     },
     {
      "t": "segurou",
-     "startMs": 2740,
-     "endMs": 3160
+     "startMs": 2760,
+     "endMs": 3200
     },
     {
      "t": "—",
      "startMs": 3380,
-     "endMs": 3490
+     "endMs": 3470
     },
     {
      "t": "e",
-     "startMs": 3600,
-     "endMs": 3720
+     "startMs": 3560,
+     "endMs": 3740
     },
     {
      "t": "lembrou,",
-     "startMs": 3720,
-     "endMs": 4100
+     "startMs": 3740,
+     "endMs": 4140
     },
     {
      "t": "de",
-     "startMs": 4460,
-     "endMs": 4520
+     "startMs": 4140,
+     "endMs": 4540
     },
     {
      "t": "repente,",
-     "startMs": 4520,
-     "endMs": 4860
+     "startMs": 4540,
+     "endMs": 5080
     },
     {
      "t": "do",
-     "startMs": 5340,
-     "endMs": 5400
-    },
-    {
-     "t": "terceiro",
-     "startMs": 5400,
-     "endMs": 5960
-    },
-    {
-     "t": "e",
-     "startMs": 5960,
-     "endMs": 6140
+     "startMs": 5080,
+     "endMs": 5520
     },
     {
      "t": "último",
-     "startMs": 6140,
-     "endMs": 6440
+     "startMs": 5520,
+     "endMs": 5920
     },
     {
      "t": "desejo.",
-     "startMs": 6440,
-     "endMs": 6980
+     "startMs": 5920,
+     "endMs": 6420
     }
    ]
   },
@@ -846,75 +776,75 @@
     }
    ],
    "button": "CONTINUA NO PRÓXIMO EPISÓDIO",
-   "audDur": 6.1079818594104305,
-   "durSec": 6.507981859410431,
+   "audDur": 5.94,
+   "durSec": 6.340000000000001,
    "startFrame": 1875,
-   "durFrames": 195,
+   "durFrames": 190,
    "words": [
     {
      "t": "Algo",
      "startMs": 0,
-     "endMs": 380
+     "endMs": 360
     },
     {
      "t": "do",
-     "startMs": 380,
-     "endMs": 520
+     "startMs": 360,
+     "endMs": 500
     },
     {
      "t": "lado",
-     "startMs": 520,
-     "endMs": 740
+     "startMs": 500,
+     "endMs": 700
     },
     {
      "t": "de",
-     "startMs": 740,
-     "endMs": 940
+     "startMs": 700,
+     "endMs": 920
     },
     {
      "t": "fora",
-     "startMs": 940,
-     "endMs": 1120
+     "startMs": 920,
+     "endMs": 1080
     },
     {
      "t": "está",
-     "startMs": 1120,
-     "endMs": 1360
+     "startMs": 1080,
+     "endMs": 1320
     },
     {
      "t": "girando",
-     "startMs": 1360,
-     "endMs": 1680
+     "startMs": 1320,
+     "endMs": 1600
     },
     {
      "t": "a",
-     "startMs": 1680,
-     "endMs": 1820
+     "startMs": 1600,
+     "endMs": 1740
     },
     {
      "t": "maçaneta.",
-     "startMs": 1820,
-     "endMs": 2240
+     "startMs": 1740,
+     "endMs": 2160
     },
     {
      "t": "Continua",
-     "startMs": 3260,
-     "endMs": 3900
+     "startMs": 3400,
+     "endMs": 3960
     },
     {
      "t": "no",
-     "startMs": 3900,
-     "endMs": 4060
+     "startMs": 3960,
+     "endMs": 4100
     },
     {
      "t": "próximo",
-     "startMs": 4060,
+     "startMs": 4100,
      "endMs": 4460
     },
     {
      "t": "episódio.",
      "startMs": 4460,
-     "endMs": 5080
+     "endMs": 4980
     }
    ]
   }

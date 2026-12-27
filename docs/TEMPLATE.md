@@ -35,6 +35,9 @@ sem balões de chat e sem dots de progresso (removidos por design).
   p/ sussurros, tensão e revelações — **só ritmo** (rate), nunca pitch/volume
   (mudar timbre soa como outra voz). O karaokê continua sincronizado
   (alinhamento sobre o áudio final da cena).
+- **Cadência de conto:** escreva frases curtas com pausas — `...` no texto
+  vira **pausa real no áudio** (0,28s reticências · 0,42s entre frases); a legenda é montada **por frase**
+  (blocos com respiro entre elas), nunca um bloco único de texto corrido.
 
 ## Regras visuais inegociáveis
 - Tudo **centrado** (padding simétrico), larguras ≤700px no Short.

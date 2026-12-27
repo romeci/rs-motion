@@ -309,7 +309,7 @@ const StormDoor: React.FC<{theme: Theme}> = ({theme}) => {
     return Array.from({length: 80}, () => ({x: rnd() * 100, off: rnd() * 1150, spd: 9 + rnd() * 7, len: 34 + rnd() * 26}));
   }, []);
   const knockP = (frame % 54) / 54;
-  const flash = frame % 131 < 4 ? 0.22 : frame % 211 === 50 ? 0.14 : 0;
+  // Sem flash de relâmpago: overlay branco quadrado não se usa (parece bug).
   const doorS = spring({frame: frame - 8, fps, config: {damping: 16}});
   const shake = frame % 54 < 7 ? Math.sin(frame * 3) * 3 : 0;
   return (
@@ -330,7 +330,7 @@ const StormDoor: React.FC<{theme: Theme}> = ({theme}) => {
           }}
         />
       ))}
-      <div style={{position: 'absolute', inset: 0, background: '#EAF2FF', opacity: flash}} />
+      {/* chuva + batidas bastam como efeito de tempestade */}
       <div
         style={{
           position: 'relative',
@@ -582,7 +582,7 @@ const DoorHorror: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
   const shake = frame % 48 < 7 ? Math.sin(frame * 3.2) * (2 + p * 5) : 0;
   const knobRot = Math.sin(frame * 2.1) * (2 + p * 11);
   return (
-    <div style={{position: 'relative', width: '100%', height: 530, display: 'flex', alignItems: 'flex-end', justifyContent: 'center'}}>
+    <div style={{position: 'relative', width: '100%', height: 470, display: 'flex', alignItems: 'flex-end', justifyContent: 'center'}}>
       <div style={{position: 'absolute', top: -620, bottom: -620, left: -620, right: -620, background: 'radial-gradient(ellipse at center, transparent 42%, rgba(0,0,0,0.6) 100%)'}} />
       <div
         style={{
@@ -592,7 +592,7 @@ const DoorHorror: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
           background: '#2A1A12',
           border: '4px solid #120806',
           borderRadius: '16px 16px 0 0',
-          transform: `scale(${doorS * 0.82}) translateX(${shake}px)`,
+          transform: `scale(${doorS * 0.55}) translateX(${shake}px)`,
           boxShadow: '0 30px 70px rgba(0,0,0,0.65)',
         }}
       >

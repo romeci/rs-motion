@@ -4,44 +4,26 @@
     "title": "A PATA DO MACACO",
     "sub": "três desejos · nenhum final feliz",
     "phrases": [
-      {
-        "t": "Numa noite de tempestade, um visitante trouxe uma pata capaz de realizar três desejos.",
-        "fx": "reveal"
-      },
-      {
-        "t": "E um aviso: todo desejo cobra o seu preço.",
-        "fx": "whisper"
-      }
+      {"t": "Numa noite de tempestade... um visitante trouxe uma pata capaz de realizar três desejos.", "fx": "reveal"},
+      {"t": "E um aviso: todo desejo cobra o seu preço.", "fx": "whisper"}
     ]
   },
   {
     "visual": "storm-door",
     "title": "A TEMPESTADE",
     "sub": "quem bateu à porta?",
-    "say": "A chuva batia nas janelas quando a porta abriu. Era Morris, encharcado, com uma caixa de madeira."
+    "say": "A chuva batia nas janelas. Então... a porta abriu. Era Morris, encharcado."
   },
   {
     "visual": "tableau",
     "title": "O VISITANTE",
     "sub": "Morris conta o que viu na Índia",
-    "say": "Morris aquecia as mãos na lareira quando contou a história da pata. Ele tinha visto aquilo acontecer.",
     "env": "parlor",
     "figures": [
-      {
-        "name": "Sr. Almeida",
-        "color": "#2F7FB8",
-        "side": "left",
-        "hair": "short",
-        "hairColor": "#6B5A44"
-      },
-      {
-        "name": "Morris",
-        "color": "#8A5A2B",
-        "side": "right",
-        "hair": "short",
-        "hairColor": "#8C8578"
-      }
-    ]
+      {"name": "Sr. Almeida", "color": "#2F7FB8", "side": "left", "hair": "short", "hairColor": "#6B5A44"},
+      {"name": "Morris", "color": "#8A5A2B", "side": "right", "hair": "short", "hairColor": "#8C8578"}
+    ],
+    "say": "Morris aquecia as mãos na lareira quando contou a história da pata. Ele tinha visto aquilo acontecer. De verdade."
   },
   {
     "visual": "object-hero",
@@ -50,59 +32,35 @@
     "icon": "paw",
     "wishesLeft": 3,
     "phrases": [
-      {
-        "t": "Dentro da caixa, uma pata seca de macaco, com os dedos curvados como garras.",
-        "fx": "normal"
-      },
-      {
-        "t": "Desejos têm um preço que ninguém vê até pagar a conta.",
-        "fx": "tense"
-      }
+      {"t": "Dentro da caixa... uma pata seca de macaco.", "fx": "normal"},
+      {"t": "Os dedos curvados. Como garras.", "fx": "tense"}
     ]
   },
   {
     "visual": "tableau",
     "title": "O AVISO",
     "sub": "jogue no fogo",
-    "say": "Morris pegou a pata e a atirou na lareira, diante de todos. Mas o velho Almeida foi mais rápido.",
     "env": "parlor",
+    "zoom": 1.12,
     "figures": [
-      {
-        "name": "Morris",
-        "color": "#8A5A2B",
-        "side": "right",
-        "hair": "short",
-        "hairColor": "#8C8578"
-      },
-      {
-        "name": "Sr. Almeida",
-        "color": "#2F7FB8",
-        "side": "left",
-        "hair": "short",
-        "hairColor": "#6B5A44"
-      }
+      {"name": "Sr. Almeida", "color": "#2F7FB8", "side": "left", "hair": "short", "hairColor": "#6B5A44"},
+      {"name": "Morris", "color": "#8A5A2B", "side": "right", "hair": "short", "hairColor": "#8C8578"}
     ],
-    "zoom": 1.12
+    "say": "Morris atirou a pata na lareira. Para destruí-la. Mas o velho Almeida foi mais rápido."
   },
   {
     "visual": "fireplace",
     "title": "A LAREIRA",
     "sub": "o primeiro pedido",
-    "say": "Naquela noite, diante do fogo, Almeida desejou duzentas libras. Até a manhã seguinte."
+    "say": "Naquela noite... diante do fogo... Almeida desejou duzentas libras. Até a manhã seguinte."
   },
   {
     "visual": "storm-door",
     "title": "A NOTÍCIA",
     "sub": "Herbert não volta para o jantar",
     "phrases": [
-      {
-        "t": "Às onze, bateram na porta. Era o mensageiro da fábrica.",
-        "fx": "tense"
-      },
-      {
-        "t": "Herbert morrera esmagado pelas máquinas. A indenização: exatamente duzentas libras.",
-        "fx": "whisper"
-      }
+      {"t": "Às onze... bateram na porta.", "fx": "tense"},
+      {"t": "Herbert morrera pelas máquinas. A indenização: duzentas libras exatas.", "fx": "whisper"}
     ]
   },
   {
@@ -110,14 +68,8 @@
     "title": "O PREÇO DO DESEJO",
     "sub": "duzentas libras exatas",
     "phrases": [
-      {
-        "t": "Quem pagou o preço do primeiro desejo?",
-        "fx": "tense"
-      },
-      {
-        "t": "Continua no próximo episódio.",
-        "fx": "whisper"
-      }
+      {"t": "Quem pagou o preço do primeiro desejo?", "fx": "tense"},
+      {"t": "Continua no próximo episódio.", "fx": "whisper"}
     ],
     "button": "CONTINUA NO PRÓXIMO EPISÓDIO"
   }

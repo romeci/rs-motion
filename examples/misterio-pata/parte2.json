@@ -4,44 +4,26 @@
     "title": "O SEGUNDO DESEJO",
     "sub": "trazer de volta quem partiu",
     "phrases": [
-      {
-        "t": "Dez dias depois, a casa ainda chorava em silêncio.",
-        "fx": "reveal"
-      },
-      {
-        "t": "E Clara não parava de olhar para a pata na gaveta.",
-        "fx": "whisper"
-      }
+      {"t": "Dez dias depois... a casa ainda chorava em silêncio.", "fx": "reveal"},
+      {"t": "E Clara não parava de olhar para a gaveta.", "fx": "whisper"}
     ]
   },
   {
     "visual": "fireplace",
     "title": "A CASA EM SILÊNCIO",
     "sub": "a cadeira de Herbert ainda posta",
-    "say": "Por dez dias, a casa ficou em silêncio. A cadeira de Herbert continuava posta à mesa, todas as noites."
+    "say": "Por dez dias... a casa ficou em silêncio. A cadeira de Herbert continuava posta à mesa. Todas as noites."
   },
   {
     "visual": "tableau",
     "title": "O PEDIDO",
     "sub": "Clara implora",
-    "say": "Clara encontrou a pata na gaveta do marido. E implorou, noite após noite, que ele a usasse de novo.",
     "env": "parlor",
     "figures": [
-      {
-        "name": "Dona Clara",
-        "color": "#B84A6B",
-        "side": "right",
-        "hair": "long",
-        "hairColor": "#1E1A16"
-      },
-      {
-        "name": "Sr. Almeida",
-        "color": "#2F7FB8",
-        "side": "left",
-        "hair": "short",
-        "hairColor": "#6B5A44"
-      }
-    ]
+      {"name": "Dona Clara", "color": "#B84A6B", "side": "left", "hair": "long", "hairColor": "#1E1A16"},
+      {"name": "Sr. Almeida", "color": "#2F7FB8", "side": "right", "hair": "short", "hairColor": "#6B5A44"}
+    ],
+    "say": "Clara encontrou a pata na gaveta. E implorou... noite após noite... que ele a usasse de novo."
   },
   {
     "visual": "object-hero",
@@ -50,74 +32,44 @@
     "icon": "paw",
     "wishesLeft": 2,
     "phrases": [
-      {
-        "t": "Com a pata tremendo nas mãos, Clara repetiu o desejo três vezes.",
-        "fx": "normal"
-      },
-      {
-        "t": "Eu desejo... que meu filho volte. Eu desejo que ele volte.",
-        "fx": "whisper"
-      }
+      {"t": "Com a pata tremendo nas mãos, Clara repetiu o desejo.", "fx": "normal"},
+      {"t": "Eu desejo... que meu filho volte. Eu desejo que ele volte.", "fx": "whisper"}
     ]
   },
   {
     "visual": "graveyard",
     "title": "DEZ DIAS DEPOIS",
     "sub": "o quintal, à meia-noite",
-    "say": "Por dez dias, nada aconteceu. Até que, na décima noite, Clara acordou ouvindo um barulho no quintal. Como se algo estivesse cavando."
+    "say": "Por dez dias, nada. Na décima noite, Clara ouviu o quintal... como se algo estivesse cavando."
   },
   {
     "visual": "storm-door",
     "title": "AS BATIDAS",
     "sub": "não era a chuva",
     "phrases": [
-      {
-        "t": "Eram batidas na porta. Lentas. Pesadas.",
-        "fx": "tense"
-      },
-      {
-        "t": "Como punhos de alguém que já não tem dedos.",
-        "fx": "whisper"
-      }
+      {"t": "Eram batidas na porta. Lentas... pesadas.", "fx": "tense"},
+      {"t": "Como punhos de alguém que já não tem dedos.", "fx": "whisper"}
     ]
   },
   {
     "visual": "tableau",
     "title": "NÃO ABRE ESSA PORTA",
     "sub": "Almeida se lembra do terceiro desejo",
-    "say": "Clara correu para a porta. Almeida a segurou — e lembrou, de repente, do terceiro e último desejo.",
     "env": "parlor",
+    "zoom": 1.12,
     "figures": [
-      {
-        "name": "Dona Clara",
-        "color": "#B84A6B",
-        "side": "right",
-        "hair": "long",
-        "hairColor": "#1E1A16"
-      },
-      {
-        "name": "Sr. Almeida",
-        "color": "#2F7FB8",
-        "side": "left",
-        "hair": "short",
-        "hairColor": "#6B5A44"
-      }
+      {"name": "Dona Clara", "color": "#B84A6B", "side": "left", "hair": "long", "hairColor": "#1E1A16"},
+      {"name": "Sr. Almeida", "color": "#2F7FB8", "side": "right", "hair": "short", "hairColor": "#6B5A44"}
     ],
-    "zoom": 1.12
+    "say": "Clara correu para a porta. Almeida a segurou — e lembrou, de repente, do último desejo."
   },
   {
     "visual": "cta-wide",
     "title": "O QUE ESTÁ LÁ FORA?",
     "sub": "a maçaneta está girando",
     "phrases": [
-      {
-        "t": "Algo do lado de fora está girando a maçaneta.",
-        "fx": "tense"
-      },
-      {
-        "t": "Continua no próximo episódio.",
-        "fx": "whisper"
-      }
+      {"t": "Algo do lado de fora está girando a maçaneta.", "fx": "tense"},
+      {"t": "Continua no próximo episódio.", "fx": "whisper"}
     ],
     "button": "CONTINUA NO PRÓXIMO EPISÓDIO"
   }
