@@ -20,10 +20,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FPS = 30
 FX = {
-    "normal": {"rate": "+16%", "pitch": "+0Hz", "volume": "+0%"},
-    "whisper": {"rate": "+6%", "pitch": "+0Hz", "volume": "-6%"},
-    "tense": {"rate": "+22%", "pitch": "+0Hz", "volume": "+0%"},
-    "reveal": {"rate": "+14%", "pitch": "+0Hz", "volume": "+0%"},
+    "normal": {"rate": "+10%", "pitch": "+0Hz", "volume": "+0%"},
+    "whisper": {"rate": "+2%", "pitch": "+0Hz", "volume": "-6%"},
+    "tense": {"rate": "+14%", "pitch": "+0Hz", "volume": "+0%"},
+    "reveal": {"rate": "+12%", "pitch": "+0Hz", "volume": "+0%"},
 }
 IMPACTS = {
     "hook": [(0.25, "pop"), (1.0, "pop"), (1.9, "pop"), (2.3, "pop"), (2.7, "pop"), (4.2, "whoosh")],
@@ -185,16 +185,12 @@ def main():
         words = []
         if sc.get("phrases"):
             frags = []
-            gi = 0
-            for ph in sc["phrases"]:
+            for fi, ph in enumerate(sc["phrases"]):
                 fx = FX.get(ph.get("fx", "normal"), FX["normal"])
-                subs = [s.strip() for s in ph["t"].split("...") if s.strip()]
-                for si, sub in enumerate(subs):
-                    fmp3, fwav = tmp / f"n{i}f{gi}.mp3", tmp / f"n{i}f{gi}.wav"
-                    gi += 1
-                    asyncio.run(gen(sub, a.voice, fmp3, **fx))
-                    ff("-i", str(fmp3), "-ar", "22050", "-ac", "1", str(fwav))
-                    frags.append((fwav, 0.28 if si < len(subs) - 1 else 0.42))
+                fmp3, fwav = tmp / f"n{i}f{fi}.mp3", tmp / f"n{i}f{fi}.wav"
+                asyncio.run(gen(ph["t"], a.voice, fmp3, **fx))
+                ff("-i", str(fmp3), "-ar", "22050", "-ac", "1", str(fwav))
+                frags.append((fwav, 0.25))
             inputs, filt = [], []
             for fi, (fw, pause) in enumerate(frags):
                 inputs += ["-i", str(fw)]
@@ -203,25 +199,11 @@ def main():
             filt.append("".join(f"[f{fi}]" for fi in range(len(frags))) + f"concat=n={len(frags)}:v=0:a=1[out]")
             ff(*inputs, "-filter_complex", ";".join(filt), "-map", "[out]", str(wav))
         else:
-            subs = [s.strip() for s in sc["say"].split("...") if s.strip()]
-            if len(subs) == 1:
-                mp3 = tmp / f"n{i}.mp3"
-                words = asyncio.run(gen(sc["say"], a.voice, mp3))
-                ff("-i", str(mp3), "-ar", "22050", "-ac", "1", str(wav))
-            else:
-                frags = []
-                for fi, sub in enumerate(subs):
-                    fmp3, fwav = tmp / f"n{i}f{fi}.mp3", tmp / f"n{i}f{fi}.wav"
-                    asyncio.run(gen(sub, a.voice, fmp3, **FX["normal"]))
-                    ff("-i", str(fmp3), "-ar", "22050", "-ac", "1", str(fwav))
-                    frags.append((fwav, 0.28))
-                inputs, filt = [], []
-                for fi, (fw, pause) in enumerate(frags):
-                    inputs += ["-i", str(fw)]
-                    trim = wav_dur(fw) + (pause if fi < len(frags) - 1 else 0)
-                    filt.append(f"[{fi}:a]aresample=22050,apad,atrim=0:{trim:.3f}[f{fi}]")
-                filt.append("".join(f"[f{fi}]" for fi in range(len(frags))) + f"concat=n={len(frags)}:v=0:a=1[out]")
-                ff(*inputs, "-filter_complex", ";".join(filt), "-map", "[out]", str(wav))
+            # Síntese ÚNICA por cena: reticências/pontuação pausam naturalmente
+            # dentro da mesma fala (fragmentar em várias chamadas trava a prosódia).
+            mp3 = tmp / f"n{i}.mp3"
+            words = asyncio.run(gen(sc["say"], a.voice, mp3))
+            ff("-i", str(mp3), "-ar", "22050", "-ac", "1", str(wav))
         aud = wav_dur(wav)
         try:
             words_w = whisper_words(wav)

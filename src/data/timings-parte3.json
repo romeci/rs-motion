@@ -1,7 +1,7 @@
 {
  "voice": "pt-BR-AntonioNeural",
- "totalSec": 71.84811791383221,
- "totalFrames": 2155,
+ "totalSec": 66.0,
+ "totalFrames": 1980,
  "scenes": [
   {
    "visual": "title-card",
@@ -17,10 +17,10 @@
      "fx": "whisper"
     }
    ],
-   "audDur": 7.204036281179138,
-   "durSec": 7.604036281179138,
+   "audDur": 5.865986394557823,
+   "durSec": 6.265986394557824,
    "startFrame": 0,
-   "durFrames": 228,
+   "durFrames": 188,
    "words": [
     {
      "t": "As",
@@ -30,52 +30,52 @@
     {
      "t": "batidas",
      "startMs": 300,
-     "endMs": 680
+     "endMs": 700
     },
     {
      "t": "não",
-     "startMs": 680,
+     "startMs": 700,
      "endMs": 920
     },
     {
      "t": "pararam.",
      "startMs": 920,
-     "endMs": 1360
+     "endMs": 1380
     },
     {
      "t": "E",
-     "startMs": 1920,
+     "startMs": 1380,
+     "endMs": 2700
+    },
+    {
+     "t": "a",
+     "startMs": 2700,
      "endMs": 2820
     },
     {
-     "t": "a",
-     "startMs": 2820,
-     "endMs": 2920
-    },
-    {
      "t": "maçaneta",
-     "startMs": 2920,
-     "endMs": 3460
+     "startMs": 2820,
+     "endMs": 3280
     },
     {
      "t": "começou",
-     "startMs": 3460,
-     "endMs": 3780
+     "startMs": 3280,
+     "endMs": 3720
     },
     {
      "t": "a",
-     "startMs": 3780,
-     "endMs": 4000
+     "startMs": 3720,
+     "endMs": 3960
     },
     {
      "t": "girar...",
-     "startMs": 4000,
-     "endMs": 4260
+     "startMs": 3960,
+     "endMs": 4180
     },
     {
      "t": "sozinha.",
-     "startMs": 5440,
-     "endMs": 6060
+     "startMs": 4180,
+     "endMs": 4960
     }
    ]
   },
@@ -84,70 +84,70 @@
    "title": "AS BATIDAS",
    "sub": "a maçaneta está girando",
    "say": "As batidas viraram arranhões. A maçaneta girava... devagar... tentando aprender a abrir.",
-   "audDur": 8.744036281179138,
-   "durSec": 9.144036281179138,
-   "startFrame": 228,
-   "durFrames": 274,
+   "audDur": 6.911972789115646,
+   "durSec": 7.3119727891156465,
+   "startFrame": 188,
+   "durFrames": 219,
    "words": [
     {
      "t": "As",
      "startMs": 0,
-     "endMs": 300
+     "endMs": 320
     },
     {
      "t": "batidas",
-     "startMs": 300,
-     "endMs": 620
+     "startMs": 320,
+     "endMs": 700
     },
     {
      "t": "viraram",
-     "startMs": 620,
-     "endMs": 1060
+     "startMs": 700,
+     "endMs": 1160
     },
     {
      "t": "arranhões.",
-     "startMs": 1060,
-     "endMs": 1620
+     "startMs": 1160,
+     "endMs": 1820
     },
     {
      "t": "A",
      "startMs": 2260,
-     "endMs": 2580
+     "endMs": 2860
     },
     {
      "t": "maçaneta",
-     "startMs": 2580,
-     "endMs": 3060
+     "startMs": 2860,
+     "endMs": 3460
     },
     {
      "t": "girava...",
-     "startMs": 3060,
-     "endMs": 3500
+     "startMs": 3460,
+     "endMs": 3800
     },
     {
      "t": "devagar...",
      "startMs": 4160,
-     "endMs": 5100
+     "endMs": 4540
     },
     {
      "t": "tentando",
-     "startMs": 6300,
-     "endMs": 7280
+     "startMs": 4900,
+     "endMs": 5340
     },
     {
      "t": "aprender",
-     "startMs": 7280,
-     "endMs": 7580
+     "startMs": 5340,
+     "endMs": 5600
     },
     {
      "t": "a",
-     "startMs": 7580,
-     "endMs": 7780
+     "startMs": 5600,
+     "endMs": 5840
     },
     {
      "t": "abrir.",
-     "startMs": 7780,
-     "endMs": 7940
+     "startMs": 5840,
+     "endMs": 6040
     }
    ]
   },
@@ -173,95 +173,95 @@
     }
    ],
    "say": "Clara se agarrou à porta, chorando. Almeida vasculhou os bolsos... procurando a pata. Era a única chance.",
-   "audDur": 8.775963718820861,
-   "durSec": 9.175963718820862,
-   "startFrame": 502,
-   "durFrames": 275,
+   "audDur": 8.544036281179139,
+   "durSec": 8.94403628117914,
+   "startFrame": 407,
+   "durFrames": 268,
    "words": [
     {
      "t": "Clara",
      "startMs": 0,
-     "endMs": 380
+     "endMs": 420
     },
     {
      "t": "se",
-     "startMs": 380,
-     "endMs": 580
+     "startMs": 420,
+     "endMs": 640
     },
     {
      "t": "agarrou",
-     "startMs": 580,
-     "endMs": 820
+     "startMs": 640,
+     "endMs": 920
     },
     {
      "t": "à",
-     "startMs": 820,
-     "endMs": 980
+     "startMs": 920,
+     "endMs": 1080
     },
     {
      "t": "porta,",
-     "startMs": 980,
-     "endMs": 1260
+     "startMs": 1080,
+     "endMs": 1400
     },
     {
      "t": "chorando.",
-     "startMs": 1600,
-     "endMs": 1960
+     "startMs": 1760,
+     "endMs": 2160
     },
     {
      "t": "Almeida",
-     "startMs": 2620,
-     "endMs": 3140
+     "startMs": 2900,
+     "endMs": 3440
     },
     {
      "t": "vasculhou",
-     "startMs": 3140,
-     "endMs": 3560
+     "startMs": 3440,
+     "endMs": 3880
     },
     {
      "t": "os",
-     "startMs": 3560,
-     "endMs": 3760
+     "startMs": 3880,
+     "endMs": 4120
     },
     {
      "t": "bolsos...",
-     "startMs": 3760,
-     "endMs": 4200
+     "startMs": 4120,
+     "endMs": 4520
     },
     {
      "t": "procurando",
-     "startMs": 5280,
-     "endMs": 5820
+     "startMs": 4880,
+     "endMs": 5260
     },
     {
      "t": "a",
-     "startMs": 5820,
-     "endMs": 5960
+     "startMs": 5260,
+     "endMs": 5400
     },
     {
      "t": "pata.",
-     "startMs": 5960,
-     "endMs": 6220
+     "startMs": 5400,
+     "endMs": 5660
     },
     {
      "t": "Era",
-     "startMs": 7000,
-     "endMs": 7180
+     "startMs": 6440,
+     "endMs": 6760
     },
     {
      "t": "a",
-     "startMs": 7180,
-     "endMs": 7340
+     "startMs": 6760,
+     "endMs": 6920
     },
     {
      "t": "única",
-     "startMs": 7340,
-     "endMs": 7560
+     "startMs": 6920,
+     "endMs": 7160
     },
     {
      "t": "chance.",
-     "startMs": 7560,
-     "endMs": 7960
+     "startMs": 7160,
+     "endMs": 7600
     }
    ]
   },
@@ -281,90 +281,90 @@
      "fx": "whisper"
     }
    ],
-   "audDur": 8.98,
-   "durSec": 9.38,
-   "startFrame": 778,
-   "durFrames": 281,
+   "audDur": 7.9780045351473925,
+   "durSec": 8.378004535147392,
+   "startFrame": 676,
+   "durFrames": 251,
    "words": [
     {
      "t": "Almeida",
      "startMs": 0,
-     "endMs": 520
+     "endMs": 540
     },
     {
      "t": "pegou",
-     "startMs": 520,
-     "endMs": 820
+     "startMs": 540,
+     "endMs": 860
     },
     {
      "t": "a",
-     "startMs": 820,
-     "endMs": 940
+     "startMs": 860,
+     "endMs": 1000
     },
     {
      "t": "pata.",
-     "startMs": 940,
-     "endMs": 1280
+     "startMs": 1000,
+     "endMs": 1340
     },
     {
      "t": "A",
-     "startMs": 1920,
-     "endMs": 2120
+     "startMs": 2060,
+     "endMs": 2240
     },
     {
      "t": "mão",
-     "startMs": 2120,
-     "endMs": 2280
+     "startMs": 2240,
+     "endMs": 2420
     },
     {
      "t": "tremia",
-     "startMs": 2280,
-     "endMs": 2640
+     "startMs": 2420,
+     "endMs": 2840
     },
     {
      "t": "tanto...",
-     "startMs": 2640,
-     "endMs": 2980
+     "startMs": 2840,
+     "endMs": 3200
     },
     {
      "t": "Eu",
-     "startMs": 3740,
-     "endMs": 4460
+     "startMs": 4340,
+     "endMs": 4600
     },
     {
      "t": "desejo...",
-     "startMs": 4460,
-     "endMs": 5000
+     "startMs": 4600,
+     "endMs": 5140
     },
     {
      "t": "que",
-     "startMs": 5000,
-     "endMs": 6600
+     "startMs": 5140,
+     "endMs": 5480
     },
     {
      "t": "tudo",
-     "startMs": 6600,
-     "endMs": 6840
+     "startMs": 5480,
+     "endMs": 5760
     },
     {
      "t": "volte",
-     "startMs": 6840,
-     "endMs": 7200
+     "startMs": 5760,
+     "endMs": 6140
     },
     {
      "t": "como",
-     "startMs": 7200,
-     "endMs": 7480
+     "startMs": 6140,
+     "endMs": 6420
     },
     {
      "t": "era",
-     "startMs": 7480,
-     "endMs": 7660
+     "startMs": 6420,
+     "endMs": 6600
     },
     {
      "t": "antes.",
-     "startMs": 7660,
-     "endMs": 8020
+     "startMs": 6600,
+     "endMs": 6960
     }
    ]
   },
@@ -373,85 +373,85 @@
    "title": "AS BRASAS",
    "sub": "a pata encolhe no fogo",
    "say": "As batidas pararam de repente. Na lareira... a pata se curvou. Estalou. E virou cinza.",
-   "audDur": 8.823990929705216,
-   "durSec": 9.223990929705217,
-   "startFrame": 1059,
-   "durFrames": 277,
+   "audDur": 8.52,
+   "durSec": 8.92,
+   "startFrame": 927,
+   "durFrames": 268,
    "words": [
     {
      "t": "As",
      "startMs": 0,
-     "endMs": 300
+     "endMs": 320
     },
     {
      "t": "batidas",
-     "startMs": 300,
-     "endMs": 660
+     "startMs": 320,
+     "endMs": 740
     },
     {
      "t": "pararam",
-     "startMs": 660,
-     "endMs": 1120
+     "startMs": 740,
+     "endMs": 1220
     },
     {
      "t": "de",
-     "startMs": 1120,
-     "endMs": 1240
+     "startMs": 1220,
+     "endMs": 1360
     },
     {
      "t": "repente.",
-     "startMs": 1240,
-     "endMs": 1640
+     "startMs": 1360,
+     "endMs": 1760
     },
     {
      "t": "Na",
-     "startMs": 2020,
-     "endMs": 2640
+     "startMs": 2580,
+     "endMs": 2900
     },
     {
      "t": "lareira...",
-     "startMs": 2640,
-     "endMs": 3180
+     "startMs": 2900,
+     "endMs": 3400
     },
     {
      "t": "a",
-     "startMs": 3540,
-     "endMs": 4380
+     "startMs": 3660,
+     "endMs": 3720
     },
     {
      "t": "pata",
-     "startMs": 4380,
-     "endMs": 4700
+     "startMs": 3661,
+     "endMs": 3980
     },
     {
      "t": "se",
-     "startMs": 4700,
-     "endMs": 4860
+     "startMs": 3980,
+     "endMs": 4140
     },
     {
      "t": "curvou.",
-     "startMs": 4860,
-     "endMs": 5200
+     "startMs": 4140,
+     "endMs": 4520
     },
     {
      "t": "Estalou.",
-     "startMs": 6080,
-     "endMs": 6420
+     "startMs": 5360,
+     "endMs": 5880
     },
     {
      "t": "E",
-     "startMs": 6420,
-     "endMs": 7360
+     "startMs": 5880,
+     "endMs": 6900
     },
     {
      "t": "virou",
-     "startMs": 7360,
-     "endMs": 7580
+     "startMs": 6900,
+     "endMs": 7160
     },
     {
      "t": "cinza.",
-     "startMs": 7580,
-     "endMs": 8040
+     "startMs": 7380,
+     "endMs": 7660
     }
    ]
   },
@@ -477,90 +477,90 @@
     }
    ],
    "say": "A rua vazia. Nenhum sinal do filho. Só o vento... e dois velhos abraçados no escuro.",
-   "audDur": 7.9360090702947845,
-   "durSec": 8.336009070294784,
-   "startFrame": 1336,
-   "durFrames": 250,
+   "audDur": 7.7280272108843535,
+   "durSec": 8.128027210884353,
+   "startFrame": 1195,
+   "durFrames": 244,
    "words": [
     {
      "t": "A",
      "startMs": 0,
-     "endMs": 240
+     "endMs": 280
     },
     {
      "t": "rua",
-     "startMs": 240,
-     "endMs": 400
+     "startMs": 280,
+     "endMs": 440
     },
     {
      "t": "vazia.",
-     "startMs": 400,
-     "endMs": 900
+     "startMs": 440,
+     "endMs": 1000
     },
     {
      "t": "Nenhum",
-     "startMs": 1440,
-     "endMs": 1980
+     "startMs": 1620,
+     "endMs": 2180
     },
     {
      "t": "sinal",
-     "startMs": 1980,
-     "endMs": 2320
+     "startMs": 2180,
+     "endMs": 2560
     },
     {
      "t": "do",
-     "startMs": 2320,
-     "endMs": 2500
-    },
-    {
-     "t": "filho.",
-     "startMs": 2500,
+     "startMs": 2560,
      "endMs": 2740
     },
     {
+     "t": "filho.",
+     "startMs": 2740,
+     "endMs": 3040
+    },
+    {
      "t": "Só",
-     "startMs": 3380,
-     "endMs": 3820
+     "startMs": 4020,
+     "endMs": 4183
     },
     {
      "t": "o",
-     "startMs": 3820,
-     "endMs": 3960
+     "startMs": 4183,
+     "endMs": 4291
     },
     {
      "t": "vento...",
-     "startMs": 3960,
-     "endMs": 4340
+     "startMs": 4291,
+     "endMs": 4780
     },
     {
      "t": "e",
-     "startMs": 4340,
-     "endMs": 5500
+     "startMs": 4780,
+     "endMs": 5060
     },
     {
      "t": "dois",
-     "startMs": 5500,
-     "endMs": 5760
+     "startMs": 5060,
+     "endMs": 5360
     },
     {
      "t": "velhos",
-     "startMs": 5760,
-     "endMs": 6100
+     "startMs": 5360,
+     "endMs": 5740
     },
     {
      "t": "abraçados",
-     "startMs": 6100,
-     "endMs": 6620
+     "startMs": 5740,
+     "endMs": 6320
     },
     {
      "t": "no",
-     "startMs": 6620,
-     "endMs": 6800
+     "startMs": 6320,
+     "endMs": 6500
     },
     {
      "t": "escuro.",
-     "startMs": 6800,
-     "endMs": 7160
+     "startMs": 6500,
+     "endMs": 6880
     }
    ]
   },
@@ -580,120 +580,120 @@
    ],
    "text": "“Agarre-a e jogue no fogo. É a única maneira de acabar com isso.”",
    "author": "— sargento-mor Morris, na primeira visita",
-   "audDur": 10.188027210884353,
-   "durSec": 10.588027210884354,
-   "startFrame": 1586,
-   "durFrames": 318,
+   "audDur": 10.473968253968254,
+   "durSec": 10.873968253968254,
+   "startFrame": 1438,
+   "durFrames": 326,
    "words": [
     {
      "t": "Morris",
      "startMs": 0,
-     "endMs": 460
+     "endMs": 540
     },
     {
      "t": "tinha",
-     "startMs": 460,
-     "endMs": 720
+     "startMs": 540,
+     "endMs": 740
     },
     {
      "t": "avisado",
-     "startMs": 720,
-     "endMs": 1100
+     "startMs": 740,
+     "endMs": 1160
     },
     {
      "t": "desde",
-     "startMs": 1100,
-     "endMs": 1360
+     "startMs": 1160,
+     "endMs": 1440
     },
     {
      "t": "a",
-     "startMs": 1360,
-     "endMs": 1520
+     "startMs": 1440,
+     "endMs": 1600
     },
     {
      "t": "primeira",
-     "startMs": 1520,
-     "endMs": 1720
+     "startMs": 1600,
+     "endMs": 1800
     },
     {
      "t": "noite.",
-     "startMs": 1720,
-     "endMs": 2120
+     "startMs": 1800,
+     "endMs": 2220
     },
     {
      "t": "Tarde",
      "startMs": 2740,
-     "endMs": 3240
+     "endMs": 3400
     },
     {
      "t": "demais.",
-     "startMs": 3240,
-     "endMs": 3620
+     "startMs": 3400,
+     "endMs": 3820
     },
     {
      "t": "Agarre-a",
-     "startMs": 5000,
-     "endMs": 5640
+     "startMs": 5060,
+     "endMs": 5720
     },
     {
      "t": "e",
-     "startMs": 5640,
-     "endMs": 5820
+     "startMs": 5720,
+     "endMs": 5920
     },
     {
      "t": "jogue",
-     "startMs": 5820,
-     "endMs": 6100
+     "startMs": 5920,
+     "endMs": 6220
     },
     {
      "t": "no",
-     "startMs": 6100,
-     "endMs": 6200
+     "startMs": 6220,
+     "endMs": 6320
     },
     {
      "t": "fogo.",
-     "startMs": 6200,
-     "endMs": 6680
+     "startMs": 6320,
+     "endMs": 6820
     },
     {
      "t": "É",
-     "startMs": 6940,
-     "endMs": 7540
+     "startMs": 7380,
+     "endMs": 7700
     },
     {
      "t": "a",
-     "startMs": 7540,
-     "endMs": 7620
+     "startMs": 7700,
+     "endMs": 7820
     },
     {
      "t": "única",
-     "startMs": 7620,
-     "endMs": 7920
+     "startMs": 7820,
+     "endMs": 8100
     },
     {
      "t": "maneira",
-     "startMs": 7920,
-     "endMs": 8260
-    },
-    {
-     "t": "de",
-     "startMs": 8260,
+     "startMs": 8100,
      "endMs": 8460
     },
     {
-     "t": "acabar",
+     "t": "de",
      "startMs": 8460,
-     "endMs": 8720
+     "endMs": 8660
+    },
+    {
+     "t": "acabar",
+     "startMs": 8660,
+     "endMs": 8940
     },
     {
      "t": "com",
-     "startMs": 8720,
-     "endMs": 9000
+     "startMs": 8940,
+     "endMs": 9220
     },
     {
      "t": "isso.",
-     "startMs": 9000,
-     "endMs": 9340
+     "startMs": 9220,
+     "endMs": 9560
     }
    ]
   },
@@ -712,75 +712,75 @@
     }
    ],
    "button": "CONTINUA NO PRÓXIMO EPISÓDIO",
-   "audDur": 7.996054421768707,
-   "durSec": 8.396054421768707,
-   "startFrame": 1904,
-   "durFrames": 252,
+   "audDur": 6.778004535147392,
+   "durSec": 7.178004535147393,
+   "startFrame": 1765,
+   "durFrames": 215,
    "words": [
     {
      "t": "Se",
      "startMs": 0,
-     "endMs": 320
+     "endMs": 360
     },
     {
      "t": "baterem",
-     "startMs": 320,
-     "endMs": 736
+     "startMs": 360,
+     "endMs": 808
     },
     {
      "t": "à",
-     "startMs": 736,
-     "endMs": 840
+     "startMs": 808,
+     "endMs": 920
     },
     {
      "t": "sua",
-     "startMs": 840,
-     "endMs": 1000
+     "startMs": 920,
+     "endMs": 1100
     },
     {
      "t": "porta",
-     "startMs": 1000,
-     "endMs": 1320
+     "startMs": 1100,
+     "endMs": 1440
     },
     {
      "t": "esta",
-     "startMs": 1320,
-     "endMs": 1580
+     "startMs": 1580,
+     "endMs": 1740
     },
     {
      "t": "noite...",
-     "startMs": 1580,
-     "endMs": 1960
+     "startMs": 1740,
+     "endMs": 2040
     },
     {
      "t": "não",
-     "startMs": 2740,
-     "endMs": 3440
+     "startMs": 2440,
+     "endMs": 2580
     },
     {
      "t": "abra.",
-     "startMs": 3440,
-     "endMs": 3820
+     "startMs": 2580,
+     "endMs": 2920
     },
     {
      "t": "Continua",
-     "startMs": 5300,
-     "endMs": 6020
+     "startMs": 4080,
+     "endMs": 4720
     },
     {
      "t": "no",
-     "startMs": 6020,
-     "endMs": 6160
+     "startMs": 4720,
+     "endMs": 4880
     },
     {
      "t": "próximo",
-     "startMs": 6160,
-     "endMs": 6520
+     "startMs": 4880,
+     "endMs": 5260
     },
     {
      "t": "episódio.",
-     "startMs": 6520,
-     "endMs": 7080
+     "startMs": 5260,
+     "endMs": 5840
     }
    ]
   }
