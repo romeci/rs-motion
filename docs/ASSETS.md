@@ -79,6 +79,43 @@ Uso por tipo de conteúdo: mascotes/kids e heróis → Rive próprio; histórias
 com elenco completo → rig de código (elenco) até autorarmos cada um em Rive.
 Demo: composição `RiveDemo` (ativa após publicar o `bibo.riv`).
 
+## Modelo local de imagem (Z-Image-Turbo via mflux) — arte de verdade
+
+Caminho **recomendado p/ personagens novos** (qualidade de ilustração, 100%
+local no M5, uso liberado): gerar o personagem com
+[mflux](https://github.com/mflux-community/mflux) + Z-Image-Turbo
+(**Apache-2.0**; imagens geradas = criação própria), recortar o fundo e
+fatiar em peças animáveis:
+
+```bash
+.venv/bin/mflux-generate-z-image-turbo --prompt "<receita abaixo>" \
+  --width 512 --height 768 --steps 9 --seed 42 --low-ram --output /tmp/nome.png
+.venv/bin/python tools/gen_character.py --image /tmp/nome.png --name <nome>   # ou --whole p/ animal/objeto
+```
+
+- Receita de prompt (estilo consistente): `flat vector illustration for a
+  children's cartoon, clean shapes, simple cel shading, pure solid white
+  background, no text, full body front view, standing straight, arms
+  slightly away from the body` + atributos de identidade do personagem
+  (sexo/idade/físico declarados no prompt: "adult woman in her thirties
+  with long dark brown hair and a cute smiling face…", "elderly man with
+  gray hair and short gray beard…", "little girl of seven with two
+  pigtails…"). Braços afastados do corpo = fatia limpa depois.
+- Medido neste Mac: ~17s/imagem após o cache do modelo, pico 4,2 GB RAM
+  (`--low-ram`). Se sair sem rosto/proporção errada, trocar seed/prompt e
+  regenerar (barato) — conferir a imagem ANTES de fatiar.
+- `gen_character.py`: chaveia o branco (feather), detecta pele (cabeça/
+  antebraços via componentes conexos), guarda barba na fatia da cabeça e
+  emite `base/armL/armR/head.png + meta.json` (pivôs) em `public/chars/<nome>/`.
+  Animação em `src/components/SlicedCharacter.tsx` (gestos idle/wave/point/
+  call/talk; cabeça bob pela amplitude da fala).
+- Limites honestos: boca é a da imagem (falar = bob + legenda karaokê);
+  giros de braço grandes mostram emenda no ombro (manter ≤~60°); poses
+  laterais andar/costas não existem (só frontal). Demo: composição `GenDemo`.
+- Avaliado e **rejeitado**: pack CC0 modular do OpenGameArt (sprites de jogo
+  brancos/genéricos em canvas 2048, frames laterais) — arte inferior ao
+  gerado e sem leitura de identidade. Kenney 3D também fora (visual Blender).
+
 ## Rig de personagem (`src/components/Character.tsx`) — elenco nomeado
 
 Personagem flat desenhado/animado **em código** (puro por frame, determinístico):

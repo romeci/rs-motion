@@ -67,6 +67,11 @@ vídeos — o rs-motion é a fonte única (PIL/Manim foram protótipos aposentad
   → publish; cena `rive`); asset CC BY/sem licença verificada não entra
   (só como referência de estudo). Asset novo: licença anotada + altura
   registrada + still de QA.
+- **Personagem novo = modelo local:** gerar com Z-Image-Turbo/mflux
+  (Apache-2.0, ~17s/img no M5), fatiar com `tools/gen_character.py` e animar
+  com `SlicedCharacter` — receita, limites (boca fixa, emenda no ombro) e
+  demo (`GenDemo`) em `docs/ASSETS.md`. Rig de código fica p/ elenco já
+  publicado; os prontos licenciados (CC BY) só servem de estudo.
 - **Coerência de personagem:** sexo/idade/físico/personalidade andam juntos
   e condizem com a voz (voz feminina ⇒ personagem feminino, etc.); o
   registro declara `sexo`/`idade`/`barba` e o check reprova incoerência.

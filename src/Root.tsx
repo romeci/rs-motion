@@ -7,6 +7,7 @@ import {AssetsDemo} from './components/AssetsDemo';
 import {RiveDemo} from './components/RiveDemo';
 import {Dialogo} from './components/Dialogo';
 import {Dialogo2} from './components/Dialogo2';
+import {GenDemo} from './components/GenDemo';
 import dialogoData from './data/dialogo.json';
 import dialogo2Data from './data/dialogo2.json';
 import timings from './data/timings.json';
@@ -194,6 +195,14 @@ export const RemotionRoot: React.FC = () => (
       id="BiduSumiu"
       component={Dialogo2}
       durationInFrames={(dialogo2Data as {totalFrames: number}).totalFrames}
+      fps={30}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="GenDemo"
+      component={GenDemo}
+      durationInFrames={360}
       fps={30}
       width={1920}
       height={1080}
