@@ -96,7 +96,7 @@ function speakerGesture(idx: number, localT: number, frame: number): Partial<Cha
       return {armR: [0.85 + Math.sin(frame * 0.18) * 0.12, 0.3], headTilt: 3, lookX: 0.8};
     case 1: // Ernesto: encolhe os ombros na 2ª metade ("e debaixo do tapete!")
       return localT > 0.55
-        ? {armL: [2.5, 0.35], armR: [2.5, 0.35], expr: 'worried', lookX: 0.8}
+        ? {armL: [-2.5, 0.35], armR: [2.5, 0.35], expr: 'worried', lookX: 0.8}
         : {armL: [0.5, 0.2], armR: [0.9, 0.3], lookX: 0.8};
     case 2: // Marina aponta incrédula
       return {armR: [1.35, 0.05], fingerR: true, expr: 'surprised', headTilt: 5, lookX: 0.8};
@@ -107,7 +107,7 @@ function speakerGesture(idx: number, localT: number, frame: number): Partial<Cha
     case 5: // Ernesto surpreso, depois comemora
       return localT < 0.3
         ? {mouth: 'o', expr: 'surprised', lookX: -0.9, headTilt: -4}
-        : {armL: [2.9, 0.2], armR: [2.9, 0.2], lookX: -0.9, expr: 'happy'};
+        : {armL: [-2.9, 0.2], armR: [2.9, 0.2], lookX: -0.9, expr: 'happy'};
     default: // Marina fecha com aceno no fim
       return localT > 0.72 ? {...wavePose(frame), lookX: 0.8} : {armR: [0.8, 0.3], lookX: 0.8, headTilt: 3};
   }
@@ -169,7 +169,7 @@ export const Dialogo: React.FC = () => {
         <GardenBackdrop frame={frame} />
         <svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}>
           <g transform={`translate(0 ${-18 * (1 - entry)})`}>
-            <Character x={640} y={880} s={1.12} frame={frame} seed={1} skin={MARINA.aparencia.pele} hairColor={MARINA.aparencia.cabelo} hair={MARINA.aparencia.estiloCabelo} beard={MARINA.barba} shirt={MARINA.aparencia.roupa} pants={MARINA.aparencia.calca} pose={marinaPose} />
+            <Character x={640} y={880} s={1.12} frame={frame} seed={1} skin={MARINA.aparencia.pele} hairColor={MARINA.aparencia.cabelo} hair={MARINA.aparencia.estiloCabelo} beard={MARINA.barba} lashes={MARINA.sexo === 'f'} shirt={MARINA.aparencia.roupa} pants={MARINA.aparencia.calca} pose={marinaPose} />
             <Character x={1290} y={880} s={1.12} flip frame={frame} seed={2} skin={ERNESTO.aparencia.pele} hairColor={ERNESTO.aparencia.cabelo} hair={ERNESTO.aparencia.estiloCabelo} beard={ERNESTO.barba} shirt={ERNESTO.aparencia.roupa} pants={ERNESTO.aparencia.calca} pose={ernestoPose} />
           </g>
         </svg>

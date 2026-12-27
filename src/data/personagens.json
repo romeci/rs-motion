@@ -167,7 +167,10 @@
       },
       "sexo": "f",
       "idade": "adulto",
-      "barba": false
+      "barba": false,
+      "visual": {
+        "vestido": true
+      }
     },
     "tome": {
       "nome": "Tomé",
@@ -240,6 +243,33 @@
       "sexo": "f",
       "idade": "idoso",
       "barba": false
+    },
+    "lia": {
+      "nome": "Lia",
+      "papel": "Neta do Ernesto, 7 anos — voz feminina (limitação: engines grátis não têm voz infantil pt-BR; mesma voz da Beatriz em ritmo mais rápido)",
+      "sexo": "f",
+      "idade": "crianca",
+      "barba": false,
+      "aparencia": {
+        "pele": "#F2C49B",
+        "cabelo": "#6B4226",
+        "estiloCabelo": "pigtails",
+        "roupa": "#E5738C",
+        "calca": "#3B6EA5"
+      },
+      "peep": {
+        "body": "Tee",
+        "head": "BunTwo",
+        "face": "Smile"
+      },
+      "voz": {
+        "edge": "pt-BR-FranciscaNeural",
+        "piper": "pt_BR-faber-medium",
+        "kokoro": "pf_dora"
+      },
+      "visual": {
+        "vestido": true
+      }
     }
   }
 }

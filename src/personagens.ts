@@ -8,7 +8,7 @@ import registry from './data/personagens.json';
 export type Aparencia = {
   pele: string;
   cabelo: string;
-  estiloCabelo: 'long' | 'short' | 'bun' | 'cap';
+  estiloCabelo: 'long' | 'short' | 'bun' | 'cap' | 'pigtails';
   roupa: string;
   calca: string;
 };
@@ -19,6 +19,7 @@ export type Personagem = {
   sexo: 'f' | 'm';
   idade: 'crianca' | 'jovem' | 'adulto' | 'idoso';
   barba: boolean;
+  visual?: {vestido?: boolean};
   aparencia: Aparencia;
   peep: {body: string; head: string; face: string};
   voz: {edge: string; piper: string; kokoro: string};
