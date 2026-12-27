@@ -383,12 +383,17 @@ async function delVideo(name,btn){
     setTimeout(()=>{if(delArm===name){delArm=null;btn.textContent='✕';btn.classList.remove('arm');}},3000);
     return;
   }
-  delArm=null;
+  delArm=null;btn.textContent='✕';btn.classList.remove('arm');
+  const comDados=confirm('Excluir "'+name+'"\n\nOK = apagar também as falas, a voz e as legendas dele (sem deixar lixo)\nCancelar = apagar só o arquivo de vídeo\n\nOs personagens nunca são apagados.');
+  if(comDados&&!confirm('Apagar também falas/voz/legendas de "'+name+'"?\nEsta parte não tem volta (os personagens ficam).'))return;
+  showLoader('Excluindo vídeo',comDados?'apagando vídeo + falas/voz/legendas…':'apagando só o MP4…');
   try{
-    await api('/api/videos/delete',{method:'POST',body:JSON.stringify({arquivo:name})});
+    const r=await api('/api/videos/delete',{method:'POST',body:JSON.stringify({arquivo:name,comDados})});
+    hideLoader();
     if(curVideo===name){player.pause();player.removeAttribute('src');player.load();curVideo=null;$('playerName').textContent='';$('clipVideo').innerHTML='';}
-    loadVideos();
-  }catch(e){btn.textContent='✕';btn.classList.remove('arm');alert(e.message);}
+    if(comDados){location.reload();}
+    else loadVideos();
+  }catch(e){hideLoader();alert(e.message);}
 }
 $('btnDelVideo').onclick=e=>delVideo(curVideo,e.currentTarget);
 

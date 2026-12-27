@@ -694,11 +694,29 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_json({"error": "ffmpeg não conseguiu converter este áudio"}, 400)
                 return self.send_json({"ok": True, "file": out.name})
             if path == "/api/videos/delete":
-                p = find_video(self.read_json().get("arquivo") or "")
+                body = self.read_json()
+                p = find_video(body.get("arquivo") or "")
                 if not p:
                     return self.send_json({"error": "vídeo não encontrado"}, 404)
                 p.unlink()
-                return self.send_json({"ok": True, "deleted": p.name})
+                apagados = [p.name]
+                aviso = ""
+                if body.get("comDados"):
+                    comp_map = [("elenco-video", "elenco-final"), ("elenco-chibi-test", "elenco-test"),
+                                ("beatriz-chibi-test", "beatriz-test"), ("lineup-chibi-test", "lineup-test")]
+                    stem = None
+                    for prefix, dstem in comp_map:
+                        if p.stem == prefix or p.stem.startswith(prefix + "_") or p.stem.startswith(prefix + "-"):
+                            stem = dstem; break
+                    if stem:
+                        for cand in (DATA_DIR / f"{stem}.json", PUBLIC / f"{stem}.wav"):
+                            if cand.exists():
+                                cand.unlink(); apagados.append(cand.name)
+                        for d in PUBLIC.glob(f"_{stem}*tmp"):
+                            shutil.rmtree(d, ignore_errors=True)
+                    else:
+                        aviso = "sem falas/voz vinculados a este nome de arquivo"
+                return self.send_json({"ok": True, "deleted": p.name, "apagados": apagados, "aviso": aviso})
             if path == "/api/chat":
                 return self.chat()
             return self.send_json({"error": "rota não encontrada"}, 404)
