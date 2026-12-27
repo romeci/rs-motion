@@ -5,6 +5,8 @@ import {StoryWideVideo} from './components/StoryWide';
 import {CharacterDemo} from './components/CharacterDemo';
 import {AssetsDemo} from './components/AssetsDemo';
 import {RiveDemo} from './components/RiveDemo';
+import {Dialogo} from './components/Dialogo';
+import dialogoData from './data/dialogo.json';
 import timings from './data/timings.json';
 import timingsStory from './data/timings-story.json';
 import timingsParte1 from './data/timings-parte1.json';
@@ -177,6 +179,14 @@ export const RemotionRoot: React.FC = () => (
       width={1920}
       height={1080}
       defaultProps={{themeName: 'dark'}}
+    />
+    <Composition
+      id="DialogoJardim"
+      component={Dialogo}
+      durationInFrames={(dialogoData as {totalFrames: number}).totalFrames}
+      fps={30}
+      width={1920}
+      height={1080}
     />
   </>
 );
