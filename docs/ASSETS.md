@@ -159,12 +159,13 @@ fatiar em peças animáveis:
   flap = escala Y da malha pela amplitude RMS da fala. Olhos: **arco alto
   na franja é sobrancelha, não olho fechado** (olho fechado fica na linha
   dos olhos, ≥0,28 da altura do rosto); sobrancelha conta separado.
-- **Beatriz final = imagem gerada em malha texturizada** (`tools/mesh_character.py` +
-  `BeatrizTest.tsx`): grade Delaunay sobre a silhueta com UVs da arte,
-  pesos LBS por distância aos ossos (top-3 + blur kNN), FK dos tracks do
-  rig anterior; a imagem deforma contínua (sem peças/emendas/fios).
-  Peças rígidas fatiadas, reweight por região e o SVG autorado foram
-  abandonados (rachaduras, pupila fundida à franja, visual de boneco).
+- **Animação por deformação de imagem é PROIBIDA** (malha texturizada /
+  warp de foto): rejeitada expressamente pelo usuário. Personagem final
+  = desenho vetorial autorado por peças com FK (`tools/chibi_beatriz.py`
+  + `BeatrizTest.tsx`): formas Bézier por membro, boca redesenhada por
+  estado (fechada/meio/aberta), juntas por sobreposição. Peças traceadas
+  e o autorado geométrico v1/v2 também foram rejeitados (emendas/fios e
+  visual de boneco) — refinar as formas até stills limpos antes do vídeo.
 - **Entrega com mídia embutida no chat (sempre)**: vídeos, stills e
   arquivos vão embutidos inline na resposta ao usuário — nunca só o
   caminho no disco (regra registrada no AGENTS.md global e na skill).
