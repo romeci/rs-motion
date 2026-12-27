@@ -1,0 +1,43 @@
+[
+  {
+    "visual": "title-card",
+    "title": "A REVELAÇÃO",
+    "sub": "Parte 3 — o que a luz esconde",
+    "say": "Na terceira noite, Marina abriu a porta que passara trinta anos fechada."
+  },
+  {
+    "visual": "dialogue",
+    "title": "A SALA SECRETA",
+    "sub": "embaixo do farol",
+    "say": "Marina desce até a sala secreta. Ernesto confessa o que o farol escondia.",
+    "lines": [
+      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "Tem uma sala aqui embaixo... e um rádio ainda ligado."},
+      {"from": "bot", "name": "Ernesto Vale", "color": "#8A5A2B", "text": "Augusto escondia os navios que chegavam no escuro. Ele apagava o farol para eles passarem."}
+    ]
+  },
+  {
+    "visual": "quote",
+    "title": "A CONFISSÃO",
+    "sub": "carta encontrada na sala secreta",
+    "say": "Augusto não desapareceu. Ele se escondeu. E confessou tudo numa carta.",
+    "text": "“Eu não desapareci. Eu me escondi do único crime que cometi: deixar passar.”",
+    "author": "— Augusto Lins, carta na sala secreta"
+  },
+  {
+    "visual": "dialogue",
+    "title": "O FAROL PISCOU DE NOVO",
+    "sub": "ontem à noite",
+    "say": "Marina pergunta por que contar aquilo depois de trinta anos. Ernesto responde que o farol piscou sozinho ontem.",
+    "lines": [
+      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "Por que contar isso depois de trinta anos?"},
+      {"from": "bot", "name": "Ernesto Vale", "color": "#8A5A2B", "text": "Porque o farol voltou a piscar sozinho... ontem à noite."}
+    ]
+  },
+  {
+    "visual": "cta-wide",
+    "title": "FIM",
+    "sub": "o farol ainda pisca sozinho",
+    "say": "E ontem à noite, o farol piscou sozinho. Fim... ou não?",
+    "button": "ASSISTIR DE NOVO"
+  }
+]

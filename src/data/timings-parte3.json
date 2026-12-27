@@ -1,0 +1,423 @@
+{
+ "voice": "pt-BR-FranciscaNeural",
+ "totalSec": 29.342108843537414,
+ "totalFrames": 880,
+ "scenes": [
+  {
+   "visual": "title-card",
+   "title": "A REVELAÇÃO",
+   "sub": "Parte 3 — o que a luz esconde",
+   "say": "Na terceira noite, Marina abriu a porta que passara trinta anos fechada.",
+   "audDur": 4.7280272108843535,
+   "durSec": 5.278027210884353,
+   "startFrame": 0,
+   "durFrames": 158,
+   "words": [
+    {
+     "t": "Na",
+     "startMs": 0,
+     "endMs": 260
+    },
+    {
+     "t": "terceira",
+     "startMs": 260,
+     "endMs": 740
+    },
+    {
+     "t": "noite,",
+     "startMs": 740,
+     "endMs": 1000
+    },
+    {
+     "t": "Marina",
+     "startMs": 1220,
+     "endMs": 1380
+    },
+    {
+     "t": "abriu",
+     "startMs": 1380,
+     "endMs": 1820
+    },
+    {
+     "t": "a",
+     "startMs": 1820,
+     "endMs": 1900
+    },
+    {
+     "t": "porta",
+     "startMs": 1900,
+     "endMs": 2180
+    },
+    {
+     "t": "que",
+     "startMs": 2180,
+     "endMs": 2360
+    },
+    {
+     "t": "passara",
+     "startMs": 2360,
+     "endMs": 2712
+    },
+    {
+     "t": "trinta",
+     "startMs": 2712,
+     "endMs": 3020
+    },
+    {
+     "t": "anos",
+     "startMs": 3020,
+     "endMs": 3280
+    },
+    {
+     "t": "fechada.",
+     "startMs": 3280,
+     "endMs": 3880
+    }
+   ]
+  },
+  {
+   "visual": "dialogue",
+   "title": "A SALA SECRETA",
+   "sub": "embaixo do farol",
+   "say": "Marina desce até a sala secreta. Ernesto confessa o que o farol escondia.",
+   "lines": [
+    {
+     "from": "user",
+     "name": "Marina Costa",
+     "color": "#2F7FB8",
+     "text": "Tem uma sala aqui embaixo... e um rádio ainda ligado."
+    },
+    {
+     "from": "bot",
+     "name": "Ernesto Vale",
+     "color": "#8A5A2B",
+     "text": "Augusto escondia os navios que chegavam no escuro. Ele apagava o farol para eles passarem."
+    }
+   ],
+   "audDur": 5.136009070294785,
+   "durSec": 5.6860090702947845,
+   "startFrame": 158,
+   "durFrames": 171,
+   "words": [
+    {
+     "t": "Marina",
+     "startMs": 0,
+     "endMs": 500
+    },
+    {
+     "t": "desce",
+     "startMs": 500,
+     "endMs": 820
+    },
+    {
+     "t": "até",
+     "startMs": 820,
+     "endMs": 1040
+    },
+    {
+     "t": "a",
+     "startMs": 1040,
+     "endMs": 1200
+    },
+    {
+     "t": "sala",
+     "startMs": 1200,
+     "endMs": 1360
+    },
+    {
+     "t": "secreta.",
+     "startMs": 1360,
+     "endMs": 1960
+    },
+    {
+     "t": "Ernesto",
+     "startMs": 2260,
+     "endMs": 2640
+    },
+    {
+     "t": "confessa",
+     "startMs": 2640,
+     "endMs": 3220
+    },
+    {
+     "t": "o",
+     "startMs": 3220,
+     "endMs": 3280
+    },
+    {
+     "t": "que",
+     "startMs": 3280,
+     "endMs": 3360
+    },
+    {
+     "t": "o",
+     "startMs": 3360,
+     "endMs": 3440
+    },
+    {
+     "t": "farol",
+     "startMs": 3440,
+     "endMs": 3680
+    },
+    {
+     "t": "escondia.",
+     "startMs": 3680,
+     "endMs": 4280
+    }
+   ]
+  },
+  {
+   "visual": "quote",
+   "title": "A CONFISSÃO",
+   "sub": "carta encontrada na sala secreta",
+   "say": "Augusto não desapareceu. Ele se escondeu. E confessou tudo numa carta.",
+   "text": "“Eu não desapareci. Eu me escondi do único crime que cometi: deixar passar.”",
+   "author": "— Augusto Lins, carta na sala secreta",
+   "audDur": 5.424036281179139,
+   "durSec": 5.9740362811791385,
+   "startFrame": 329,
+   "durFrames": 179,
+   "words": [
+    {
+     "t": "Augusto",
+     "startMs": 0,
+     "endMs": 700
+    },
+    {
+     "t": "não",
+     "startMs": 700,
+     "endMs": 800
+    },
+    {
+     "t": "desapareceu.",
+     "startMs": 800,
+     "endMs": 1600
+    },
+    {
+     "t": "Ele",
+     "startMs": 1900,
+     "endMs": 2080
+    },
+    {
+     "t": "se",
+     "startMs": 2080,
+     "endMs": 2220
+    },
+    {
+     "t": "escondeu.",
+     "startMs": 2220,
+     "endMs": 2680
+    },
+    {
+     "t": "E",
+     "startMs": 2940,
+     "endMs": 3080
+    },
+    {
+     "t": "confessou",
+     "startMs": 3080,
+     "endMs": 3540
+    },
+    {
+     "t": "tudo",
+     "startMs": 3540,
+     "endMs": 3840
+    },
+    {
+     "t": "numa",
+     "startMs": 3840,
+     "endMs": 4120
+    },
+    {
+     "t": "carta.",
+     "startMs": 4120,
+     "endMs": 4560
+    }
+   ]
+  },
+  {
+   "visual": "dialogue",
+   "title": "O FAROL PISCOU DE NOVO",
+   "sub": "ontem à noite",
+   "say": "Marina pergunta por que contar aquilo depois de trinta anos. Ernesto responde que o farol piscou sozinho ontem.",
+   "lines": [
+    {
+     "from": "user",
+     "name": "Marina Costa",
+     "color": "#2F7FB8",
+     "text": "Por que contar isso depois de trinta anos?"
+    },
+    {
+     "from": "bot",
+     "name": "Ernesto Vale",
+     "color": "#8A5A2B",
+     "text": "Porque o farol voltou a piscar sozinho... ontem à noite."
+    }
+   ],
+   "audDur": 7.008027210884354,
+   "durSec": 7.558027210884354,
+   "startFrame": 508,
+   "durFrames": 227,
+   "words": [
+    {
+     "t": "Marina",
+     "startMs": 0,
+     "endMs": 440
+    },
+    {
+     "t": "pergunta",
+     "startMs": 440,
+     "endMs": 860
+    },
+    {
+     "t": "por",
+     "startMs": 860,
+     "endMs": 1200
+    },
+    {
+     "t": "que",
+     "startMs": 1200,
+     "endMs": 1340
+    },
+    {
+     "t": "contar",
+     "startMs": 1340,
+     "endMs": 1620
+    },
+    {
+     "t": "aquilo",
+     "startMs": 1620,
+     "endMs": 1920
+    },
+    {
+     "t": "depois",
+     "startMs": 1920,
+     "endMs": 2240
+    },
+    {
+     "t": "de",
+     "startMs": 2240,
+     "endMs": 2440
+    },
+    {
+     "t": "trinta",
+     "startMs": 2440,
+     "endMs": 2760
+    },
+    {
+     "t": "anos.",
+     "startMs": 2760,
+     "endMs": 3180
+    },
+    {
+     "t": "Ernesto",
+     "startMs": 3540,
+     "endMs": 3920
+    },
+    {
+     "t": "responde",
+     "startMs": 3920,
+     "endMs": 4480
+    },
+    {
+     "t": "que",
+     "startMs": 4480,
+     "endMs": 4580
+    },
+    {
+     "t": "o",
+     "startMs": 4580,
+     "endMs": 4660
+    },
+    {
+     "t": "farol",
+     "startMs": 4660,
+     "endMs": 4920
+    },
+    {
+     "t": "piscou",
+     "startMs": 4920,
+     "endMs": 5220
+    },
+    {
+     "t": "sozinho",
+     "startMs": 5220,
+     "endMs": 5680
+    },
+    {
+     "t": "ontem.",
+     "startMs": 5680,
+     "endMs": 6160
+    }
+   ]
+  },
+  {
+   "visual": "cta-wide",
+   "title": "FIM",
+   "sub": "o farol ainda pisca sozinho",
+   "say": "E ontem à noite, o farol piscou sozinho. Fim... ou não?",
+   "button": "ASSISTIR DE NOVO",
+   "audDur": 4.296009070294785,
+   "durSec": 4.846009070294785,
+   "startFrame": 735,
+   "durFrames": 145,
+   "words": [
+    {
+     "t": "E",
+     "startMs": 0,
+     "endMs": 260
+    },
+    {
+     "t": "ontem",
+     "startMs": 260,
+     "endMs": 500
+    },
+    {
+     "t": "à",
+     "startMs": 500,
+     "endMs": 600
+    },
+    {
+     "t": "noite,",
+     "startMs": 600,
+     "endMs": 900
+    },
+    {
+     "t": "o",
+     "startMs": 900,
+     "endMs": 1120
+    },
+    {
+     "t": "farol",
+     "startMs": 1120,
+     "endMs": 1380
+    },
+    {
+     "t": "piscou",
+     "startMs": 1380,
+     "endMs": 1700
+    },
+    {
+     "t": "sozinho.",
+     "startMs": 1700,
+     "endMs": 2220
+    },
+    {
+     "t": "Fim...",
+     "startMs": 2600,
+     "endMs": 2900
+    },
+    {
+     "t": "ou",
+     "startMs": 2900,
+     "endMs": 3140
+    },
+    {
+     "t": "não?",
+     "startMs": 3140,
+     "endMs": 3380
+    }
+   ]
+  }
+ ]
+}

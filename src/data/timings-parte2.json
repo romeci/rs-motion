@@ -1,0 +1,454 @@
+{
+ "voice": "pt-BR-FranciscaNeural",
+ "totalSec": 32.102018140589564,
+ "totalFrames": 963,
+ "scenes": [
+  {
+   "visual": "title-card",
+   "title": "A INVESTIGAÇÃO",
+   "sub": "Parte 2 — o que a ilha esconde",
+   "say": "Marina voltou à ilha com o diário. E encontrou o que ninguém tinha procurado: a porta de serviço.",
+   "audDur": 6.3119727891156465,
+   "durSec": 6.861972789115646,
+   "startFrame": 0,
+   "durFrames": 206,
+   "words": [
+    {
+     "t": "Marina",
+     "startMs": 0,
+     "endMs": 460
+    },
+    {
+     "t": "voltou",
+     "startMs": 460,
+     "endMs": 920
+    },
+    {
+     "t": "à",
+     "startMs": 920,
+     "endMs": 1060
+    },
+    {
+     "t": "ilha",
+     "startMs": 1060,
+     "endMs": 1320
+    },
+    {
+     "t": "com",
+     "startMs": 1320,
+     "endMs": 1480
+    },
+    {
+     "t": "o",
+     "startMs": 1480,
+     "endMs": 1600
+    },
+    {
+     "t": "diário.",
+     "startMs": 1600,
+     "endMs": 1920
+    },
+    {
+     "t": "E",
+     "startMs": 1920,
+     "endMs": 2320
+    },
+    {
+     "t": "encontrou",
+     "startMs": 2320,
+     "endMs": 2760
+    },
+    {
+     "t": "o",
+     "startMs": 2760,
+     "endMs": 2820
+    },
+    {
+     "t": "que",
+     "startMs": 2761,
+     "endMs": 2920
+    },
+    {
+     "t": "ninguém",
+     "startMs": 2920,
+     "endMs": 3080
+    },
+    {
+     "t": "tinha",
+     "startMs": 3080,
+     "endMs": 3520
+    },
+    {
+     "t": "procurado:",
+     "startMs": 3520,
+     "endMs": 4140
+    },
+    {
+     "t": "a",
+     "startMs": 4420,
+     "endMs": 4480
+    },
+    {
+     "t": "porta",
+     "startMs": 4480,
+     "endMs": 4740
+    },
+    {
+     "t": "de",
+     "startMs": 4740,
+     "endMs": 4920
+    },
+    {
+     "t": "serviço.",
+     "startMs": 4920,
+     "endMs": 5500
+    }
+   ]
+  },
+  {
+   "visual": "dialogue",
+   "title": "A PORTA DE SERVIÇO",
+   "sub": "fechada com tijolos em 1994",
+   "say": "Marina pergunta sobre a porta de serviço. Ernesto conta que foi fechada com tijolos.",
+   "lines": [
+    {
+     "from": "user",
+     "name": "Marina Costa",
+     "color": "#2F7FB8",
+     "text": "Existe uma porta de serviço embaixo do farol?"
+    },
+    {
+     "from": "bot",
+     "name": "Ernesto Vale",
+     "color": "#8A5A2B",
+     "text": "Existia. O Augusto mandou fechá-la com tijolos em 1994."
+    }
+   ],
+   "audDur": 5.808027210884354,
+   "durSec": 6.358027210884353,
+   "startFrame": 206,
+   "durFrames": 191,
+   "words": [
+    {
+     "t": "Marina",
+     "startMs": 0,
+     "endMs": 440
+    },
+    {
+     "t": "pergunta",
+     "startMs": 440,
+     "endMs": 880
+    },
+    {
+     "t": "sobre",
+     "startMs": 880,
+     "endMs": 1320
+    },
+    {
+     "t": "a",
+     "startMs": 1320,
+     "endMs": 1440
+    },
+    {
+     "t": "porta",
+     "startMs": 1440,
+     "endMs": 1600
+    },
+    {
+     "t": "de",
+     "startMs": 1600,
+     "endMs": 1860
+    },
+    {
+     "t": "serviço.",
+     "startMs": 1860,
+     "endMs": 2420
+    },
+    {
+     "t": "Ernesto",
+     "startMs": 2700,
+     "endMs": 3120
+    },
+    {
+     "t": "conta",
+     "startMs": 3120,
+     "endMs": 3500
+    },
+    {
+     "t": "que",
+     "startMs": 3500,
+     "endMs": 3580
+    },
+    {
+     "t": "foi",
+     "startMs": 3580,
+     "endMs": 3720
+    },
+    {
+     "t": "fechada",
+     "startMs": 3720,
+     "endMs": 4160
+    },
+    {
+     "t": "com",
+     "startMs": 4160,
+     "endMs": 4320
+    },
+    {
+     "t": "tijolos.",
+     "startMs": 4320,
+     "endMs": 4960
+    }
+   ]
+  },
+  {
+   "visual": "stat",
+   "title": "13 MINUTOS",
+   "sub": "de escuridão total",
+   "say": "Treze minutos de escuridão total. Sem nenhum registro do que aconteceu.",
+   "value": 13,
+   "suffix": " min",
+   "label": "sem nenhum registro",
+   "audDur": 4.92,
+   "durSec": 5.47,
+   "startFrame": 397,
+   "durFrames": 164,
+   "words": [
+    {
+     "t": "Treze",
+     "startMs": 0,
+     "endMs": 440
+    },
+    {
+     "t": "minutos",
+     "startMs": 440,
+     "endMs": 760
+    },
+    {
+     "t": "de",
+     "startMs": 760,
+     "endMs": 1020
+    },
+    {
+     "t": "escuridão",
+     "startMs": 1020,
+     "endMs": 1460
+    },
+    {
+     "t": "total.",
+     "startMs": 1460,
+     "endMs": 1920
+    },
+    {
+     "t": "Sem",
+     "startMs": 2220,
+     "endMs": 2440
+    },
+    {
+     "t": "nenhum",
+     "startMs": 2440,
+     "endMs": 2740
+    },
+    {
+     "t": "registro",
+     "startMs": 2740,
+     "endMs": 3240
+    },
+    {
+     "t": "do",
+     "startMs": 3240,
+     "endMs": 3360
+    },
+    {
+     "t": "que",
+     "startMs": 3360,
+     "endMs": 3500
+    },
+    {
+     "t": "aconteceu.",
+     "startMs": 3500,
+     "endMs": 3980
+    }
+   ]
+  },
+  {
+   "visual": "dialogue",
+   "title": "OS REGISTROS",
+   "sub": "capitão Rui, autoridade marítima",
+   "say": "Marina pede os registros marítimos daquela noite ao capitão Rui. Ele diz que foram queimados.",
+   "lines": [
+    {
+     "from": "user",
+     "name": "Marina Costa",
+     "color": "#2F7FB8",
+     "text": "Capitão, e os registros marítimos daquela noite?"
+    },
+    {
+     "from": "bot",
+     "name": "Capitão Rui",
+     "color": "#3B6EA5",
+     "text": "Queimaram num incêndio... em 1995. Um ano depois."
+    }
+   ],
+   "audDur": 6.216009070294785,
+   "durSec": 6.766009070294785,
+   "startFrame": 561,
+   "durFrames": 203,
+   "words": [
+    {
+     "t": "Marina",
+     "startMs": 0,
+     "endMs": 460
+    },
+    {
+     "t": "pede",
+     "startMs": 460,
+     "endMs": 840
+    },
+    {
+     "t": "os",
+     "startMs": 840,
+     "endMs": 1020
+    },
+    {
+     "t": "registros",
+     "startMs": 1020,
+     "endMs": 1460
+    },
+    {
+     "t": "marítimos",
+     "startMs": 1460,
+     "endMs": 2020
+    },
+    {
+     "t": "daquela",
+     "startMs": 2020,
+     "endMs": 2400
+    },
+    {
+     "t": "noite",
+     "startMs": 2400,
+     "endMs": 2700
+    },
+    {
+     "t": "ao",
+     "startMs": 2700,
+     "endMs": 2860
+    },
+    {
+     "t": "capitão",
+     "startMs": 2860,
+     "endMs": 3260
+    },
+    {
+     "t": "Rui.",
+     "startMs": 3260,
+     "endMs": 3540
+    },
+    {
+     "t": "Ele",
+     "startMs": 3900,
+     "endMs": 4040
+    },
+    {
+     "t": "diz",
+     "startMs": 4040,
+     "endMs": 4280
+    },
+    {
+     "t": "que",
+     "startMs": 4280,
+     "endMs": 4440
+    },
+    {
+     "t": "foram",
+     "startMs": 4440,
+     "endMs": 4680
+    },
+    {
+     "t": "queimados.",
+     "startMs": 4680,
+     "endMs": 5280
+    }
+   ]
+  },
+  {
+   "visual": "cta-wide",
+   "title": "A VERDADE ESTÁ NA ILHA",
+   "sub": "um incêndio · um diário · uma porta",
+   "say": "Um incêndio. Um diário. Uma porta. A verdade está na ilha. Parte três.",
+   "button": "VER PARTE 3",
+   "audDur": 6.096009070294785,
+   "durSec": 6.6460090702947845,
+   "startFrame": 764,
+   "durFrames": 199,
+   "words": [
+    {
+     "t": "Um",
+     "startMs": 0,
+     "endMs": 280
+    },
+    {
+     "t": "incêndio.",
+     "startMs": 280,
+     "endMs": 840
+    },
+    {
+     "t": "Um",
+     "startMs": 1120,
+     "endMs": 1280
+    },
+    {
+     "t": "diário.",
+     "startMs": 1280,
+     "endMs": 1660
+    },
+    {
+     "t": "Uma",
+     "startMs": 2000,
+     "endMs": 2180
+    },
+    {
+     "t": "porta.",
+     "startMs": 2180,
+     "endMs": 2540
+    },
+    {
+     "t": "A",
+     "startMs": 2880,
+     "endMs": 3000
+    },
+    {
+     "t": "verdade",
+     "startMs": 3000,
+     "endMs": 3300
+    },
+    {
+     "t": "está",
+     "startMs": 3300,
+     "endMs": 3680
+    },
+    {
+     "t": "na",
+     "startMs": 3680,
+     "endMs": 3820
+    },
+    {
+     "t": "ilha.",
+     "startMs": 3820,
+     "endMs": 4160
+    },
+    {
+     "t": "Parte",
+     "startMs": 4500,
+     "endMs": 4720
+    },
+    {
+     "t": "três.",
+     "startMs": 4720,
+     "endMs": 5120
+    }
+   ]
+  }
+ ]
+}

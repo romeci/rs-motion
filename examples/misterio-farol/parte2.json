@@ -1,0 +1,44 @@
+[
+  {
+    "visual": "title-card",
+    "title": "A INVESTIGAÇÃO",
+    "sub": "Parte 2 — o que a ilha esconde",
+    "say": "Marina voltou à ilha com o diário. E encontrou o que ninguém tinha procurado: a porta de serviço."
+  },
+  {
+    "visual": "dialogue",
+    "title": "A PORTA DE SERVIÇO",
+    "sub": "fechada com tijolos em 1994",
+    "say": "Marina pergunta sobre a porta de serviço. Ernesto conta que foi fechada com tijolos.",
+    "lines": [
+      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "Existe uma porta de serviço embaixo do farol?"},
+      {"from": "bot", "name": "Ernesto Vale", "color": "#8A5A2B", "text": "Existia. O Augusto mandou fechá-la com tijolos em 1994."}
+    ]
+  },
+  {
+    "visual": "stat",
+    "title": "13 MINUTOS",
+    "sub": "de escuridão total",
+    "say": "Treze minutos de escuridão total. Sem nenhum registro do que aconteceu.",
+    "value": 13,
+    "suffix": " min",
+    "label": "sem nenhum registro"
+  },
+  {
+    "visual": "dialogue",
+    "title": "OS REGISTROS",
+    "sub": "capitão Rui, autoridade marítima",
+    "say": "Marina pede os registros marítimos daquela noite ao capitão Rui. Ele diz que foram queimados.",
+    "lines": [
+      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "Capitão, e os registros marítimos daquela noite?"},
+      {"from": "bot", "name": "Capitão Rui", "color": "#3B6EA5", "text": "Queimaram num incêndio... em 1995. Um ano depois."}
+    ]
+  },
+  {
+    "visual": "cta-wide",
+    "title": "A VERDADE ESTÁ NA ILHA",
+    "sub": "um incêndio · um diário · uma porta",
+    "say": "Um incêndio. Um diário. Uma porta. A verdade está na ilha. Parte três.",
+    "button": "VER PARTE 3"
+  }
+]

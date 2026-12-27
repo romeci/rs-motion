@@ -23,6 +23,13 @@ template. O panorama geral está no `README.md` da raiz.
 5. Render: `npm run render:short` ou `npm run render:story`
    (tema via `--props='{"themeName":"light"}'`).
 
+## Histórias em partes (ex.: `examples/misterio-farol/`)
+Cada parte = um `scenes.json` próprio → `prep.py --scenes <arquivo> --name parteN`
+→ registrar uma composição por parte em `Root.tsx` passando
+`data: timings.scenes`, `narrationFile` e `sfxFile` via `defaultProps`
+(ver `MisterioParte1/2/3`). Personagens no `dialogue`: cada linha aceita
+`name` + `color` (avatar = inicial, etiqueta com o nome, balão na cor).
+
 ## Regras visuais inegociáveis
 - Tudo **centrado** (padding simétrico), larguras ≤700px no Short.
 - Safe zones: topo ≥150px, direita ≥918px livre, base 380px livre (Short).

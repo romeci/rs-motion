@@ -4,6 +4,9 @@ import {TutorialVideo} from './components/Template';
 import {StoryWideVideo} from './components/StoryWide';
 import timings from './data/timings.json';
 import timingsStory from './data/timings-story.json';
+import timingsParte1 from './data/timings-parte1.json';
+import timingsParte2 from './data/timings-parte2.json';
+import timingsParte3 from './data/timings-parte3.json';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -33,6 +36,48 @@ export const RemotionRoot: React.FC = () => (
       width={1920}
       height={1080}
       defaultProps={{themeName: 'dark'}}
+    />
+    <Composition
+      id="MisterioParte1"
+      component={StoryWideVideo}
+      durationInFrames={timingsParte1.totalFrames}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{
+        themeName: 'dark',
+        data: timingsParte1.scenes,
+        narrationFile: 'parte1-narration.wav',
+        sfxFile: 'parte1-sfx.wav',
+      }}
+    />
+    <Composition
+      id="MisterioParte2"
+      component={StoryWideVideo}
+      durationInFrames={timingsParte2.totalFrames}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{
+        themeName: 'dark',
+        data: timingsParte2.scenes,
+        narrationFile: 'parte2-narration.wav',
+        sfxFile: 'parte2-sfx.wav',
+      }}
+    />
+    <Composition
+      id="MisterioParte3"
+      component={StoryWideVideo}
+      durationInFrames={timingsParte3.totalFrames}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{
+        themeName: 'dark',
+        data: timingsParte3.scenes,
+        narrationFile: 'parte3-narration.wav',
+        sfxFile: 'parte3-sfx.wav',
+      }}
     />
   </>
 );

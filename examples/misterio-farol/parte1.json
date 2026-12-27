@@ -1,0 +1,43 @@
+[
+  {
+    "visual": "title-card",
+    "title": "O FAROL DE SANTO ANTÃO",
+    "sub": "Parte 1 — O Desaparecimento",
+    "say": "Há trinta anos, um farol apagou por exatamente treze minutos. Na manhã seguinte, o guardião tinha desaparecido."
+  },
+  {
+    "visual": "dialogue",
+    "title": "A TESTEMUNHA",
+    "sub": "Ernesto Vale, antigo assistente do farol",
+    "say": "Marina pergunta se Ernesto estava lá. Ele diz que estava, e que nunca contou o que viu depois que a luz voltou.",
+    "lines": [
+      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "O senhor estava lá na noite em que o farol apagou?"},
+      {"from": "bot", "name": "Ernesto Vale", "color": "#8A5A2B", "text": "Estava. E nunca contei o que vi quando a luz voltou."}
+    ]
+  },
+  {
+    "visual": "quote",
+    "title": "O DIÁRIO",
+    "sub": "última página encontrada",
+    "say": "No diário do guardião desaparecido, a última página termina assim.",
+    "text": "“Às 2h13 a luz apagou. Às 2h26, alguém bateu na porta do farol. Eu não abri.”",
+    "author": "— diário de Augusto Lins, última página"
+  },
+  {
+    "visual": "dialogue",
+    "title": "A PORTA",
+    "sub": "por dentro",
+    "say": "Marina pergunta se alguém entrou. Ernesto responde que a porta estava aberta por dentro.",
+    "lines": [
+      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "E o senhor abriu a porta, Ernesto?"},
+      {"from": "bot", "name": "Ernesto Vale", "color": "#8A5A2B", "text": "Não. Mas de manhã, ela já estava aberta... por dentro."}
+    ]
+  },
+  {
+    "visual": "cta-wide",
+    "title": "CONTINUA",
+    "sub": "a porta estava aberta por dentro",
+    "say": "A porta estava aberta por dentro. Continua na parte dois.",
+    "button": "VER PARTE 2"
+  }
+]

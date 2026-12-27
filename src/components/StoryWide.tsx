@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useMemo} from 'react';
 import {
   AbsoluteFill,
   Audio,
@@ -16,7 +16,7 @@ import {Background, Footer, Header, fontFamily} from './Template';
 import timingsStory from '../data/timings-story.json';
 
 type Word = {t: string; startMs: number; endMs: number};
-type Line = {from: string; text: string};
+type Line = {from: string; text: string; name?: string; color?: string};
 type Scene = {
   visual: string;
   title: string;
@@ -64,6 +64,45 @@ const WideShell: React.FC<{scene: Scene; idx: number; theme: Theme; children: Re
   </AbsoluteFill>
 );
 
+const LighthouseBackdrop: React.FC = () => {
+  const frame = useCurrentFrame();
+  const stars = useMemo(() => {
+    let seed = 23;
+    const rnd = () => {
+      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+      return seed / 0x7fffffff;
+    };
+    return Array.from({length: 70}, () => ({x: rnd() * 1920, y: rnd() * 600, r: 1 + rnd() * 2.2, o: 0.35 + rnd() * 0.6}));
+  }, []);
+  const ang = (frame * 0.45) % 360;
+  return (
+    <svg style={{position: 'absolute', inset: 0}} viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <clipPath id="towerClip">
+          <polygon points="1502,952 1522,566 1588,566 1608,952" />
+        </clipPath>
+      </defs>
+      <circle cx={1700} cy={150} r={54} fill="#F5EBD0" opacity={0.9} />
+      {stars.map((s, i) => (
+        <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#FFFFFF" opacity={s.o} />
+      ))}
+      <rect x={0} y={900} width={1920} height={180} fill="#0A0F24" opacity={0.55} />
+      <g transform={`rotate(${ang} 1555 530)`} opacity={0.16}>
+        <polygon points="1555,530 420,415 420,645" fill="#FFE9A8" />
+      </g>
+      <polygon points="1360,1080 1495,948 1730,948 1880,1080" fill="#0C1122" />
+      <polygon points="1502,952 1522,566 1588,566 1608,952" fill="#EDE8DC" />
+      <g clipPath="url(#towerClip)">
+        <rect x={1490} y={640} width={140} height={46} fill="#C93B2E" />
+        <rect x={1490} y={788} width={140} height={46} fill="#C93B2E" />
+      </g>
+      <rect x={1512} y={498} width={86} height={62} fill="#FFD98A" stroke="#14142E" strokeWidth={4} />
+      <polygon points="1500,498 1610,498 1555,452" fill="#171C33" />
+      <rect x={1502} y={560} width={106} height={16} fill="#171C33" />
+    </svg>
+  );
+};
+
 const TitleCard: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -71,7 +110,8 @@ const TitleCard: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
   const lineS = spring({frame: frame - 22, fps, config: {damping: 18}});
   const subS = spring({frame: frame - 30, fps, config: {damping: 16}});
   return (
-    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center'}}>
+    <div style={{position: 'relative', width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center'}}>
+      <LighthouseBackdrop />
       <div
         style={{
           width: 130,
@@ -147,23 +187,33 @@ const Dialogue: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
                 width: 68,
                 height: 68,
                 borderRadius: '50%',
-                background: isUser ? theme.surface : theme.accent,
+                background: ln.color ?? (isUser ? theme.surface : theme.accent),
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 flexShrink: 0,
               }}
             >
-              {isUser ? (
+              {ln.name ? (
+                <span style={{fontSize: 30, fontWeight: 900, color: '#FFFFFF'}}>
+                  {ln.name.charAt(0)}
+                </span>
+              ) : isUser ? (
                 <User size={36} color={theme.onSurface} strokeWidth={2} />
               ) : (
                 <Bot size={38} color="#FFFFFF" strokeWidth={2} />
               )}
             </div>
+            <div style={{display: 'flex', flexDirection: 'column', alignItems: isUser ? 'flex-start' : 'flex-end'}}>
+              {ln.name ? (
+                <div style={{fontSize: 25, fontWeight: 800, color: theme.sub, marginBottom: 10, letterSpacing: 0.4}}>
+                  {ln.name}
+                </div>
+              ) : null}
             <div
               style={{
-                background: isUser ? theme.surface : theme.accent,
-                color: isUser ? theme.onSurface : '#FFFFFF',
+                background: ln.color ?? (isUser ? theme.surface : theme.accent),
+                color: ln.color ? '#FFFFFF' : isUser ? theme.onSurface : '#FFFFFF',
                 fontSize: 42,
                 fontWeight: 700,
                 lineHeight: 1.3,
@@ -174,6 +224,7 @@ const Dialogue: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
               }}
             >
               {ln.text}
+            </div>
             </div>
           </div>
         );
@@ -303,15 +354,20 @@ const SceneVisual: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => 
   }
 };
 
-export const StoryWideVideo: React.FC<{themeName?: string}> = ({themeName = 'dark'}) => {
+export const StoryWideVideo: React.FC<{
+  themeName?: string;
+  data?: Scene[];
+  narrationFile?: string;
+  sfxFile?: string;
+}> = ({themeName = 'dark', data, narrationFile = 'story-narration.wav', sfxFile = 'story-sfx.wav'}) => {
   const theme = THEMES[themeName] ?? THEMES.dark;
-  const scenes = (timingsStory as unknown as {scenes: Scene[]}).scenes;
+  const scenes = data ?? (timingsStory as unknown as {scenes: Scene[]}).scenes;
   return (
     <AbsoluteFill style={{fontFamily}}>
       <Background theme={theme} />
-      <Audio src={staticFile('story-narration.wav')} />
+      <Audio src={staticFile(narrationFile)} />
       <Audio src={staticFile('music.wav')} loop volume={0.16} />
-      <Audio src={staticFile('story-sfx.wav')} volume={0.8} />
+      <Audio src={staticFile(sfxFile)} volume={0.8} />
       {scenes.map((scene, i) => (
         <Sequence key={i} from={scene.startFrame} durationInFrames={scene.durFrames}>
           <WideShell scene={scene} idx={i} theme={theme}>

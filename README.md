@@ -78,7 +78,7 @@ npm run render:short               # ou render:story
 ### Catálogo de visuais
 
 Short (9:16): `hook` · `checklist` · `morph-doc` · `table` · `cta`
-Story (16:9): `title-card` · `dialogue` (+`lines[]`) · `stat` (+`value/suffix/label`) ·
+Story (16:9): `title-card` (cenário animado) · `dialogue` (+`lines[]` com `name/color` por personagem) · `stat` (+`value/suffix/label`) ·
 `quote` (+`text/author`) · `cta-wide` (+`button`)
 
 ### Temas (`src/theme.ts`)
@@ -107,7 +107,8 @@ src/components/StoryWide.tsx (Story: shell/veruais 16:9) ─┴─► Remotion r
 ├─ data/scenes.json            roteiro padrão do Short
 ├─ examples/
 │  ├─ short-ia/scenes.json     exemplo tutorial (9:16)
-│  └─ story-futuro/scenes.json exemplo história (16:9)
+│  ├─ story-futuro/scenes.json exemplo história (16:9)
+│  └─ misterio-farol/          história de mistério em 3 partes (16:9, c/ cenário e personagens)
 ├─ docs/TEMPLATE.md            método operacional completo
 ├─ skills/rs-motion/SKILL.md   skill do agente (cópia versionada)
 ├─ src/
