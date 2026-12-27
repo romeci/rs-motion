@@ -4,15 +4,15 @@
     "title": "O SEGUNDO DESEJO",
     "sub": "trazer de volta quem partiu",
     "phrases": [
-      {"t": "Dez dias depois... a casa ainda chorava em silêncio.", "fx": "reveal"},
-      {"t": "E Clara não parava de olhar para a gaveta.", "fx": "whisper"}
+      {"t": "Dez dias depois, a casa dos Almeida ainda chorava em silêncio.", "fx": "reveal"},
+      {"t": "E Clara não tirava os olhos da gaveta onde a pata estava guardada.", "fx": "whisper"}
     ]
   },
   {
     "visual": "fireplace",
     "title": "A CASA EM SILÊNCIO",
     "sub": "a cadeira de Herbert ainda posta",
-    "say": "Por dez dias... a casa ficou em silêncio. A cadeira de Herbert continuava posta à mesa. Todas as noites."
+    "say": "Por dez dias, ninguém tocou no assunto. A cadeira de Herbert continuava posta à mesa, todas as noites, como se ele fosse chegar para o jantar."
   },
   {
     "visual": "tableau",
@@ -23,7 +23,7 @@
       {"name": "Dona Clara", "color": "#B84A6B", "side": "left", "hair": "long", "hairColor": "#1E1A16"},
       {"name": "Sr. Almeida", "color": "#2F7FB8", "side": "right", "hair": "short", "hairColor": "#6B5A44"}
     ],
-    "say": "Clara encontrou a pata na gaveta. E implorou... noite após noite... que ele a usasse de novo."
+    "say": "Clara encontrou a pata na gaveta do marido. Noite após noite, ela implorou que ele a usasse para trazer o filho de volta."
   },
   {
     "visual": "object-hero",
@@ -32,23 +32,23 @@
     "icon": "paw",
     "wishesLeft": 2,
     "phrases": [
-      {"t": "Com a pata tremendo nas mãos, Clara repetiu o desejo.", "fx": "normal"},
-      {"t": "Eu desejo... que meu filho volte. Eu desejo que ele volte.", "fx": "whisper"}
+      {"t": "Com a pata tremendo nas mãos, Clara repetiu o desejo três vezes, sem parar.", "fx": "normal"},
+      {"t": "Eu desejo que meu filho volte. Eu desejo que ele volte.", "fx": "whisper"}
     ]
   },
   {
     "visual": "graveyard",
     "title": "DEZ DIAS DEPOIS",
     "sub": "o quintal, à meia-noite",
-    "say": "Por dez dias, nada. Na décima noite, Clara ouviu o quintal... como se algo estivesse cavando."
+    "say": "Durante dez dias, nada aconteceu. Então, na décima noite, Clara acordou ouvindo um barulho no quintal, como se algo estivesse cavando a terra."
   },
   {
     "visual": "storm-door",
     "title": "AS BATIDAS",
     "sub": "não era a chuva",
     "phrases": [
-      {"t": "Eram batidas na porta. Lentas... pesadas.", "fx": "tense"},
-      {"t": "Como punhos de alguém que já não tem dedos.", "fx": "whisper"}
+      {"t": "Batidas na porta. Lentas, pesadas, ritmadas.", "fx": "tense"},
+      {"t": "Como punhos de quem já não tem dedos.", "fx": "whisper"}
     ]
   },
   {
@@ -61,14 +61,14 @@
       {"name": "Dona Clara", "color": "#B84A6B", "side": "left", "hair": "long", "hairColor": "#1E1A16"},
       {"name": "Sr. Almeida", "color": "#2F7FB8", "side": "right", "hair": "short", "hairColor": "#6B5A44"}
     ],
-    "say": "Clara correu para a porta. Almeida a segurou — e lembrou, de repente, do último desejo."
+    "say": "Clara correu para a porta, chorando. Almeida a segurou pelos ombros e, de repente, lembrou-se do terceiro e último desejo."
   },
   {
     "visual": "cta-wide",
     "title": "O QUE ESTÁ LÁ FORA?",
     "sub": "a maçaneta está girando",
     "phrases": [
-      {"t": "Algo do lado de fora está girando a maçaneta.", "fx": "tense"},
+      {"t": "O que está do lado de fora da porta?", "fx": "tense"},
       {"t": "Continua no próximo episódio.", "fx": "whisper"}
     ],
     "button": "CONTINUA NO PRÓXIMO EPISÓDIO"

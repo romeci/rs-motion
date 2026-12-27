@@ -4,15 +4,15 @@
     "title": "A PATA DO MACACO",
     "sub": "três desejos · nenhum final feliz",
     "phrases": [
-      {"t": "Numa noite de tempestade... um visitante trouxe uma pata capaz de realizar três desejos.", "fx": "reveal"},
-      {"t": "E um aviso: todo desejo cobra o seu preço.", "fx": "whisper"}
+      {"t": "Numa noite de tempestade, um visitante chegou à casa trazendo uma pata capaz de realizar três desejos.", "fx": "reveal"},
+      {"t": "Segundo ele, todo desejo cobra o seu preço.", "fx": "whisper"}
     ]
   },
   {
     "visual": "storm-door",
     "title": "A TEMPESTADE",
     "sub": "quem bateu à porta?",
-    "say": "A chuva batia nas janelas. Então... a porta abriu. Era Morris, encharcado."
+    "say": "A chuva batia nas janelas quando a porta se abriu: era Morris, encharcado, com uma caixa de madeira."
   },
   {
     "visual": "tableau",
@@ -23,7 +23,7 @@
       {"name": "Sr. Almeida", "color": "#2F7FB8", "side": "left", "hair": "short", "hairColor": "#6B5A44"},
       {"name": "Morris", "color": "#8A5A2B", "side": "right", "hair": "short", "hairColor": "#8C8578"}
     ],
-    "say": "Morris aquecia as mãos na lareira quando contou a história da pata. Ele tinha visto aquilo acontecer. De verdade."
+    "say": "Morris aqueceu as mãos na lareira e contou a história da pata. Ele vira um homem desejar dinheiro — e recebê-lo."
   },
   {
     "visual": "object-hero",
@@ -32,8 +32,8 @@
     "icon": "paw",
     "wishesLeft": 3,
     "phrases": [
-      {"t": "Dentro da caixa... uma pata seca de macaco.", "fx": "normal"},
-      {"t": "Os dedos curvados. Como garras.", "fx": "tense"}
+      {"t": "Dentro da caixa, uma pata seca de macaco, com os dedos curvados como garras.", "fx": "normal"},
+      {"t": "Desejos, disse Morris, têm um preço que ninguém vê até pagá-lo.", "fx": "tense"}
     ]
   },
   {
@@ -46,21 +46,21 @@
       {"name": "Sr. Almeida", "color": "#2F7FB8", "side": "left", "hair": "short", "hairColor": "#6B5A44"},
       {"name": "Morris", "color": "#8A5A2B", "side": "right", "hair": "short", "hairColor": "#8C8578"}
     ],
-    "say": "Morris atirou a pata na lareira. Para destruí-la. Mas o velho Almeida foi mais rápido."
+    "say": "O sargento atirou a pata na lareira, diante de todos. Mas Almeida foi mais rápido e a apanhou das brasas."
   },
   {
     "visual": "fireplace",
     "title": "A LAREIRA",
     "sub": "o primeiro pedido",
-    "say": "Naquela noite... diante do fogo... Almeida desejou duzentas libras. Até a manhã seguinte."
+    "say": "Naquela noite, diante do fogo, Almeida desejou duzentas libras, entre risos. Era apenas uma brincadeira — até a manhã seguinte."
   },
   {
     "visual": "storm-door",
     "title": "A NOTÍCIA",
     "sub": "Herbert não volta para o jantar",
     "phrases": [
-      {"t": "Às onze... bateram na porta.", "fx": "tense"},
-      {"t": "Herbert morrera pelas máquinas. A indenização: duzentas libras exatas.", "fx": "whisper"}
+      {"t": "Às onze horas, bateram à porta: era o mensageiro da fábrica.", "fx": "tense"},
+      {"t": "Herbert morrera esmagado pelas máquinas. A indenização era exatamente a quantia desejada.", "fx": "whisper"}
     ]
   },
   {

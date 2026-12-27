@@ -35,9 +35,15 @@ sem balões de chat e sem dots de progresso (removidos por design).
   p/ sussurros, tensão e revelações — **só ritmo** (rate), nunca pitch/volume
   (mudar timbre soa como outra voz). O karaokê continua sincronizado
   (alinhamento sobre o áudio final da cena).
-- **Cadência de conto:** escreva frases curtas com `...`/pontuação — as pausas
-  vêm da **síntese única da cena** (nunca fragmentar em várias chamadas TTS:
-  isso trava a prosódia). Pausa de 0,25s só entre frases com FX distinto.
+- **Gramática e oratória (obrigatório):** frases **completas e variadas**
+  (longas descritivas + curtas de impacto, no máximo ~1/3), pontuação
+  correta guiando as pausas (vírgula = respiro curto, ponto = pausa cheia,
+  dois-pontos antes de declaração). Reticências só em clímax (≤1 por parte) —
+  nunca em série: fragmento picotado cansa e soa robótico. Uma pergunta
+  retórica por parte, no gancho. Síntese **única por cena** (fragmentar
+  trava a prosódia); pausa de 0,25s só entre frases com FX distinto.
+  Legenda quebra **por sintaxe** (nunca no meio de uma locução nem deixando
+  palavra órfã sozinha na última linha).
 
 ## Regras visuais inegociáveis
 - Tudo **centrado** (padding simétrico), larguras ≤700px no Short.

@@ -1,7 +1,7 @@
 {
  "voice": "pt-BR-AntonioNeural",
- "totalSec": 65.18394557823129,
- "totalFrames": 1956,
+ "totalSec": 71.78408163265306,
+ "totalFrames": 2154,
  "scenes": [
   {
    "visual": "title-card",
@@ -9,133 +9,143 @@
    "sub": "três desejos · nenhum final feliz",
    "phrases": [
     {
-     "t": "Numa noite de tempestade... um visitante trouxe uma pata capaz de realizar três desejos.",
+     "t": "Numa noite de tempestade, um visitante chegou à casa trazendo uma pata capaz de realizar três desejos.",
      "fx": "reveal"
     },
     {
-     "t": "E um aviso: todo desejo cobra o seu preço.",
+     "t": "Segundo ele, todo desejo cobra o seu preço.",
      "fx": "whisper"
     }
    ],
-   "audDur": 9.48997732426304,
-   "durSec": 9.88997732426304,
+   "audDur": 10.210022675736962,
+   "durSec": 10.610022675736962,
    "startFrame": 0,
-   "durFrames": 297,
+   "durFrames": 318,
    "words": [
     {
      "t": "Numa",
      "startMs": 0,
-     "endMs": 400
+     "endMs": 380
     },
     {
      "t": "noite",
-     "startMs": 400,
+     "startMs": 380,
      "endMs": 620
     },
     {
      "t": "de",
      "startMs": 620,
-     "endMs": 820
+     "endMs": 800
     },
     {
-     "t": "tempestade...",
-     "startMs": 820,
+     "t": "tempestade,",
+     "startMs": 800,
      "endMs": 1420
     },
     {
      "t": "um",
-     "startMs": 1680,
-     "endMs": 1780
+     "startMs": 1640,
+     "endMs": 1740
     },
     {
      "t": "visitante",
-     "startMs": 1780,
-     "endMs": 2240
+     "startMs": 1740,
+     "endMs": 2180
     },
     {
-     "t": "trouxe",
-     "startMs": 2240,
-     "endMs": 2540
+     "t": "chegou",
+     "startMs": 2180,
+     "endMs": 2500
+    },
+    {
+     "t": "à",
+     "startMs": 2500,
+     "endMs": 2680
+    },
+    {
+     "t": "casa",
+     "startMs": 2680,
+     "endMs": 2840
+    },
+    {
+     "t": "trazendo",
+     "startMs": 2840,
+     "endMs": 3280
     },
     {
      "t": "uma",
-     "startMs": 2540,
-     "endMs": 2740
+     "startMs": 3280,
+     "endMs": 3440
     },
     {
      "t": "pata",
-     "startMs": 2740,
-     "endMs": 2980
+     "startMs": 3440,
+     "endMs": 3713
     },
     {
      "t": "capaz",
-     "startMs": 2980,
-     "endMs": 3260
+     "startMs": 3713,
+     "endMs": 4040
     },
     {
      "t": "de",
-     "startMs": 3260,
-     "endMs": 3500
+     "startMs": 4040,
+     "endMs": 4200
     },
     {
      "t": "realizar",
-     "startMs": 3500,
-     "endMs": 3760
+     "startMs": 4200,
+     "endMs": 4420
     },
     {
      "t": "três",
-     "startMs": 3760,
-     "endMs": 4160
+     "startMs": 4420,
+     "endMs": 4900
     },
     {
      "t": "desejos.",
-     "startMs": 4160,
-     "endMs": 4720
+     "startMs": 4900,
+     "endMs": 5400
     },
     {
-     "t": "E",
-     "startMs": 5480,
-     "endMs": 6100
-    },
-    {
-     "t": "um",
-     "startMs": 6100,
-     "endMs": 6220
-    },
-    {
-     "t": "aviso:",
-     "startMs": 6220,
-     "endMs": 6640
-    },
-    {
-     "t": "todo",
-     "startMs": 6960,
+     "t": "Segundo",
+     "startMs": 6440,
      "endMs": 7120
     },
     {
-     "t": "desejo",
+     "t": "ele,",
      "startMs": 7120,
-     "endMs": 7640
+     "endMs": 7460
     },
     {
-     "t": "cobra",
-     "startMs": 7640,
+     "t": "todo",
+     "startMs": 7720,
      "endMs": 7880
     },
     {
-     "t": "o",
+     "t": "desejo",
      "startMs": 7880,
-     "endMs": 7960
+     "endMs": 8360
+    },
+    {
+     "t": "cobra",
+     "startMs": 8360,
+     "endMs": 8615
+    },
+    {
+     "t": "o",
+     "startMs": 8615,
+     "endMs": 8700
     },
     {
      "t": "seu",
-     "startMs": 7960,
-     "endMs": 8200
+     "startMs": 8700,
+     "endMs": 8920
     },
     {
      "t": "preço.",
-     "startMs": 8200,
-     "endMs": 8580
+     "startMs": 8920,
+     "endMs": 9300
     }
    ]
   },
@@ -143,11 +153,11 @@
    "visual": "storm-door",
    "title": "A TEMPESTADE",
    "sub": "quem bateu à porta?",
-   "say": "A chuva batia nas janelas. Então... a porta abriu. Era Morris, encharcado.",
-   "audDur": 7.391972789115647,
-   "durSec": 7.791972789115647,
-   "startFrame": 297,
-   "durFrames": 234,
+   "say": "A chuva batia nas janelas quando a porta se abriu: era Morris, encharcado, com uma caixa de madeira.",
+   "audDur": 6.72,
+   "durSec": 7.12,
+   "startFrame": 318,
+   "durFrames": 214,
    "words": [
     {
      "t": "A",
@@ -157,57 +167,87 @@
     {
      "t": "chuva",
      "startMs": 280,
-     "endMs": 600
+     "endMs": 580
     },
     {
      "t": "batia",
-     "startMs": 600,
-     "endMs": 960
+     "startMs": 580,
+     "endMs": 900
     },
     {
      "t": "nas",
-     "startMs": 960,
-     "endMs": 1160
+     "startMs": 900,
+     "endMs": 1100
     },
     {
-     "t": "janelas.",
-     "startMs": 1160,
-     "endMs": 1600
+     "t": "janelas",
+     "startMs": 1100,
+     "endMs": 1460
     },
     {
-     "t": "Então...",
-     "startMs": 2260,
-     "endMs": 2960
+     "t": "quando",
+     "startMs": 1460,
+     "endMs": 1720
     },
     {
      "t": "a",
-     "startMs": 2960,
-     "endMs": 3360
+     "startMs": 1720,
+     "endMs": 1820
     },
     {
      "t": "porta",
-     "startMs": 3360,
-     "endMs": 3680
+     "startMs": 1820,
+     "endMs": 2040
     },
     {
-     "t": "abriu.",
-     "startMs": 3680,
-     "endMs": 4040
+     "t": "se",
+     "startMs": 2040,
+     "endMs": 2260
     },
     {
-     "t": "Era",
-     "startMs": 4860,
-     "endMs": 5100
+     "t": "abriu:",
+     "startMs": 2260,
+     "endMs": 2580
+    },
+    {
+     "t": "era",
+     "startMs": 2940,
+     "endMs": 3100
     },
     {
      "t": "Morris,",
-     "startMs": 5100,
-     "endMs": 5668
+     "startMs": 3100,
+     "endMs": 3628
     },
     {
-     "t": "encharcado.",
-     "startMs": 5668,
-     "endMs": 6520
+     "t": "encharcado,",
+     "startMs": 3628,
+     "endMs": 4420
+    },
+    {
+     "t": "com",
+     "startMs": 4720,
+     "endMs": 4860
+    },
+    {
+     "t": "uma",
+     "startMs": 4860,
+     "endMs": 5040
+    },
+    {
+     "t": "caixa",
+     "startMs": 5040,
+     "endMs": 5340
+    },
+    {
+     "t": "de",
+     "startMs": 5340,
+     "endMs": 5480
+    },
+    {
+     "t": "madeira.",
+     "startMs": 5480,
+     "endMs": 5860
     }
    ]
   },
@@ -232,106 +272,116 @@
      "hairColor": "#8C8578"
     }
    ],
-   "say": "Morris aquecia as mãos na lareira quando contou a história da pata. Ele tinha visto aquilo acontecer. De verdade.",
-   "audDur": 8.231972789115646,
-   "durSec": 8.631972789115647,
-   "startFrame": 530,
-   "durFrames": 259,
+   "say": "Morris aqueceu as mãos na lareira e contou a história da pata. Ele vira um homem desejar dinheiro — e recebê-lo.",
+   "audDur": 7.391972789115647,
+   "durSec": 7.791972789115647,
+   "startFrame": 532,
+   "durFrames": 234,
    "words": [
     {
      "t": "Morris",
      "startMs": 0,
-     "endMs": 420
+     "endMs": 467
     },
     {
-     "t": "aquecia",
-     "startMs": 420,
-     "endMs": 900
+     "t": "aqueceu",
+     "startMs": 467,
+     "endMs": 1000
     },
     {
      "t": "as",
-     "startMs": 900,
-     "endMs": 1080
+     "startMs": 1000,
+     "endMs": 1140
     },
     {
      "t": "mãos",
-     "startMs": 1080,
-     "endMs": 1340
+     "startMs": 1140,
+     "endMs": 1400
     },
     {
      "t": "na",
-     "startMs": 1340,
-     "endMs": 1440
+     "startMs": 1400,
+     "endMs": 1500
     },
     {
      "t": "lareira",
-     "startMs": 1440,
-     "endMs": 1820
+     "startMs": 1500,
+     "endMs": 1840
     },
     {
-     "t": "quando",
-     "startMs": 1820,
-     "endMs": 2040
+     "t": "e",
+     "startMs": 1840,
+     "endMs": 1960
     },
     {
      "t": "contou",
-     "startMs": 2040,
-     "endMs": 2380
+     "startMs": 1960,
+     "endMs": 2260
     },
     {
      "t": "a",
-     "startMs": 2380,
-     "endMs": 2500
+     "startMs": 2260,
+     "endMs": 2400
     },
     {
      "t": "história",
-     "startMs": 2500,
-     "endMs": 2780
+     "startMs": 2400,
+     "endMs": 2660
     },
     {
      "t": "da",
-     "startMs": 2780,
-     "endMs": 2960
+     "startMs": 2660,
+     "endMs": 2840
     },
     {
      "t": "pata.",
-     "startMs": 2960,
-     "endMs": 3360
+     "startMs": 2840,
+     "endMs": 3240
     },
     {
      "t": "Ele",
-     "startMs": 4180,
-     "endMs": 4360
+     "startMs": 4080,
+     "endMs": 4240
     },
     {
-     "t": "tinha",
-     "startMs": 4360,
-     "endMs": 4600
+     "t": "vira",
+     "startMs": 4240,
+     "endMs": 4540
     },
     {
-     "t": "visto",
-     "startMs": 4600,
-     "endMs": 4900
+     "t": "um",
+     "startMs": 4540,
+     "endMs": 4680
     },
     {
-     "t": "aquilo",
-     "startMs": 4900,
-     "endMs": 5200
+     "t": "homem",
+     "startMs": 4680,
+     "endMs": 4840
     },
     {
-     "t": "acontecer.",
-     "startMs": 5200,
-     "endMs": 5660
+     "t": "desejar",
+     "startMs": 4840,
+     "endMs": 5220
     },
     {
-     "t": "De",
-     "startMs": 6620,
-     "endMs": 6820
+     "t": "dinheiro",
+     "startMs": 5220,
+     "endMs": 5580
     },
     {
-     "t": "verdade.",
-     "startMs": 6820,
-     "endMs": 7180
+     "t": "—",
+     "startMs": 5580,
+     "endMs": 5640
+    },
+    {
+     "t": "e",
+     "startMs": 5581,
+     "endMs": 6060
+    },
+    {
+     "t": "recebê-lo.",
+     "startMs": 6060,
+     "endMs": 6580
     }
    ]
   },
@@ -343,83 +393,143 @@
    "wishesLeft": 3,
    "phrases": [
     {
-     "t": "Dentro da caixa... uma pata seca de macaco.",
+     "t": "Dentro da caixa, uma pata seca de macaco, com os dedos curvados como garras.",
      "fx": "normal"
     },
     {
-     "t": "Os dedos curvados. Como garras.",
+     "t": "Desejos, disse Morris, têm um preço que ninguém vê até pagá-lo.",
      "fx": "tense"
     }
    ],
-   "audDur": 7.114013605442177,
-   "durSec": 7.514013605442178,
-   "startFrame": 789,
-   "durFrames": 225,
+   "audDur": 10.185986394557823,
+   "durSec": 10.585986394557823,
+   "startFrame": 766,
+   "durFrames": 318,
    "words": [
     {
      "t": "Dentro",
      "startMs": 0,
-     "endMs": 440
+     "endMs": 460
     },
     {
      "t": "da",
-     "startMs": 440,
+     "startMs": 460,
      "endMs": 560
     },
     {
-     "t": "caixa...",
+     "t": "caixa,",
      "startMs": 560,
      "endMs": 920
     },
     {
      "t": "uma",
-     "startMs": 1180,
-     "endMs": 1320
+     "startMs": 1220,
+     "endMs": 1360
     },
     {
      "t": "pata",
-     "startMs": 1320,
-     "endMs": 1640
+     "startMs": 1360,
+     "endMs": 1700
     },
     {
      "t": "seca",
-     "startMs": 1640,
-     "endMs": 1940
+     "startMs": 1700,
+     "endMs": 2000
     },
     {
      "t": "de",
-     "startMs": 1940,
-     "endMs": 2060
+     "startMs": 2000,
+     "endMs": 2120
     },
     {
-     "t": "macaco.",
-     "startMs": 2060,
-     "endMs": 2480
+     "t": "macaco,",
+     "startMs": 2120,
+     "endMs": 2560
     },
     {
-     "t": "Os",
-     "startMs": 3540,
-     "endMs": 3840
+     "t": "com",
+     "startMs": 2920,
+     "endMs": 2980
+    },
+    {
+     "t": "os",
+     "startMs": 2980,
+     "endMs": 3160
     },
     {
      "t": "dedos",
-     "startMs": 3840,
+     "startMs": 3160,
+     "endMs": 3400
+    },
+    {
+     "t": "curvados",
+     "startMs": 3400,
+     "endMs": 3880
+    },
+    {
+     "t": "como",
+     "startMs": 3880,
      "endMs": 4160
     },
     {
-     "t": "curvados.",
-     "startMs": 4160,
-     "endMs": 4740
-    },
-    {
-     "t": "Como",
-     "startMs": 5460,
-     "endMs": 5780
-    },
-    {
      "t": "garras.",
-     "startMs": 5780,
-     "endMs": 6280
+     "startMs": 4160,
+     "endMs": 4640
+    },
+    {
+     "t": "Desejos,",
+     "startMs": 5840,
+     "endMs": 6360
+    },
+    {
+     "t": "disse",
+     "startMs": 6740,
+     "endMs": 6880
+    },
+    {
+     "t": "Morris,",
+     "startMs": 6880,
+     "endMs": 7467
+    },
+    {
+     "t": "têm",
+     "startMs": 7467,
+     "endMs": 7760
+    },
+    {
+     "t": "um",
+     "startMs": 7760,
+     "endMs": 7900
+    },
+    {
+     "t": "preço",
+     "startMs": 7900,
+     "endMs": 8040
+    },
+    {
+     "t": "que",
+     "startMs": 8040,
+     "endMs": 8300
+    },
+    {
+     "t": "ninguém",
+     "startMs": 8300,
+     "endMs": 8540
+    },
+    {
+     "t": "vê",
+     "startMs": 8540,
+     "endMs": 8780
+    },
+    {
+     "t": "até",
+     "startMs": 8780,
+     "endMs": 9000
+    },
+    {
+     "t": "pagá-lo.",
+     "startMs": 9000,
+     "endMs": 9420
     }
    ]
   },
@@ -445,86 +555,111 @@
      "hairColor": "#8C8578"
     }
    ],
-   "say": "Morris atirou a pata na lareira. Para destruí-la. Mas o velho Almeida foi mais rápido.",
-   "audDur": 7.056009070294785,
-   "durSec": 7.456009070294785,
-   "startFrame": 1015,
-   "durFrames": 224,
+   "say": "O sargento atirou a pata na lareira, diante de todos. Mas Almeida foi mais rápido e a apanhou das brasas.",
+   "audDur": 7.584036281179138,
+   "durSec": 7.984036281179138,
+   "startFrame": 1083,
+   "durFrames": 240,
    "words": [
     {
-     "t": "Morris",
+     "t": "O",
      "startMs": 0,
-     "endMs": 520
+     "endMs": 260
+    },
+    {
+     "t": "sargento",
+     "startMs": 260,
+     "endMs": 780
     },
     {
      "t": "atirou",
-     "startMs": 520,
-     "endMs": 920
+     "startMs": 780,
+     "endMs": 1040
     },
     {
      "t": "a",
-     "startMs": 920,
-     "endMs": 1060
+     "startMs": 1040,
+     "endMs": 1220
     },
     {
      "t": "pata",
-     "startMs": 1060,
-     "endMs": 1340
+     "startMs": 1220,
+     "endMs": 1460
     },
     {
      "t": "na",
-     "startMs": 1340,
-     "endMs": 1440
+     "startMs": 1460,
+     "endMs": 1580
     },
     {
-     "t": "lareira.",
-     "startMs": 1440,
-     "endMs": 1820
+     "t": "lareira,",
+     "startMs": 1580,
+     "endMs": 1960
     },
     {
-     "t": "Para",
+     "t": "diante",
+     "startMs": 2280,
+     "endMs": 2580
+    },
+    {
+     "t": "de",
      "startMs": 2580,
-     "endMs": 2880
+     "endMs": 2740
     },
     {
-     "t": "destruí-la.",
-     "startMs": 2880,
-     "endMs": 3520
+     "t": "todos.",
+     "startMs": 2740,
+     "endMs": 3080
     },
     {
      "t": "Mas",
-     "startMs": 4320,
-     "endMs": 4580
-    },
-    {
-     "t": "o",
-     "startMs": 4580,
-     "endMs": 4760
-    },
-    {
-     "t": "velho",
-     "startMs": 4760,
-     "endMs": 5020
+     "startMs": 4040,
+     "endMs": 4260
     },
     {
      "t": "Almeida",
-     "startMs": 5020,
-     "endMs": 5320
+     "startMs": 4260,
+     "endMs": 4700
     },
     {
      "t": "foi",
-     "startMs": 5320,
-     "endMs": 5520
+     "startMs": 4700,
+     "endMs": 4820
     },
     {
      "t": "mais",
-     "startMs": 5520,
-     "endMs": 5760
+     "startMs": 4820,
+     "endMs": 5080
     },
     {
-     "t": "rápido.",
-     "startMs": 5760,
-     "endMs": 6140
+     "t": "rápido",
+     "startMs": 5080,
+     "endMs": 5380
+    },
+    {
+     "t": "e",
+     "startMs": 5380,
+     "endMs": 5620
+    },
+    {
+     "t": "a",
+     "startMs": 5620,
+     "endMs": 5680
+    },
+    {
+     "t": "apanhou",
+     "startMs": 5621,
+     "endMs": 5980
+    },
+    {
+     "t": "das",
+     "startMs": 5980,
+     "endMs": 6200
+    },
+    {
+     "t": "brasas.",
+     "startMs": 6200,
+     "endMs": 6640
     }
    ]
   },
@@ -532,11 +667,11 @@
    "visual": "fireplace",
    "title": "A LAREIRA",
    "sub": "o primeiro pedido",
-   "say": "Naquela noite... diante do fogo... Almeida desejou duzentas libras. Até a manhã seguinte.",
-   "audDur": 7.776009070294784,
-   "durSec": 8.176009070294784,
-   "startFrame": 1239,
-   "durFrames": 245,
+   "say": "Naquela noite, diante do fogo, Almeida desejou duzentas libras, entre risos. Era apenas uma brincadeira — até a manhã seguinte.",
+   "audDur": 9.504036281179138,
+   "durSec": 9.904036281179138,
+   "startFrame": 1323,
+   "durFrames": 297,
    "words": [
     {
      "t": "Naquela",
@@ -544,64 +679,99 @@
      "endMs": 460
     },
     {
-     "t": "noite...",
+     "t": "noite,",
      "startMs": 460,
      "endMs": 880
     },
     {
      "t": "diante",
-     "startMs": 1240,
-     "endMs": 1560
+     "startMs": 1220,
+     "endMs": 1500
     },
     {
      "t": "do",
-     "startMs": 1560,
-     "endMs": 1720
+     "startMs": 1500,
+     "endMs": 1680
     },
     {
-     "t": "fogo...",
-     "startMs": 1720,
-     "endMs": 2180
+     "t": "fogo,",
+     "startMs": 1680,
+     "endMs": 2100
     },
     {
      "t": "Almeida",
-     "startMs": 2740,
-     "endMs": 3420
+     "startMs": 2380,
+     "endMs": 2660
     },
     {
      "t": "desejou",
-     "startMs": 3420,
-     "endMs": 3840
+     "startMs": 2660,
+     "endMs": 3120
     },
     {
      "t": "duzentas",
-     "startMs": 3840,
-     "endMs": 4280
+     "startMs": 3120,
+     "endMs": 3560
     },
     {
-     "t": "libras.",
-     "startMs": 4280,
-     "endMs": 4880
+     "t": "libras,",
+     "startMs": 3560,
+     "endMs": 4200
     },
     {
-     "t": "Até",
-     "startMs": 5640,
-     "endMs": 6020
+     "t": "entre",
+     "startMs": 4200,
+     "endMs": 4700
+    },
+    {
+     "t": "risos.",
+     "startMs": 4700,
+     "endMs": 5320
+    },
+    {
+     "t": "Era",
+     "startMs": 5800,
+     "endMs": 6220
+    },
+    {
+     "t": "apenas",
+     "startMs": 6220,
+     "endMs": 6580
+    },
+    {
+     "t": "uma",
+     "startMs": 6580,
+     "endMs": 6780
+    },
+    {
+     "t": "brincadeira",
+     "startMs": 6780,
+     "endMs": 7360
+    },
+    {
+     "t": "—",
+     "startMs": 7360,
+     "endMs": 7420
+    },
+    {
+     "t": "até",
+     "startMs": 7361,
+     "endMs": 7780
     },
     {
      "t": "a",
-     "startMs": 6020,
-     "endMs": 6110
+     "startMs": 7780,
+     "endMs": 7875
     },
     {
      "t": "manhã",
-     "startMs": 6110,
-     "endMs": 6380
+     "startMs": 7875,
+     "endMs": 8160
     },
     {
      "t": "seguinte.",
-     "startMs": 6520,
-     "endMs": 6740
+     "startMs": 8160,
+     "endMs": 8460
     }
    ]
   },
@@ -611,88 +781,133 @@
    "sub": "Herbert não volta para o jantar",
    "phrases": [
     {
-     "t": "Às onze... bateram na porta.",
+     "t": "Às onze horas, bateram à porta: era o mensageiro da fábrica.",
      "fx": "tense"
     },
     {
-     "t": "Herbert morrera pelas máquinas. A indenização: duzentas libras exatas.",
+     "t": "Herbert morrera esmagado pelas máquinas. A indenização era exatamente a quantia desejada.",
      "fx": "whisper"
     }
    ],
-   "audDur": 9.298004535147392,
-   "durSec": 9.698004535147392,
-   "startFrame": 1484,
-   "durFrames": 291,
+   "audDur": 11.36204081632653,
+   "durSec": 11.76204081632653,
+   "startFrame": 1620,
+   "durFrames": 353,
    "words": [
     {
      "t": "Às",
      "startMs": 0,
-     "endMs": 175
+     "endMs": 180
     },
     {
-     "t": "onze...",
-     "startMs": 175,
-     "endMs": 640
+     "t": "onze",
+     "startMs": 180,
+     "endMs": 480
+    },
+    {
+     "t": "horas,",
+     "startMs": 480,
+     "endMs": 940
     },
     {
      "t": "bateram",
-     "startMs": 900,
-     "endMs": 1260
+     "startMs": 1240,
+     "endMs": 1560
     },
     {
-     "t": "na",
-     "startMs": 1260,
-     "endMs": 1360
+     "t": "à",
+     "startMs": 1560,
+     "endMs": 1660
     },
     {
-     "t": "porta.",
-     "startMs": 1360,
-     "endMs": 1700
+     "t": "porta:",
+     "startMs": 1660,
+     "endMs": 2000
+    },
+    {
+     "t": "era",
+     "startMs": 2300,
+     "endMs": 2400
+    },
+    {
+     "t": "o",
+     "startMs": 2400,
+     "endMs": 2480
+    },
+    {
+     "t": "mensageiro",
+     "startMs": 2480,
+     "endMs": 2940
+    },
+    {
+     "t": "da",
+     "startMs": 2940,
+     "endMs": 3120
+    },
+    {
+     "t": "fábrica.",
+     "startMs": 3120,
+     "endMs": 3560
     },
     {
      "t": "Herbert",
-     "startMs": 2740,
-     "endMs": 3240
+     "startMs": 4680,
+     "endMs": 5020
     },
     {
      "t": "morrera",
-     "startMs": 3240,
-     "endMs": 3900
+     "startMs": 5020,
+     "endMs": 5520
+    },
+    {
+     "t": "esmagado",
+     "startMs": 5520,
+     "endMs": 6040
     },
     {
      "t": "pelas",
-     "startMs": 3900,
-     "endMs": 4240
+     "startMs": 6040,
+     "endMs": 6440
     },
     {
      "t": "máquinas.",
-     "startMs": 4240,
-     "endMs": 4720
+     "startMs": 6440,
+     "endMs": 6940
     },
     {
      "t": "A",
-     "startMs": 5480,
-     "endMs": 5820
+     "startMs": 7780,
+     "endMs": 8020
     },
     {
-     "t": "indenização:",
-     "startMs": 5820,
-     "endMs": 6380
+     "t": "indenização",
+     "startMs": 8020,
+     "endMs": 8620
     },
     {
-     "t": "duzentas",
-     "startMs": 6840,
-     "endMs": 7280
+     "t": "era",
+     "startMs": 8620,
+     "endMs": 8820
     },
     {
-     "t": "libras",
-     "startMs": 7280,
-     "endMs": 7840
+     "t": "exatamente",
+     "startMs": 8820,
+     "endMs": 9280
     },
     {
-     "t": "exatas.",
-     "startMs": 7840,
-     "endMs": 8320
+     "t": "a",
+     "startMs": 9280,
+     "endMs": 9500
+    },
+    {
+     "t": "quantia",
+     "startMs": 9500,
+     "endMs": 9880
+    },
+    {
+     "t": "desejada.",
+     "startMs": 9880,
+     "endMs": 10480
     }
    ]
   },
@@ -713,7 +928,7 @@
    "button": "CONTINUA NO PRÓXIMO EPISÓDIO",
    "audDur": 5.625986394557823,
    "durSec": 6.025986394557823,
-   "startFrame": 1775,
+   "startFrame": 1973,
    "durFrames": 181,
    "words": [
     {

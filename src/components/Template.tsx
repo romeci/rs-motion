@@ -142,21 +142,67 @@ export const Footer: React.FC<{scene: SceneData; idx: number; theme: Theme; tota
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const count = total ?? (timingsData as unknown as {scenes: SceneData[]}).scenes.length;
+  // Legenda por sintaxe: linhas balanceadas por frase, respiro entre frases.
+  const captionLines: {words: Word[]; newSentence: boolean}[] = [];
+  {
+    const sents: Word[][] = [];
+    let cur: Word[] = [];
+    for (const w of scene.words) {
+      cur.push(w);
+      if (/[.!?]+$/.test(w.t)) {
+        sents.push(cur);
+        cur = [];
+      }
+    }
+    if (cur.length) sents.push(cur);
+    for (const sent of sents) {
+      const totalChars = sent.reduce((a, w) => a + w.t.length + 1, 0);
+      const n = Math.max(1, Math.ceil(totalChars / 28));
+      const cum: number[] = [0];
+      sent.forEach((w) => cum.push(cum[cum.length - 1] + w.t.length + 1));
+      let start = 0;
+      for (let li = 0; li < n; li++) {
+        let end = sent.length;
+        if (li < n - 1) {
+          const target = (totalChars * (li + 1)) / n;
+          let best = start + 1;
+          let bestScore = Infinity;
+          const STOP = new Set(['quando', 'e', 'mas', 'que', 'de', 'do', 'da', 'em', 'com', 'por', 'para', 'se', 'o', 'a', 'os', 'as', 'um', 'uma']);
+          for (let k = start + 1; k <= sent.length - (n - li - 1); k++) {
+            const bonus = /[,;:]$/.test(sent[k - 1].t) ? 4 : 0;
+            const penalty = STOP.has(sent[k - 1].t.toLowerCase().replace(/[^a-zà-ÿ]/gi, '')) ? 10 : 0;
+            const score = Math.abs(cum[k] - target) - bonus + penalty;
+            if (score < bestScore) {
+              bestScore = score;
+              best = k;
+            }
+          }
+          end = best;
+        }
+        captionLines.push({words: sent.slice(start, end), newSentence: li === 0});
+        start = end;
+      }
+    }
+  }
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
       {/* Sem dots de progresso por design: nada de "bolinhas de slide". */}
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'center',
-          gap: '2px 14px',
-          maxWidth: 760,
-          textAlign: 'center',
-        }}
-      >
-        {scene.words.map((w, i) => (
-          <CaptionWord key={i} w={w} theme={theme} />
+      <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, maxWidth: 720}}>
+        {captionLines.map((line, li) => (
+          <div
+            key={li}
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              gap: '2px 13px',
+              marginTop: line.newSentence && li > 0 ? 12 : 0,
+            }}
+          >
+            {line.words.map((w, i) => (
+              <CaptionWord key={i} w={w} theme={theme} />
+            ))}
+          </div>
         ))}
       </div>
     </div>

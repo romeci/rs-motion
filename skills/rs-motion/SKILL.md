@@ -23,8 +23,9 @@ vídeos — o rs-motion é a fonte única (PIL/Manim foram protótipos aposentad
 3. **Prep**: `.venv/bin/python tools/prep.py --scenes <arquivo> --name <short|story|parteN> --voice <voz>`
    Ênfases: `phrases: [{t, fx}]` com `whisper|tense|reveal` variam **só o ritmo**
    (rate) — nunca pitch/volume, senão parece outra voz no meio da narração.
-   Cadência: frases curtas com `...` pontuando **dentro da mesma síntese**
-   (uma chamada TTS por cena; fragmentar trava a prosódia). Sem flash
+   Cadência: gramática completa e variada — pontuação guia as pausas
+   (vírgula/ponto/dois-pontos), reticências só em clímax (≤1/parte);
+   **uma síntese TTS por cena** (fragmentar trava a prosódia). Sem flash
    branco quadrado, sem dots de progresso, sem balões de chat.
    → narração + karaokê alinhado por Whisper (tempos reais) + SFX. Legenda é
    **progressiva** (palavra aparece ao ser falada) — nunca pré-exibir o texto todo.
