@@ -9,7 +9,7 @@ const smooth01 = (x: number) => {
 };
 
 export type StoryLine = {speaker: string; text: string; gesture: string; startFrame: number; durFrames: number;
-  words: {t: string; startMs: number; endMs: number}[]; amps: number[]; volume?: number; muted?: boolean; cenario?: string; fx?: string; titulo?: string};
+  words: {t: string; startMs: number; endMs: number}[]; amps: number[]; volume?: number; muted?: boolean; cenario?: string; fx?: string; titulo?: string; objetos?: string[]};
 export type HistoriaProps = {lines?: StoryLine[]; totalFrames?: number; audioFile?: string; title?: string; names?: Record<string, string>};
 
 export const historiaMetadata = ({props}: {props: HistoriaProps}) => ({
@@ -86,6 +86,84 @@ const ScenarioBg: React.FC<{name: string; frame: number}> = ({name, frame}) => {
   );
 };
 
+const hatSVG = (x: number, y: number, rot: number, s = 1) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <ellipse cx="0" cy="0" rx="105" ry="26" fill="#e8c33c" stroke="#33231B" strokeWidth="5" />
+    <path d="M-58 0 C-50 -54 50 -54 58 0 Z" fill="#e8c33c" stroke="#33231B" strokeWidth="5" />
+    <rect x="-58" y="-14" width="116" height="13" fill="#b45a32" />
+  </g>
+);
+
+/** Objetos da história em cena (o que a fala menciona, aparece): chapéu voando
+ * e pousando na roseira, porta do jardim, Bidu espiando, lamparina, vento… */
+const ObjLayer: React.FC<{names: string[]; frame: number; sceneLocal: number; durFrames: number}> = ({names, frame, sceneLocal, durFrames}) => {
+  if (!names.length) return null;
+  const has = (n: string) => names.includes(n);
+  const prog = Math.min(1, sceneLocal / Math.max(1, durFrames * 0.85));
+  const hx = 150 + prog * 600;
+  const hy = 560 - Math.sin(prog * Math.PI) * 280 + prog * 760;
+  return (
+    <svg style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+      {has('sombra') ? <path d="M800 1420 C860 1380 940 1400 955 1480 C965 1540 930 1600 860 1610 C790 1620 740 1550 760 1480 C765 1455 780 1435 800 1420 Z" fill="#141824" opacity=".88" /> : null}
+      {has('roseira') ? (
+        <g>
+          <rect x="838" y="1620" width="26" height="150" fill="#5d3a22" />
+          <circle cx="830" cy="1560" r="120" fill="#2e6b34" /><circle cx="930" cy="1520" r="95" fill="#35793d" /><circle cx="880" cy="1640" r="105" fill="#2e6b34" />
+          {[[800, 1500], [870, 1460], [930, 1560], [840, 1600], [900, 1660], [790, 1580]].map(([x, y], i) => (<circle key={i} cx={x} cy={y} r="17" fill={i % 2 ? '#d94f70' : '#e87a9a'} stroke="#33231B" strokeWidth="3" />))}
+        </g>
+      ) : null}
+      {has('porta') ? (
+        <g>
+          <rect x="108" y="1360" width="30" height="340" fill="#7a4a2b" />
+          <g transform="rotate(-24 138 1700)">
+            <rect x="138" y="1390" width="190" height="310" fill="#8a5a35" stroke="#33231B" strokeWidth="5" />
+            <rect x="138" y="1460" width="190" height="22" fill="#6e4525" /><rect x="138" y="1580" width="190" height="22" fill="#6e4525" />
+          </g>
+        </g>
+      ) : null}
+      {has('vento') ? (
+        <g fill="none" stroke="#ffffff" strokeWidth="9" strokeLinecap="round" opacity=".75" strokeDasharray="46 30" strokeDashoffset={-frame * 3}>
+          <path d="M40 420 C340 340 620 500 1040 400" /><path d="M-60 640 C300 560 640 720 1120 620" /><path d="M80 860 C380 790 700 930 1140 840" />
+        </g>
+      ) : null}
+      {has('chapeu-voando') ? hatSVG(hx, hy, -18 + prog * 30, 1) : null}
+      {has('chapeu-roseira') ? hatSVG(862, 1448, -14, 1.05) : null}
+      {has('chapeu-mao') ? hatSVG(735, 1530, 16, 0.95) : null}
+      {has('chapeu') && !has('chapeu-roseira') && !has('chapeu-mao') && !has('chapeu-voando') ? hatSVG(845, 1745, -8, 1) : null}
+      {has('bidu') ? (
+        <g>
+          <ellipse cx="838" cy="1620" rx="95" ry="105" fill="#C98A5B" stroke="#33231B" strokeWidth="5" />
+          <ellipse cx="772" cy="1560" rx="34" ry="62" fill="#8a5a3b" stroke="#33231B" strokeWidth="4" transform="rotate(18 772 1560)" />
+          <ellipse cx="906" cy="1562" rx="34" ry="62" fill="#8a5a3b" stroke="#33231B" strokeWidth="4" transform="rotate(-18 906 1562)" />
+          <ellipse cx="839" cy="1662" rx="52" ry="36" fill="#FBE8C8" />
+          <ellipse cx="806" cy="1602" rx="11" ry="15" fill="#14100E" /><ellipse cx="872" cy="1602" rx="11" ry="15" fill="#14100E" />
+          <ellipse cx="839" cy="1646" rx="17" ry="12" fill="#14100E" />
+          <path d="M839 1658 L839 1672 M839 1672 Q822 1688 806 1678 M839 1672 Q856 1688 872 1678" stroke="#7A3B12" strokeWidth="4" fill="none" strokeLinecap="round" />
+        </g>
+      ) : null}
+      {has('lamparina') ? (
+        <g>
+          <circle cx="300" cy="1450" r="120" fill="#ffd98a" opacity=".35" />
+          <rect x="268" y="1400" width="64" height="105" rx="10" fill="#33231B" />
+          <rect x="282" y="1422" width="36" height="60" rx="8" fill="#ffd98a" />
+          <path d="M300 1400 C284 1372 316 1372 300 1400" fill="none" stroke="#33231B" strokeWidth="7" />
+        </g>
+      ) : null}
+      {has('carta') ? (
+        <g transform="rotate(-12 250 1580)">
+          <rect x="170" y="1520" width="170" height="115" rx="8" fill="#fffaf0" stroke="#33231B" strokeWidth="5" />
+          <path d="M170 1528 L255 1595 L340 1528" fill="none" stroke="#33231B" strokeWidth="4" />
+        </g>
+      ) : null}
+      {has('chave') ? (
+        <g transform="rotate(24 300 1520)" stroke="#b45a32" strokeWidth="13" fill="none" strokeLinecap="round">
+          <circle cx="265" cy="1495" r="30" /><path d="M292 1518 L372 1598" /><path d="M348 1574 L378 1566 M362 1588 L392 1580" />
+        </g>
+      ) : null}
+    </svg>
+  );
+};
+
 /** História cênica: cada fala é uma CENA — cenário próprio animado, câmera
  * com zoom suave, falante entra em quadro (slide+fade), age (gesto/boca) e
  * a legenda karaokê acompanha. Título de parte quando a fala traz titulo. */
@@ -139,6 +217,7 @@ export const Historia: React.FC<HistoriaProps> = ({lines = [], audioFile = '', t
   return (
     <AbsoluteFill style={{fontFamily: FONT, background: BG[cenario] || BG.dia, overflow: 'hidden'}}>
       <ScenarioBg name={cenario} frame={frame} />
+      <ObjLayer names={curLine?.objetos || []} frame={frame} sceneLocal={sceneLocal} durFrames={curLine ? curLine.durFrames : 90} />
       {audioFile && lines.length > 0 ? <Audio src={staticFile(audioFile)} /> : null}
       <div style={{position: 'absolute', top: '4%', left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
         <div style={{backgroundColor: 'rgba(12,14,34,0.88)', color: '#fff', fontSize: W * 0.032, fontWeight: 900, letterSpacing: 2, padding: `${H * 0.008}px ${W * 0.03}px`, borderRadius: 999}}>
@@ -149,7 +228,7 @@ export const Historia: React.FC<HistoriaProps> = ({lines = [], audioFile = '', t
         <div style={{
           position: 'absolute', inset: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'center',
           paddingBottom: '12%', opacity: enter,
-          transform: `translateX(${(1 - enter) * -90}px) scale(${camScale})`,
+          transform: `translateX(${(1 - enter) * -90}px) translateY(${Math.sin(frame / 9) * 4}px) scale(${camScale})`,
         }}>
           <div style={{width: isCat ? '52%' : '58%'}}>
             {isCat ? (

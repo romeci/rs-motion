@@ -645,6 +645,7 @@ function syncCharFalas(){
     l.volume=+row.querySelector('.cf-vol').value/100;
     l.fadeIn=+row.querySelector('.cf-fi').value;
     l.fadeOut=+row.querySelector('.cf-fo').value;
+    l.objetos=row.querySelector('.cf-objetos').value.split(',').map(s=>s.trim()).filter(Boolean);
     l.fx=row.querySelector('.cf-fx').value;
     l.muted=row.querySelector('.cf-mute').checked;
   });
@@ -661,6 +662,7 @@ function renderCharFalas(){
         <select class="cf-gesto" style="width:88px;margin:0">${['wave','point','both','idle','cat'].map(g=>`<option ${g===l.gesture?'selected':''}>${g}</option>`).join('')}</select>
         <button class="cf-del" title="Excluir fala" style="color:var(--bad);padding:3px 8px">✕</button>
       </div>
+      <input class="cf-objetos" placeholder="objetos em cena (ex.: chapeu-voando, roseira, bidu)" value="${(l.objetos||[]).join(', ')}" style="margin:5px 0 0">
       <div class="row" style="margin:5px 0 0">
         <span class="hint">Vol</span>
         <input type="range" class="cf-vol" min="0" max="150" value="${Math.round((l.volume??1)*100)}" style="flex:1;margin:0">
@@ -809,7 +811,7 @@ $('btnAddCharFala').onclick=()=>{
 };
 async function saveLines(){
   syncCharFalas();
-  const payload={file:$('lineFile').value,music:musicState,tracks:tracksState,lines:linesData.lines.map(l=>({speaker:l.speaker,text:l.text,gesture:l.gesture,startFrame:l.startFrame,durFrames:l.durFrames,volume:l.volume??1,fadeIn:l.fadeIn||0,fadeOut:l.fadeOut||0,muted:!!l.muted,fx:l.fx||'normal',cenario:l.cenario||'',titulo:l.titulo||''}))};
+  const payload={file:$('lineFile').value,music:musicState,tracks:tracksState,lines:linesData.lines.map(l=>({speaker:l.speaker,text:l.text,gesture:l.gesture,startFrame:l.startFrame,durFrames:l.durFrames,volume:l.volume??1,fadeIn:l.fadeIn||0,fadeOut:l.fadeOut||0,muted:!!l.muted,fx:l.fx||'normal',cenario:l.cenario||'',titulo:l.titulo||'',objetos:l.objetos||[]}))};
   await api('/api/lines',{method:'POST',body:JSON.stringify(payload)});markClean();
 }
 
