@@ -8,6 +8,8 @@ import {RiveDemo} from './components/RiveDemo';
 import {Dialogo} from './components/Dialogo';
 import {Dialogo2} from './components/Dialogo2';
 import {GenDemo} from './components/GenDemo';
+import {StylesDemo} from './components/StylesDemo';
+import stylesData from './data/styles.json';
 import dialogoData from './data/dialogo.json';
 import dialogo2Data from './data/dialogo2.json';
 import timings from './data/timings.json';
@@ -203,6 +205,14 @@ export const RemotionRoot: React.FC = () => (
       id="GenDemo"
       component={GenDemo}
       durationInFrames={360}
+      fps={30}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="EstilosDemo"
+      component={StylesDemo}
+      durationInFrames={(stylesData as {totalFrames: number}).totalFrames}
       fps={30}
       width={1920}
       height={1080}

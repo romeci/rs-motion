@@ -116,13 +116,15 @@ def main():
     armL_c, armR_c = forearms[0], forearms[-1]
 
     def arm_mask(c, px, py):
-        """Máscara do braço: antebraço/mão (pele) dilatados + elipse do ombro/manga.
-        Sem cunha do vestido: o vão fundo-entre-braço-e-tronco fica fora."""
+        """Máscara do braço: pele dilatada + corredor da manga (ombro->punho)
+        restrito à largura do antebraço — sem cunha do vestido ao lado."""
         skin = (labels == c["i"]).astype(np.uint8) * 255
         dil = cv2.dilate(skin, np.ones((11, 11), np.uint8))
         shoulder = np.zeros((H, W), np.uint8)
         cv2.ellipse(shoulder, (px, py), (32, 28), 0, 0, 360, 255, -1)
-        m = cv2.bitwise_or(dil, shoulder)
+        corridor = np.zeros((H, W), np.uint8)
+        cv2.rectangle(corridor, (c["x"] - 20, py), (c["x"] + c["w"] + 20, c["y"] + 8), 255, -1)
+        m = cv2.bitwise_or(cv2.bitwise_or(dil, shoulder), corridor)
         alpha = (np.asarray(rgba)[:, :, 3] > 0).astype(np.uint8) * 255
         alpha_d = cv2.dilate(alpha, np.ones((7, 7), np.uint8))
         m = cv2.bitwise_and(m, alpha_d)
