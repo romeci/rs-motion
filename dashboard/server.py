@@ -293,6 +293,13 @@ def normalize_tts(text):
         pron = m.group(3)
         pron = pron[0].lower() + pron[1:] if pron not in ("Ele", "Ela") else pron.lower()
         t = f"{m.group(1)}, {m.group(2)}, {pron}" + t[m.end(3):]
+    # TTS pausa demais em vírgula de vocativo: no áudio, o nome entra no fluxo
+    # sem vírgulas ao redor (a legenda mantém a ortografia correta).
+    nomes = {str(v.get("nome", "")).split()[0] for v in CAST.values() if v.get("nome")}
+    for nome in nomes:
+        t = re.sub(r",\s*" + re.escape(nome) + r"\s*,", " " + nome, t)
+        t = re.sub(r",\s*" + re.escape(nome) + r"([.!?])", " " + nome + r"\1", t)
+        t = re.sub(r"^" + re.escape(nome) + r",\s*", nome + " ", t)
     return t
 
 
@@ -311,11 +318,11 @@ def tool_regen_audio(fname, progress=None):
             progress(f"Gerando voz da fala {i+1}/{n} ({speaker})…", (i + 0.25) / n * 88)
         voice = CAST[speaker]["voz"]["edge"]
         fx = (ln.get("fx") or "normal").lower()
-        fxmap = {"normal": ("+12%", "+0Hz", "+0%"), "whisper": ("+2%", "+0Hz", "-6%"),
-                 "tense": ("+16%", "+0Hz", "+0%"), "reveal": ("+14%", "+0Hz", "+0%")}
+        fxmap = {"normal": ("+5%", "+0Hz", "+0%"), "whisper": ("+2%", "+0Hz", "-6%"),
+                 "tense": ("+8%", "+0Hz", "+0%"), "reveal": ("+6%", "+0Hz", "+0%")}
         rate, pitch, volume = fxmap.get(fx, fxmap["normal"])
         if speaker == "lia":
-            rate = "+38%" if fx == "normal" else "+24%"
+            rate = "+20%" if fx == "normal" else "+12%"
         tts_text = normalize_tts(text)
         h = hashlib.md5(f"{tts_text}|{voice}|{rate}|{pitch}|{volume}".encode()).hexdigest()[:8]
         mp3, wav = tmp / f"l{i}_{h}.mp3", tmp / f"l{i}_{h}.wav"
