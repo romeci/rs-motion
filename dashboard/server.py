@@ -693,6 +693,12 @@ class Handler(BaseHTTPRequestHandler):
                 if r.returncode != 0 or not out.exists():
                     return self.send_json({"error": "ffmpeg não conseguiu converter este áudio"}, 400)
                 return self.send_json({"ok": True, "file": out.name})
+            if path == "/api/videos/delete":
+                p = find_video(self.read_json().get("arquivo") or "")
+                if not p:
+                    return self.send_json({"error": "vídeo não encontrado"}, 404)
+                p.unlink()
+                return self.send_json({"ok": True, "deleted": p.name})
             if path == "/api/chat":
                 return self.chat()
             return self.send_json({"error": "rota não encontrada"}, 404)

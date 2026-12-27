@@ -25,7 +25,9 @@ header .proj{color:var(--mut);font-size:12px;border:1px solid var(--line);border
 #left{background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:12px;min-height:0}
 #left h3,#right h3{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin:2px 0 10px}
 .media{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.thumb{border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:#000}
+.thumb{border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:#000;position:relative}
+.del{position:absolute;top:4px;right:4px;width:22px;height:22px;padding:0;font-size:11px;line-height:1;background:rgba(10,12,16,.85);border:1px solid var(--line);border-radius:6px;z-index:3;color:var(--txt)}
+.del.arm{background:var(--bad);color:#fff;border-color:var(--bad);width:auto;padding:0 7px}
 .thumb img{width:100%;height:104px;object-fit:contain;display:block;background:#000}
 .thumb .n{font-size:10.5px;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .thumb.sel{border-color:var(--acc)} .thumb.sel .n{color:var(--acc)}
@@ -174,7 +176,7 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
         <div id="propVideo" style="display:none">
           <h3 style="font-size:11px;color:var(--mut);letter-spacing:.08em">VÍDEO SELECIONADO</h3>
           <div id="vMeta" class="hint" style="white-space:pre-line;margin-bottom:8px"></div>
-          <div class="row"><button class="primary" id="btnWatchVideo">Assistir no monitor</button><button id="btnConvertVideo">Converter p/ prévia 540p</button></div>
+          <div class="row"><button class="primary" id="btnWatchVideo">Assistir no monitor</button><button id="btnConvertVideo">Converter p/ prévia 540p</button><button id="btnDelVideo" style="color:var(--bad)">Excluir vídeo</button></div>
           <div id="vMsg" class="hint"></div>
         </div>
         <div id="propFala">
@@ -365,12 +367,30 @@ async function loadVideos(){
   grid.innerHTML=videos.length?'':'<div class="hint">nenhum vídeo — renderize um</div>';
   videos.forEach(v=>{
     const d=document.createElement('div');d.className='thumb'+(curVideo===v.name?' sel':'');
-    d.innerHTML=`<img alt=""><div class="n">${v.name}<br><small style="color:var(--mut)">${v.duration?v.duration+'s · ':''}${(v.size/1048576).toFixed(1)} MB</small></div>`;
-    d.onclick=()=>play(v.name);grid.appendChild(d);thumbFor(v,d);
+    d.innerHTML=`<button class="del" title="Excluir vídeo">✕</button><img alt=""><div class="n">${v.name}<br><small style="color:var(--mut)">${v.duration?v.duration+'s · ':''}${(v.size/1048576).toFixed(1)} MB</small></div>`;
+    d.onclick=()=>play(v.name);
+    d.querySelector('.del').onclick=e=>{e.stopPropagation();delVideo(v.name,e.currentTarget);};
+    grid.appendChild(d);thumbFor(v,d);
   });
   if(!curVideo&&videos.length)play(videos[0].name);
 }
 $('btnRefresh').onclick=loadVideos;
+let delArm=null;
+async function delVideo(name,btn){
+  if(!name)return;
+  if(delArm!==name){
+    delArm=name;btn.textContent='Apagar?';btn.classList.add('arm');btn.title='Clique de novo para apagar de vez';
+    setTimeout(()=>{if(delArm===name){delArm=null;btn.textContent='✕';btn.classList.remove('arm');}},3000);
+    return;
+  }
+  delArm=null;
+  try{
+    await api('/api/videos/delete',{method:'POST',body:JSON.stringify({arquivo:name})});
+    if(curVideo===name){player.pause();player.removeAttribute('src');player.load();curVideo=null;$('playerName').textContent='';$('clipVideo').innerHTML='';}
+    loadVideos();
+  }catch(e){btn.textContent='✕';btn.classList.remove('arm');alert(e.message);}
+}
+$('btnDelVideo').onclick=e=>delVideo(curVideo,e.currentTarget);
 
 /* player + transporte */
 const player=$('player');
