@@ -5,6 +5,7 @@ media/
 build/
 .DS_Store
 public/_prep_tmp/
+public/_dialogo_tmp/
 public/*.wav
 assets/voices/
 assets/footage/
