@@ -292,10 +292,19 @@ class Handler(BaseHTTPRequestHandler):
                 fname = body.get("file", "elenco-final.json")
                 data = load_lines(fname)
                 lines = body["lines"]
+                new_lines = []
                 for i, ln in enumerate(lines):
                     if ln.get("speaker") not in CAST:
                         return self.send_json({"error": f"fala {i}: speaker inválido"}, 400)
-                    data["lines"][i].update({"speaker": ln["speaker"], "text": ln["text"], "gesture": ln.get("gesture", "wave")})
+                    if i < len(data["lines"]):
+                        base = dict(data["lines"][i])
+                    else:
+                        last = new_lines[-1] if new_lines else {"startFrame": 24, "durFrames": 90}
+                        base = {"startFrame": last["startFrame"] + last["durFrames"], "durFrames": 90,
+                                "audSec": 3, "words": [], "amps": []}
+                    base.update({"speaker": ln["speaker"], "text": ln["text"], "gesture": ln.get("gesture", "wave")})
+                    new_lines.append(base)
+                data["lines"] = new_lines
                 save_lines(fname, data)
                 return self.send_json({"ok": True})
             if path == "/api/regen":
