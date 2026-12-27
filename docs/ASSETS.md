@@ -165,6 +165,9 @@ fatiar em peças animáveis:
   rig anterior; a imagem deforma contínua (sem peças/emendas/fios).
   Peças rígidas fatiadas, reweight por região e o SVG autorado foram
   abandonados (rachaduras, pupila fundida à franja, visual de boneco).
+- **Entrega com mídia embutida no chat (sempre)**: vídeos, stills e
+  arquivos vão embutidos inline na resposta ao usuário — nunca só o
+  caminho no disco (regra registrada no AGENTS.md global e na skill).
 - Avaliado e **rejeitado**: pack CC0 modular do OpenGameArt (sprites de jogo
   brancos/genéricos em canvas 2048, frames laterais) — arte inferior ao
   gerado e sem leitura de identidade. Kenney 3D também fora (visual Blender).
