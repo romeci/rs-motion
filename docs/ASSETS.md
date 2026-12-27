@@ -51,6 +51,14 @@ sem login):
   formas vetoriais em camadas + grupos-pivô de ombro/cotovelo/quadril +
   animações lineares `idle`/`wave`/`talk`/`happy` amostradas em senos).
   Atenção: no Rive o **primeiro filho desenha por cima** — o gerador inverte.
+- **Construção coerente (obrigatória p/ qualquer personagem** — humano,
+  animal ou criatura inventada, ex.: girafa voadora): massas conectadas
+  (ombro contínuo com o tronco, asa nascendo da massa do peito com volume
+  no ombro), pivôs dentro da massa (nunca membro-bola solto), roupa sobre
+  o corpo (manga = trecho do braço, gola sobre o pescoço, barra sobre o
+  quadril), cabelo/pelagem como massa única sobre o crânio, e **detalhe
+  só com função** (bolso/barra/gola — nada de círculo decorativo sem
+  significado). Se um elemento não se explica anatomicamente, está errado.
 - QA visual sem `.riv`: `rive . --verify` (compila) e
   `rive . --screenshot=<png> --advance=<frames@60fps>` (frame headless).
 - Publicar o `.riv` (requer login do USUÁRIO no navegador — nunca no chat):

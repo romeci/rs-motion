@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """Gera scene.rml do Bibo (personagem ORIGINAL do rs-motion, uso liberado).
 
-Política de pintura do Rive: o PRIMEIRO filho desenha POR CIMA.
-Portanto emitimos os filhos em ordem reversa da desejada (baixo->cima).
+CONSTRUÇÃO COERENTE (regra p/ qualquer personagem — humano, animal ou
+criatura inventada): massas conectadas (ombro contínuo com o tronco,
+quadril sob a barra da camisa), membros nascendo DENTRO da massa (pivô
+sobreposto, nunca bola solta), roupa sobre o corpo (manga = trecho do
+braço, gola sobre o pescoço), cabelo como massa única sobre o crânio,
+detalhe só com função (nada de círculo decorativo na barriga).
+Política de pintura do Rive: o PRIMEIRO filho desenha POR CIMA —
+emitimos os filhos em ordem reversa da desejada (baixo->cima).
 Uso: python3 gen.py && rive . --verify
 """
 import math
@@ -18,9 +24,9 @@ NAMES = ["bibo", "legL", "legR", "torso", "armL", "elbowL", "armR", "elbowR", "h
 for k in NAMES:
     nid(k)
 
-SKIN = "FFFFD9B3"; SKIN_D = "FFE8B48C"; HAIR = "FF4A2E1F"; SHIRT = "FF2F7FB8"; SHIRT_L = "FF8FC3E8"
+SKIN = "FFFFD9B3"; SKIN_D = "FFE8B48C"; HAIR = "FF4A2E1F"; SHIRT = "FF2F7FB8"; SHIRT_D = "FF256B99"
 PANTS = "FF2A3A5E"; SHOE = "FF1E2438"; WHITE = "FFFFFFFF"; PUPIL = "FF1A1A22"; MOUTH_C = "FF7A2420"
-CHEEK = "8CF29B8F"; BROW = "FF3A2418"
+CHEEK = "8CF29B8F"; BROW = "FF2A1A12"
 
 def fill(c):
     return f'<Fill name="Fill"><SolidColor colorValue="{c}" name="Color"/></Fill>'
@@ -32,8 +38,11 @@ def rect(name, x, y, w, h, c, r, rot=0):
     ro = f' rotation="{rot}"' if rot else ""
     return f'<Shape x="{x}" y="{y}"{ro} name="{name}" id="{nid(name + "_" + str(x))}"><Rectangle width="{w}" height="{h}" cornerRadiusTL="{r}" name="P"/>{fill(c)}</Shape>'
 
+def tri(name, x, y, w, h, c, rot=0):
+    ro = f' rotation="{rot}"' if rot else ""
+    return f'<Shape x="{x}" y="{y}"{ro} name="{name}" id="{nid(name + "_" + str(x))}"><Triangle width="{w}" height="{h}" name="P"/>{fill(c)}</Shape>'
+
 def grp(name, x, y, desired_bottom_to_top):
-    """desired: lista do fundo p/ o topo; emitimos reverso (Rive: 1o filho por cima)."""
     inner = "".join(reversed(desired_bottom_to_top))
     return f'<Shape x="{x}" y="{y}" name="{name}" id="{ids[name]}">{inner}</Shape>'
 
@@ -41,64 +50,60 @@ def subgrp(name, x, y, desired_bottom_to_top):
     inner = "".join(reversed(desired_bottom_to_top))
     return f'<Shape x="{x}" y="{y}" name="{name}" id="{nid(name + "_" + str(x))}">{inner}</Shape>'
 
-# ---- pernas (pivô no quadril) ----
+# ---- pernas (pivô no quadril; sapato sobrepõe a barra da calça) ----
 def leg(side, gx):
     return grp("leg" + side, gx, 370, [
         rect("pant" + side, 0, 66, 36, 132, PANTS, 16),
         ell("shoe" + side, 3, 130, 48, 22, SHOE),
     ])
 
-# ---- braços (ombro -> cotovelo) ----
+# ---- braços (pivô DENTRO do ombro; manga é o trecho superior do braço) ----
 def arm(side, sgn):
-    fore = subgrp("elbow" + side, 0, 96, [
-        rect("fore" + side, 0, 40, 27, 80, SKIN, 13),
-        ell("hand" + side, 0, 90, 36, 36, SKIN),
-        ell("thumb" + side, -sgn * 13, 82, 14, 14, SKIN),
-    ]) if False else None
-    # cotovelo precisa do id pré-atribuído (carrega animação):
     elbow_inner = "".join(reversed([
-        rect("fore" + side, 0, 40, 27, 80, SKIN, 13),
-        ell("hand" + side, 0, 90, 36, 36, SKIN),
-        ell("thumb" + side, -sgn * 13, 82, 14, 14, SKIN),
+        rect("fore" + side, 0, 34, 27, 88, SKIN, 13),
+        ell("hand" + side, 0, 86, 36, 36, SKIN),
+        ell("thumb" + side, -sgn * 13, 78, 14, 14, SKIN),
     ]))
-    elbow = f'<Shape x="0" y="96" name="elbow{side}" id="{ids["elbow" + side]}">{elbow_inner}</Shape>'
-    return grp("arm" + side, sgn * 80, -188, [
-        rect("upper" + side, 0, 48, 32, 96, SKIN, 16),
-        ell("sleeved" + side, 0, 16, 44, 40, SHIRT),
+    elbow = f'<Shape x="0" y="98" name="elbow{side}" id="{ids["elbow" + side]}">{elbow_inner}</Shape>'
+    return grp("arm" + side, sgn * 68, -188, [
+        rect("upper" + side, 0, 58, 31, 104, SKIN, 15),
+        rect("sleeve" + side, -sgn * 7, 24, 48, 56, SHIRT, 20),
         elbow,
     ])
 
-# ---- cabeça (pescoço primeiro = atrás do crânio) ----
+# ---- cabeça (pescoço curto atrás do crânio; cabelo = massa única) ----
 def eye(side, sgn):
     pupil = subgrp("pupilG" + side, 0, 1, [
         ell("pupil" + side, 0, 1, 15, 17, PUPIL),
         ell("hl" + side, -3, -4, 6, 6, WHITE),
     ])
     inner = "".join(reversed([ell("white" + side, 0, 0, 34, 38, WHITE), pupil]))
-    return f'<Shape x="{sgn * 27}" y="2" name="eye{side}" id="{ids["eye" + side]}">{inner}</Shape>'
+    return f'<Shape x="{sgn * 27}" y="4" name="eye{side}" id="{ids["eye" + side]}">{inner}</Shape>'
 
 head = grp("head", 0, -252, [
-    rect("neck", 0, 74, 38, 60, SKIN_D, 10),
-    ell("earL", -72, 12, 30, 34, SKIN),
-    ell("earR", 72, 12, 30, 34, SKIN),
-    ell("skull", 0, 0, 152, 140, SKIN),
-    ell("haircap", 0, -40, 160, 88, HAIR),
-] + [ell(f"fr{i}", x, -16, 32, 32, HAIR) for i, x in enumerate([-56, -28, 0, 28, 56])] + [
-    ell("tuftL", -72, -8, 30, 62, HAIR),
-    ell("tuftR", 72, -8, 30, 62, HAIR),
+    rect("neck", 0, 62, 34, 38, SKIN_D, 10),
+    ell("earL", -73, 18, 24, 30, SKIN),
+    ell("earR", 73, 18, 24, 30, SKIN),
+    ell("skull", 0, 0, 148, 136, SKIN),
+    ell("haircap", 0, -42, 156, 86, HAIR),
+] + [ell(f"fr{i}", x, -24, 30, 30, HAIR) for i, x in enumerate([-54, -27, 0, 27, 54])] + [
     eye("L", -1),
     eye("R", 1),
-    rect("browL", -27, -27, 36, 9, BROW, 4, rot=-0.14),
-    rect("browR", 27, -27, 36, 9, BROW, 4, rot=0.14),
-    ell("nose", 0, 20, 11, 8, SKIN_D),
-    ell("cheekL", -45, 24, 26, 13, CHEEK),
-    ell("cheekR", 45, 24, 26, 13, CHEEK),
-    f'<Shape x="0" y="40" name="mouth" id="{ids["mouth"]}"><Ellipse width="36" height="14" name="P"/>{fill(MOUTH_C)}</Shape>',
+    rect("browL", -27, -16, 34, 8, BROW, 4, rot=-0.12),
+    rect("browR", 27, -16, 34, 8, BROW, 4, rot=0.12),
+    ell("nose", 0, 22, 11, 8, SKIN_D),
+    ell("cheekL", -45, 26, 26, 13, CHEEK),
+    ell("cheekR", 45, 26, 26, 13, CHEEK),
+    f'<Shape x="0" y="42" name="mouth" id="{ids["mouth"]}"><Ellipse width="38" height="14" name="P"/>{fill(MOUTH_C)}</Shape>',
 ])
 
+# ---- tronco: barra de ombros contínua, gola, bolso, barra da camisa ----
 torso = grp("torso", 300, 370, [
-    rect("shirt", 0, -102, 152, 214, SHIRT, 42),
-    ell("belly", 0, -66, 104, 118, SHIRT_L),
+    rect("shirt", 0, -102, 156, 214, SHIRT, 42),
+    rect("hem", 0, -8, 156, 20, SHIRT_D, 9),
+    rect("pocket", -40, -118, 36, 32, SHIRT_D, 8),
+    rect("shoulders", 0, -192, 176, 72, SHIRT, 34),
+    tri("collar", 0, -204, 56, 30, SKIN, rot=3.14159),
     arm("L", -1),
     arm("R", 1),
     head,
