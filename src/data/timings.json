@@ -1,0 +1,347 @@
+{
+ "voice": "pt-BR-FranciscaNeural",
+ "totalSec": 27.44600907029478,
+ "totalFrames": 823,
+ "scenes": [
+  {
+   "visual": "hook",
+   "title": "IA EM 2 MINUTOS",
+   "sub": "3 tarefas resolvidas",
+   "say": "IA em dois minutos! Três tarefas que você ainda faz na mão.",
+   "audDur": 5.471972789115647,
+   "durSec": 6.0219727891156465,
+   "startFrame": 0,
+   "durFrames": 181,
+   "words": [
+    {
+     "t": "IA",
+     "startMs": 0,
+     "endMs": 1260
+    },
+    {
+     "t": "em",
+     "startMs": 1260,
+     "endMs": 1540
+    },
+    {
+     "t": "dois",
+     "startMs": 1540,
+     "endMs": 1800
+    },
+    {
+     "t": "minutos!",
+     "startMs": 1800,
+     "endMs": 2120
+    },
+    {
+     "t": "Três",
+     "startMs": 2660,
+     "endMs": 2860
+    },
+    {
+     "t": "tarefas",
+     "startMs": 2860,
+     "endMs": 3360
+    },
+    {
+     "t": "que",
+     "startMs": 3360,
+     "endMs": 3480
+    },
+    {
+     "t": "você",
+     "startMs": 3480,
+     "endMs": 3720
+    },
+    {
+     "t": "ainda",
+     "startMs": 3720,
+     "endMs": 3960
+    },
+    {
+     "t": "faz",
+     "startMs": 3960,
+     "endMs": 4200
+    },
+    {
+     "t": "na",
+     "startMs": 4200,
+     "endMs": 4360
+    },
+    {
+     "t": "mão.",
+     "startMs": 4360,
+     "endMs": 4600
+    }
+   ]
+  },
+  {
+   "visual": "checklist",
+   "title": "1  RESUMIR E-MAILS",
+   "sub": "prioridades em segundos",
+   "say": "Um: resumir e-mails longos e já sair com a lista de prioridades.",
+   "audDur": 4.8,
+   "durSec": 5.35,
+   "startFrame": 181,
+   "durFrames": 160,
+   "words": [
+    {
+     "t": "Um:",
+     "startMs": 0,
+     "endMs": 312
+    },
+    {
+     "t": "resumir",
+     "startMs": 312,
+     "endMs": 936
+    },
+    {
+     "t": "e-mails",
+     "startMs": 936,
+     "endMs": 1560
+    },
+    {
+     "t": "longos",
+     "startMs": 1560,
+     "endMs": 1960
+    },
+    {
+     "t": "e",
+     "startMs": 1960,
+     "endMs": 2060
+    },
+    {
+     "t": "já",
+     "startMs": 2060,
+     "endMs": 2180
+    },
+    {
+     "t": "sair",
+     "startMs": 2180,
+     "endMs": 2480
+    },
+    {
+     "t": "com",
+     "startMs": 2480,
+     "endMs": 2660
+    },
+    {
+     "t": "a",
+     "startMs": 2660,
+     "endMs": 2780
+    },
+    {
+     "t": "lista",
+     "startMs": 2780,
+     "endMs": 3020
+    },
+    {
+     "t": "de",
+     "startMs": 3020,
+     "endMs": 3180
+    },
+    {
+     "t": "prioridades.",
+     "startMs": 3180,
+     "endMs": 3860
+    }
+   ]
+  },
+  {
+   "visual": "morph-doc",
+   "title": "2  RASCUNHO » TEXTO",
+   "sub": "bagunça virando texto pronto",
+   "say": "Dois: transformar um rascunho bagunçado em texto pronto para publicar.",
+   "audDur": 4.776009070294784,
+   "durSec": 5.326009070294784,
+   "startFrame": 341,
+   "durFrames": 160,
+   "words": [
+    {
+     "t": "Dois:",
+     "startMs": 0,
+     "endMs": 420
+    },
+    {
+     "t": "transformar",
+     "startMs": 800,
+     "endMs": 1340
+    },
+    {
+     "t": "um",
+     "startMs": 1340,
+     "endMs": 1440
+    },
+    {
+     "t": "rascunho",
+     "startMs": 1440,
+     "endMs": 1900
+    },
+    {
+     "t": "bagunçado",
+     "startMs": 1900,
+     "endMs": 2480
+    },
+    {
+     "t": "em",
+     "startMs": 2480,
+     "endMs": 2600
+    },
+    {
+     "t": "texto",
+     "startMs": 2600,
+     "endMs": 2840
+    },
+    {
+     "t": "pronto",
+     "startMs": 2840,
+     "endMs": 3160
+    },
+    {
+     "t": "para",
+     "startMs": 3160,
+     "endMs": 3420
+    },
+    {
+     "t": "publicar.",
+     "startMs": 3420,
+     "endMs": 4000
+    }
+   ]
+  },
+  {
+   "visual": "table",
+   "title": "3  UMA FRASE » TABELA",
+   "sub": "plano pronto na hora",
+   "say": "Três: uma única frase vira tabela ou plano, prontinhos.",
+   "audDur": 4.44,
+   "durSec": 4.99,
+   "startFrame": 501,
+   "durFrames": 150,
+   "words": [
+    {
+     "t": "Três:",
+     "startMs": 0,
+     "endMs": 360
+    },
+    {
+     "t": "uma",
+     "startMs": 680,
+     "endMs": 820
+    },
+    {
+     "t": "única",
+     "startMs": 820,
+     "endMs": 1140
+    },
+    {
+     "t": "frase",
+     "startMs": 1140,
+     "endMs": 1520
+    },
+    {
+     "t": "vira",
+     "startMs": 1520,
+     "endMs": 1860
+    },
+    {
+     "t": "tabela",
+     "startMs": 1860,
+     "endMs": 2300
+    },
+    {
+     "t": "ou",
+     "startMs": 2300,
+     "endMs": 2520
+    },
+    {
+     "t": "plano,",
+     "startMs": 2520,
+     "endMs": 2820
+    },
+    {
+     "t": "prontinhos.",
+     "startMs": 2820,
+     "endMs": 3540
+    }
+   ]
+  },
+  {
+   "visual": "cta",
+   "title": "TESTA HOJE!",
+   "sub": "qual você ainda faz na mão?",
+   "say": "Testa uma dessas hoje! Qual tarefa você ainda faz na mão? Comenta aí!",
+   "audDur": 5.208027210884354,
+   "durSec": 5.758027210884354,
+   "startFrame": 651,
+   "durFrames": 173,
+   "words": [
+    {
+     "t": "Testa",
+     "startMs": 0,
+     "endMs": 420
+    },
+    {
+     "t": "uma",
+     "startMs": 420,
+     "endMs": 580
+    },
+    {
+     "t": "dessas",
+     "startMs": 580,
+     "endMs": 880
+    },
+    {
+     "t": "hoje!",
+     "startMs": 880,
+     "endMs": 1280
+    },
+    {
+     "t": "Qual",
+     "startMs": 1660,
+     "endMs": 1760
+    },
+    {
+     "t": "tarefa",
+     "startMs": 1760,
+     "endMs": 2220
+    },
+    {
+     "t": "você",
+     "startMs": 2220,
+     "endMs": 2480
+    },
+    {
+     "t": "ainda",
+     "startMs": 2480,
+     "endMs": 2760
+    },
+    {
+     "t": "faz",
+     "startMs": 2760,
+     "endMs": 2940
+    },
+    {
+     "t": "na",
+     "startMs": 2940,
+     "endMs": 3120
+    },
+    {
+     "t": "mão?",
+     "startMs": 3120,
+     "endMs": 3340
+    },
+    {
+     "t": "Comenta",
+     "startMs": 3700,
+     "endMs": 4100
+    },
+    {
+     "t": "aí!",
+     "startMs": 4100,
+     "endMs": 4340
+    }
+   ]
+  }
+ ]
+}

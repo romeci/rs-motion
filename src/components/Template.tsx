@@ -1,0 +1,623 @@
+import React, {useMemo} from 'react';
+import {
+  AbsoluteFill,
+  Audio,
+  Sequence,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
+import {loadFont} from '@remotion/google-fonts/Montserrat';
+import {Check, Mail, MailOpen, PencilLine, Sparkles, Table2} from 'lucide-react';
+import {SAFE, THEMES, TYPE, Theme} from '../theme';
+import timingsData from '../data/timings.json';
+
+export const {fontFamily} = loadFont('normal', {weights: ['400', '700', '900'], subsets: ['latin']});
+
+type Word = {t: string; startMs: number; endMs: number};
+type SceneData = {
+  visual: string;
+  title: string;
+  sub: string;
+  startFrame: number;
+  durFrames: number;
+  words: Word[];
+};
+
+function mulberry32(seed: number) {
+  return () => {
+    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+
+function mixColor(a: string, b: string, p: number) {
+  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return `rgb(${pa.map((v, i) => Math.round(v + (pb[i] - v) * p)).join(',')})`;
+}
+
+/* ---------------- fundo ---------------- */
+export const Background: React.FC<{theme: Theme}> = ({theme}) => {
+  const frame = useCurrentFrame();
+  const blobs = [
+    {c: theme.blobA, x: -180, y: 120, r: 620, sp: 0.011, ph: 0},
+    {c: theme.blobB, x: 520, y: 780, r: 720, sp: 0.008, ph: 2},
+    {c: theme.blobA, x: 120, y: 1450, r: 560, sp: 0.013, ph: 4},
+  ];
+  return (
+    <AbsoluteFill
+      style={{background: `linear-gradient(180deg, ${theme.bg0} 0%, ${theme.bg1} 100%)`}}
+    >
+      {blobs.map((b, i) => (
+        <div
+          key={i}
+          style={{
+            position: 'absolute',
+            width: b.r,
+            height: b.r,
+            borderRadius: '50%',
+            background: b.c,
+            filter: 'blur(90px)',
+            left: b.x + Math.sin(frame * b.sp + b.ph) * 50,
+            top: b.y + Math.cos(frame * b.sp * 0.8 + b.ph) * 50,
+          }}
+        />
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+/* ---------------- cabeçalho / rodapé ---------------- */
+export const Header: React.FC<{scene: SceneData; theme: Theme}> = ({scene, theme}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const s = spring({frame, fps, config: {damping: 16, stiffness: 90}});
+  return (
+    <div
+      style={{
+        opacity: s,
+        transform: `translateY(${(1 - s) * 40}px)`,
+        textAlign: 'center',
+      }}
+    >
+      <div
+        style={{
+          fontSize: TYPE.title,
+          fontWeight: 900,
+          lineHeight: 1.04,
+          letterSpacing: -1,
+          textTransform: 'uppercase',
+          color: theme.text,
+        }}
+      >
+        {scene.title}
+      </div>
+      <div style={{fontSize: TYPE.sub, fontWeight: 700, color: theme.sub, marginTop: 14}}>
+        {scene.sub}
+      </div>
+    </div>
+  );
+};
+
+const CaptionWord: React.FC<{w: Word; theme: Theme}> = ({w, theme}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const startF = Math.round((w.startMs / 1000) * fps);
+  const age = frame - startF;
+  const ms = (frame / fps) * 1000;
+  const active = w.startMs <= ms && ms < w.endMs;
+  const s = age < 0 ? 0 : spring({frame: age, fps, config: {damping: 16, stiffness: 180}});
+  return (
+    <span
+      style={{
+        fontSize: TYPE.caption,
+        fontWeight: 800,
+        lineHeight: 1.3,
+        color: active ? theme.accent : theme.text,
+        borderBottom: active ? `5px solid ${theme.accent}` : '5px solid transparent',
+        paddingBottom: 2,
+        opacity: age < 0 ? 0 : s,
+        transform: `scale(${0.75 + 0.25 * s})`,
+        display: 'inline-block',
+      }}
+    >
+      {w.t}
+    </span>
+  );
+};
+
+export const Footer: React.FC<{scene: SceneData; idx: number; theme: Theme}> = ({scene, idx, theme}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const scenes = (timingsData as unknown as {scenes: SceneData[]}).scenes;
+  return (
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{display: 'flex', gap: 14, marginBottom: 26}}>
+        {scenes.map((_, i) => {
+          const s = spring({frame: frame - i * 4, fps, config: {damping: 18}});
+          return (
+            <div
+              key={i}
+              style={{
+                width: i === idx ? 42 : 13,
+                height: 12,
+                borderRadius: 6,
+                background: i === idx ? theme.accent : theme.muted,
+                opacity: i === idx ? 1 : 0.55,
+                transform: `scale(${0.6 + 0.4 * s})`,
+              }}
+            />
+          );
+        })}
+      </div>
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          gap: '2px 14px',
+          maxWidth: 760,
+          textAlign: 'center',
+        }}
+      >
+        {scene.words.map((w, i) => (
+          <CaptionWord key={i} w={w} theme={theme} />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const Shell: React.FC<{scene: SceneData; idx: number; theme: Theme; children: React.ReactNode}> = ({
+  scene,
+  idx,
+  theme,
+  children,
+}) => (
+  <AbsoluteFill
+    style={{
+      padding: `${SAFE.top}px ${SAFE.right}px ${SAFE.bottom}px ${SAFE.left}px`,
+      display: 'flex',
+      flexDirection: 'column',
+      fontFamily,
+    }}
+  >
+    <Header scene={scene} theme={theme} />
+    <div
+      style={{
+        flex: 1,
+        minHeight: 0,
+        width: '100%',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      {children}
+    </div>
+    <Footer scene={scene} idx={idx} theme={theme} />
+  </AbsoluteFill>
+);
+
+/* ---------------- visuais por tipo de cena ---------------- */
+const HookVisual: React.FC<{theme: Theme}> = ({theme}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const envS = spring({frame: frame - 14, fps, config: {damping: 12, stiffness: 110}});
+  const badges = [
+    {Icon: PencilLine, color: theme.accent, ph: 0.5},
+    {Icon: Table2, color: theme.blue, ph: 0.5 + (2 * Math.PI) / 3},
+    {Icon: Mail, color: theme.blue, ph: 0.5 + (4 * Math.PI) / 3},
+  ];
+  return (
+    <div style={{position: 'relative', width: 560, height: 560}}>
+      {[0, 1].map((k) => {
+        const p = ((frame + k * 45) % 90) / 90;
+        return (
+          <div
+            key={k}
+            style={{
+              position: 'absolute',
+              left: '50%',
+              top: '50%',
+              width: 340,
+              height: 340,
+              border: `3px solid ${theme.blue}`,
+              borderRadius: '50%',
+              opacity: (1 - p) * 0.65,
+              transform: `translate(-50%,-50%) scale(${1 + p * 0.8})`,
+            }}
+          />
+        );
+      })}
+      <div
+        style={{
+          position: 'absolute',
+          left: '50%',
+          top: '50%',
+          transform: `translate(-50%,-50%) scale(${envS})`,
+        }}
+      >
+        <Mail size={TYPE.heroIcon} strokeWidth={1.3} color={theme.text} />
+      </div>
+      {badges.map(({Icon, color, ph}, i) => {
+        const a = ph + frame * 0.008;
+        const s = spring({frame: frame - (34 + i * 8), fps, config: {damping: 12}});
+        return (
+          <div
+            key={i}
+            style={{
+              position: 'absolute',
+              width: 98,
+              height: 98,
+              borderRadius: '50%',
+              background: theme.surface,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              boxShadow: '0 18px 40px rgba(0,0,0,0.35)',
+              left: `calc(50% + ${Math.cos(a) * 205 - 49}px)`,
+              top: `calc(50% + ${Math.sin(a) * 205 - 49}px)`,
+              transform: `scale(${s})`,
+            }}
+          >
+            <Icon size={50} strokeWidth={1.8} color={color} />
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+const ChecklistVisual: React.FC<{theme: Theme}> = ({theme}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const envS = spring({frame, fps, config: {damping: 14, stiffness: 100}});
+  const bob = Math.sin(frame / 16) * 8;
+  return (
+    <div style={{width: '100%', maxWidth: 700, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{transform: `scale(${envS}) translateY(${bob}px)`, marginBottom: 44}}>
+        <MailOpen size={150} strokeWidth={1.3} color={theme.text} />
+      </div>
+      <div style={{display: 'flex', flexDirection: 'column', gap: 22, width: '100%'}}>
+        {[0, 1, 2].map((i) => {
+          const s = spring({frame: frame - (16 + i * 16), fps, config: {damping: 15, stiffness: 110}});
+          const barS = spring({frame: frame - (26 + i * 16), fps, config: {damping: 20}});
+          return (
+            <div key={i} style={{position: 'relative'}}>
+              <div
+                style={{
+                  background: theme.surface,
+                  borderRadius: 26,
+                  padding: '24px 28px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 20,
+                  opacity: s,
+                  transform: `translateX(${(1 - s) * -70}px)`,
+                }}
+              >
+                <div
+                  style={{
+                    width: 54,
+                    height: 54,
+                    borderRadius: '50%',
+                    background: theme.green,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                  }}
+                >
+                  <Check size={30} strokeWidth={3.2} color="#FFFFFF" />
+                </div>
+                <div
+                  style={{
+                    flex: 1,
+                    height: 16,
+                    borderRadius: 8,
+                    background: theme.blue,
+                    opacity: 0.85,
+                    transformOrigin: 'left center',
+                    transform: `scaleX(${barS})`,
+                  }}
+                />
+              </div>
+              {i === 0 ? (
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: -18,
+                    right: 30,
+                    background: theme.accent,
+                    color: '#FFFFFF',
+                    fontWeight: 900,
+                    fontSize: 24,
+                    padding: '8px 22px',
+                    borderRadius: 999,
+                    transform: `scale(${spring({frame: frame - 62, fps, config: {damping: 11}})})`,
+                  }}
+                >
+                  TOP
+                </div>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+const MorphDocVisual: React.FC<{theme: Theme}> = ({theme}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const lines = useMemo(() => {
+    const rnd = mulberry32(4);
+    return Array.from({length: 7}, (_, i) => {
+      const y = 52 + i * 41;
+      const messy = Array.from({length: 9}, (_, k) => [30 + k * 26, y + (rnd() - 0.5) * 15]);
+      const clean = messy.map(([x]) => [x, y]);
+      return {messy, clean};
+    });
+  }, []);
+  const docS = spring({frame: frame - 6, fps, config: {damping: 15}});
+  const sparkS = spring({frame: frame - 92, fps, config: {damping: 11}});
+  const pencilFrame = interpolate(frame, [58, 92], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const lp = lines[3];
+  const pi = Math.floor(pencilFrame * (lp.clean.length - 1));
+  const px = lp.clean[pi][0] * (380 / 270);
+  const py = lp.clean[pi][1] * (493 / 350);
+  return (
+    <div style={{position: 'relative', width: 380, transform: `scale(${docS})`}}>
+      <svg viewBox="0 0 270 350" width={380} height={493}>
+        <rect x={4} y={4} width={262} height={342} rx={18} fill={theme.surface} stroke={theme.muted} strokeWidth={2} />
+        {lines.map((ln, i) => {
+          const p = clamp01(spring({frame: frame - (12 + i * 5), fps, config: {damping: 20}}));
+          const pts = ln.messy.map(([x, y], k) => {
+            const cx = ln.clean[k][0];
+            const cy = ln.clean[k][1];
+            return `${x + (cx - x) * p},${y + (cy - y) * p}`;
+          });
+          return (
+            <polyline
+              key={i}
+              points={pts.join(' ')}
+              fill="none"
+              stroke={mixColor('#A84E62', '#465FA8', p)}
+              strokeWidth={6}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          );
+        })}
+      </svg>
+      <div style={{position: 'absolute', left: px - 14, top: py - 52, opacity: frame > 54 ? 1 : 0, transform: 'rotate(-24deg)'}}>
+        <PencilLine size={56} color={theme.accent} strokeWidth={1.8} />
+      </div>
+      <div style={{position: 'absolute', right: -34, top: -28, transform: `scale(${sparkS})`}}>
+        <Sparkles size={72} color={theme.accent} strokeWidth={1.6} />
+      </div>
+    </div>
+  );
+};
+
+const TableVisual: React.FC<{theme: Theme}> = ({theme}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const text = 'resumo semanal » tabela';
+  const nChars = Math.floor(
+    interpolate(frame, [10, 50], [0, text.length], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})
+  );
+  const bubbleS = spring({frame: frame - 6, fps, config: {damping: 13, stiffness: 120}});
+  return (
+    <div style={{width: '100%', maxWidth: 660, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{position: 'relative', transform: `scale(${bubbleS})`}}>
+        <div
+          style={{
+            background: theme.surface,
+            borderRadius: 32,
+            padding: '24px 34px',
+            color: theme.onSurface,
+            fontSize: 38,
+            fontWeight: 800,
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {text.slice(0, nChars)}
+          <span style={{opacity: frame % 30 < 15 ? 0.9 : 0.25}}>|</span>
+        </div>
+        <div
+          style={{
+            position: 'absolute',
+            bottom: -12,
+            left: 70,
+            width: 26,
+            height: 26,
+            background: theme.surface,
+            transform: 'rotate(45deg)',
+          }}
+        />
+      </div>
+      <div
+        style={{
+          marginTop: 54,
+          display: 'grid',
+          gridTemplateColumns: 'repeat(3, 1fr)',
+          gap: 12,
+          width: '100%',
+          maxWidth: 600,
+        }}
+      >
+        {Array.from({length: 12}, (_, i) => {
+          const s = spring({frame: frame - (44 + i * 4), fps, config: {damping: 11, stiffness: 160}});
+          return (
+            <div
+              key={i}
+              style={{
+                height: 72,
+                borderRadius: 18,
+                background: i < 3 ? theme.accent : theme.surface,
+                opacity: 0.97,
+                transform: `scale(${s})`,
+              }}
+            />
+          );
+        })}
+      </div>
+      <div style={{marginTop: 44, display: 'flex', alignItems: 'flex-end', gap: 18, height: 150}}>
+        {[54, 84, 104, 132].map((h, i) => {
+          const s = spring({frame: frame - (80 + i * 7), fps, config: {damping: 16}});
+          return (
+            <div
+              key={i}
+              style={{
+                width: 46,
+                height: h,
+                borderRadius: 12,
+                background: i === 3 ? theme.accent : theme.blue,
+                transformOrigin: 'bottom center',
+                transform: `scaleY(${s})`,
+              }}
+            />
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+const CtaVisual: React.FC<{theme: Theme}> = ({theme}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const confetti = useMemo(() => {
+    const rnd = mulberry32(9);
+    const cols = [theme.accent, '#FFD24D', theme.blue, '#FF6E96', theme.green];
+    return Array.from({length: 70}, () => ({
+      x: rnd() * 100,
+      off: rnd() * 640,
+      spd: 5 + rnd() * 6,
+      spin: 0.1 + rnd() * 0.25,
+      rot: rnd() * Math.PI,
+      col: cols[Math.floor(rnd() * cols.length)],
+      w: 10 + rnd() * 8,
+    }));
+  }, [theme]);
+  const cards = [
+    {Icon: Mail, color: theme.accent},
+    {Icon: PencilLine, color: theme.blue},
+    {Icon: Table2, color: theme.green},
+  ];
+  const btnS = spring({frame: frame - 38, fps, config: {damping: 12, stiffness: 140}});
+  const pulse = frame > 56 ? 1 + 0.03 * Math.sin((frame - 56) / 6) : 1;
+  return (
+    <div style={{width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{display: 'flex', gap: 22}}>
+        {cards.map(({Icon, color}, i) => {
+          const s = spring({frame: frame - (8 + i * 9), fps, config: {damping: 12, stiffness: 130}});
+          return (
+            <div
+              key={i}
+              style={{
+                width: 205,
+                height: 275,
+                borderRadius: 30,
+                background: theme.surface,
+                border: `6px solid ${color}`,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                transform: `translateY(${(1 - s) * 60 + (i === 1 ? -14 : 0)}px) scale(${s})`,
+                boxShadow: '0 24px 50px rgba(0,0,0,0.35)',
+              }}
+            >
+              <Icon size={92} strokeWidth={1.5} color={theme.onSurface} />
+            </div>
+          );
+        })}
+      </div>
+      <div
+        style={{
+          marginTop: 62,
+          background: theme.accent,
+          color: '#FFFFFF',
+          fontSize: 44,
+          fontWeight: 900,
+          padding: '26px 58px',
+          borderRadius: 999,
+          transform: `scale(${btnS * pulse})`,
+          boxShadow: '0 20px 44px rgba(0,0,0,0.35)',
+        }}
+      >
+        COMENTA AÍ!
+      </div>
+      <div style={{position: 'relative', width: '100%', height: 0}}>
+        {confetti.map((c, i) => {
+          const y = ((frame * c.spd + c.off) % 470) - 60;
+          return (
+            <div
+              key={i}
+              style={{
+                position: 'absolute',
+                left: `${c.x}%`,
+                top: y - 220,
+                width: c.w,
+                height: c.w * 1.6,
+                background: c.col,
+                opacity: frame > 64 ? 0.95 : 0,
+                transform: `rotate(${c.rot + frame * c.spin}rad)`,
+                borderRadius: 3,
+              }}
+            />
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+const SceneVisual: React.FC<{scene: SceneData; theme: Theme}> = ({scene, theme}) => {
+  switch (scene.visual) {
+    case 'checklist':
+      return <ChecklistVisual theme={theme} />;
+    case 'morph-doc':
+      return <MorphDocVisual theme={theme} />;
+    case 'table':
+      return <TableVisual theme={theme} />;
+    case 'cta':
+      return <CtaVisual theme={theme} />;
+    default:
+      return <HookVisual theme={theme} />;
+  }
+};
+
+/* ---------------- composição ---------------- */
+export const TutorialVideo: React.FC<{themeName?: string}> = ({themeName = 'dark'}) => {
+  const theme = THEMES[themeName] ?? THEMES.dark;
+  const scenes = (timingsData as unknown as {scenes: SceneData[]}).scenes;
+  return (
+    <AbsoluteFill style={{fontFamily}}>
+      <Background theme={theme} />
+      <Audio src={staticFile('narration.wav')} />
+      <Audio src={staticFile('music.wav')} loop volume={0.16} />
+      <Audio src={staticFile('sfx.wav')} volume={0.8} />
+      {scenes.map((scene, i) => (
+        <Sequence key={i} from={scene.startFrame} durationInFrames={scene.durFrames}>
+          <Shell scene={scene} idx={i} theme={theme}>
+            <SceneVisual scene={scene} theme={theme} />
+          </Shell>
+        </Sequence>
+      ))}
+    </AbsoluteFill>
+  );
+};

@@ -1,0 +1,43 @@
+---
+name: rs-motion
+description: Use when creating animated videos with rs-motion (shorts 9:16, stories 16:9, tutorials, explainers, motion graphics) — the Remotion template system in ~/www/rs-motion (github romeci/rs-motion). Covers declarative scenes, Edge TTS voices (Francisca/Antônio), Whisper-synced karaoke captions, themes and QA stills.
+---
+
+# rs-motion — vídeos animados profissionais (Remotion)
+
+Repo: `~/www/rs-motion` · GitHub pessoal: `romeci/rs-motion` · Método: `docs/TEMPLATE.md` · Visão/roadmap: `README.md` (raiz).
+
+## Quando usar
+Qualquer pedido de vídeo animado, tutorial animado, motion graphics, história
+animada ou short animado. **Não** improvisar scripts PIL/Manim ad-hoc p/ esses
+vídeos — o rs-motion é a fonte única (PIL/Manim foram protótipos aposentados).
+
+## Fluxo obrigatório
+1. **Cenas declarativas** em `data/scenes.json` (ou `examples/<nome>/scenes.json`):
+   `{visual, title, sub, say, ...extras}`. Visuais Short: `hook checklist morph-doc table cta`;
+   Story: `title-card dialogue stat quote cta-wide`.
+2. **Voz**: uma das duas registradas — `pt-BR-FranciscaNeural` (padrão) ou
+   `pt-BR-AntonioNeural`, **a que o usuário escolher** no pedido (`--rate=+5%`).
+   Nunca voz `say` do macOS como padrão (só fallback offline).
+3. **Prep**: `.venv/bin/python tools/prep.py --scenes <arquivo> --name <short|story> --voice <voz>`
+   → narração + karaokê alinhado por Whisper (tempos reais) + SFX. Legenda é
+   **progressiva** (palavra aparece ao ser falada) — nunca pré-exibir o texto todo.
+4. **QA com stills ANTES do render cheio**: meio de cada cena
+   (`npx remotion still ... --frame=N`, 30fps). Conferir centro, respiros,
+   alinhamento, legenda só com o já falado. Corrigir e re-stillar se precisar.
+5. **Render**: `npm run render:short` / `render:story` (tema via `--props`).
+   Entregar com GIF de prévia + MP4.
+
+## Regras de qualidade (inegociáveis)
+- Layout **centrado** (padding simétrico); safe areas do `src/theme.ts`.
+- Flex/grid p/ layout — nunca posicionar objeto por coordenada solta.
+- Springs físicos com stagger; código **determinístico** (sem `Math.random`).
+- Ícones Lucide React; tipografia Montserrat; temas por tokens (`dark/light/bold`).
+- QA visual em stills é obrigatório — não entregar sem olhar os frames.
+
+## Evoluir o sistema
+- Visual novo: componente em `src/components/` + registro no `switch` +
+  impactos em `tools/prep.py` (`IMPACTS`) + still de QA.
+- Tema novo: objeto em `THEMES` (`src/theme.ts`) + still nos dois formatos.
+- **Toda feature nova atualiza `README.md` + `docs/TEMPLATE.md` no mesmo commit.**
+- Commits no fork pessoal com autor `Romeci Santos <git@romeci.com.br>`.

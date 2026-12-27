@@ -1,0 +1,288 @@
+{
+ "voice": "pt-BR-FranciscaNeural",
+ "totalSec": 23.078072562358276,
+ "totalFrames": 692,
+ "scenes": [
+  {
+   "visual": "title-card",
+   "title": "O FUTURO CHEGOU",
+   "sub": "e cabe em dois minutos",
+   "say": "O futuro chegou. E cabe em dois minutos.",
+   "audDur": 3.528027210884354,
+   "durSec": 4.078027210884354,
+   "startFrame": 0,
+   "durFrames": 122,
+   "words": [
+    {
+     "t": "O",
+     "startMs": 0,
+     "endMs": 220
+    },
+    {
+     "t": "futuro",
+     "startMs": 220,
+     "endMs": 520
+    },
+    {
+     "t": "chegou.",
+     "startMs": 520,
+     "endMs": 920
+    },
+    {
+     "t": "E",
+     "startMs": 1300,
+     "endMs": 1420
+    },
+    {
+     "t": "cabe",
+     "startMs": 1420,
+     "endMs": 1680
+    },
+    {
+     "t": "em",
+     "startMs": 1680,
+     "endMs": 1860
+    },
+    {
+     "t": "dois",
+     "startMs": 1860,
+     "endMs": 2080
+    },
+    {
+     "t": "minutos.",
+     "startMs": 2080,
+     "endMs": 2460
+    }
+   ]
+  },
+  {
+   "visual": "dialogue",
+   "title": "VOCÊ PEDE",
+   "sub": "a IA executa",
+   "say": "Você pede. A IA executa. E entrega tudo pronto.",
+   "lines": [
+    {
+     "from": "user",
+     "text": "Quero automatizar meu trabalho"
+    },
+    {
+     "from": "bot",
+     "text": "Já cuidei disso. Confira o relatório."
+    }
+   ],
+   "audDur": 5.424036281179139,
+   "durSec": 5.9740362811791385,
+   "startFrame": 122,
+   "durFrames": 179,
+   "words": [
+    {
+     "t": "Você",
+     "startMs": 0,
+     "endMs": 400
+    },
+    {
+     "t": "pede.",
+     "startMs": 400,
+     "endMs": 860
+    },
+    {
+     "t": "A",
+     "startMs": 1180,
+     "endMs": 1300
+    },
+    {
+     "t": "IA",
+     "startMs": 1300,
+     "endMs": 2440
+    },
+    {
+     "t": "executa.",
+     "startMs": 2440,
+     "endMs": 3100
+    },
+    {
+     "t": "E",
+     "startMs": 3100,
+     "endMs": 3420
+    },
+    {
+     "t": "entrega",
+     "startMs": 3420,
+     "endMs": 3880
+    },
+    {
+     "t": "tudo",
+     "startMs": 3880,
+     "endMs": 4080
+    },
+    {
+     "t": "pronto.",
+     "startMs": 4080,
+     "endMs": 4540
+    }
+   ]
+  },
+  {
+   "visual": "stat",
+   "title": "VELOCIDADE",
+   "sub": "sem perder o padrão",
+   "say": "Dez vezes mais rápido, sem perder o padrão de qualidade.",
+   "value": 10,
+   "suffix": "×",
+   "label": "mais rápido",
+   "audDur": 4.128027210884354,
+   "durSec": 4.678027210884354,
+   "startFrame": 302,
+   "durFrames": 140,
+   "words": [
+    {
+     "t": "Dez",
+     "startMs": 0,
+     "endMs": 440
+    },
+    {
+     "t": "vezes",
+     "startMs": 440,
+     "endMs": 660
+    },
+    {
+     "t": "mais",
+     "startMs": 660,
+     "endMs": 940
+    },
+    {
+     "t": "rápido,",
+     "startMs": 940,
+     "endMs": 1400
+    },
+    {
+     "t": "sem",
+     "startMs": 1400,
+     "endMs": 1700
+    },
+    {
+     "t": "perder",
+     "startMs": 1700,
+     "endMs": 2000
+    },
+    {
+     "t": "o",
+     "startMs": 2000,
+     "endMs": 2180
+    },
+    {
+     "t": "padrão",
+     "startMs": 2180,
+     "endMs": 2460
+    },
+    {
+     "t": "de",
+     "startMs": 2460,
+     "endMs": 2640
+    },
+    {
+     "t": "qualidade.",
+     "startMs": 2640,
+     "endMs": 3020
+    }
+   ]
+  },
+  {
+   "visual": "quote",
+   "title": "O MÉTODO",
+   "sub": "",
+   "say": "Qualidade não é sorte. É sistema.",
+   "text": "“Qualidade não é sorte. É sistema.”",
+   "author": "— método rs-motion",
+   "audDur": 3.311972789115646,
+   "durSec": 3.8619727891156463,
+   "startFrame": 442,
+   "durFrames": 116,
+   "words": [
+    {
+     "t": "Qualidade",
+     "startMs": 0,
+     "endMs": 520
+    },
+    {
+     "t": "não",
+     "startMs": 520,
+     "endMs": 840
+    },
+    {
+     "t": "é",
+     "startMs": 840,
+     "endMs": 1000
+    },
+    {
+     "t": "sorte.",
+     "startMs": 1000,
+     "endMs": 1400
+    },
+    {
+     "t": "É",
+     "startMs": 1820,
+     "endMs": 1900
+    },
+    {
+     "t": "sistema.",
+     "startMs": 1900,
+     "endMs": 2360
+    }
+   ]
+  },
+  {
+   "visual": "cta-wide",
+   "title": "COMECE HOJE",
+   "sub": "seu próximo vídeo em minutos",
+   "say": "Comece hoje. O seu próximo vídeo leva minutos.",
+   "button": "COMEÇAR AGORA",
+   "audDur": 3.9360090702947845,
+   "durSec": 4.486009070294784,
+   "startFrame": 558,
+   "durFrames": 135,
+   "words": [
+    {
+     "t": "Comece",
+     "startMs": 0,
+     "endMs": 540
+    },
+    {
+     "t": "hoje.",
+     "startMs": 540,
+     "endMs": 880
+    },
+    {
+     "t": "O",
+     "startMs": 1220,
+     "endMs": 1320
+    },
+    {
+     "t": "seu",
+     "startMs": 1320,
+     "endMs": 1480
+    },
+    {
+     "t": "próximo",
+     "startMs": 1480,
+     "endMs": 1900
+    },
+    {
+     "t": "vídeo",
+     "startMs": 1900,
+     "endMs": 2220
+    },
+    {
+     "t": "leva",
+     "startMs": 2220,
+     "endMs": 2480
+    },
+    {
+     "t": "minutos.",
+     "startMs": 2480,
+     "endMs": 2940
+    }
+   ]
+  }
+ ]
+}

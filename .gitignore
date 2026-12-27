@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+outputs/
+media/
+build/
+.DS_Store
+public/_prep_tmp/
+public/*.wav
+!public/.gitkeep

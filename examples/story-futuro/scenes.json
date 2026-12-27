@@ -1,0 +1,42 @@
+[
+  {
+    "visual": "title-card",
+    "title": "O FUTURO CHEGOU",
+    "sub": "e cabe em dois minutos",
+    "say": "O futuro chegou. E cabe em dois minutos."
+  },
+  {
+    "visual": "dialogue",
+    "title": "VOCÊ PEDE",
+    "sub": "a IA executa",
+    "say": "Você pede. A IA executa. E entrega tudo pronto.",
+    "lines": [
+      {"from": "user", "text": "Quero automatizar meu trabalho"},
+      {"from": "bot", "text": "Já cuidei disso. Confira o relatório."}
+    ]
+  },
+  {
+    "visual": "stat",
+    "title": "VELOCIDADE",
+    "sub": "sem perder o padrão",
+    "say": "Dez vezes mais rápido, sem perder o padrão de qualidade.",
+    "value": 10,
+    "suffix": "×",
+    "label": "mais rápido"
+  },
+  {
+    "visual": "quote",
+    "title": "O MÉTODO",
+    "sub": "",
+    "say": "Qualidade não é sorte. É sistema.",
+    "text": "“Qualidade não é sorte. É sistema.”",
+    "author": "— método rs-motion"
+  },
+  {
+    "visual": "cta-wide",
+    "title": "COMECE HOJE",
+    "sub": "seu próximo vídeo em minutos",
+    "say": "Comece hoje. O seu próximo vídeo leva minutos.",
+    "button": "COMEÇAR AGORA"
+  }
+]

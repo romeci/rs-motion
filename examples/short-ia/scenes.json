@@ -1,0 +1,32 @@
+[
+  {
+    "visual": "hook",
+    "title": "IA EM 2 MINUTOS",
+    "sub": "3 tarefas resolvidas",
+    "say": "IA em dois minutos! Três tarefas que você ainda faz na mão."
+  },
+  {
+    "visual": "checklist",
+    "title": "1  RESUMIR E-MAILS",
+    "sub": "prioridades em segundos",
+    "say": "Um: resumir e-mails longos e já sair com a lista de prioridades."
+  },
+  {
+    "visual": "morph-doc",
+    "title": "2  RASCUNHO » TEXTO",
+    "sub": "bagunça virando texto pronto",
+    "say": "Dois: transformar um rascunho bagunçado em texto pronto para publicar."
+  },
+  {
+    "visual": "table",
+    "title": "3  UMA FRASE » TABELA",
+    "sub": "plano pronto na hora",
+    "say": "Três: uma única frase vira tabela ou plano, prontinhos."
+  },
+  {
+    "visual": "cta",
+    "title": "TESTA HOJE!",
+    "sub": "qual você ainda faz na mão?",
+    "say": "Testa uma dessas hoje! Qual tarefa você ainda faz na mão? Comenta aí!"
+  }
+]

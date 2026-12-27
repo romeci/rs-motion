@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Gera narração + karaokê + SFX a partir de data/scenes.json (qualquer tema).
+
+Uso:
+  pip install edge-tts faster-whisper
+  python tools/prep.py [--voice pt-BR-FranciscaNeural] [--scenes data/scenes.json]
+
+Saídas:
+  public/narration.wav   (cenas concatenadas com respiro de 0,55s entre elas)
+  public/sfx.wav         (pops/whooshes nos impactos típicos de cada visual)
+  src/data/timings.json  (startFrame/durFrames por cena + palavras p/ karaokê)
+"""
+import argparse, asyncio, json, math, random, struct, subprocess, wave
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FPS = 30
+IMPACTS = {
+    "hook": [(0.25, "pop"), (1.0, "pop"), (1.9, "pop"), (2.3, "pop"), (2.7, "pop"), (4.2, "whoosh")],
+    "checklist": [(0.3, "whoosh"), (1.4, "pop"), (2.0, "pop"), (2.6, "pop"), (3.4, "pop")],
+    "morph-doc": [(0.4, "pop"), (1.4, "whoosh"), (3.8, "pop")],
+    "table": [(0.4, "pop"), (1.6, "pop"), (2.9, "pop")],
+    "cta": [(0.5, "pop"), (0.9, "pop"), (1.3, "pop"), (2.2, "pop"), (3.2, "whoosh")],
+}
+
+async def gen(text, voice, mp3path):
+    import edge_tts
+    comm = edge_tts.Communicate(text, voice, rate="+5%")
+    sents, audio = [], bytearray()
+    async for chunk in comm.stream():
+        if chunk.get("type") == "audio":
+            audio += chunk["data"]
+        elif chunk.get("type") == "SentenceBoundary":
+            sents.append({"text": chunk["text"], "start": chunk["offset"] / 10_000_000,
+                          "dur": chunk["duration"] / 10_000_000})
+    mp3path.write_bytes(bytes(audio))
+    words = []
+    for s in sents:
+        toks = s["text"].split(); tot = sum(len(x) + 1 for x in toks) or 1; acc = s["start"]
+        for tk in toks:
+            d = s["dur"] * (len(tk) + 1) / tot
+            words.append({"t": tk, "startMs": round(acc * 1000), "endMs": round((acc + d) * 1000)}); acc += d
+    return words
+
+_MODEL = None
+def whisper_words(wav, prompt=None):
+    """Alinhamento real palavra-a-palavra (Whisper) sobre o áudio gerado."""
+    global _MODEL
+    if _MODEL is None:
+        from faster_whisper import WhisperModel
+        _MODEL = WhisperModel("base", device="cpu", compute_type="int8")
+    # Decodifica o WAV manualmente (evita PyAV: versões atuais do faster-whisper
+    # chamam av.open(metadata_errors=...) que nem todo PyAV aceita).
+    import numpy as np
+    with wave.open(str(wav)) as wf:
+        raw = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+        sr = wf.getframerate()
+        if wf.getnchannels() > 1:
+            raw = raw.reshape(-1, wf.getnchannels()).mean(axis=1)
+    if sr != 16000:
+        raw = np.interp(np.linspace(0, len(raw), int(len(raw) * 16000 / sr)),
+                        np.arange(len(raw)), raw).astype(np.float32)
+    segments, _info = _MODEL.transcribe(raw, language="pt", word_timestamps=True, vad_filter=False)
+    out = []
+    for seg in segments:
+        for w in (seg.words or []):
+            t = w.word.strip()
+            if t:
+                out.append({"t": t, "startMs": round(w.start * 1000), "endMs": round(w.end * 1000)})
+    return out
+
+def align_to_script(script_text, whisper_words, aud_ms):
+    """Tempos do Whisper -> palavras do roteiro (texto exato, tempos reais)."""
+    import difflib, re
+    norm = lambda x: re.sub(r"[^a-zà-ÿ0-9]", "", x.lower())
+    script = script_text.split()
+    a = [norm(x) for x in script]; b = [norm(w["t"]) for w in whisper_words]
+    if not script or not whisper_words: return []
+    res = [None] * len(script)
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1):
+                res[i1 + k] = (whisper_words[j1 + k]["startMs"], whisper_words[j1 + k]["endMs"])
+        elif tag == "replace" and j2 > j1:
+            s0, e0 = whisper_words[j1]["startMs"], whisper_words[j2 - 1]["endMs"]
+            toks = script[i1:i2]; tot = sum(len(x) + 1 for x in toks) or 1; acc = s0
+            for ti, tk in enumerate(toks):
+                d = (e0 - s0) * (len(tk) + 1) / tot
+                res[i1 + ti] = (round(acc), round(acc + d)); acc += d
+    # preencher buracos por interpolação entre âncoras
+    filled = [i for i, r in enumerate(res) if r]
+    if not filled: return []
+    for i in range(len(res)):
+        if res[i]: continue
+        prev = max([j for j in filled if j < i], default=None)
+        nxt = min([j for j in filled if j > i], default=None)
+        if prev is not None and nxt is not None:
+            s0, e0 = res[prev][1], res[nxt][0]; f = (i - prev) / (nxt - prev)
+            res[i] = (round(s0 + (e0 - s0) * f), round(s0 + (e0 - s0) * (f + 0.5 / (nxt - prev))))
+        elif nxt is not None:
+            res[i] = (whisper_words[0]["startMs"], res[nxt][0])
+        else:
+            res[i] = (res[prev][1], whisper_words[-1]["endMs"])
+    out, last_end = [], 0
+    for tok, (s0, e0) in zip(script, res):
+        s0 = max(s0, last_end, 0); e0 = max(e0, s0 + 60)
+        out.append({"t": tok, "startMs": s0, "endMs": min(e0, int(aud_ms))})
+        last_end = s0 + 1
+    return out
+
+def synth_music(dur, path):
+    sr = 44100; n = int(sr * dur)
+    chords = [[220.0, 261.63, 329.63], [174.61, 220.0, 261.63], [196.0, 246.94, 293.66], [164.81, 220.0, 261.63]]
+    notes = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 440.0]
+    frames = bytearray()
+    for i in range(n):
+        t = i / sr; chord = chords[int(t // 2.0) % 4]
+        env = min(1.0, (t % 2.0) / 0.4) * min(1.0, (2.0 - t % 2.0) / 0.4 + 0.2)
+        v = sum(math.sin(2 * math.pi * f * t) for f in chord) / len(chord) * 0.04 * env
+        nt = t % 0.5; ni = int(t // 0.5) % len(notes)
+        v += math.sin(2 * math.pi * notes[ni] * t) * math.exp(-nt * 6) * 0.055
+        frames += struct.pack("<h", int(max(-1, min(1, v)) * 32767))
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes(bytes(frames))
+
+def synth_sfx(total, scenes, starts, path):
+    sr = 44100; n = int(sr * total); buf = [0.0] * n
+    rng = random.Random(3)
+    noise = [rng.uniform(-1, 1) for _ in range(sr // 2)]
+    sm, acc = [], 0.0
+    for i, v in enumerate(noise):
+        acc += v; sm.append(acc / max(1, min(i + 1, 40)))
+        if i >= 40: acc -= noise[i - 40]
+    for si, sc in enumerate(scenes):
+        for off, kind in IMPACTS.get(sc["visual"], [(0.3, "pop")]):
+            i0 = int((starts[si] + off) * sr)
+            if kind == "pop":
+                L = int(0.14 * sr)
+                for j in range(L):
+                    if i0 + j >= n: break
+                    x = j / L; f = 700 * (180 / 700) ** x
+                    buf[i0 + j] += math.sin(2 * math.pi * f * (j / sr)) * math.exp(-x * 6) * 0.5
+            else:
+                L = int(0.35 * sr)
+                for j in range(L):
+                    if i0 + j >= n: break
+                    x = j / L
+                    buf[i0 + j] += sm[int(x * len(sm) * 0.9)] * math.sin(math.pi * x) * 0.30
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
+        wf.writeframes(b"".join(struct.pack("<h", int(max(-1, min(1, v)) * 32767)) for v in buf))
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--voice", default="pt-BR-FranciscaNeural")
+    ap.add_argument("--scenes", default=str(ROOT / "data" / "scenes.json"))
+    ap.add_argument("--name", default="short", help="prefixo das saídas (short=sem prefixo; ex.: story)")
+    a = ap.parse_args()
+    prefix = "" if a.name == "short" else f"{a.name}-"
+    scenes_in = json.loads(Path(a.scenes).read_text())
+    pub = ROOT / "public"; pub.mkdir(exist_ok=True)
+    (ROOT / "src" / "data").mkdir(parents=True, exist_ok=True)
+    tmp = pub / "_prep_tmp"; tmp.mkdir(exist_ok=True)
+    scenes, starts, acc = [], [], 0.0
+    for i, sc in enumerate(scenes_in):
+        mp3, wav = tmp / f"n{i}.mp3", tmp / f"n{i}.wav"
+        words = asyncio.run(gen(sc["say"], a.voice, mp3))
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), "-ar", "22050", "-ac", "1", str(wav)], check=True)
+        with wave.open(str(wav)) as wf:
+            aud = wf.getnframes() / wf.getframerate()
+        try:
+            words_w = whisper_words(wav)
+            if words_w:
+                words = align_to_script(sc["say"], words_w, aud * 1000) or words
+        except Exception as e:
+            print(f"whisper indisponível (cena{i}: {e}); usando SentenceBoundary", flush=True)
+        if not words:
+            toks = sc["say"].split(); tot = sum(len(x) + 1 for x in toks); ac2 = 0.0
+            for tk in toks:
+                d = aud * (len(tk) + 1) / tot
+                words.append({"t": tk, "startMs": round(ac2 * 1000), "endMs": round((ac2 + d) * 1000)}); ac2 += d
+        dur = aud + 0.55
+        scenes.append({**sc, "audDur": aud, "durSec": dur,
+                       "startFrame": round(acc * FPS), "durFrames": round(dur * FPS), "words": words})
+        starts.append(acc); acc += dur
+        print(f"cena{i} [{sc['visual']}]: aud={aud:.2f}s dur={dur:.2f}s", flush=True)
+    # narration.wav concatenada com respiro exato por cena
+    inputs, filt = [], []
+    for i, sc in enumerate(scenes):
+        inputs += ["-i", str(tmp / f"n{i}.wav")]
+        filt.append(f"[{i}:a]aresample=44100,apad,atrim=0:{sc['durSec']:.3f}[a{i}]")
+    filt.append("".join(f"[a{i}]" for i in range(len(scenes))) + f"concat=n={len(scenes)}:v=0:a=1,apad,atrim=0:{acc:.3f}[out]")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(filt),
+                    "-map", "[out]", "-c:a", "pcm_s16le", str(pub / f"{prefix}narration.wav")], check=True)
+    synth_sfx(acc, scenes, starts, pub / f"{prefix}sfx.wav")
+    if not (pub / "music.wav").exists():
+        synth_music(acc, pub / "music.wav")
+    data = {"voice": a.voice, "totalSec": acc, "totalFrames": round(acc * FPS), "scenes": scenes}
+    tname = "timings.json" if a.name == "short" else f"timings-{a.name}.json"
+    (ROOT / "src" / "data" / tname).write_text(json.dumps(data, ensure_ascii=False, indent=1))
+    print(f"total {round(acc, 2)}s -> public/{prefix}narration.wav, public/{prefix}sfx.wav, src/data/{tname}")
+
+if __name__ == "__main__":
+    main()

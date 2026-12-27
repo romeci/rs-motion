@@ -1,0 +1,26 @@
+{
+  "name": "rs-motion",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Framework de vídeos animados (Remotion) — shorts, histórias e tutoriais complexos, data-driven. Ver README.md",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:short": "remotion render src/index.ts ShortTutorial outputs/short.mp4",
+    "render:story": "remotion render src/index.ts StoryWide outputs/story.mp4",
+    "still": "remotion still src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/captions": "^4.0.0",
+    "@remotion/cli": "^4.0.0",
+    "@remotion/google-fonts": "^4.0.0",
+    "lucide-react": "*",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.11",
+    "typescript": "^5.7.0"
+  }
+}

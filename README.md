@@ -1,0 +1,143 @@
+# rs-motion
+
+Framework de **vídeos animados programáticos** (Remotion + React) para criar
+shorts, histórias completas e tutoriais complexos — **dirigido por dados**:
+você escreve as cenas (texto + visual), o sistema cuida de layout, animação,
+voz, legenda karaokê sincronizada, SFX e render.
+
+> Status: **v0.1.0** — núcleo Short (9:16) + Story (16:9) em produção.
+> Este README é um documento vivo: toda feature nova atualiza este arquivo
+> no mesmo commit (regra da skill `rs-motion`).
+
+## Por que ele existe
+
+Vídeos animados feitos com script solto (coordenadas manuais) nascem
+desalinhados, descentrados e fora de sincronia. O rs-motion resolve na
+arquitetura: **flexbox/grid** p/ layout, **springs físicos** p/ movimento,
+**tempos reais do áudio** (Whisper) p/ legenda, e **tokens** p/ consistência
+visual entre todos os vídeos.
+
+## Formatos
+
+| Formato | Canvas | Composição | Uso |
+|---|---|---|---|
+| Short | 1080×1920 (9:16) | `ShortTutorial` / `ShortLight` | Reels, Shorts, TikTok |
+| Story | 1920×1080 (16:9) | `StoryWide` | Histórias, apresentações, YouTube |
+| Square | 1080×1080 (1:1) | _(roadmap)_ | Feed |
+
+## Início rápido
+
+Pré-requisitos: **Node 18+**, **Python 3.12**, **ffmpeg**.
+
+```bash
+git clone git@romeic.com.br:romeci/rs-motion.git
+cd rs-motion
+npm install
+npx remotion browser ensure        # baixa o Chrome headless (1x)
+
+python3.12 -m venv .venv
+.venv/bin/pip install edge-tts faster-whisper
+
+# 1) adapte data/scenes.json (ou examples/*/scenes.json) ao seu tema
+# 2) gere voz + karaokê + SFX:
+.venv/bin/python tools/prep.py --voice pt-BR-FranciscaNeural
+#    histórias: .venv/bin/python tools/prep.py --scenes examples/story-futuro/scenes.json --name story
+
+# 3) QA visual (frames intermediários de cada cena):
+npx remotion still src/index.ts ShortTutorial outputs/still.png --frame=270
+
+# 4) render:
+npm run render:short               # ou render:story
+# ou preview interativo: npm run studio
+```
+
+## Criar qualquer vídeo (método)
+
+**1 cena = 1 objeto declarativo** em `scenes.json`:
+
+```json
+{
+  "visual": "checklist",
+  "title": "1  RESUMIR E-MAILS",
+  "sub": "prioridades em segundos",
+  "say": "Um: resumir e-mails longos e já sair com a lista de prioridades."
+}
+```
+
+- `say` → voz (Edge TTS) + **Whisper alinha palavra a palavra**;
+  as palavras são realinhadas ao texto exato do roteiro (difflib).
+- A legenda **aparece palavra por palavra** conforme a fala (pop elástico),
+  nunca vem pronta destacando depois.
+- `title`/`sub` quebram sozinhos (flexbox) — texto longo não estoura.
+
+### Vozes registradas (escolha por vídeo)
+- `pt-BR-FranciscaNeural` (feminina, padrão sem escolha)
+- `pt-BR-AntonioNeural` (masculina)
+- Ambas `--rate=+5%`. **Nunca** usar voz robótica de sistema (`say`) como padrão.
+
+### Catálogo de visuais
+
+Short (9:16): `hook` · `checklist` · `morph-doc` · `table` · `cta`
+Story (16:9): `title-card` · `dialogue` (+`lines[]`) · `stat` (+`value/suffix/label`) ·
+`quote` (+`text/author`) · `cta-wide` (+`button`)
+
+### Temas (`src/theme.ts`)
+Tokens de cor/superfície/acentos: **`dark`** (padrão), **`light`**, **`bold`**.
+Novo segmento = novo tema + novo `scenes.json` — nunca um layout novo.
+
+## Arquitetura
+
+```
+data/scenes.json ──► tools/prep.py ──► public/*narration.wav, *sfx.wav
+                     (Edge TTS + Whisper + synth) ─► src/data/timings*.json
+                                                            │
+src/theme.ts (tokens) ─► src/components/Template.tsx (Short: Shell+visuais+karokê)
+src/components/StoryWide.tsx (Story: shell/veruais 16:9) ─┴─► Remotion render ─► MP4
+```
+
+- **Layout:** coluna flex centrada, padding lateral **simétrico** (70px) —
+  tudo no eixo central do canvas; larguras máximas mantêm fora das zonas
+  dos botões/UI do Instagram (base 380px livre).
+- **Movimento:** `spring()` físico com stagger; **determinístico** (sem `Math.random`).
+- **Áudio:** narração + música (loop, ducking) + SFX sintetizados por tipo de cena.
+
+## Estrutura do repositório
+
+```
+├─ data/scenes.json            roteiro padrão do Short
+├─ examples/
+│  ├─ short-ia/scenes.json     exemplo tutorial (9:16)
+│  └─ story-futuro/scenes.json exemplo história (16:9)
+├─ docs/TEMPLATE.md            método operacional completo
+├─ skills/rs-motion/SKILL.md   skill do agente (cópia versionada)
+├─ src/
+│  ├─ theme.ts                 tokens de tema + formatos + safe areas
+│  ├─ components/Template.tsx  Short: Shell, karaokê, 5 visuais
+│  ├─ components/StoryWide.tsx Story: shell + 5 visuais 16:9
+│  ├─ Root.tsx                 registro das composições
+│  └─ data/timings*.json       tempos reais (gerados pelo prep)
+├─ tools/prep.py               voz + Whisper/karaokê + SFX + música
+└─ public/                     áudios gerados (regeneráveis via prep)
+```
+
+## Adicionar recursos (fluxo obrigatório)
+
+1. Novo visual: componente em `src/components/` (recebe `theme`; largura ≤100%) →
+   registrar no `switch` da composição → impactos SFX em `tools/prep.py` (`IMPACTS`).
+2. Novo tema: objeto em `THEMES` (`src/theme.ts`) + still de QA.
+3. Nova composição/formato: registrar em `Root.tsx` + `FORMATS`.
+4. **Atualizar este README + `docs/TEMPLATE.md` no mesmo commit.**
+5. QA: stills no meio de cada cena (alinhamento, respiros, legenda) antes do render cheio.
+
+## Roadmap
+
+- [ ] Composição Square (1:1) reusando os visuais do Short
+- [ ] Personagens ricamente animados (SVG rigged por partes, boca sincronizada)
+- [ ] Visuais: `chart-line`, `code-block`, `terminal`, `timeline`, `comparison`, `map-pin`
+- [ ] Exportação de legendas `.srt` sidecar
+- [ ] Render em lote via API/CLI (`rs-motion render scenes.json --voice antonio --theme light`)
+- [ ] Galeria de exemplos por segmento (finanças, saúde, educação, tech)
+
+## Licença
+
+MIT — veja [LICENSE](LICENSE). Autoria: Romeci Santos (`romeci`).
