@@ -92,6 +92,11 @@ sem balões de chat e sem dots de progresso (removidos por design).
   de copiar/enviar. Cópia p/ chat = master direto ou scale proporcional —
   **nunca** `scale=` definindo W e H de proporções diferentes (achatou o
   Bibo em 720×360 uma vez; não repete).
+- **Hardware antes de baixar:** validar o tamanho do modelo contra a RAM
+  LIVRE (16 GB totais ≠ disponíveis; sistema + OpenCode consomem junto) —
+  pesos quantizados + ativação precisam caber com folga, senão não baixa
+  (ex.: Qwen-Image-Edit estourou 29 GB e foi descartado; Z-Image-Turbo q4
+  usa pico de 4,2 GB). Modelo sem uso = apagar do cache ao fim do teste.
 - **Duração é TETO, não meta:** o vídeo NUNCA passa do tempo pedido
   (plataforma corta o excesso — ex.: pedido de 30s ⇒ teto de 30s, mirando
   ~28–29s). Mais curto é ok; estourado, não. Se o conteúdo não couber no
