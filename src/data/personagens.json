@@ -270,6 +270,28 @@
       "visual": {
         "vestido": true
       }
+    },
+    "bidu": {
+      "nome": "Bidu",
+      "papel": "O gato laranja rajado da Vila Esperança",
+      "sexo": "m",
+      "idade": "adulto",
+      "barba": false,
+      "aparencia": {
+        "pele": "#E8933C",
+        "cabelo": "#C46A1B",
+        "estiloCabelo": "short",
+        "roupa": "#FBE8C8",
+        "calca": "#C46A1B"
+      },
+      "voz": {
+        "edge": "pt-BR-FranciscaNeural",
+        "piper": "pt_BR-faber-medium",
+        "kokoro": "pf_dora"
+      },
+      "visual": {
+        "gato": true
+      }
     }
   }
 }

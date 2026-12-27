@@ -19,13 +19,13 @@ export type Personagem = {
   sexo: 'f' | 'm';
   idade: 'crianca' | 'jovem' | 'adulto' | 'idoso';
   barba: boolean;
-  visual?: {vestido?: boolean};
+  visual?: {vestido?: boolean; gato?: boolean};
   aparencia: Aparencia;
-  peep: {body: string; head: string; face: string};
+  peep?: {body: string; head: string; face: string};
   voz: {edge: string; piper: string; kokoro: string};
 };
 
-export const PERSONAGENS = (registry as {personagens: Record<string, Personagem>}).personagens;
+export const PERSONAGENS = (registry as unknown as {personagens: Record<string, Personagem>}).personagens;
 
 export function getPersonagem(id: string): Personagem | undefined {
   return PERSONAGENS[id.toLowerCase()];
@@ -42,5 +42,5 @@ export function personagemByName(name: string): {id: string; p: Personagem} | un
 
 export type PeepPreset = {body: string; head: string; face: string; skin: string; top: string; hair: string};
 export function peepPresetOf(p: Personagem): PeepPreset {
-  return {body: p.peep.body, head: p.peep.head, face: p.peep.face, skin: p.aparencia.pele, top: p.aparencia.roupa, hair: p.aparencia.cabelo};
+  return {body: p.peep?.body ?? '', head: p.peep?.head ?? 'Cat', face: p.peep?.face ?? 'Smile', skin: p.aparencia.pele, top: p.aparencia.roupa, hair: p.aparencia.cabelo};
 }

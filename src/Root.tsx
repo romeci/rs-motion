@@ -9,11 +9,13 @@ import {Dialogo} from './components/Dialogo';
 import {Dialogo2} from './components/Dialogo2';
 import {GenDemo} from './components/GenDemo';
 import {BeatrizTest} from './components/BeatrizTest';
+import {ElencoTest} from './components/ElencoTest';
 import {StylesDemo} from './components/StylesDemo';
 import stylesData from './data/styles.json';
 import dialogoData from './data/dialogo.json';
 import dialogo2Data from './data/dialogo2.json';
 import beatrizTestData from './data/beatriz-test.json';
+import elencoTestData from './data/elenco-test.json';
 import timings from './data/timings.json';
 import timingsStory from './data/timings-story.json';
 import timingsParte1 from './data/timings-parte1.json';
@@ -207,6 +209,14 @@ export const RemotionRoot: React.FC = () => (
       id="BeatrizTest"
       component={BeatrizTest}
       durationInFrames={(beatrizTestData as {totalFrames: number}).totalFrames}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="ElencoTest"
+      component={ElencoTest}
+      durationInFrames={(elencoTestData as {totalFrames: number}).totalFrames}
       fps={30}
       width={1080}
       height={1920}
