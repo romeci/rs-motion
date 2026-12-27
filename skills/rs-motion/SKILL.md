@@ -58,10 +58,15 @@ vídeos — o rs-motion é a fonte única (PIL/Manim foram protótipos aposentad
 - Assets: elenco FIXO em `src/data/personagens.json` (aparência rig+Peeps e
   voz edge/piper/kokoro por personagem) — cena usa `figures[].name`, `peep`
   ou `speaker`; fora do elenco o check reprova. Preferir bibliotecas livres
-  (Open Peeps CC0, Lucide, Lottie, footage Wikimedia sem chave) e o rig
+  (Open Peeps CC0, Lucide, Lottie, footage Wikimedia CC0 sem chave) e o rig
   `Character` (gestos/andar/expressões) a desenhar à mão — licenças, pipeline
-  e comparativo de TTS (edge padrão; piper/kokoro locais) em `docs/ASSETS.md`;
-  asset novo só entra com licença + altura registrada + still de QA.
+  e comparativo de TTS (edge padrão; piper/kokoro locais) em `docs/ASSETS.md`.
+- **Licença liberada (inegociável):** só CC0/domínio público/criação própria
+  — o usuário publica como obra dele, sem crédito devido. Personagens
+  profissionais são Rive AUTORADOS (`assets/rive-src/*/gen.py` → `scene.rml`
+  → publish; cena `rive`); asset CC BY/sem licença verificada não entra
+  (só como referência de estudo). Asset novo: licença anotada + altura
+  registrada + still de QA.
 - Flex/grid p/ layout — nunca posicionar objeto por coordenada solta.
 - Springs físicos com stagger; código **determinístico** (sem `Math.random`).
 - Ícones Lucide React; tipografia Montserrat; temas por tokens (`dark/light/bold`).

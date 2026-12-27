@@ -119,8 +119,10 @@ src/components/StoryWide.tsx (Story: shell/veruais 16:9) ─┴─► Remotion r
   rig em código (gestos/andar/abraço/blink/olhar), Lucide, cenários SVG
   animados (parlor/harbor/stairwell/garden/city-night), Lottie, footage da
   Wikimedia (sem chave/limite) e TTS local opcional (Piper/Kokoro, além do
-  Edge padrão) — tudo no M5, render Full HD 30 fps. Detalhe, licenças e
-  comparativos medidos em **`docs/ASSETS.md`**.
+  Edge padrão) — tudo no M5, render Full HD 30 fps. Personagens
+  profissionais em Rive são **autorações próprias** (`assets/rive-src/`).
+  **Licença liberada em tudo:** só CC0/domínio público/criação própria —
+  asset CC BY não entra. Detalhe e comparativos em **`docs/ASSETS.md`**.
 - **Gramática/oratória sempre:** frases completas e variadas, pontuação
   guiando as pausas, legenda quebrada por sintaxe. Conto fechado **nunca**
   termina com “continua no próximo episódio”.

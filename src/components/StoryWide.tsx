@@ -15,6 +15,7 @@ import {FORMATS, FormatKey, THEMES, Theme} from '../theme';
 import {Background, FitHeight, Footer, Header, StageContext, VISUAL_HEIGHTS, estimateStageH, fontFamily} from './Template';
 import {PeepFigure, TableauVisual} from './Tableau';
 import {LottieScene} from './LottieScene';
+import {RiveScene} from './RiveScene';
 import timingsStory from '../data/timings-story.json';
 
 type Word = {t: string; startMs: number; endMs: number};
@@ -42,6 +43,7 @@ type Scene = {
   peep?: string;
   speaker?: string;
   asset?: string;
+  animation?: string;
 };
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -833,6 +835,9 @@ const SceneVisual: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => 
       break;
     case 'lottie':
       content = <LottieScene name={scene.asset ?? 'salto'} height={430} />;
+      break;
+    case 'rive':
+      content = <RiveScene file={scene.asset ?? 'kiko'} animation={scene.animation} height={430} />;
       break;
     default:
       return <TitleCard scene={scene} theme={theme} />;

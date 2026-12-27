@@ -34,7 +34,44 @@ Regras: personagem recorrente **entra no registro antes** de estrear (nunca
 mude cor/voz de quem já publicou sem registrar); o `check_layout.py` reprova
 `peep`/`speaker` fora do elenco e registro incompleto.
 
-## Rig de personagem (`src/components/Character.tsx`)
+## Personagens profissionais em Rive (`@remotion/rive`) — só assets próprios/CC0
+
+**Política de licença (inegociável):** só entra asset **CC0, domínio público
+ou criado por nós** — o conteúdo é publicado como obra própria, sem crédito
+devido e sem risco. Assets de terceiros usados apenas como **referência de
+estudo** (proporções, rig, timing) em 2026-12-27 — mascotes Charmotion e o
+"Turn & Talk" do Marketplace (CC BY) — foram testados e **removidos**; ver
+`public/rive/LICENSES.md`.
+
+O caminho de qualidade visual liberado é **autorar nossos próprios `.riv`**
+com o Rive CLI (instalado via Homebrew; autorar/verificar funciona offline
+sem login):
+
+- Fonte versionada: `assets/rive-src/bibo/` (`gen.py` gera `scene.rml`:
+  formas vetoriais em camadas + grupos-pivô de ombro/cotovelo/quadril +
+  animações lineares `idle`/`wave`/`talk`/`happy` amostradas em senos).
+  Atenção: no Rive o **primeiro filho desenha por cima** — o gerador inverte.
+- QA visual sem `.riv`: `rive . --verify` (compila) e
+  `rive . --screenshot=<png> --advance=<frames@60fps>` (frame headless).
+- Publicar o `.riv` (requer login do USUÁRIO no navegador — nunca no chat):
+  `rive login` uma vez; depois
+  `cd assets/rive-src/bibo && rive . --publish=local` →
+  `cp build/bibo.riv ../../../public/rive/bibo.riv`. Conferir o arquivo
+  renderizado (marca d'água de plano grátis é risco conhecido — se houver,
+  tratar com o dono da conta).
+- Cena no vídeo: `{visual: "rive", asset: "bibo", animation: "wave"}` —
+  o `RemotionRiveCanvas` oficial toca animações **lineares** por nome,
+  sincronizado por frame. State machines interativas exigem driver próprio
+  via `@rive-app/canvas-advanced` (futuro).
+- Novo personagem = copiar `gen.py`, trocar proporções/cores/cabelo e as
+  curvas de pose; elenco nomeado de histórias ganha campo `rive` quando
+  cada um tiver seu `.riv` autorado.
+
+Uso por tipo de conteúdo: mascotes/kids e heróis → Rive próprio; histórias
+com elenco completo → rig de código (elenco) até autorarmos cada um em Rive.
+Demo: composição `RiveDemo` (ativa após publicar o `bibo.riv`).
+
+## Rig de personagem (`src/components/Character.tsx`) — elenco nomeado
 
 Personagem flat desenhado/animado **em código** (puro por frame, determinístico):
 
@@ -46,9 +83,10 @@ Personagem flat desenhado/animado **em código** (puro por frame, determinístic
 - boca falante por amplitude da voz (`talkPose`), adereços `torch`/`umbrella`
 - biblioteca de poses: `wavePose`, `pointPose`, `hugPose`, `talkPose`, `walkPose`
 
-Limite honesto: flat 2D frontal (sem virar em 3D nem dedos individuais) —
-ilustração animada limpa, não atuação realista. Demo: composição
-`CharacterDemo` (acenar · apontar · caminhar · abraçar).
+Limite honesto: flat 2D frontal com formas primitivas — movimento certo,
+arte simples (comparado ao Rive, parece montagem). Manter p/ o elenco fixo
+de histórias (coerência de nomes/figurino/voz); preferir Rive quando o
+asset couber na cena. Demo: composição `CharacterDemo`.
 
 ## Fontes integradas / prontas
 
@@ -59,7 +97,8 @@ ilustração animada limpa, não atuação realista. Demo: composição
 | **Lottie** (`@remotion/lottie`) | Animações prontas (JSON) em loop | por arquivo (ver lote) | ✅ integrado: cena `lottie` + `public/lottie/salto.json` (original do repo) |
 | **Wikimedia Commons** | Vídeo/foto reais via API pública **sem chave/limite** | **por arquivo** (CC BY / CC BY-SA etc. — conferir e atribuir quando exigido) | ✅ `tools/fetch_footage.py --scrape` (padrão) |
 | **Pexels / Pixabay** | Vídeo real via API grátis (limite ~200 req/h) | Pexels: livre s/ atribuição | ⚠️ scrape hoje responde **403** (anti-bot) nos dois; API com chave grátis funciona (`--source pexels` sem `--scrape`) |
-| **Humaaans** (humaaans.com) | Pessoas mix-and-match p/ cenas | conferir termos antes de redistribuir | roadmap sob demanda |
+| **Rive** (`@remotion/rive`) | Personagens profissionais rigados autorados por nós | **próprio/CC0 apenas** (política do projeto) | ✅ integrado: cena `rive` + Bibo autoral (ver acima) |
+| **Humaaans** (humaaans.com / GitHub Calinou) | Pessoas ilustradas mix-and-match (partes SVG: cabeça/corpo/roupas) | CC BY 4.0 | ❌ fora da política (exige crédito) — só referência de estudo |
 | **unDraw** (undraw.co) | Ilustrações customizáveis por cor | licença do site; não redistribuir packs inalterados | roadmap sob demanda |
 | **OpenMoji / Twemoji** | Objetos/emoji vetoriais | OpenMoji CC-BY-SA 4.0 · Twemoji CC-BY 4.0 (atribuição!) | opcional c/ atribuição |
 
@@ -83,8 +122,8 @@ Licença de cada JSON de terceiro anotada junto do arquivo.
 ## Quem cobre o quê (Open Peeps não basta sozinho)
 | Camada | Fonte principal | Alternativas |
 |---|---|---|
-| Personagens (rostos/bustos) | Open Peeps ✅ (via elenco) | Humaaans (corpos inteiros) |
-| Personagens animados (gestos/andar/abraço) | Rig `Character` ✅ (via elenco) | Lottie/Rive prontos |
+| Personagens (rostos/bustos) | Open Peeps ✅ (via elenco) · avatares Rive ✅ | Humaaans (corpos inteiros) |
+| Personagens animados (gestos/andar/abraço) | **Rive autoral** ✅ (Bibo; recipe no gen.py p/ novos) p/ mascotes/kids; rig `Character` ✅ p/ elenco nomeado de histórias | Lottie próprio |
 | Objetos/ícones | Lucide ✅ | OpenMoji/Twemoji, Lottie |
 | Cenários/ambientes | SVG animado do `Tableau` ✅ (parlor/harbor/stairwell/garden/city-night) | unDraw, footage |
 | Movimento pronto | Lottie ✅ | springs do Remotion |
@@ -131,9 +170,11 @@ e inconsistente p/ produção: não é o caminho do template. Nada aqui depende
 disso; é camada opcional e paga em tempo, não em dinheiro.
 
 ## Regras p/ assets novos
-1. Conferir a licença na fonte e anotar no lote (nome da fonte + licença)
-   antes de commitar. Footage/modelos baixados ficam fora do git
-   (`assets/footage/`, `assets/voices/` no `.gitignore`).
+1. **Só CC0/domínio público/criação própria** (uso liberado, sem crédito
+   devido) — CC BY e afins ficam FORA, mesmo permitidos com atribuição;
+   referência de terceiros serve só p/ estudo, nunca embarcada. Anotar
+   fonte+licença no lote antes de commitar. Footage/modelos baixados ficam
+   fora do git (`assets/footage/`, `assets/voices/` no `.gitignore`).
 2. Normalizar: SVG com `currentColor`/tokens quando possível.
 3. Registrar a altura máxima do componente em `VISUAL_HEIGHTS`
    (`src/components/Template.tsx`) **e** em `tools/check_layout.py`.

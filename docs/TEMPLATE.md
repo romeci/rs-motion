@@ -70,6 +70,9 @@ sem balões de chat e sem dots de progresso (removidos por design).
   objetos, Lottie, footage Wikimedia sem chave) a desenhar forma nova à
   mão. Gestos/expressões: rig `Character` (biblioteca de poses) antes de
   inventar desenho novo. Licenças e pipeline: `docs/ASSETS.md`.
+- **Licença liberada sempre:** só CC0/domínio público/criação própria
+  (personagens Rive autorados em `assets/rive-src/`). Asset CC BY ou sem
+  licença verificada NÃO entra — referência externa é só p/ estudo.
 - Voz: Edge TTS é o padrão aprovado; `--tts piper|kokoro` no prep gera a
   narração 100% local (mesmo alinhamento Whisper/karaokê), com voz por
   `speaker` do elenco.

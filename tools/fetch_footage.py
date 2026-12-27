@@ -4,6 +4,7 @@
 Dois modos, ambos sem saldo:
   --scrape (padrão novo)  : sem chave —
     wikimedia (padrão)    : API pública do Commons, sem chave e sem limite;
+                            filtro de licença CC0/domínio público (política do projeto);
     pexels/pixabay        : página pública (best-effort; hoje os dois sites
                             respondem 403 p/ automação — tratar como contingência).
   (sem --scrape)          : API oficial Pexels (requer PEXELS_API_KEY grátis;
@@ -35,8 +36,8 @@ def scrape_wikimedia(query, count, out):
     """Wikimedia Commons: API pública SEM chave e sem limite prático."""
     api = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
         "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
-        "gsrlimit": max(count * 5, 10), "gsrsearch": f"{query} filetype:video",
-        "prop": "imageinfo|videoinfo", "iiprop": "url|size|mime", "viprop": "url|size|derivatives",
+        "gsrlimit": max(count * 10, 25), "gsrsearch": f"{query} filetype:video",
+        "prop": "imageinfo|videoinfo", "iiprop": "url|size|mime|extmetadata", "viprop": "url|size|derivatives",
     })
     print(f"buscando {api}")
     # Wikimedia pede UA descritivo com contato (política de robôs) — senão 429.
@@ -73,10 +74,18 @@ def scrape_wikimedia(query, count, out):
         url = ii.get("url") or ""
         return url if url.endswith((".mp4", ".webm")) else None
 
+    def libera(page):
+        """Política do projeto: só CC0/domínio público (sem crédito devido)."""
+        ii = (page.get("imageinfo") or [{}])[0]
+        lic = ((ii.get("extmetadata") or {}).get("LicenseShortName") or {}).get("value", "")
+        return lic.strip().lower() in ("cc0", "public domain")
+
     n = 0
     for page in (data.get("query", {}).get("pages") or {}).values():
         if n >= count:
             break
+        if not libera(page):
+            continue
         link = pick(page)
         if not link:
             continue
@@ -97,7 +106,7 @@ def scrape_wikimedia(query, count, out):
             print(f"  falhou ({e}), seguindo")
             continue
         n += 1
-    print(f"{n} arquivo(s) em {out} (licença: conferir por arquivo na página do Commons; maioria CC BY/CC BY-SA)")
+    print(f"{n} arquivo(s) em {out} (só CC0/domínio público — política de licença do projeto)")
     return 0 if n else 1
 
 def scrape(query, count, out, source):
