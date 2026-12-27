@@ -1,71 +1,122 @@
 # Oratória, fonética e escrita para narração em pt-BR (padrão rs-motion)
 
-Regras obrigatórias para qualquer história, tutorial ou texto falado —
-agente e pipeline (`dashboard/server.py` + `tools/prep.py`) aplicam isto.
-Fontes estudadas em 2026-12-27:
+Estudo consolidado em 2026-12-27 — vale para **qualquer** história, tutorial
+ou texto falado do projeto. Agente e pipeline (`dashboard/server.py`,
+`tools/prep.py`) aplicam estas regras.
 
-- AudiAI — “Como escrever textos que soam naturais quando narrados por IA”:
+Fontes:
+- Vocativo: Mundo Educação (UOL) — https://mundoeducacao.uol.com.br/gramatica/o-uso-virgula-no-vocativo.htm
+- Vírgula antes do “e”: Manual de Comunicação do Senado —
+  https://www12.senado.leg.br/manualdecomunicacao/estilos/virgula-antes-da-conjuncao-e
+  e Dicio — https://www.dicio.com.br/virgula-antes-do-e-quando-usar/
+- Texto natural p/ TTS: AudiAI —
   https://audiai.com.br/blog/como-escrever-textos-que-soam-naturais-quando-narrados-por-ia
-- Deepnia — “Ritmo e pausas na narração com voz IA”:
+- Ritmo/pausas: Deepnia —
   https://deepnia.com/pt/blog/ritmo-e-pausas-na-narracao-com-ia
-- ManyMotion — “Roteiro de narração: método, estrutura e exemplos”:
+- Roteiro p/ o ouvido (método/estrutura): ManyMotion —
   https://manymotion.com/pt/blog/how-to-write-a-voiceover-script
-- SceneMixer — “Escreva ganchos e cliffhangers no seu roteiro de drama curto”:
+- Ganchos/cliffhangers: SceneMixer —
   https://scenemixer.com/pt/guides/write-hooks-and-cliffhangers-into-your-script/
 
-## 1. Estrutura (toda história)
+## 1. Vocativo — a vírgula é ortografia; o fluxo é prosódia
 
-1. **Gancho na 1ª frase** (< 10 palavras): comece no meio do conflito/pergunta,
-   nunca com ambientação (“Bom dia”, apresentação longa).
-2. **Problema → desenvolvimento → virada → fecho**: uma ideia por bloco;
-   cada cena tem alguém querendo algo e algo atrapalhando.
-3. **Partes são vídeos separados**: história longa = vários projetos/MP4s.
-   Nunca “Parte 1/2/3” dentro de um vídeo só nem no texto das falas.
-4. **Cliffhanger no fim de cada parte** (exceto a última): pergunta aberta,
-   revelação parcial ou chegada — uma frase que instiga o próximo episódio.
-   A última parte **só fecha**: sem gancho, sem “continua no próximo episódio”.
+Regra gramatical (Mundo Educação/TJSC): o vocativo é termo isolado, separado
+por vírgula **nas três posições** — início (vírgula depois), meio (entre
+vírgulas), fim (vírgula antes). Sem ela, a frase fica errada na escrita:
+“Calma, Beatriz, eu vou investigar…” ✓ · “Obrigada, pessoal!” ✓ (escrita).
 
-## 2. Escrita para o ouvido (fluxo natural)
+O erro que o ouvido percebe não é a vírgula — é **fragmentar o vocativo como
+frase sozinha**: “Calma, Beatriz.” + ponto final cria unidade entonacional
+própria, com pausa de fim de frase e queda melódica — soa como ordem picotada,
+ninguém fala assim. Correto para fala natural: **um só fluxo por fala**,
+vocativo integrado à oração (“Calma, Beatriz, eu vou investigar cada pista.”),
+com a pausa curta de vírgula — que é exatamente a pausa que a gramática manda
+marcar. Regra prática:
 
-1. **Uma ideia por frase**, 8–15 palavras em média; frases curtas respiram.
-2. **Fluxo único por fala**: NÃO usar fragmentos soltos como frases
-   (“Calma, Beatriz.” sozinho cria pausa artificial de fim de frase no TTS e
-   soa falso — ninguém fala assim). Vocativo vai integrado à frase:
-   “Calma, Beatriz, eu vou investigar cada pista.”
-3. **Sem vírgula antes de “e” aditivo** no meio da frase (“…, e vou…” pausa
-   errada); vírgula só antes de adversativa (mas/porém) ou lista real.
-4. **Não quebrar grupo de sentido** só para furar pausa; corte depois da ideia
-   completa. Acúmulo de vírgulas/travessões/reticências altera a entonação de
-   forma imprevisível — reticências: no máximo 1 por história, só no clímax.
-5. **Pontuação = direção**: vírgula = respiro curto; ponto = pausa maior;
-   frase curta sozinha = peso. Se a pausa soou apressada, reduza densidade,
-   não só a velocidade.
-6. **Números por extenso** (“trinta e nove reais”, “primeiro lugar”), siglas
-   separadas (“C E P”), nada de símbolos/listas/marcadores de tela no texto.
-7. **Ler em voz alta e cortar**: orçamento de 2–2,5 palavras/segundo
-   (~130–150 ppm); mire no limite inferior — 10% de respiro vale mais que
-   10% de palavras. Uma síntese por fala/cena, nunca fragmentar o texto.
-8. **Teste curto antes do todo** e escuta do arquivo final completo; mude uma
-   variável por vez (texto, voz, velocidade) para saber o que resolveu.
+- Vocativo abre a fala → integra na mesma frase (separar só para chamar
+  atenção de verdade, com exclamação: “Beatriz! Olha isso.”).
+- “Obrigada, pessoal!” isolado soa como duas frases no TTS; preferir
+  reescrever sem vocativo separado (“Muito obrigada a todos!”).
 
-## 3. Fonética e entonação
+## 2. Vírgula antes do “e”
 
-1. **Texto ortográfico correto na legenda**; a pronúncia é resolvida na síntese
-   por `data/pronunciacao.json` (respelling aplicado em `tools/prep.py`,
-   frases com prioridade sobre palavras). Palavra estranha/estrangeira fora
-   do dicionário: escreva no cadastro de pronúncia **antes** de gerar.
-2. **Entonação por fala (`fx`)**: `normal` (padrão), `whisper` (segredo,
-   −6% volume), `tense` (clímax), `reveal` (revelação/fecho) — só ritmo/volume,
-   nunca pitch (muda a voz). Lia (criança) mais rápida.
-3. **Normalização só do áudio** (`dashboard/server.py`): remove vírgula antes
-   de “e” aditivo e costura fragmento de vocativo inicial na frase seguinte —
-   a legenda mantém o texto original do roteiro.
+Regra (Senado/Dicio): **normalmente não se usa** — “e” aditivo liga termos de
+mesma função sem pausa. Vírgula antes do “e” só quando:
 
-## 4. Checklist antes de renderizar
+1. há ideia intercalada antes do “e” (“Resgatei um gato, que estava faminto,
+   e levei para casa.”);
+2. repetição enfática do “e” (literário);
+3. **sujeitos diferentes + ambiguidade** sem a vírgula (Senado: os dois
+   requisitos juntos; sem ambiguidade, é facultativa).
 
-- [ ] Primeira fala = gancho (< 10 palavras, já no conflito)
-- [ ] Cada fala: 1 ideia, fluxo único, sem fragmento solto nem “X, e …”
-- [ ] Sem “Nome:” no texto, sem “Parte N” no vídeo, sem reticências extras
-- [ ] Cenário e gesto coerentes com o texto; fx só onde há motivo
-- [ ] Fins de parte (exceto última) = cliffhanger; última = só fecho
-- [ ] Áudio regenerado DEPOIS do texto final; escutado no MP4 exportado
+Na fala, causa o mesmo problema do vocativo: “Eu sou o Ernesto**,** e vou…”
+marca pausa e quebra o grupo de sentido. Escrita: sem vírgula (mesmo sujeito
+aditivo). Antes de “mas/porém” a vírgula adversativa é a normal.
+
+## 3. Construção da frase falada (uma ideia por frase)
+
+- **Uma ideia por frase**, 8–15 palavras em média; frase longa e cheia de
+  subordinadas cansa e faz a voz “correr” (AudiAI/ManyMotion).
+- Ordem direta SVO, verbos de ação no lugar de substantivos abstratos,
+  palavras do dia a dia, falar com “você” quando é a audiência.
+- Não quebrar grupo de sentido por fumaça de pausa: corte depois da ideia
+  completa (Deepnia). Se a sintaxe exige esforço, **reescreva** — desacelerar
+  a voz inteira não corrige sintaxe ruim.
+- Ritmo-alvo ≈ 130–150 palavras/min (2–2,5/s); mire no limite inferior e
+  deixe ~10% de respiro. Ler em voz alta cronometrando e cortar.
+- Números, datas e siglas **por extenso, como se fala** (“primeiro lugar”,
+  “dois mil e vinte e seis”, “C E P”); nada de símbolos/listas/marcadores de
+  tela no texto falado — transforme em frase (“Primeiro… Em seguida… Por fim…”).
+- Última frase = a memorável (chamada, pergunta ou fecho curto) — é a que fica.
+
+## 4. Prosódia e pausas (o que o TTS faz com a pontuação)
+
+- Vírgula ≈ respiro curto (~0,5s entre ideias); ponto = pausa maior;
+  reticências = suspense (moderar: acúmulo de vírgulas/travessões/reticências
+  muda a entonação de forma imprevisível).
+- Fragmento solto (“Calma, Beatriz.”, “Obrigada, pessoal!” como unidades
+  separadas) vira unidade entonacional própria no TTS = pausa/publicidade
+  falsa. Fluxo único por fala evita isso.
+- Comece pela pontuação natural; marcação explícita de pausa só onde importa
+  (aqui resolvemos no texto: reescrever, não forçar velocidade).
+- Teste curto comparável antes do todo; mude **uma** variável por vez e ouça
+  o arquivo final completo (Deepnia/AudiAI).
+
+## 5. Fonética pt-BR aplicada à síntese
+
+- Vogais tônicas × átonas mudam o som (é/ê, ó/ô abertos/fechados) — é onde o
+  TTS erra: heterófonas (“sede”, “gosto”, “cor”, “olho”) dependem do sentido.
+  Solução do projeto: `data/pronunciacao.json` (respelling só no áudio;
+  legenda mantém a ortografia), frases com prioridade sobre palavras;
+  palavra nova problemática entra no dicionário **antes** de gerar.
+- Redução vocálica átona final e nasalização fazem parte da fala natural —
+  por isso se escreve para o ouvido, não para a página.
+- Entonação ≠ pitch: aqui variamos só ritmo/volume (`fx`: normal/whisper/
+  tense/reveal — nunca mexer no pitch, senão troca a voz).
+
+## 6. Estrutura narrativa e cliffhanger (SceneMixer/ManyMotion)
+
+- **Abertura no conflito**: primeira frase já levanta pergunta (< 10 palavras);
+  ambientação vem depois, se vier.
+- Cada cena: alguém quer algo, algo atrapalha. Pensamento interno vira fala/ação.
+- **Partes são vídeos separados** (um arquivo por parte). Cada parte (exceto
+  a última) termina **um compasso antes da resposta**: pergunta aberta,
+  revelação parcial, chegada iminente — variando o tipo de gancho.
+  A última parte só fecha, sem gancho e sem “continua no próximo episódio”.
+- Nada de “Parte 1/2/3” dentro do vídeo nem no texto das falas (a série se
+  entende pela ordem dos arquivos na biblioteca).
+
+## 7. Auditoria — mistério atual (parte 1, falas reescritas)
+
+| Fala | Veredito pelas regras acima |
+|---|---|
+| “Ernesto, o Bidu sumiu ontem à noite e a porta do jardim estava aberta!” | ✓ vocativo integrado, fluxo único, sem vírgula antes do “e” |
+| “A porta do jardim estava aberta. Eu não sei quem abriu.” | △ duas frases curtas ok, mas perde fluxo; melhor fundir: “…aberta e eu não sei quem abriu.” |
+| “Calma, Beatriz, eu vou investigar cada pista com atenção.” | ✓ sem fragmento; vocativo entre vírgulas na mesma unidade |
+| “Mas quem abriu aquela porta ontem à noite?” (gancho) | ✓ pergunta final de parte, tensão |
+| “Eu sou a Clara e vi a porta balançar ao vento, mas não vi ninguém sair.” | ✓ vírgula adversativa antes de “mas” |
+| “Eu sou a Lia e vi uma sombra pequena perto da roseira antes do galo cantar.” (whisper) | ✓ |
+| “Muito obrigada a todos! O Bidu apareceu são e salvo.” (fecho) | ✓ sem vocativo com pausa falsa; fecha sem gancho |
+
+Correção pendente de aplicação: fundir as duas frases da fala 2 da parte 1
+(efeito no texto da legenda e no áudio — regenerar só essa parte).
