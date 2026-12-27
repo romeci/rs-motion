@@ -1,56 +1,65 @@
 {
- "voice": "pt-BR-FranciscaNeural",
- "totalSec": 29.342108843537414,
- "totalFrames": 880,
+ "voice": "pt-BR-AntonioNeural",
+ "totalSec": 69.35605442176872,
+ "totalFrames": 2081,
  "scenes": [
   {
    "visual": "title-card",
-   "title": "A REVELAÇÃO",
-   "sub": "Parte 3 — o que a luz esconde",
-   "say": "Na terceira noite, Marina abriu a porta que passara trinta anos fechada.",
-   "audDur": 4.7280272108843535,
-   "durSec": 5.278027210884353,
+   "title": "A SALA SECRETA",
+   "sub": "o que a luz escondia",
+   "phrases": [
+    {
+     "t": "Na terceira noite, Marina abriu a porta que passara trinta anos fechada.",
+     "fx": "reveal"
+    },
+    {
+     "t": "E lá dentro, um rádio ainda estava ligado.",
+     "fx": "whisper"
+    }
+   ],
+   "audDur": 8.46,
+   "durSec": 8.860000000000001,
    "startFrame": 0,
-   "durFrames": 158,
+   "durFrames": 266,
    "words": [
     {
      "t": "Na",
      "startMs": 0,
-     "endMs": 260
+     "endMs": 280
     },
     {
      "t": "terceira",
-     "startMs": 260,
-     "endMs": 740
+     "startMs": 280,
+     "endMs": 680
     },
     {
      "t": "noite,",
-     "startMs": 740,
-     "endMs": 1000
+     "startMs": 680,
+     "endMs": 980
     },
     {
      "t": "Marina",
-     "startMs": 1220,
-     "endMs": 1380
+     "startMs": 1340,
+     "endMs": 1460
     },
     {
      "t": "abriu",
-     "startMs": 1380,
-     "endMs": 1820
+     "startMs": 1460,
+     "endMs": 1800
     },
     {
      "t": "a",
-     "startMs": 1820,
-     "endMs": 1900
+     "startMs": 1800,
+     "endMs": 1940
     },
     {
      "t": "porta",
-     "startMs": 1900,
-     "endMs": 2180
+     "startMs": 1940,
+     "endMs": 2200
     },
     {
      "t": "que",
-     "startMs": 2180,
+     "startMs": 2200,
      "endMs": 2360
     },
     {
@@ -66,20 +75,60 @@
     {
      "t": "anos",
      "startMs": 3020,
-     "endMs": 3280
+     "endMs": 3320
     },
     {
      "t": "fechada.",
-     "startMs": 3280,
-     "endMs": 3880
+     "startMs": 3320,
+     "endMs": 3860
+    },
+    {
+     "t": "E",
+     "startMs": 4500,
+     "endMs": 5080
+    },
+    {
+     "t": "lá",
+     "startMs": 5080,
+     "endMs": 5200
+    },
+    {
+     "t": "dentro,",
+     "startMs": 5200,
+     "endMs": 5640
+    },
+    {
+     "t": "um",
+     "startMs": 5980,
+     "endMs": 6140
+    },
+    {
+     "t": "rádio",
+     "startMs": 6140,
+     "endMs": 6500
+    },
+    {
+     "t": "ainda",
+     "startMs": 6500,
+     "endMs": 6720
+    },
+    {
+     "t": "estava",
+     "startMs": 6720,
+     "endMs": 7020
+    },
+    {
+     "t": "ligado.",
+     "startMs": 7020,
+     "endMs": 7520
     }
    ]
   },
   {
    "visual": "dialogue",
-   "title": "A SALA SECRETA",
-   "sub": "embaixo do farol",
-   "say": "Marina desce até a sala secreta. Ernesto confessa o que o farol escondia.",
+   "title": "EMBAIXO DO FAROL",
+   "sub": "um rádio ligado há trinta anos",
+   "say": "Escadas de ferro, cheiro de mofo e sal. No fundo, uma sala — e um rádio chiando no escuro.",
    "lines": [
     {
      "from": "user",
@@ -91,155 +140,580 @@
      "from": "bot",
      "name": "Ernesto Vale",
      "color": "#8A5A2B",
-     "text": "Augusto escondia os navios que chegavam no escuro. Ele apagava o farol para eles passarem."
-    }
-   ],
-   "audDur": 5.136009070294785,
-   "durSec": 5.6860090702947845,
-   "startFrame": 158,
-   "durFrames": 171,
-   "words": [
-    {
-     "t": "Marina",
-     "startMs": 0,
-     "endMs": 500
+     "text": "Augusto escondia os navios que chegavam no escuro."
     },
     {
-     "t": "desce",
-     "startMs": 500,
+     "from": "user",
+     "name": "Marina Costa",
+     "color": "#2F7FB8",
+     "text": "Ele apagava o farol... para eles passarem?"
+    }
+   ],
+   "audDur": 7.2719727891156465,
+   "durSec": 7.671972789115647,
+   "startFrame": 266,
+   "durFrames": 230,
+   "words": [
+    {
+     "t": "Escadas",
+     "startMs": 0,
+     "endMs": 620
+    },
+    {
+     "t": "de",
+     "startMs": 620,
      "endMs": 820
     },
     {
-     "t": "até",
+     "t": "ferro,",
      "startMs": 820,
-     "endMs": 1040
+     "endMs": 1180
     },
     {
-     "t": "a",
-     "startMs": 1040,
-     "endMs": 1200
+     "t": "cheiro",
+     "startMs": 1540,
+     "endMs": 1700
+    },
+    {
+     "t": "de",
+     "startMs": 1700,
+     "endMs": 1860
+    },
+    {
+     "t": "mofo",
+     "startMs": 1860,
+     "endMs": 2180
+    },
+    {
+     "t": "e",
+     "startMs": 2180,
+     "endMs": 2360
+    },
+    {
+     "t": "sal.",
+     "startMs": 2360,
+     "endMs": 2540
+    },
+    {
+     "t": "No",
+     "startMs": 3220,
+     "endMs": 3580
+    },
+    {
+     "t": "fundo,",
+     "startMs": 3580,
+     "endMs": 3940
+    },
+    {
+     "t": "uma",
+     "startMs": 3940,
+     "endMs": 4400
     },
     {
      "t": "sala",
-     "startMs": 1200,
-     "endMs": 1360
+     "startMs": 4400,
+     "endMs": 4720
     },
     {
-     "t": "secreta.",
-     "startMs": 1360,
-     "endMs": 1960
+     "t": "—",
+     "startMs": 4720,
+     "endMs": 4780
     },
+    {
+     "t": "e",
+     "startMs": 4721,
+     "endMs": 5080
+    },
+    {
+     "t": "um",
+     "startMs": 5080,
+     "endMs": 5220
+    },
+    {
+     "t": "rádio",
+     "startMs": 5220,
+     "endMs": 5540
+    },
+    {
+     "t": "chiando",
+     "startMs": 5540,
+     "endMs": 5900
+    },
+    {
+     "t": "no",
+     "startMs": 5900,
+     "endMs": 6060
+    },
+    {
+     "t": "escuro.",
+     "startMs": 6060,
+     "endMs": 6400
+    }
+   ]
+  },
+  {
+   "visual": "dialogue",
+   "title": "A CONFISSÃO",
+   "sub": "Ernesto abre o jogo",
+   "phrases": [
+    {
+     "t": "Ernesto demorou a falar. Quando falou, a voz dele falhou.",
+     "fx": "tense"
+    },
+    {
+     "t": "Ele apagava a luz. Os navios passavam. Trinta anos de segredo.",
+     "fx": "reveal"
+    }
+   ],
+   "lines": [
+    {
+     "from": "user",
+     "name": "Marina Costa",
+     "color": "#2F7FB8",
+     "text": "Então foi assim que ele ensinou o senhor a guardar o segredo?"
+    },
+    {
+     "from": "bot",
+     "name": "Ernesto Vale",
+     "color": "#8A5A2B",
+     "text": "Ele apagava a luz... e os navios passavam no escuro."
+    }
+   ],
+   "audDur": 10.572018140589568,
+   "durSec": 10.972018140589569,
+   "startFrame": 496,
+   "durFrames": 329,
+   "words": [
     {
      "t": "Ernesto",
-     "startMs": 2260,
-     "endMs": 2640
+     "startMs": 0,
+     "endMs": 540
     },
     {
-     "t": "confessa",
-     "startMs": 2640,
-     "endMs": 3220
+     "t": "demorou",
+     "startMs": 540,
+     "endMs": 920
     },
     {
-     "t": "o",
-     "startMs": 3220,
-     "endMs": 3280
+     "t": "a",
+     "startMs": 920,
+     "endMs": 1040
     },
     {
-     "t": "que",
-     "startMs": 3280,
-     "endMs": 3360
+     "t": "falar.",
+     "startMs": 1040,
+     "endMs": 1320
     },
     {
-     "t": "o",
-     "startMs": 3360,
-     "endMs": 3440
+     "t": "Quando",
+     "startMs": 1940,
+     "endMs": 2260
     },
     {
-     "t": "farol",
-     "startMs": 3440,
-     "endMs": 3680
+     "t": "falou,",
+     "startMs": 2380,
+     "endMs": 2540
     },
     {
-     "t": "escondia.",
-     "startMs": 3680,
-     "endMs": 4280
+     "t": "a",
+     "startMs": 2800,
+     "endMs": 2920
+    },
+    {
+     "t": "voz",
+     "startMs": 2920,
+     "endMs": 3120
+    },
+    {
+     "t": "dele",
+     "startMs": 3120,
+     "endMs": 3380
+    },
+    {
+     "t": "falhou.",
+     "startMs": 3380,
+     "endMs": 3740
+    },
+    {
+     "t": "Ele",
+     "startMs": 4300,
+     "endMs": 4980
+    },
+    {
+     "t": "apagava",
+     "startMs": 4980,
+     "endMs": 5440
+    },
+    {
+     "t": "a",
+     "startMs": 5440,
+     "endMs": 5740
+    },
+    {
+     "t": "luz.",
+     "startMs": 5740,
+     "endMs": 5800
+    },
+    {
+     "t": "Os",
+     "startMs": 6560,
+     "endMs": 6840
+    },
+    {
+     "t": "navios",
+     "startMs": 6840,
+     "endMs": 7120
+    },
+    {
+     "t": "passavam.",
+     "startMs": 7120,
+     "endMs": 7740
+    },
+    {
+     "t": "Trinta",
+     "startMs": 8400,
+     "endMs": 8860
+    },
+    {
+     "t": "anos",
+     "startMs": 8860,
+     "endMs": 9200
+    },
+    {
+     "t": "de",
+     "startMs": 9200,
+     "endMs": 9360
+    },
+    {
+     "t": "segredo.",
+     "startMs": 9360,
+     "endMs": 9800
     }
    ]
   },
   {
    "visual": "quote",
-   "title": "A CONFISSÃO",
-   "sub": "carta encontrada na sala secreta",
-   "say": "Augusto não desapareceu. Ele se escondeu. E confessou tudo numa carta.",
+   "title": "A CONFISSÃO — CARTA",
+   "sub": "encontrada na sala secreta",
+   "phrases": [
+    {
+     "t": "Na carta, Augusto confessou:",
+     "fx": "normal"
+    },
+    {
+     "t": "Eu não desapareci. Eu me escondi do único crime que cometi: deixar passar.",
+     "fx": "whisper"
+    }
+   ],
    "text": "“Eu não desapareci. Eu me escondi do único crime que cometi: deixar passar.”",
    "author": "— Augusto Lins, carta na sala secreta",
-   "audDur": 5.424036281179139,
-   "durSec": 5.9740362811791385,
-   "startFrame": 329,
-   "durFrames": 179,
+   "audDur": 9.54,
+   "durSec": 9.94,
+   "startFrame": 825,
+   "durFrames": 298,
    "words": [
     {
-     "t": "Augusto",
+     "t": "Na",
      "startMs": 0,
-     "endMs": 700
+     "endMs": 280
+    },
+    {
+     "t": "carta,",
+     "startMs": 280,
+     "endMs": 660
+    },
+    {
+     "t": "Augusto",
+     "startMs": 880,
+     "endMs": 1340
+    },
+    {
+     "t": "confessou:",
+     "startMs": 1340,
+     "endMs": 1840
+    },
+    {
+     "t": "Eu",
+     "startMs": 2360,
+     "endMs": 3100
     },
     {
      "t": "não",
+     "startMs": 3100,
+     "endMs": 3320
+    },
+    {
+     "t": "desapareci.",
+     "startMs": 3320,
+     "endMs": 4080
+    },
+    {
+     "t": "Eu",
+     "startMs": 4840,
+     "endMs": 5280
+    },
+    {
+     "t": "me",
+     "startMs": 5280,
+     "endMs": 5380
+    },
+    {
+     "t": "escondi",
+     "startMs": 5380,
+     "endMs": 5889
+    },
+    {
+     "t": "do",
+     "startMs": 5889,
+     "endMs": 6080
+    },
+    {
+     "t": "único",
+     "startMs": 6080,
+     "endMs": 6300
+    },
+    {
+     "t": "crime",
+     "startMs": 6300,
+     "endMs": 6620
+    },
+    {
+     "t": "que",
+     "startMs": 6620,
+     "endMs": 6820
+    },
+    {
+     "t": "cometi:",
+     "startMs": 6820,
+     "endMs": 7300
+    },
+    {
+     "t": "deixar",
+     "startMs": 7740,
+     "endMs": 8020
+    },
+    {
+     "t": "passar.",
+     "startMs": 8020,
+     "endMs": 8520
+    }
+   ]
+  },
+  {
+   "visual": "dialogue",
+   "title": "O CAPITÃO CHEGA",
+   "sub": "Rui sabia mais do que disse",
+   "say": "O capitão Rui apareceu na escada sem ser chamado. E trouxe a última peça.",
+   "lines": [
+    {
+     "from": "user",
+     "name": "Marina Costa",
+     "color": "#2F7FB8",
+     "text": "Os registros não queimaram, capitão. O senhor os escondeu."
+    },
+    {
+     "from": "bot",
+     "name": "Capitão Rui",
+     "color": "#3B6EA5",
+     "text": "O Augusto salvou meu navio naquela noite. Eu devia a ele o silêncio."
+    }
+   ],
+   "audDur": 6.024036281179138,
+   "durSec": 6.424036281179139,
+   "startFrame": 1123,
+   "durFrames": 193,
+   "words": [
+    {
+     "t": "O",
+     "startMs": 0,
+     "endMs": 260
+    },
+    {
+     "t": "capitão",
+     "startMs": 260,
+     "endMs": 700
+    },
+    {
+     "t": "Rui",
      "startMs": 700,
-     "endMs": 800
+     "endMs": 980
     },
     {
-     "t": "desapareceu.",
-     "startMs": 800,
-     "endMs": 1600
+     "t": "apareceu",
+     "startMs": 980,
+     "endMs": 1460
     },
     {
-     "t": "Ele",
-     "startMs": 1900,
-     "endMs": 2080
+     "t": "na",
+     "startMs": 1460,
+     "endMs": 1580
     },
     {
-     "t": "se",
-     "startMs": 2080,
+     "t": "escada",
+     "startMs": 1580,
+     "endMs": 1960
+    },
+    {
+     "t": "sem",
+     "startMs": 1960,
      "endMs": 2220
     },
     {
-     "t": "escondeu.",
+     "t": "ser",
      "startMs": 2220,
-     "endMs": 2680
+     "endMs": 2440
+    },
+    {
+     "t": "chamado.",
+     "startMs": 2440,
+     "endMs": 2720
     },
     {
      "t": "E",
-     "startMs": 2940,
-     "endMs": 3080
-    },
-    {
-     "t": "confessou",
-     "startMs": 3080,
-     "endMs": 3540
-    },
-    {
-     "t": "tudo",
-     "startMs": 3540,
+     "startMs": 2720,
      "endMs": 3840
     },
     {
-     "t": "numa",
+     "t": "trouxe",
      "startMs": 3840,
-     "endMs": 4120
+     "endMs": 4200
     },
     {
-     "t": "carta.",
-     "startMs": 4120,
-     "endMs": 4560
+     "t": "a",
+     "startMs": 4200,
+     "endMs": 4360
+    },
+    {
+     "t": "última",
+     "startMs": 4360,
+     "endMs": 4700
+    },
+    {
+     "t": "peça.",
+     "startMs": 4700,
+     "endMs": 5180
+    }
+   ]
+  },
+  {
+   "visual": "stat",
+   "title": "TRÊS NAVIOS",
+   "sub": "passaram no escuro",
+   "say": "Três navios passaram naquela noite. Três vidas salvas pelo escuro — e um crime guardado por trinta anos.",
+   "value": 3,
+   "suffix": "",
+   "label": "navios naquela noite",
+   "audDur": 7.56,
+   "durSec": 7.96,
+   "startFrame": 1316,
+   "durFrames": 239,
+   "words": [
+    {
+     "t": "Três",
+     "startMs": 0,
+     "endMs": 340
+    },
+    {
+     "t": "navios",
+     "startMs": 340,
+     "endMs": 760
+    },
+    {
+     "t": "passaram",
+     "startMs": 760,
+     "endMs": 1220
+    },
+    {
+     "t": "naquela",
+     "startMs": 1220,
+     "endMs": 1520
+    },
+    {
+     "t": "noite.",
+     "startMs": 1520,
+     "endMs": 1960
+    },
+    {
+     "t": "Três",
+     "startMs": 2340,
+     "endMs": 3100
+    },
+    {
+     "t": "vidas",
+     "startMs": 3100,
+     "endMs": 3460
+    },
+    {
+     "t": "salvas",
+     "startMs": 3460,
+     "endMs": 3780
+    },
+    {
+     "t": "pelo",
+     "startMs": 3780,
+     "endMs": 4020
+    },
+    {
+     "t": "escuro",
+     "startMs": 4020,
+     "endMs": 4400
+    },
+    {
+     "t": "—",
+     "startMs": 4400,
+     "endMs": 4460
+    },
+    {
+     "t": "e",
+     "startMs": 4401,
+     "endMs": 4820
+    },
+    {
+     "t": "um",
+     "startMs": 4820,
+     "endMs": 4940
+    },
+    {
+     "t": "crime",
+     "startMs": 4940,
+     "endMs": 5160
+    },
+    {
+     "t": "guardado",
+     "startMs": 5160,
+     "endMs": 5640
+    },
+    {
+     "t": "por",
+     "startMs": 5640,
+     "endMs": 5900
+    },
+    {
+     "t": "trinta",
+     "startMs": 5900,
+     "endMs": 6280
+    },
+    {
+     "t": "anos.",
+     "startMs": 6280,
+     "endMs": 6600
     }
    ]
   },
   {
    "visual": "dialogue",
    "title": "O FAROL PISCOU DE NOVO",
-   "sub": "ontem à noite",
-   "say": "Marina pergunta por que contar aquilo depois de trinta anos. Ernesto responde que o farol piscou sozinho ontem.",
+   "sub": "ontem à noite, às 2h26",
+   "phrases": [
+    {
+     "t": "Ernesto contou o resto em voz baixa, olhando para a torre selada:",
+     "fx": "normal"
+    },
+    {
+     "t": "O farol voltou a piscar sozinho. Ontem à noite.",
+     "fx": "whisper"
+    }
+   ],
    "lines": [
     {
      "from": "user",
@@ -254,168 +728,202 @@
      "text": "Porque o farol voltou a piscar sozinho... ontem à noite."
     }
    ],
-   "audDur": 7.008027210884354,
-   "durSec": 7.558027210884354,
-   "startFrame": 508,
-   "durFrames": 227,
+   "audDur": 9.492018140589568,
+   "durSec": 9.892018140589569,
+   "startFrame": 1555,
+   "durFrames": 297,
    "words": [
-    {
-     "t": "Marina",
-     "startMs": 0,
-     "endMs": 440
-    },
-    {
-     "t": "pergunta",
-     "startMs": 440,
-     "endMs": 860
-    },
-    {
-     "t": "por",
-     "startMs": 860,
-     "endMs": 1200
-    },
-    {
-     "t": "que",
-     "startMs": 1200,
-     "endMs": 1340
-    },
-    {
-     "t": "contar",
-     "startMs": 1340,
-     "endMs": 1620
-    },
-    {
-     "t": "aquilo",
-     "startMs": 1620,
-     "endMs": 1920
-    },
-    {
-     "t": "depois",
-     "startMs": 1920,
-     "endMs": 2240
-    },
-    {
-     "t": "de",
-     "startMs": 2240,
-     "endMs": 2440
-    },
-    {
-     "t": "trinta",
-     "startMs": 2440,
-     "endMs": 2760
-    },
-    {
-     "t": "anos.",
-     "startMs": 2760,
-     "endMs": 3180
-    },
     {
      "t": "Ernesto",
-     "startMs": 3540,
-     "endMs": 3920
-    },
-    {
-     "t": "responde",
-     "startMs": 3920,
-     "endMs": 4480
-    },
-    {
-     "t": "que",
-     "startMs": 4480,
-     "endMs": 4580
-    },
-    {
-     "t": "o",
-     "startMs": 4580,
-     "endMs": 4660
-    },
-    {
-     "t": "farol",
-     "startMs": 4660,
-     "endMs": 4920
-    },
-    {
-     "t": "piscou",
-     "startMs": 4920,
-     "endMs": 5220
-    },
-    {
-     "t": "sozinho",
-     "startMs": 5220,
-     "endMs": 5680
-    },
-    {
-     "t": "ontem.",
-     "startMs": 5680,
-     "endMs": 6160
-    }
-   ]
-  },
-  {
-   "visual": "cta-wide",
-   "title": "FIM",
-   "sub": "o farol ainda pisca sozinho",
-   "say": "E ontem à noite, o farol piscou sozinho. Fim... ou não?",
-   "button": "ASSISTIR DE NOVO",
-   "audDur": 4.296009070294785,
-   "durSec": 4.846009070294785,
-   "startFrame": 735,
-   "durFrames": 145,
-   "words": [
-    {
-     "t": "E",
      "startMs": 0,
-     "endMs": 260
+     "endMs": 540
     },
     {
-     "t": "ontem",
-     "startMs": 260,
-     "endMs": 500
-    },
-    {
-     "t": "à",
-     "startMs": 500,
-     "endMs": 600
-    },
-    {
-     "t": "noite,",
-     "startMs": 600,
+     "t": "contou",
+     "startMs": 540,
      "endMs": 900
     },
     {
      "t": "o",
      "startMs": 900,
-     "endMs": 1120
+     "endMs": 1060
+    },
+    {
+     "t": "resto",
+     "startMs": 1060,
+     "endMs": 1300
+    },
+    {
+     "t": "em",
+     "startMs": 1300,
+     "endMs": 1360
+    },
+    {
+     "t": "voz",
+     "startMs": 1360,
+     "endMs": 1520
+    },
+    {
+     "t": "baixa,",
+     "startMs": 1520,
+     "endMs": 1960
+    },
+    {
+     "t": "olhando",
+     "startMs": 2280,
+     "endMs": 2540
+    },
+    {
+     "t": "para",
+     "startMs": 2540,
+     "endMs": 2760
+    },
+    {
+     "t": "a",
+     "startMs": 2760,
+     "endMs": 2880
+    },
+    {
+     "t": "torre",
+     "startMs": 2880,
+     "endMs": 3080
+    },
+    {
+     "t": "selada:",
+     "startMs": 3080,
+     "endMs": 3540
+    },
+    {
+     "t": "O",
+     "startMs": 4340,
+     "endMs": 4780
     },
     {
      "t": "farol",
-     "startMs": 1120,
-     "endMs": 1380
+     "startMs": 4780,
+     "endMs": 5100
     },
     {
-     "t": "piscou",
-     "startMs": 1380,
-     "endMs": 1700
+     "t": "voltou",
+     "startMs": 5100,
+     "endMs": 5580
+    },
+    {
+     "t": "a",
+     "startMs": 5580,
+     "endMs": 5720
+    },
+    {
+     "t": "piscar",
+     "startMs": 5720,
+     "endMs": 6040
     },
     {
      "t": "sozinho.",
-     "startMs": 1700,
-     "endMs": 2220
+     "startMs": 6040,
+     "endMs": 6580
     },
     {
-     "t": "Fim...",
-     "startMs": 2600,
-     "endMs": 2900
+     "t": "Ontem",
+     "startMs": 7600,
+     "endMs": 7980
     },
     {
-     "t": "ou",
-     "startMs": 2900,
-     "endMs": 3140
+     "t": "à",
+     "startMs": 7980,
+     "endMs": 8100
     },
     {
-     "t": "não?",
-     "startMs": 3140,
-     "endMs": 3380
+     "t": "noite.",
+     "startMs": 8100,
+     "endMs": 8380
+    }
+   ]
+  },
+  {
+   "visual": "cta-wide",
+   "title": "FIM... OU NÃO?",
+   "sub": "o farol ainda pisca sozinho",
+   "phrases": [
+    {
+     "t": "Se o farol piscou ontem... quem estava lá dentro?",
+     "fx": "whisper"
+    },
+    {
+     "t": "Continua no próximo episódio.",
+     "fx": "whisper"
+    }
+   ],
+   "button": "CONTINUA NO PRÓXIMO EPISÓDIO",
+   "audDur": 7.236009070294784,
+   "durSec": 7.636009070294785,
+   "startFrame": 1852,
+   "durFrames": 229,
+   "words": [
+    {
+     "t": "Se",
+     "startMs": 0,
+     "endMs": 360
+    },
+    {
+     "t": "o",
+     "startMs": 360,
+     "endMs": 460
+    },
+    {
+     "t": "farol",
+     "startMs": 460,
+     "endMs": 838
+    },
+    {
+     "t": "piscou",
+     "startMs": 838,
+     "endMs": 1280
+    },
+    {
+     "t": "ontem...",
+     "startMs": 1280,
+     "endMs": 1620
+    },
+    {
+     "t": "quem",
+     "startMs": 1980,
+     "endMs": 2180
+    },
+    {
+     "t": "estava",
+     "startMs": 2180,
+     "endMs": 2520
+    },
+    {
+     "t": "lá",
+     "startMs": 2520,
+     "endMs": 2740
+    },
+    {
+     "t": "dentro?",
+     "startMs": 2740,
+     "endMs": 3180
+    },
+    {
+     "t": "Continua",
+     "startMs": 4340,
+     "endMs": 5020
+    },
+    {
+     "t": "no",
+     "startMs": 5020,
+     "endMs": 5180
+    },
+    {
+     "t": "próximo",
+     "startMs": 5180,
+     "endMs": 5580
+    },
+    {
+     "t": "episódio.",
+     "startMs": 5580,
+     "endMs": 6180
     }
    ]
   }

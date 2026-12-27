@@ -1,44 +1,84 @@
 [
   {
     "visual": "title-card",
-    "title": "A INVESTIGAÇÃO",
-    "sub": "Parte 2 — o que a ilha esconde",
-    "say": "Marina voltou à ilha com o diário. E encontrou o que ninguém tinha procurado: a porta de serviço."
+    "title": "A PORTA DE SERVIÇO",
+    "sub": "o que a ilha esconde",
+    "phrases": [
+      {"t": "Marina voltou à ilha com o diário nas mãos.", "fx": "reveal"},
+      {"t": "E achou o que ninguém procurara em trinta anos.", "fx": "whisper"}
+    ]
   },
   {
     "visual": "dialogue",
-    "title": "A PORTA DE SERVIÇO",
+    "title": "O ARQUIVO",
+    "sub": "capitão Rui e os registros queimados",
+    "say": "No porto, o capitão Rui guardava os registros em caixas de papelão. Caixas que estavam vazias.",
+    "lines": [
+      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "Capitão, e os registros marítimos daquela noite?"},
+      {"from": "bot", "name": "Capitão Rui", "color": "#3B6EA5", "text": "Queimaram num incêndio em 1995. Um ano depois daquela noite."}
+    ]
+  },
+  {
+    "visual": "dialogue",
+    "title": "A PORTA SELADA",
     "sub": "fechada com tijolos em 1994",
-    "say": "Marina pergunta sobre a porta de serviço. Ernesto conta que foi fechada com tijolos.",
+    "say": "Embaixo da torre, Marina achou uma porta de ferro coberta de tijolos novos demais.",
     "lines": [
       {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "Existe uma porta de serviço embaixo do farol?"},
-      {"from": "bot", "name": "Ernesto Vale", "color": "#8A5A2B", "text": "Existia. O Augusto mandou fechá-la com tijolos em 1994."}
+      {"from": "bot", "name": "Ernesto Vale", "color": "#8A5A2B", "text": "Existia. O Augusto mandou fechá-la com tijolos em 1994. Disse que era só manutenção."}
     ]
   },
   {
     "visual": "stat",
-    "title": "13 MINUTOS",
-    "sub": "de escuridão total",
-    "say": "Treze minutos de escuridão total. Sem nenhum registro do que aconteceu.",
-    "value": 13,
-    "suffix": " min",
-    "label": "sem nenhum registro"
+    "title": "TRINTA ANOS",
+    "sub": "ninguém voltou àquela sala",
+    "say": "Trinta anos de silêncio. Nenhuma autoridade desceu até aquela sala. Nenhuma.",
+    "value": 30,
+    "suffix": " anos",
+    "label": "de silêncio"
+  },
+  {
+    "visual": "quote",
+    "title": "O REGISTRO PERDIDO",
+    "sub": "uma folha esquecida numa caixa",
+    "phrases": [
+      {"t": "Numa caixa esquecida, uma folha sobreviveu ao fogo:", "fx": "normal"},
+      {"t": "Navio sem nome. Maré alta. Nenhuma luz na costa.", "fx": "whisper"}
+    ],
+    "text": "“Navio sem nome. Maré alta. Nenhuma luz na costa.”",
+    "author": "— registro encontrado, sem assinatura"
   },
   {
     "visual": "dialogue",
-    "title": "OS REGISTROS",
-    "sub": "capitão Rui, autoridade marítima",
-    "say": "Marina pede os registros marítimos daquela noite ao capitão Rui. Ele diz que foram queimados.",
+    "title": "O BARQUEIRO",
+    "sub": "Tomé lembra das luzes",
+    "say": "Tomé guardava um caderno de quarenta anos. Naquela semana, havia três marcações a lápis.",
     "lines": [
-      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "Capitão, e os registros marítimos daquela noite?"},
-      {"from": "bot", "name": "Capitão Rui", "color": "#3B6EA5", "text": "Queimaram num incêndio... em 1995. Um ano depois."}
+      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "O senhor viu alguma coisa no mar naquela semana, seu Tomé?"},
+      {"from": "bot", "name": "Tomé", "color": "#2E7D5B", "text": "Vi luzes no mar, dona Marina. Três noites seguidas. Depois parou... até ontem."}
+    ]
+  },
+  {
+    "visual": "dialogue",
+    "title": "A CONFRONTAÇÃO",
+    "sub": "Ernesto finalmente fala",
+    "phrases": [
+      {"t": "Marina colocou o diário sobre a mesa da cozinha.", "fx": "tense"},
+      {"t": "Ernesto, o Augusto não fugiu. Ele se escondeu. E o senhor sabia.", "fx": "whisper"}
+    ],
+    "lines": [
+      {"from": "user", "name": "Marina Costa", "color": "#2F7FB8", "text": "O Augusto não fugiu, Ernesto. Ele se escondeu."},
+      {"from": "bot", "name": "Ernesto Vale", "color": "#8A5A2B", "text": "Ele me fez jurar... por trinta anos."}
     ]
   },
   {
     "visual": "cta-wide",
-    "title": "A VERDADE ESTÁ NA ILHA",
-    "sub": "um incêndio · um diário · uma porta",
-    "say": "Um incêndio. Um diário. Uma porta. A verdade está na ilha. Parte três.",
-    "button": "VER PARTE 3"
+    "title": "QUEM APAGOU A LUZ?",
+    "sub": "a verdade está embaixo do farol",
+    "phrases": [
+      {"t": "Quem apagou a luz do farol naquela noite? E por quê?", "fx": "tense"},
+      {"t": "Continua no próximo episódio.", "fx": "whisper"}
+    ],
+    "button": "CONTINUA NO PRÓXIMO EPISÓDIO"
   }
 ]

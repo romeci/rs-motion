@@ -1,316 +1,619 @@
 {
- "voice": "pt-BR-FranciscaNeural",
- "totalSec": 31.813990929705213,
- "totalFrames": 954,
+ "voice": "pt-BR-AntonioNeural",
+ "totalSec": 67.49596371882086,
+ "totalFrames": 2025,
  "scenes": [
   {
    "visual": "title-card",
    "title": "O FAROL DE SANTO ANTÃO",
-   "sub": "Parte 1 — O Desaparecimento",
-   "say": "Há trinta anos, um farol apagou por exatamente treze minutos. Na manhã seguinte, o guardião tinha desaparecido.",
-   "audDur": 7.56,
-   "durSec": 8.11,
+   "sub": "O desaparecimento",
+   "phrases": [
+    {
+     "t": "Há trinta anos, um farol apagou por exatamente treze minutos.",
+     "fx": "reveal"
+    },
+    {
+     "t": "Na manhã seguinte, o guardião tinha desaparecido.",
+     "fx": "whisper"
+    }
+   ],
+   "audDur": 8.651972789115646,
+   "durSec": 9.051972789115647,
    "startFrame": 0,
-   "durFrames": 243,
+   "durFrames": 272,
    "words": [
     {
      "t": "Há",
      "startMs": 0,
-     "endMs": 220
+     "endMs": 240
     },
     {
      "t": "trinta",
-     "startMs": 220,
-     "endMs": 520
+     "startMs": 240,
+     "endMs": 540
     },
     {
      "t": "anos,",
-     "startMs": 520,
-     "endMs": 880
+     "startMs": 540,
+     "endMs": 900
     },
     {
      "t": "um",
-     "startMs": 1160,
-     "endMs": 1280
+     "startMs": 1200,
+     "endMs": 1320
     },
     {
      "t": "farol",
-     "startMs": 1280,
-     "endMs": 1520
+     "startMs": 1320,
+     "endMs": 1620
     },
     {
      "t": "apagou",
-     "startMs": 1520,
-     "endMs": 1960
+     "startMs": 1620,
+     "endMs": 1980
     },
     {
      "t": "por",
-     "startMs": 1960,
-     "endMs": 2140
+     "startMs": 1980,
+     "endMs": 2160
     },
     {
      "t": "exatamente",
-     "startMs": 2140,
-     "endMs": 2480
+     "startMs": 2160,
+     "endMs": 2440
     },
     {
      "t": "treze",
-     "startMs": 2480,
-     "endMs": 3100
+     "startMs": 2440,
+     "endMs": 3060
     },
     {
      "t": "minutos.",
-     "startMs": 3100,
-     "endMs": 3480
+     "startMs": 3060,
+     "endMs": 3380
     },
     {
      "t": "Na",
-     "startMs": 3980,
-     "endMs": 4100
+     "startMs": 4200,
+     "endMs": 4860
     },
     {
      "t": "manhã",
-     "startMs": 4100,
-     "endMs": 4340
-    },
-    {
-     "t": "seguinte,",
-     "startMs": 4340,
-     "endMs": 4680
-    },
-    {
-     "t": "o",
-     "startMs": 5060,
+     "startMs": 4860,
      "endMs": 5140
     },
     {
-     "t": "guardião",
+     "t": "seguinte,",
      "startMs": 5140,
-     "endMs": 5540
+     "endMs": 5500
+    },
+    {
+     "t": "o",
+     "startMs": 6020,
+     "endMs": 6120
+    },
+    {
+     "t": "guardião",
+     "startMs": 6120,
+     "endMs": 6540
     },
     {
      "t": "tinha",
-     "startMs": 5540,
-     "endMs": 5880
+     "startMs": 6540,
+     "endMs": 6880
     },
     {
      "t": "desaparecido.",
-     "startMs": 5880,
-     "endMs": 6700
+     "startMs": 6880,
+     "endMs": 7700
     }
    ]
   },
   {
    "visual": "dialogue",
-   "title": "A TESTEMUNHA",
-   "sub": "Ernesto Vale, antigo assistente do farol",
-   "say": "Marina pergunta se Ernesto estava lá. Ele diz que estava, e que nunca contou o que viu depois que a luz voltou.",
+   "title": "A CHEGADA",
+   "sub": "Marina volta à ilha depois de trinta anos",
+   "say": "Marina desceu do barco sob neblina espessa. Sem sinal no celular. Só o farol, parado há décadas, observando a ilha.",
    "lines": [
     {
      "from": "user",
      "name": "Marina Costa",
      "color": "#2F7FB8",
-     "text": "O senhor estava lá na noite em que o farol apagou?"
+     "text": "O senhor vem aqui todo dia, seu Tomé?"
+    },
+    {
+     "from": "bot",
+     "name": "Tomé",
+     "color": "#2E7D5B",
+     "text": "Todo dia há quarenta anos. Mas hoje... hoje o mar está quieto demais."
+    }
+   ],
+   "audDur": 9.744036281179138,
+   "durSec": 10.144036281179138,
+   "startFrame": 272,
+   "durFrames": 304,
+   "words": [
+    {
+     "t": "Marina",
+     "startMs": 0,
+     "endMs": 500
+    },
+    {
+     "t": "desceu",
+     "startMs": 500,
+     "endMs": 880
+    },
+    {
+     "t": "do",
+     "startMs": 880,
+     "endMs": 1020
+    },
+    {
+     "t": "barco",
+     "startMs": 1020,
+     "endMs": 1380
+    },
+    {
+     "t": "sob",
+     "startMs": 1380,
+     "endMs": 1587
+    },
+    {
+     "t": "neblina",
+     "startMs": 1587,
+     "endMs": 2000
+    },
+    {
+     "t": "espessa.",
+     "startMs": 2000,
+     "endMs": 2520
+    },
+    {
+     "t": "Sem",
+     "startMs": 3220,
+     "endMs": 3620
+    },
+    {
+     "t": "sinal",
+     "startMs": 3620,
+     "endMs": 4000
+    },
+    {
+     "t": "no",
+     "startMs": 4000,
+     "endMs": 4200
+    },
+    {
+     "t": "celular.",
+     "startMs": 4200,
+     "endMs": 4580
+    },
+    {
+     "t": "Só",
+     "startMs": 5480,
+     "endMs": 5650
+    },
+    {
+     "t": "o",
+     "startMs": 5650,
+     "endMs": 5763
+    },
+    {
+     "t": "farol,",
+     "startMs": 5763,
+     "endMs": 6160
+    },
+    {
+     "t": "parado",
+     "startMs": 6620,
+     "endMs": 6960
+    },
+    {
+     "t": "há",
+     "startMs": 6960,
+     "endMs": 7080
+    },
+    {
+     "t": "décadas,",
+     "startMs": 7080,
+     "endMs": 7500
+    },
+    {
+     "t": "observando",
+     "startMs": 7920,
+     "endMs": 8500
+    },
+    {
+     "t": "a",
+     "startMs": 8500,
+     "endMs": 8620
+    },
+    {
+     "t": "ilha.",
+     "startMs": 8620,
+     "endMs": 8880
+    }
+   ]
+  },
+  {
+   "visual": "dialogue",
+   "title": "O ÚLTIMO GUARDIÃO",
+   "sub": "Ernesto Vale guarda a casa do farol",
+   "say": "Ernesto recebeu Marina na porta da casa do farol. Os olhos dele fugiram para a torre antes de responder.",
+   "lines": [
+    {
+     "from": "user",
+     "name": "Marina Costa",
+     "color": "#2F7FB8",
+     "text": "O senhor era assistente do Augusto naquela noite, não era?"
     },
     {
      "from": "bot",
      "name": "Ernesto Vale",
      "color": "#8A5A2B",
-     "text": "Estava. E nunca contei o que vi quando a luz voltou."
+     "text": "Era. E nunca contei o que vi quando a luz voltou."
     }
    ],
-   "audDur": 6.84,
-   "durSec": 7.39,
-   "startFrame": 243,
-   "durFrames": 222,
+   "audDur": 7.176009070294785,
+   "durSec": 7.576009070294785,
+   "startFrame": 576,
+   "durFrames": 227,
    "words": [
     {
-     "t": "Marina",
-     "startMs": 0,
-     "endMs": 440
-    },
-    {
-     "t": "pergunta",
-     "startMs": 440,
-     "endMs": 880
-    },
-    {
-     "t": "se",
-     "startMs": 880,
-     "endMs": 1200
-    },
-    {
      "t": "Ernesto",
-     "startMs": 1200,
-     "endMs": 1580
+     "startMs": 0,
+     "endMs": 580
     },
     {
-     "t": "estava",
-     "startMs": 1580,
-     "endMs": 1880
+     "t": "recebeu",
+     "startMs": 580,
+     "endMs": 1020
     },
     {
-     "t": "lá.",
-     "startMs": 1880,
-     "endMs": 2140
+     "t": "Marina",
+     "startMs": 1020,
+     "endMs": 1360
     },
     {
-     "t": "Ele",
+     "t": "na",
+     "startMs": 1360,
+     "endMs": 1500
+    },
+    {
+     "t": "porta",
+     "startMs": 1500,
+     "endMs": 1780
+    },
+    {
+     "t": "da",
+     "startMs": 1780,
+     "endMs": 2020
+    },
+    {
+     "t": "casa",
+     "startMs": 2020,
+     "endMs": 2240
+    },
+    {
+     "t": "do",
+     "startMs": 2240,
+     "endMs": 2460
+    },
+    {
+     "t": "farol.",
      "startMs": 2460,
-     "endMs": 2620
+     "endMs": 2780
     },
     {
-     "t": "diz",
-     "startMs": 2620,
-     "endMs": 2820
+     "t": "Os",
+     "startMs": 3440,
+     "endMs": 3880
     },
     {
-     "t": "que",
-     "startMs": 2820,
-     "endMs": 2980
+     "t": "olhos",
+     "startMs": 3880,
+     "endMs": 4140
     },
     {
-     "t": "estava,",
-     "startMs": 2980,
-     "endMs": 3260
+     "t": "dele",
+     "startMs": 4140,
+     "endMs": 4480
     },
     {
-     "t": "e",
-     "startMs": 3600,
-     "endMs": 3660
+     "t": "fugiram",
+     "startMs": 4480,
+     "endMs": 4860
     },
     {
-     "t": "que",
-     "startMs": 3660,
-     "endMs": 3760
-    },
-    {
-     "t": "nunca",
-     "startMs": 3760,
-     "endMs": 4000
-    },
-    {
-     "t": "contou",
-     "startMs": 4000,
-     "endMs": 4400
-    },
-    {
-     "t": "o",
-     "startMs": 4400,
-     "endMs": 4460
-    },
-    {
-     "t": "que",
-     "startMs": 4401,
-     "endMs": 4560
-    },
-    {
-     "t": "viu",
-     "startMs": 4560,
-     "endMs": 4720
-    },
-    {
-     "t": "depois",
-     "startMs": 4720,
-     "endMs": 5020
-    },
-    {
-     "t": "que",
-     "startMs": 5020,
-     "endMs": 5280
+     "t": "para",
+     "startMs": 4860,
+     "endMs": 5060
     },
     {
      "t": "a",
-     "startMs": 5280,
-     "endMs": 5360
+     "startMs": 5060,
+     "endMs": 5120
     },
     {
-     "t": "luz",
-     "startMs": 5360,
-     "endMs": 5520
+     "t": "torre",
+     "startMs": 5061,
+     "endMs": 5440
     },
     {
-     "t": "voltou.",
-     "startMs": 5520,
-     "endMs": 6000
+     "t": "antes",
+     "startMs": 5440,
+     "endMs": 5700
+    },
+    {
+     "t": "de",
+     "startMs": 5700,
+     "endMs": 5860
+    },
+    {
+     "t": "responder.",
+     "startMs": 5860,
+     "endMs": 6260
     }
    ]
   },
   {
    "visual": "quote",
    "title": "O DIÁRIO",
-   "sub": "última página encontrada",
-   "say": "No diário do guardião desaparecido, a última página termina assim.",
+   "sub": "a última página",
+   "phrases": [
+    {
+     "t": "No diário molhado de Augusto Lins, a última página dizia:",
+     "fx": "normal"
+    },
+    {
+     "t": "Às duas e treze, a luz apagou. Às duas e vinte e seis, bateram na porta.",
+     "fx": "whisper"
+    }
+   ],
    "text": "“Às 2h13 a luz apagou. Às 2h26, alguém bateu na porta do farol. Eu não abri.”",
    "author": "— diário de Augusto Lins, última página",
-   "audDur": 4.751972789115646,
-   "durSec": 5.301972789115646,
-   "startFrame": 465,
-   "durFrames": 159,
+   "audDur": 11.243990929705216,
+   "durSec": 11.643990929705216,
+   "startFrame": 803,
+   "durFrames": 349,
    "words": [
     {
      "t": "No",
      "startMs": 0,
-     "endMs": 240
+     "endMs": 280
     },
     {
      "t": "diário",
-     "startMs": 240,
-     "endMs": 580
+     "startMs": 280,
+     "endMs": 520
     },
     {
-     "t": "do",
-     "startMs": 580,
-     "endMs": 740
+     "t": "molhado",
+     "startMs": 520,
+     "endMs": 920
     },
     {
-     "t": "guardião",
-     "startMs": 740,
-     "endMs": 1140
+     "t": "de",
+     "startMs": 920,
+     "endMs": 1060
     },
     {
-     "t": "desaparecido,",
-     "startMs": 1140,
-     "endMs": 2020
+     "t": "Augusto",
+     "startMs": 1060,
+     "endMs": 1480
+    },
+    {
+     "t": "Lins,",
+     "startMs": 1480,
+     "endMs": 1720
     },
     {
      "t": "a",
-     "startMs": 2240,
-     "endMs": 2340
+     "startMs": 2080,
+     "endMs": 2140
     },
     {
      "t": "última",
-     "startMs": 2340,
-     "endMs": 2640
+     "startMs": 2120,
+     "endMs": 2440
     },
     {
      "t": "página",
-     "startMs": 2640,
-     "endMs": 3040
+     "startMs": 2440,
+     "endMs": 2820
     },
     {
-     "t": "termina",
-     "startMs": 3040,
-     "endMs": 3580
+     "t": "dizia:",
+     "startMs": 2820,
+     "endMs": 3360
     },
     {
-     "t": "assim.",
-     "startMs": 3580,
-     "endMs": 3880
+     "t": "Às",
+     "startMs": 4340,
+     "endMs": 4640
+    },
+    {
+     "t": "duas",
+     "startMs": 4640,
+     "endMs": 4940
+    },
+    {
+     "t": "e",
+     "startMs": 4940,
+     "endMs": 5160
+    },
+    {
+     "t": "treze,",
+     "startMs": 5160,
+     "endMs": 5520
+    },
+    {
+     "t": "a",
+     "startMs": 5680,
+     "endMs": 5980
+    },
+    {
+     "t": "luz",
+     "startMs": 5980,
+     "endMs": 6180
+    },
+    {
+     "t": "apagou.",
+     "startMs": 6180,
+     "endMs": 6700
+    },
+    {
+     "t": "Às",
+     "startMs": 7640,
+     "endMs": 7900
+    },
+    {
+     "t": "duas",
+     "startMs": 7900,
+     "endMs": 8200
+    },
+    {
+     "t": "e",
+     "startMs": 8200,
+     "endMs": 8460
+    },
+    {
+     "t": "vinte",
+     "startMs": 8460,
+     "endMs": 8600
+    },
+    {
+     "t": "e",
+     "startMs": 8600,
+     "endMs": 8700
+    },
+    {
+     "t": "seis,",
+     "startMs": 8700,
+     "endMs": 9040
+    },
+    {
+     "t": "bateram",
+     "startMs": 9360,
+     "endMs": 9740
+    },
+    {
+     "t": "na",
+     "startMs": 9740,
+     "endMs": 9860
+    },
+    {
+     "t": "porta.",
+     "startMs": 9860,
+     "endMs": 10220
+    }
+   ]
+  },
+  {
+   "visual": "stat",
+   "title": "TREZE MINUTOS",
+   "sub": "sem rádio, sem luz, sem testemunhas",
+   "say": "Treze minutos sem luz, sem rádio e sem uma única testemunha disposta a falar.",
+   "value": 13,
+   "suffix": " min",
+   "label": "de silêncio absoluto",
+   "audDur": 5.28,
+   "durSec": 5.680000000000001,
+   "startFrame": 1152,
+   "durFrames": 170,
+   "words": [
+    {
+     "t": "Treze",
+     "startMs": 0,
+     "endMs": 420
+    },
+    {
+     "t": "minutos",
+     "startMs": 420,
+     "endMs": 700
+    },
+    {
+     "t": "sem",
+     "startMs": 700,
+     "endMs": 1060
+    },
+    {
+     "t": "luz,",
+     "startMs": 1060,
+     "endMs": 1260
+    },
+    {
+     "t": "sem",
+     "startMs": 1720,
+     "endMs": 1860
+    },
+    {
+     "t": "rádio",
+     "startMs": 1860,
+     "endMs": 2260
+    },
+    {
+     "t": "e",
+     "startMs": 2260,
+     "endMs": 2360
+    },
+    {
+     "t": "sem",
+     "startMs": 2360,
+     "endMs": 2500
+    },
+    {
+     "t": "uma",
+     "startMs": 2500,
+     "endMs": 2660
+    },
+    {
+     "t": "única",
+     "startMs": 2660,
+     "endMs": 2940
+    },
+    {
+     "t": "testemunha",
+     "startMs": 2940,
+     "endMs": 3560
+    },
+    {
+     "t": "disposta",
+     "startMs": 3560,
+     "endMs": 4020
+    },
+    {
+     "t": "a",
+     "startMs": 4020,
+     "endMs": 4200
+    },
+    {
+     "t": "falar.",
+     "startMs": 4200,
+     "endMs": 4440
     }
    ]
   },
   {
    "visual": "dialogue",
-   "title": "A PORTA",
-   "sub": "por dentro",
-   "say": "Marina pergunta se alguém entrou. Ernesto responde que a porta estava aberta por dentro.",
+   "title": "A MANHÃ SEGUINTE",
+   "sub": "a porta já estava aberta",
+   "phrases": [
+    {
+     "t": "De manhã, os pescadores encontraram a porta do farol aberta.",
+     "fx": "tense"
+    },
+    {
+     "t": "Por dentro. Trancada por dentro.",
+     "fx": "whisper"
+    }
+   ],
    "lines": [
     {
      "from": "user",
      "name": "Marina Costa",
      "color": "#2F7FB8",
-     "text": "E o senhor abriu a porta, Ernesto?"
+     "text": "E o senhor não abriu a porta, Ernesto?"
     },
     {
      "from": "bot",
@@ -319,143 +622,313 @@
      "text": "Não. Mas de manhã, ela já estava aberta... por dentro."
     }
    ],
-   "audDur": 5.616009070294784,
-   "durSec": 6.166009070294784,
-   "startFrame": 624,
-   "durFrames": 185,
+   "audDur": 7.931972789115647,
+   "durSec": 8.331972789115646,
+   "startFrame": 1323,
+   "durFrames": 250,
    "words": [
     {
-     "t": "Marina",
+     "t": "De",
      "startMs": 0,
-     "endMs": 440
+     "endMs": 280
     },
     {
-     "t": "pergunta",
-     "startMs": 440,
-     "endMs": 880
+     "t": "manhã,",
+     "startMs": 280,
+     "endMs": 620
     },
     {
-     "t": "se",
-     "startMs": 880,
-     "endMs": 1180
+     "t": "os",
+     "startMs": 820,
+     "endMs": 940
     },
     {
-     "t": "alguém",
-     "startMs": 1180,
-     "endMs": 1400
+     "t": "pescadores",
+     "startMs": 940,
+     "endMs": 1360
     },
     {
-     "t": "entrou.",
-     "startMs": 1400,
-     "endMs": 1820
-    },
-    {
-     "t": "Ernesto",
-     "startMs": 2160,
-     "endMs": 2520
-    },
-    {
-     "t": "responde",
-     "startMs": 2520,
-     "endMs": 3120
-    },
-    {
-     "t": "que",
-     "startMs": 3120,
-     "endMs": 3200
+     "t": "encontraram",
+     "startMs": 1360,
+     "endMs": 1980
     },
     {
      "t": "a",
-     "startMs": 3200,
-     "endMs": 3320
+     "startMs": 1980,
+     "endMs": 2060
     },
     {
      "t": "porta",
-     "startMs": 3320,
-     "endMs": 3480
+     "startMs": 2060,
+     "endMs": 2280
     },
     {
-     "t": "estava",
-     "startMs": 3480,
-     "endMs": 3840
+     "t": "do",
+     "startMs": 2280,
+     "endMs": 2440
     },
     {
-     "t": "aberta",
-     "startMs": 3840,
-     "endMs": 4180
+     "t": "farol",
+     "startMs": 2440,
+     "endMs": 2700
     },
     {
-     "t": "por",
-     "startMs": 4180,
-     "endMs": 4400
+     "t": "aberta.",
+     "startMs": 2700,
+     "endMs": 3120
+    },
+    {
+     "t": "Por",
+     "startMs": 4080,
+     "endMs": 4340
     },
     {
      "t": "dentro.",
-     "startMs": 4400,
+     "startMs": 4340,
      "endMs": 4740
+    },
+    {
+     "t": "Trancada",
+     "startMs": 5680,
+     "endMs": 6300
+    },
+    {
+     "t": "por",
+     "startMs": 6300,
+     "endMs": 6540
+    },
+    {
+     "t": "dentro.",
+     "startMs": 6540,
+     "endMs": 6980
+    }
+   ]
+  },
+  {
+   "visual": "dialogue",
+   "title": "O QUE FALTA",
+   "sub": "o sinal que ninguém explica",
+   "say": "Ernesto contou que o rádio da ilha capta um sinal às duas e vinte e seis. Sempre no mesmo horário.",
+   "lines": [
+    {
+     "from": "user",
+     "name": "Marina Costa",
+     "color": "#2F7FB8",
+     "text": "Um sinal? Vindo de onde?"
+    },
+    {
+     "from": "bot",
+     "name": "Ernesto Vale",
+     "color": "#8A5A2B",
+     "text": "De dentro do farol. A torre está selada há trinta anos."
+    }
+   ],
+   "audDur": 6.9360090702947845,
+   "durSec": 7.336009070294785,
+   "startFrame": 1573,
+   "durFrames": 220,
+   "words": [
+    {
+     "t": "Ernesto",
+     "startMs": 0,
+     "endMs": 580
+    },
+    {
+     "t": "contou",
+     "startMs": 580,
+     "endMs": 940
+    },
+    {
+     "t": "que",
+     "startMs": 940,
+     "endMs": 1100
+    },
+    {
+     "t": "o",
+     "startMs": 1100,
+     "endMs": 1200
+    },
+    {
+     "t": "rádio",
+     "startMs": 1200,
+     "endMs": 1480
+    },
+    {
+     "t": "da",
+     "startMs": 1480,
+     "endMs": 1600
+    },
+    {
+     "t": "ilha",
+     "startMs": 1600,
+     "endMs": 1820
+    },
+    {
+     "t": "capta",
+     "startMs": 1820,
+     "endMs": 2280
+    },
+    {
+     "t": "um",
+     "startMs": 2280,
+     "endMs": 2480
+    },
+    {
+     "t": "sinal",
+     "startMs": 2480,
+     "endMs": 2620
+    },
+    {
+     "t": "às",
+     "startMs": 2620,
+     "endMs": 2900
+    },
+    {
+     "t": "duas",
+     "startMs": 2900,
+     "endMs": 3060
+    },
+    {
+     "t": "e",
+     "startMs": 3060,
+     "endMs": 3320
+    },
+    {
+     "t": "vinte",
+     "startMs": 3320,
+     "endMs": 3500
+    },
+    {
+     "t": "e",
+     "startMs": 3500,
+     "endMs": 3600
+    },
+    {
+     "t": "seis.",
+     "startMs": 3600,
+     "endMs": 3900
+    },
+    {
+     "t": "Sempre",
+     "startMs": 4820,
+     "endMs": 5260
+    },
+    {
+     "t": "no",
+     "startMs": 5260,
+     "endMs": 5400
+    },
+    {
+     "t": "mesmo",
+     "startMs": 5400,
+     "endMs": 5680
+    },
+    {
+     "t": "horário.",
+     "startMs": 5680,
+     "endMs": 6060
     }
    ]
   },
   {
    "visual": "cta-wide",
-   "title": "CONTINUA",
-   "sub": "a porta estava aberta por dentro",
-   "say": "A porta estava aberta por dentro. Continua na parte dois.",
-   "button": "VER PARTE 2",
-   "audDur": 4.296009070294785,
-   "durSec": 4.846009070294785,
-   "startFrame": 809,
-   "durFrames": 145,
+   "title": "QUEM BATEU NA PORTA?",
+   "sub": "a resposta está embaixo do farol",
+   "phrases": [
+    {
+     "t": "Quem bateu na porta do farol? E quem a abriu por dentro?",
+     "fx": "tense"
+    },
+    {
+     "t": "Continua no próximo episódio.",
+     "fx": "whisper"
+    }
+   ],
+   "button": "CONTINUA NO PRÓXIMO EPISÓDIO",
+   "audDur": 7.331972789115646,
+   "durSec": 7.7319727891156464,
+   "startFrame": 1793,
+   "durFrames": 232,
    "words": [
     {
-     "t": "A",
+     "t": "Quem",
      "startMs": 0,
-     "endMs": 240
+     "endMs": 260
     },
     {
-     "t": "porta",
-     "startMs": 240,
-     "endMs": 520
-    },
-    {
-     "t": "estava",
-     "startMs": 520,
-     "endMs": 840
-    },
-    {
-     "t": "aberta",
-     "startMs": 840,
-     "endMs": 1180
-    },
-    {
-     "t": "por",
-     "startMs": 1180,
-     "endMs": 1400
-    },
-    {
-     "t": "dentro.",
-     "startMs": 1400,
-     "endMs": 1780
-    },
-    {
-     "t": "Continua",
-     "startMs": 2120,
-     "endMs": 2520
+     "t": "bateu",
+     "startMs": 260,
+     "endMs": 620
     },
     {
      "t": "na",
-     "startMs": 2520,
-     "endMs": 2680
+     "startMs": 620,
+     "endMs": 720
     },
     {
-     "t": "parte",
-     "startMs": 2680,
-     "endMs": 2960
+     "t": "porta",
+     "startMs": 720,
+     "endMs": 980
     },
     {
-     "t": "dois.",
-     "startMs": 2960,
-     "endMs": 3300
+     "t": "do",
+     "startMs": 980,
+     "endMs": 1200
+    },
+    {
+     "t": "farol?",
+     "startMs": 1200,
+     "endMs": 1480
+    },
+    {
+     "t": "E",
+     "startMs": 2160,
+     "endMs": 2400
+    },
+    {
+     "t": "quem",
+     "startMs": 2400,
+     "endMs": 2560
+    },
+    {
+     "t": "a",
+     "startMs": 2560,
+     "endMs": 2620
+    },
+    {
+     "t": "abriu",
+     "startMs": 2561,
+     "endMs": 3000
+    },
+    {
+     "t": "por",
+     "startMs": 3000,
+     "endMs": 3120
+    },
+    {
+     "t": "dentro?",
+     "startMs": 3120,
+     "endMs": 3440
+    },
+    {
+     "t": "Continua",
+     "startMs": 4560,
+     "endMs": 5120
+    },
+    {
+     "t": "no",
+     "startMs": 5120,
+     "endMs": 5280
+    },
+    {
+     "t": "próximo",
+     "startMs": 5280,
+     "endMs": 5680
+    },
+    {
+     "t": "episódio.",
+     "startMs": 5680,
+     "endMs": 6280
     }
    ]
   }

@@ -33,10 +33,11 @@ type Scene = {
   lines?: Line[];
 };
 
-const WideShell: React.FC<{scene: Scene; idx: number; theme: Theme; children: React.ReactNode}> = ({
+const WideShell: React.FC<{scene: Scene; idx: number; theme: Theme; total?: number; children: React.ReactNode}> = ({
   scene,
   idx,
   theme,
+  total,
   children,
 }) => (
   <AbsoluteFill
@@ -60,7 +61,7 @@ const WideShell: React.FC<{scene: Scene; idx: number; theme: Theme; children: Re
     >
       {children}
     </div>
-    <Footer scene={scene} idx={idx} theme={theme} />
+    <Footer scene={scene} idx={idx} theme={theme} total={total} />
   </AbsoluteFill>
 );
 
@@ -370,7 +371,7 @@ export const StoryWideVideo: React.FC<{
       <Audio src={staticFile(sfxFile)} volume={0.8} />
       {scenes.map((scene, i) => (
         <Sequence key={i} from={scene.startFrame} durationInFrames={scene.durFrames}>
-          <WideShell scene={scene} idx={i} theme={theme}>
+          <WideShell scene={scene} idx={i} theme={theme} total={scenes.length}>
             <SceneVisual scene={scene} theme={theme} />
           </WideShell>
         </Sequence>

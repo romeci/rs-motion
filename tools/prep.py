@@ -1,31 +1,42 @@
 #!/usr/bin/env python3
-"""Gera narração + karaokê + SFX a partir de data/scenes.json (qualquer tema).
+"""Gera narração + karaokê + SFX a partir de um scenes.json (qualquer tema).
 
 Uso:
   pip install edge-tts faster-whisper
-  python tools/prep.py [--voice pt-BR-FranciscaNeural] [--scenes data/scenes.json]
+  python tools/prep.py [--voice pt-BR-FranciscaNeural] [--scenes data/scenes.json] [--name short]
 
-Saídas:
-  public/narration.wav   (cenas concatenadas com respiro de 0,55s entre elas)
-  public/sfx.wav         (pops/whooshes nos impactos típicos de cada visual)
-  src/data/timings.json  (startFrame/durFrames por cena + palavras p/ karaokê)
+Cena: {visual, title, sub, say} ou {phrases: [{t, fx}]}.
+fx por frase: normal | whisper | tense | reveal (prosódia do Edge TTS —
+pitch/rate/volume por frase; sussurro = voz baixa/lenta).
+
+Saídas (prefixo conforme --name; "short" = sem prefixo):
+  public/<p>narration.wav, public/<p>sfx.wav, src/data/timings<p>.json
+Karaokê: Whisper alinha o áudio real e os tempos são realinhados ao texto
+do roteiro (difflib) — palavra só aparece quando é falada.
 """
 import argparse, asyncio, json, math, random, struct, subprocess, wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FPS = 30
+FX = {
+    "normal": {"rate": "+12%", "pitch": "+0Hz", "volume": "+0%"},
+    "whisper": {"rate": "-6%", "pitch": "-8Hz", "volume": "-35%"},
+    "tense": {"rate": "+18%", "pitch": "+4Hz", "volume": "+6%"},
+    "reveal": {"rate": "+10%", "pitch": "+6Hz", "volume": "+10%"},
+}
 IMPACTS = {
     "hook": [(0.25, "pop"), (1.0, "pop"), (1.9, "pop"), (2.3, "pop"), (2.7, "pop"), (4.2, "whoosh")],
     "checklist": [(0.3, "whoosh"), (1.4, "pop"), (2.0, "pop"), (2.6, "pop"), (3.4, "pop")],
     "morph-doc": [(0.4, "pop"), (1.4, "whoosh"), (3.8, "pop")],
     "table": [(0.4, "pop"), (1.6, "pop"), (2.9, "pop")],
     "cta": [(0.5, "pop"), (0.9, "pop"), (1.3, "pop"), (2.2, "pop"), (3.2, "whoosh")],
+    "cta-wide": [(0.5, "pop"), (0.9, "pop"), (1.3, "pop"), (2.2, "pop"), (3.2, "whoosh")],
 }
 
-async def gen(text, voice, mp3path):
+async def gen(text, voice, mp3path, rate="+5%", pitch="+0Hz", volume="+0%"):
     import edge_tts
-    comm = edge_tts.Communicate(text, voice, rate="+5%")
+    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, volume=volume)
     sents, audio = [], bytearray()
     async for chunk in comm.stream():
         if chunk.get("type") == "audio":
@@ -43,7 +54,7 @@ async def gen(text, voice, mp3path):
     return words
 
 _MODEL = None
-def whisper_words(wav, prompt=None):
+def whisper_words(wav):
     """Alinhamento real palavra-a-palavra (Whisper) sobre o áudio gerado."""
     global _MODEL
     if _MODEL is None:
@@ -87,7 +98,6 @@ def align_to_script(script_text, whisper_words, aud_ms):
             for ti, tk in enumerate(toks):
                 d = (e0 - s0) * (len(tk) + 1) / tot
                 res[i1 + ti] = (round(acc), round(acc + d)); acc += d
-    # preencher buracos por interpolação entre âncoras
     filled = [i for i, r in enumerate(res) if r]
     if not filled: return []
     for i in range(len(res)):
@@ -132,7 +142,7 @@ def synth_sfx(total, scenes, starts, path):
         acc += v; sm.append(acc / max(1, min(i + 1, 40)))
         if i >= 40: acc -= noise[i - 40]
     for si, sc in enumerate(scenes):
-        for off, kind in IMPACTS.get(sc["visual"], [(0.3, "pop")]):
+        for off, kind in IMPACTS.get(sc["visual"], [(0.3, "pop"), (1.5, "pop")]):
             i0 = int((starts[si] + off) * sr)
             if kind == "pop":
                 L = int(0.14 * sr)
@@ -150,11 +160,18 @@ def synth_sfx(total, scenes, starts, path):
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
         wf.writeframes(b"".join(struct.pack("<h", int(max(-1, min(1, v)) * 32767)) for v in buf))
 
+def ff(*args):
+    subprocess.run(["ffmpeg", "-y", "-v", "error", *args], check=True)
+
+def wav_dur(p):
+    with wave.open(str(p)) as wf:
+        return wf.getnframes() / wf.getframerate()
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--voice", default="pt-BR-FranciscaNeural")
     ap.add_argument("--scenes", default=str(ROOT / "data" / "scenes.json"))
-    ap.add_argument("--name", default="short", help="prefixo das saídas (short=sem prefixo; ex.: story)")
+    ap.add_argument("--name", default="short", help="prefixo das saídas (short=sem prefixo; ex.: parte1)")
     a = ap.parse_args()
     prefix = "" if a.name == "short" else f"{a.name}-"
     scenes_in = json.loads(Path(a.scenes).read_text())
@@ -163,35 +180,51 @@ def main():
     tmp = pub / "_prep_tmp"; tmp.mkdir(exist_ok=True)
     scenes, starts, acc = [], [], 0.0
     for i, sc in enumerate(scenes_in):
-        mp3, wav = tmp / f"n{i}.mp3", tmp / f"n{i}.wav"
-        words = asyncio.run(gen(sc["say"], a.voice, mp3))
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), "-ar", "22050", "-ac", "1", str(wav)], check=True)
-        with wave.open(str(wav)) as wf:
-            aud = wf.getnframes() / wf.getframerate()
+        wav = tmp / f"n{i}.wav"
+        script_text = sc.get("say") or " ".join(p["t"] for p in sc.get("phrases", []))
+        words = []
+        if sc.get("phrases"):
+            frags = []
+            for fi, ph in enumerate(sc["phrases"]):
+                fx = FX.get(ph.get("fx", "normal"), FX["normal"])
+                fmp3, fwav = tmp / f"n{i}f{fi}.mp3", tmp / f"n{i}f{fi}.wav"
+                asyncio.run(gen(ph["t"], a.voice, fmp3, **fx))
+                ff("-i", str(fmp3), "-ar", "22050", "-ac", "1", str(fwav))
+                frags.append(fwav)
+            inputs, filt = [], []
+            for fi, fw in enumerate(frags):
+                inputs += ["-i", str(fw)]
+                trim = wav_dur(fw) + (0.18 if fi < len(frags) - 1 else 0)
+                filt.append(f"[{fi}:a]aresample=22050,apad,atrim=0:{trim:.3f}[f{fi}]")
+            filt.append("".join(f"[f{fi}]" for fi in range(len(frags))) + f"concat=n={len(frags)}:v=0:a=1[out]")
+            ff(*inputs, "-filter_complex", ";".join(filt), "-map", "[out]", str(wav))
+        else:
+            mp3 = tmp / f"n{i}.mp3"
+            words = asyncio.run(gen(sc["say"], a.voice, mp3))
+            ff("-i", str(mp3), "-ar", "22050", "-ac", "1", str(wav))
+        aud = wav_dur(wav)
         try:
             words_w = whisper_words(wav)
             if words_w:
-                words = align_to_script(sc["say"], words_w, aud * 1000) or words
+                words = align_to_script(script_text, words_w, aud * 1000) or words
         except Exception as e:
             print(f"whisper indisponível (cena{i}: {e}); usando SentenceBoundary", flush=True)
         if not words:
-            toks = sc["say"].split(); tot = sum(len(x) + 1 for x in toks); ac2 = 0.0
+            toks = script_text.split(); tot = sum(len(x) + 1 for x in toks) or 1; ac2 = 0.0
             for tk in toks:
                 d = aud * (len(tk) + 1) / tot
                 words.append({"t": tk, "startMs": round(ac2 * 1000), "endMs": round((ac2 + d) * 1000)}); ac2 += d
-        dur = aud + 0.55
+        dur = aud + 0.4
         scenes.append({**sc, "audDur": aud, "durSec": dur,
                        "startFrame": round(acc * FPS), "durFrames": round(dur * FPS), "words": words})
         starts.append(acc); acc += dur
         print(f"cena{i} [{sc['visual']}]: aud={aud:.2f}s dur={dur:.2f}s", flush=True)
-    # narration.wav concatenada com respiro exato por cena
     inputs, filt = [], []
     for i, sc in enumerate(scenes):
         inputs += ["-i", str(tmp / f"n{i}.wav")]
         filt.append(f"[{i}:a]aresample=44100,apad,atrim=0:{sc['durSec']:.3f}[a{i}]")
     filt.append("".join(f"[a{i}]" for i in range(len(scenes))) + f"concat=n={len(scenes)}:v=0:a=1,apad,atrim=0:{acc:.3f}[out]")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(filt),
-                    "-map", "[out]", "-c:a", "pcm_s16le", str(pub / f"{prefix}narration.wav")], check=True)
+    ff(*inputs, "-filter_complex", ";".join(filt), "-map", "[out]", "-c:a", "pcm_s16le", str(pub / f"{prefix}narration.wav"))
     synth_sfx(acc, scenes, starts, pub / f"{prefix}sfx.wav")
     if not (pub / "music.wav").exists():
         synth_music(acc, pub / "music.wav")

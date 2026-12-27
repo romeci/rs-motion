@@ -1,17 +1,26 @@
 {
- "voice": "pt-BR-FranciscaNeural",
- "totalSec": 32.102018140589564,
- "totalFrames": 963,
+ "voice": "pt-BR-AntonioNeural",
+ "totalSec": 65.21600907029479,
+ "totalFrames": 1956,
  "scenes": [
   {
    "visual": "title-card",
-   "title": "A INVESTIGAÇÃO",
-   "sub": "Parte 2 — o que a ilha esconde",
-   "say": "Marina voltou à ilha com o diário. E encontrou o que ninguém tinha procurado: a porta de serviço.",
-   "audDur": 6.3119727891156465,
-   "durSec": 6.861972789115646,
+   "title": "A PORTA DE SERVIÇO",
+   "sub": "o que a ilha esconde",
+   "phrases": [
+    {
+     "t": "Marina voltou à ilha com o diário nas mãos.",
+     "fx": "reveal"
+    },
+    {
+     "t": "E achou o que ninguém procurara em trinta anos.",
+     "fx": "whisper"
+    }
+   ],
+   "audDur": 7.116009070294784,
+   "durSec": 7.516009070294785,
    "startFrame": 0,
-   "durFrames": 206,
+   "durFrames": 225,
    "words": [
     {
      "t": "Marina",
@@ -26,16 +35,16 @@
     {
      "t": "à",
      "startMs": 920,
-     "endMs": 1060
+     "endMs": 1100
     },
     {
      "t": "ilha",
-     "startMs": 1060,
-     "endMs": 1320
+     "startMs": 1100,
+     "endMs": 1300
     },
     {
      "t": "com",
-     "startMs": 1320,
+     "startMs": 1300,
      "endMs": 1480
     },
     {
@@ -44,238 +53,72 @@
      "endMs": 1600
     },
     {
-     "t": "diário.",
+     "t": "diário",
      "startMs": 1600,
-     "endMs": 1920
+     "endMs": 1820
     },
     {
-     "t": "E",
-     "startMs": 1920,
-     "endMs": 2320
+     "t": "nas",
+     "startMs": 1820,
+     "endMs": 2000
     },
     {
-     "t": "encontrou",
-     "startMs": 2320,
-     "endMs": 2760
-    },
-    {
-     "t": "o",
-     "startMs": 2760,
-     "endMs": 2820
-    },
-    {
-     "t": "que",
-     "startMs": 2761,
-     "endMs": 2920
-    },
-    {
-     "t": "ninguém",
-     "startMs": 2920,
-     "endMs": 3080
-    },
-    {
-     "t": "tinha",
-     "startMs": 3080,
-     "endMs": 3520
-    },
-    {
-     "t": "procurado:",
-     "startMs": 3520,
-     "endMs": 4140
-    },
-    {
-     "t": "a",
-     "startMs": 4420,
-     "endMs": 4480
-    },
-    {
-     "t": "porta",
-     "startMs": 4480,
-     "endMs": 4740
-    },
-    {
-     "t": "de",
-     "startMs": 4740,
-     "endMs": 4920
-    },
-    {
-     "t": "serviço.",
-     "startMs": 4920,
-     "endMs": 5500
-    }
-   ]
-  },
-  {
-   "visual": "dialogue",
-   "title": "A PORTA DE SERVIÇO",
-   "sub": "fechada com tijolos em 1994",
-   "say": "Marina pergunta sobre a porta de serviço. Ernesto conta que foi fechada com tijolos.",
-   "lines": [
-    {
-     "from": "user",
-     "name": "Marina Costa",
-     "color": "#2F7FB8",
-     "text": "Existe uma porta de serviço embaixo do farol?"
-    },
-    {
-     "from": "bot",
-     "name": "Ernesto Vale",
-     "color": "#8A5A2B",
-     "text": "Existia. O Augusto mandou fechá-la com tijolos em 1994."
-    }
-   ],
-   "audDur": 5.808027210884354,
-   "durSec": 6.358027210884353,
-   "startFrame": 206,
-   "durFrames": 191,
-   "words": [
-    {
-     "t": "Marina",
-     "startMs": 0,
-     "endMs": 440
-    },
-    {
-     "t": "pergunta",
-     "startMs": 440,
-     "endMs": 880
-    },
-    {
-     "t": "sobre",
-     "startMs": 880,
-     "endMs": 1320
-    },
-    {
-     "t": "a",
-     "startMs": 1320,
-     "endMs": 1440
-    },
-    {
-     "t": "porta",
-     "startMs": 1440,
-     "endMs": 1600
-    },
-    {
-     "t": "de",
-     "startMs": 1600,
-     "endMs": 1860
-    },
-    {
-     "t": "serviço.",
-     "startMs": 1860,
+     "t": "mãos.",
+     "startMs": 2000,
      "endMs": 2420
     },
     {
-     "t": "Ernesto",
-     "startMs": 2700,
-     "endMs": 3120
-    },
-    {
-     "t": "conta",
-     "startMs": 3120,
-     "endMs": 3500
-    },
-    {
-     "t": "que",
-     "startMs": 3500,
-     "endMs": 3580
-    },
-    {
-     "t": "foi",
-     "startMs": 3580,
-     "endMs": 3720
-    },
-    {
-     "t": "fechada",
-     "startMs": 3720,
-     "endMs": 4160
-    },
-    {
-     "t": "com",
-     "startMs": 4160,
-     "endMs": 4320
-    },
-    {
-     "t": "tijolos.",
-     "startMs": 4320,
-     "endMs": 4960
-    }
-   ]
-  },
-  {
-   "visual": "stat",
-   "title": "13 MINUTOS",
-   "sub": "de escuridão total",
-   "say": "Treze minutos de escuridão total. Sem nenhum registro do que aconteceu.",
-   "value": 13,
-   "suffix": " min",
-   "label": "sem nenhum registro",
-   "audDur": 4.92,
-   "durSec": 5.47,
-   "startFrame": 397,
-   "durFrames": 164,
-   "words": [
-    {
-     "t": "Treze",
-     "startMs": 0,
-     "endMs": 440
-    },
-    {
-     "t": "minutos",
-     "startMs": 440,
-     "endMs": 760
-    },
-    {
-     "t": "de",
-     "startMs": 760,
-     "endMs": 1020
-    },
-    {
-     "t": "escuridão",
-     "startMs": 1020,
-     "endMs": 1460
-    },
-    {
-     "t": "total.",
-     "startMs": 1460,
-     "endMs": 1920
-    },
-    {
-     "t": "Sem",
-     "startMs": 2220,
-     "endMs": 2440
-    },
-    {
-     "t": "nenhum",
-     "startMs": 2440,
-     "endMs": 2740
-    },
-    {
-     "t": "registro",
+     "t": "E",
      "startMs": 2740,
-     "endMs": 3240
+     "endMs": 3680
     },
     {
-     "t": "do",
-     "startMs": 3240,
-     "endMs": 3360
+     "t": "achou",
+     "startMs": 3680,
+     "endMs": 4060
+    },
+    {
+     "t": "o",
+     "startMs": 4060,
+     "endMs": 4120
     },
     {
      "t": "que",
-     "startMs": 3360,
-     "endMs": 3500
+     "startMs": 4061,
+     "endMs": 4260
     },
     {
-     "t": "aconteceu.",
-     "startMs": 3500,
-     "endMs": 3980
+     "t": "ninguém",
+     "startMs": 4260,
+     "endMs": 4500
+    },
+    {
+     "t": "procurara",
+     "startMs": 4500,
+     "endMs": 5200
+    },
+    {
+     "t": "em",
+     "startMs": 5200,
+     "endMs": 5340
+    },
+    {
+     "t": "trinta",
+     "startMs": 5340,
+     "endMs": 5680
+    },
+    {
+     "t": "anos.",
+     "startMs": 5680,
+     "endMs": 6060
     }
    ]
   },
   {
    "visual": "dialogue",
-   "title": "OS REGISTROS",
-   "sub": "capitão Rui, autoridade marítima",
-   "say": "Marina pede os registros marítimos daquela noite ao capitão Rui. Ele diz que foram queimados.",
+   "title": "O ARQUIVO",
+   "sub": "capitão Rui e os registros queimados",
+   "say": "No porto, o capitão Rui guardava os registros em caixas de papelão. Caixas que estavam vazias.",
    "lines": [
     {
      "from": "user",
@@ -287,166 +130,700 @@
      "from": "bot",
      "name": "Capitão Rui",
      "color": "#3B6EA5",
-     "text": "Queimaram num incêndio... em 1995. Um ano depois."
+     "text": "Queimaram num incêndio em 1995. Um ano depois daquela noite."
     }
    ],
-   "audDur": 6.216009070294785,
-   "durSec": 6.766009070294785,
-   "startFrame": 561,
-   "durFrames": 203,
+   "audDur": 7.176009070294785,
+   "durSec": 7.576009070294785,
+   "startFrame": 225,
+   "durFrames": 227,
    "words": [
     {
+     "t": "No",
+     "startMs": 0,
+     "endMs": 280
+    },
+    {
+     "t": "porto,",
+     "startMs": 280,
+     "endMs": 760
+    },
+    {
+     "t": "o",
+     "startMs": 1020,
+     "endMs": 1120
+    },
+    {
+     "t": "capitão",
+     "startMs": 1120,
+     "endMs": 1560
+    },
+    {
+     "t": "Rui",
+     "startMs": 1560,
+     "endMs": 1860
+    },
+    {
+     "t": "guardava",
+     "startMs": 1860,
+     "endMs": 2220
+    },
+    {
+     "t": "os",
+     "startMs": 2220,
+     "endMs": 2280
+    },
+    {
+     "t": "registros",
+     "startMs": 2221,
+     "endMs": 2860
+    },
+    {
+     "t": "em",
+     "startMs": 2860,
+     "endMs": 3080
+    },
+    {
+     "t": "caixas",
+     "startMs": 3080,
+     "endMs": 3380
+    },
+    {
+     "t": "de",
+     "startMs": 3380,
+     "endMs": 3540
+    },
+    {
+     "t": "papelão.",
+     "startMs": 3540,
+     "endMs": 4000
+    },
+    {
+     "t": "Caixas",
+     "startMs": 4840,
+     "endMs": 5220
+    },
+    {
+     "t": "que",
+     "startMs": 5220,
+     "endMs": 5380
+    },
+    {
+     "t": "estavam",
+     "startMs": 5380,
+     "endMs": 5680
+    },
+    {
+     "t": "vazias.",
+     "startMs": 5680,
+     "endMs": 6260
+    }
+   ]
+  },
+  {
+   "visual": "dialogue",
+   "title": "A PORTA SELADA",
+   "sub": "fechada com tijolos em 1994",
+   "say": "Embaixo da torre, Marina achou uma porta de ferro coberta de tijolos novos demais.",
+   "lines": [
+    {
+     "from": "user",
+     "name": "Marina Costa",
+     "color": "#2F7FB8",
+     "text": "Existe uma porta de serviço embaixo do farol?"
+    },
+    {
+     "from": "bot",
+     "name": "Ernesto Vale",
+     "color": "#8A5A2B",
+     "text": "Existia. O Augusto mandou fechá-la com tijolos em 1994. Disse que era só manutenção."
+    }
+   ],
+   "audDur": 5.616009070294784,
+   "durSec": 6.016009070294785,
+   "startFrame": 453,
+   "durFrames": 180,
+   "words": [
+    {
+     "t": "Embaixo",
+     "startMs": 0,
+     "endMs": 620
+    },
+    {
+     "t": "da",
+     "startMs": 620,
+     "endMs": 760
+    },
+    {
+     "t": "torre,",
+     "startMs": 760,
+     "endMs": 1100
+    },
+    {
      "t": "Marina",
+     "startMs": 1400,
+     "endMs": 1600
+    },
+    {
+     "t": "achou",
+     "startMs": 1600,
+     "endMs": 1940
+    },
+    {
+     "t": "uma",
+     "startMs": 1940,
+     "endMs": 2080
+    },
+    {
+     "t": "porta",
+     "startMs": 2080,
+     "endMs": 2340
+    },
+    {
+     "t": "de",
+     "startMs": 2340,
+     "endMs": 2520
+    },
+    {
+     "t": "ferro",
+     "startMs": 2520,
+     "endMs": 2820
+    },
+    {
+     "t": "coberta",
+     "startMs": 2820,
+     "endMs": 3300
+    },
+    {
+     "t": "de",
+     "startMs": 3300,
+     "endMs": 3440
+    },
+    {
+     "t": "tijolos",
+     "startMs": 3440,
+     "endMs": 3720
+    },
+    {
+     "t": "novos",
+     "startMs": 3720,
+     "endMs": 4280
+    },
+    {
+     "t": "demais.",
+     "startMs": 4280,
+     "endMs": 4560
+    }
+   ]
+  },
+  {
+   "visual": "stat",
+   "title": "TRINTA ANOS",
+   "sub": "ninguém voltou àquela sala",
+   "say": "Trinta anos de silêncio. Nenhuma autoridade desceu até aquela sala. Nenhuma.",
+   "value": 30,
+   "suffix": " anos",
+   "label": "de silêncio",
+   "audDur": 6.911972789115646,
+   "durSec": 7.3119727891156465,
+   "startFrame": 633,
+   "durFrames": 219,
+   "words": [
+    {
+     "t": "Trinta",
      "startMs": 0,
      "endMs": 460
     },
     {
-     "t": "pede",
+     "t": "anos",
      "startMs": 460,
-     "endMs": 840
+     "endMs": 780
     },
     {
-     "t": "os",
-     "startMs": 840,
-     "endMs": 1020
+     "t": "de",
+     "startMs": 780,
+     "endMs": 980
     },
     {
-     "t": "registros",
-     "startMs": 1020,
-     "endMs": 1460
+     "t": "silêncio.",
+     "startMs": 980,
+     "endMs": 1440
     },
     {
-     "t": "marítimos",
-     "startMs": 1460,
-     "endMs": 2020
+     "t": "Nenhuma",
+     "startMs": 2040,
+     "endMs": 2640
     },
     {
-     "t": "daquela",
-     "startMs": 2020,
-     "endMs": 2400
+     "t": "autoridade",
+     "startMs": 2640,
+     "endMs": 3140
     },
     {
-     "t": "noite",
-     "startMs": 2400,
-     "endMs": 2700
+     "t": "desceu",
+     "startMs": 3140,
+     "endMs": 3680
+    },
+    {
+     "t": "até",
+     "startMs": 3680,
+     "endMs": 3900
+    },
+    {
+     "t": "aquela",
+     "startMs": 3900,
+     "endMs": 4240
+    },
+    {
+     "t": "sala.",
+     "startMs": 4240,
+     "endMs": 4620
+    },
+    {
+     "t": "Nenhuma.",
+     "startMs": 5320,
+     "endMs": 6020
+    }
+   ]
+  },
+  {
+   "visual": "quote",
+   "title": "O REGISTRO PERDIDO",
+   "sub": "uma folha esquecida numa caixa",
+   "phrases": [
+    {
+     "t": "Numa caixa esquecida, uma folha sobreviveu ao fogo:",
+     "fx": "normal"
+    },
+    {
+     "t": "Navio sem nome. Maré alta. Nenhuma luz na costa.",
+     "fx": "whisper"
+    }
+   ],
+   "text": "“Navio sem nome. Maré alta. Nenhuma luz na costa.”",
+   "author": "— registro encontrado, sem assinatura",
+   "audDur": 10.33201814058957,
+   "durSec": 10.73201814058957,
+   "startFrame": 853,
+   "durFrames": 322,
+   "words": [
+    {
+     "t": "Numa",
+     "startMs": 0,
+     "endMs": 360
+    },
+    {
+     "t": "caixa",
+     "startMs": 360,
+     "endMs": 640
+    },
+    {
+     "t": "esquecida,",
+     "startMs": 640,
+     "endMs": 1180
+    },
+    {
+     "t": "uma",
+     "startMs": 1440,
+     "endMs": 1620
+    },
+    {
+     "t": "folha",
+     "startMs": 1620,
+     "endMs": 1920
+    },
+    {
+     "t": "sobreviveu",
+     "startMs": 1920,
+     "endMs": 2500
     },
     {
      "t": "ao",
-     "startMs": 2700,
-     "endMs": 2860
+     "startMs": 2500,
+     "endMs": 2600
     },
     {
-     "t": "capitão",
-     "startMs": 2860,
-     "endMs": 3260
+     "t": "fogo:",
+     "startMs": 2600,
+     "endMs": 3060
     },
     {
-     "t": "Rui.",
-     "startMs": 3260,
+     "t": "Navio",
+     "startMs": 4020,
+     "endMs": 4580
+    },
+    {
+     "t": "sem",
+     "startMs": 4580,
+     "endMs": 4860
+    },
+    {
+     "t": "nome.",
+     "startMs": 4860,
+     "endMs": 5200
+    },
+    {
+     "t": "Maré",
+     "startMs": 6160,
+     "endMs": 6680
+    },
+    {
+     "t": "alta.",
+     "startMs": 6680,
+     "endMs": 7040
+    },
+    {
+     "t": "Nenhuma",
+     "startMs": 8060,
+     "endMs": 8540
+    },
+    {
+     "t": "luz",
+     "startMs": 8540,
+     "endMs": 8720
+    },
+    {
+     "t": "na",
+     "startMs": 8720,
+     "endMs": 8920
+    },
+    {
+     "t": "costa.",
+     "startMs": 8920,
+     "endMs": 9420
+    }
+   ]
+  },
+  {
+   "visual": "dialogue",
+   "title": "O BARQUEIRO",
+   "sub": "Tomé lembra das luzes",
+   "say": "Tomé guardava um caderno de quarenta anos. Naquela semana, havia três marcações a lápis.",
+   "lines": [
+    {
+     "from": "user",
+     "name": "Marina Costa",
+     "color": "#2F7FB8",
+     "text": "O senhor viu alguma coisa no mar naquela semana, seu Tomé?"
+    },
+    {
+     "from": "bot",
+     "name": "Tomé",
+     "color": "#2E7D5B",
+     "text": "Vi luzes no mar, dona Marina. Três noites seguidas. Depois parou... até ontem."
+    }
+   ],
+   "audDur": 7.008027210884354,
+   "durSec": 7.408027210884354,
+   "startFrame": 1175,
+   "durFrames": 222,
+   "words": [
+    {
+     "t": "Tomé",
+     "startMs": 0,
+     "endMs": 380
+    },
+    {
+     "t": "guardava",
+     "startMs": 380,
+     "endMs": 800
+    },
+    {
+     "t": "um",
+     "startMs": 800,
+     "endMs": 940
+    },
+    {
+     "t": "caderno",
+     "startMs": 940,
+     "endMs": 1340
+    },
+    {
+     "t": "de",
+     "startMs": 1340,
+     "endMs": 1460
+    },
+    {
+     "t": "quarenta",
+     "startMs": 1460,
+     "endMs": 1760
+    },
+    {
+     "t": "anos.",
+     "startMs": 1760,
+     "endMs": 2260
+    },
+    {
+     "t": "Naquela",
+     "startMs": 3220,
      "endMs": 3540
     },
     {
+     "t": "semana,",
+     "startMs": 3540,
+     "endMs": 4100
+    },
+    {
+     "t": "havia",
+     "startMs": 4360,
+     "endMs": 4560
+    },
+    {
+     "t": "três",
+     "startMs": 4560,
+     "endMs": 4960
+    },
+    {
+     "t": "marcações",
+     "startMs": 4960,
+     "endMs": 5580
+    },
+    {
+     "t": "a",
+     "startMs": 5580,
+     "endMs": 5709
+    },
+    {
+     "t": "lápis.",
+     "startMs": 5709,
+     "endMs": 6160
+    }
+   ]
+  },
+  {
+   "visual": "dialogue",
+   "title": "A CONFRONTAÇÃO",
+   "sub": "Ernesto finalmente fala",
+   "phrases": [
+    {
+     "t": "Marina colocou o diário sobre a mesa da cozinha.",
+     "fx": "tense"
+    },
+    {
+     "t": "Ernesto, o Augusto não fugiu. Ele se escondeu. E o senhor sabia.",
+     "fx": "whisper"
+    }
+   ],
+   "lines": [
+    {
+     "from": "user",
+     "name": "Marina Costa",
+     "color": "#2F7FB8",
+     "text": "O Augusto não fugiu, Ernesto. Ele se escondeu."
+    },
+    {
+     "from": "bot",
+     "name": "Ernesto Vale",
+     "color": "#8A5A2B",
+     "text": "Ele me fez jurar... por trinta anos."
+    }
+   ],
+   "audDur": 10.691972789115646,
+   "durSec": 11.091972789115646,
+   "startFrame": 1397,
+   "durFrames": 333,
+   "words": [
+    {
+     "t": "Marina",
+     "startMs": 0,
+     "endMs": 400
+    },
+    {
+     "t": "colocou",
+     "startMs": 400,
+     "endMs": 860
+    },
+    {
+     "t": "o",
+     "startMs": 860,
+     "endMs": 1040
+    },
+    {
+     "t": "diário",
+     "startMs": 1040,
+     "endMs": 1180
+    },
+    {
+     "t": "sobre",
+     "startMs": 1180,
+     "endMs": 1400
+    },
+    {
+     "t": "a",
+     "startMs": 1400,
+     "endMs": 1520
+    },
+    {
+     "t": "mesa",
+     "startMs": 1520,
+     "endMs": 1660
+    },
+    {
+     "t": "da",
+     "startMs": 1660,
+     "endMs": 1840
+    },
+    {
+     "t": "cozinha.",
+     "startMs": 1840,
+     "endMs": 2340
+    },
+    {
+     "t": "Ernesto,",
+     "startMs": 3360,
+     "endMs": 3920
+    },
+    {
+     "t": "o",
+     "startMs": 4200,
+     "endMs": 4360
+    },
+    {
+     "t": "Augusto",
+     "startMs": 4360,
+     "endMs": 4940
+    },
+    {
+     "t": "não",
+     "startMs": 4940,
+     "endMs": 5120
+    },
+    {
+     "t": "fugiu.",
+     "startMs": 5120,
+     "endMs": 5640
+    },
+    {
      "t": "Ele",
-     "startMs": 3900,
-     "endMs": 4040
+     "startMs": 6620,
+     "endMs": 6860
     },
     {
-     "t": "diz",
-     "startMs": 4040,
-     "endMs": 4280
+     "t": "se",
+     "startMs": 6860,
+     "endMs": 7060
     },
     {
-     "t": "que",
-     "startMs": 4280,
-     "endMs": 4440
+     "t": "escondeu.",
+     "startMs": 7060,
+     "endMs": 7580
     },
     {
-     "t": "foram",
-     "startMs": 4440,
-     "endMs": 4680
+     "t": "E",
+     "startMs": 8620,
+     "endMs": 8720
     },
     {
-     "t": "queimados.",
-     "startMs": 4680,
-     "endMs": 5280
+     "t": "o",
+     "startMs": 8720,
+     "endMs": 8820
+    },
+    {
+     "t": "senhor",
+     "startMs": 8820,
+     "endMs": 9100
+    },
+    {
+     "t": "sabia.",
+     "startMs": 9100,
+     "endMs": 9560
     }
    ]
   },
   {
    "visual": "cta-wide",
-   "title": "A VERDADE ESTÁ NA ILHA",
-   "sub": "um incêndio · um diário · uma porta",
-   "say": "Um incêndio. Um diário. Uma porta. A verdade está na ilha. Parte três.",
-   "button": "VER PARTE 3",
-   "audDur": 6.096009070294785,
-   "durSec": 6.6460090702947845,
-   "startFrame": 764,
-   "durFrames": 199,
+   "title": "QUEM APAGOU A LUZ?",
+   "sub": "a verdade está embaixo do farol",
+   "phrases": [
+    {
+     "t": "Quem apagou a luz do farol naquela noite? E por quê?",
+     "fx": "tense"
+    },
+    {
+     "t": "Continua no próximo episódio.",
+     "fx": "whisper"
+    }
+   ],
+   "button": "CONTINUA NO PRÓXIMO EPISÓDIO",
+   "audDur": 7.163990929705215,
+   "durSec": 7.5639909297052155,
+   "startFrame": 1730,
+   "durFrames": 227,
    "words": [
     {
-     "t": "Um",
+     "t": "Quem",
      "startMs": 0,
      "endMs": 280
     },
     {
-     "t": "incêndio.",
+     "t": "apagou",
      "startMs": 280,
-     "endMs": 840
+     "endMs": 680
     },
     {
-     "t": "Um",
-     "startMs": 1120,
-     "endMs": 1280
+     "t": "a",
+     "startMs": 680,
+     "endMs": 820
     },
     {
-     "t": "diário.",
-     "startMs": 1280,
+     "t": "luz",
+     "startMs": 820,
+     "endMs": 960
+    },
+    {
+     "t": "do",
+     "startMs": 960,
+     "endMs": 1140
+    },
+    {
+     "t": "farol",
+     "startMs": 1140,
+     "endMs": 1380
+    },
+    {
+     "t": "naquela",
+     "startMs": 1380,
      "endMs": 1660
     },
     {
-     "t": "Uma",
-     "startMs": 2000,
-     "endMs": 2180
+     "t": "noite?",
+     "startMs": 1660,
+     "endMs": 1980
     },
     {
-     "t": "porta.",
-     "startMs": 2180,
-     "endMs": 2540
+     "t": "E",
+     "startMs": 2740,
+     "endMs": 2940
     },
     {
-     "t": "A",
-     "startMs": 2880,
-     "endMs": 3000
+     "t": "por",
+     "startMs": 2940,
+     "endMs": 3100
     },
     {
-     "t": "verdade",
-     "startMs": 3000,
+     "t": "quê?",
+     "startMs": 3100,
      "endMs": 3300
     },
     {
-     "t": "está",
-     "startMs": 3300,
-     "endMs": 3680
+     "t": "Continua",
+     "startMs": 4480,
+     "endMs": 4960
     },
     {
-     "t": "na",
-     "startMs": 3680,
-     "endMs": 3820
-    },
-    {
-     "t": "ilha.",
-     "startMs": 3820,
-     "endMs": 4160
-    },
-    {
-     "t": "Parte",
-     "startMs": 4500,
-     "endMs": 4720
-    },
-    {
-     "t": "três.",
-     "startMs": 4720,
+     "t": "no",
+     "startMs": 4960,
      "endMs": 5120
+    },
+    {
+     "t": "próximo",
+     "startMs": 5120,
+     "endMs": 5520
+    },
+    {
+     "t": "episódio.",
+     "startMs": 5520,
+     "endMs": 6100
     }
    ]
   }

@@ -133,14 +133,19 @@ const CaptionWord: React.FC<{w: Word; theme: Theme}> = ({w, theme}) => {
   );
 };
 
-export const Footer: React.FC<{scene: SceneData; idx: number; theme: Theme}> = ({scene, idx, theme}) => {
+export const Footer: React.FC<{scene: SceneData; idx: number; theme: Theme; total?: number}> = ({
+  scene,
+  idx,
+  theme,
+  total,
+}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const scenes = (timingsData as unknown as {scenes: SceneData[]}).scenes;
+  const count = total ?? (timingsData as unknown as {scenes: SceneData[]}).scenes.length;
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
       <div style={{display: 'flex', gap: 14, marginBottom: 26}}>
-        {scenes.map((_, i) => {
+        {Array.from({length: count}, (_, i) => {
           const s = spring({frame: frame - i * 4, fps, config: {damping: 18}});
           return (
             <div

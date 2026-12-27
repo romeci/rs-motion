@@ -30,6 +30,10 @@ Cada parte = um `scenes.json` próprio → `prep.py --scenes <arquivo> --name pa
 (ver `MisterioParte1/2/3`). Personagens no `dialogue`: cada linha aceita
 `name` + `color` (avatar = inicial, etiqueta com o nome, balão na cor).
 
+- **Ênfases de voz:** troque `say` por `phrases: [{t, fx}]` (`whisper`/`tense`/`reveal`)
+  p/ sussurros, tensão e revelações — a prosódia muda por frase e o karaokê
+  continua sincronizado (alinhamento sobre o áudio final da cena).
+
 ## Regras visuais inegociáveis
 - Tudo **centrado** (padding simétrico), larguras ≤700px no Short.
 - Safe zones: topo ≥150px, direita ≥918px livre, base 380px livre (Short).
