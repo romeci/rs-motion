@@ -55,9 +55,13 @@ vídeos — o rs-motion é a fonte única (PIL/Manim foram protótipos aposentad
 - Pronúncia pt-BR: heterófonas (preze, sede, molho…) entram em
   `data/pronunciacao.json` **antes** de ir ao ar — o prep aplica o respelling
   só no áudio; a legenda mantém o texto original.
-- Assets: preferir bibliotecas livres (Open Peeps CC0 p/ personagens via
-  `PeepFigure`, Lucide, footage Pexels) a desenhar à mão — licenças e pipeline
-  em `docs/ASSETS.md`; asset novo só entra com licença + altura registrada.
+- Assets: elenco FIXO em `src/data/personagens.json` (aparência rig+Peeps e
+  voz edge/piper/kokoro por personagem) — cena usa `figures[].name`, `peep`
+  ou `speaker`; fora do elenco o check reprova. Preferir bibliotecas livres
+  (Open Peeps CC0, Lucide, Lottie, footage Wikimedia sem chave) e o rig
+  `Character` (gestos/andar/expressões) a desenhar à mão — licenças, pipeline
+  e comparativo de TTS (edge padrão; piper/kokoro locais) em `docs/ASSETS.md`;
+  asset novo só entra com licença + altura registrada + still de QA.
 - Flex/grid p/ layout — nunca posicionar objeto por coordenada solta.
 - Springs físicos com stagger; código **determinístico** (sem `Math.random`).
 - Ícones Lucide React; tipografia Montserrat; temas por tokens (`dark/light/bold`).

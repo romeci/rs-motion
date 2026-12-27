@@ -10,7 +10,9 @@ Falha (exit 1) se qualquer cena violar:
  3. Texto órfão: última linha de uma frase com 1 palavra curta (<=3 chars);
  4. "continua no próximo episódio" em qualquer texto (conto fechado não usa);
  5. Heterófona ambígua de `AMBIGUOUS` presente no texto sem cobertura em
-    data/pronunciacao.json.
+    data/pronunciacao.json;
+ 6. Personagem/voz de cena (`peep`/`speaker`) fora do elenco fixo
+    (src/data/personagens.json) ou elenco sem esquema completo.
 
 A tabela VISUAL_HEIGHTS é a fonte única dos orçamentos de altura por visual
 (altura máxima do conteúdo, não do container). Componente novo entra aqui
@@ -28,7 +30,7 @@ VISUAL_HEIGHTS = {
     "wide": {
         "storm-door": 520, "fireplace": 500, "object-hero": 430, "graveyard": 500,
         "door-horror": 420, "window-bird": 400, "yarn-chase": 410, "stat": 330,
-        "quote": 380, "cta-wide": 320, "peep-hero": 430,
+        "quote": 380, "cta-wide": 320, "peep-hero": 430, "lottie": 430,
     },
 }
 # tableau/title-card ocupam 100% do palco por construção (responsivos) — isentos.
@@ -93,6 +95,29 @@ def caption_lines(words):
             start = end
     return lines, len(sents)
 
+_REGISTRY = None
+def load_registry():
+    """Elenco fixo: ids + falhas de esquema (aparência/peep/voz completos)."""
+    global _REGISTRY
+    if _REGISTRY is not None:
+        return _REGISTRY
+    p = ROOT / "src" / "data" / "personagens.json"
+    ids, fails = set(), []
+    if p.exists():
+        data = json.loads(p.read_text())
+        for pid, per in (data.get("personagens") or {}).items():
+            ids.add(pid)
+            for key in ("nome", "aparencia", "peep", "voz"):
+                if key not in per:
+                    fails.append(f"personagens.json: '{pid}' sem '{key}'")
+            for eng in ("edge", "piper", "kokoro"):
+                if eng not in (per.get("voz") or {}):
+                    fails.append(f"personagens.json: '{pid}' sem voz '{eng}'")
+    else:
+        fails.append("src/data/personagens.json não encontrado (elenco fixo)")
+    _REGISTRY = (ids, fails)
+    return _REGISTRY
+
 def check_file(path, fmt=None):
     data = json.loads(Path(path).read_text())
     if fmt not in FORMATS:
@@ -110,12 +135,18 @@ def check_file(path, fmt=None):
         pron_words.update(re.sub(r"[^a-zà-ÿ]", "", w.lower()) for w in k.split())
     fails = []
     worst = 1.0
+    cast_ids, cast_fails = load_registry()
+    fails.extend(cast_fails)
     for idx, sc in enumerate(data["scenes"]):
         visual = sc.get("visual", "?")
         label = f"{Path(path).name} cena{idx} [{visual}] {sc.get('title','')!r}"
         if visual in FORBIDDEN:
             fails.append(f"{label}: visual proibido '{visual}' (chat não se usa)")
             continue
+        for fld in ("peep", "speaker"):
+            ref = sc.get(fld)
+            if ref and str(ref).lower() not in cast_ids:
+                fails.append(f"{label}: {fld} '{ref}' fora do elenco fixo (src/data/personagens.json)")
         words = sc.get("words", [])
         text_all = " ".join(w["t"] for w in words).lower()
         if "continua no próximo" in text_all:

@@ -215,7 +215,7 @@ export const StageContext = createContext(900);
 export const VISUAL_HEIGHTS: Record<string, number> = {
   hook: 560, checklist: 460, 'morph-doc': 493, table: 650, cta: 560, stat: 330,
   'storm-door': 520, fireplace: 500, 'object-hero': 430, graveyard: 500,
-  'door-horror': 470, 'window-bird': 400, 'yarn-chase': 410, quote: 380, 'cta-wide': 320, 'peep-hero': 430,
+  'door-horror': 470, 'window-bird': 400, 'yarn-chase': 410, quote: 380, 'cta-wide': 320, 'peep-hero': 430, lottie: 430,
 };
 export const FitHeight: React.FC<{natural: number; children: React.ReactNode}> = ({natural, children}) => {
   const stageH = useContext(StageContext);

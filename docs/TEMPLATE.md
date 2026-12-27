@@ -61,9 +61,18 @@ sem balões de chat e sem dots de progresso (removidos por design).
   `python3 tools/check_layout.py --format <chave> src/data/<timings>.json`.
 
 ## Assets (objetos/personagens/cenários)
-- Preferir **biblioteca livre** (Open Peeps CC0 p/ personagens via
-  `PeepFigure`/`peep-hero`, Lucide p/ objetos, Lottie/footage quando houver)
-  a desenhar forma nova à mão. Licenças e pipeline: `docs/ASSETS.md`.
+- Personagem recorrente é do **elenco fixo** (`src/data/personagens.json`):
+  aparência (rig + Peeps), figurino e voz por engine numa entrada só.
+  Cena referencia por `figures[].name`, `peep` ou `speaker`; fora do elenco
+  o `check_layout` reprova. Nunca mude cor/voz de quem já publicou sem
+  registrar.
+- Preferir **biblioteca livre** (Open Peeps CC0 via elenco, Lucide p/
+  objetos, Lottie, footage Wikimedia sem chave) a desenhar forma nova à
+  mão. Gestos/expressões: rig `Character` (biblioteca de poses) antes de
+  inventar desenho novo. Licenças e pipeline: `docs/ASSETS.md`.
+- Voz: Edge TTS é o padrão aprovado; `--tts piper|kokoro` no prep gera a
+  narração 100% local (mesmo alinhamento Whisper/karaokê), com voz por
+  `speaker` do elenco.
 - Asset novo entra com: licença anotada, altura registrada nos dois
   `VISUAL_HEIGHTS` e still de QA.
 

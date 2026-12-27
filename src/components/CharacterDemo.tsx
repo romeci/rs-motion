@@ -2,7 +2,11 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {Background, fontFamily} from './Template';
 import {THEMES} from '../theme';
-import {Character, CharacterPose, IDLE_POSE} from './Character';
+import {Character, CharacterPose, IDLE_POSE, hugPose, pointPose, talkPose, walkPose, wavePose} from './Character';
+import {getPersonagem} from '../personagens';
+
+const MARINA = getPersonagem('marina')!;
+const ERNESTO = getPersonagem('ernesto')!;
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const smooth = (x: number) => {
@@ -11,57 +15,47 @@ const smooth = (x: number) => {
 };
 
 function marinaPose(frame: number): {pose: CharacterPose; x: number} {
-  const pose: CharacterPose = {...IDLE_POSE, armL: [...IDLE_POSE.armL], armR: [...IDLE_POSE.armR]};
+  const pose: CharacterPose = {...IDLE_POSE, armL: [...IDLE_POSE.armL], armR: [...IDLE_POSE.armR], lookX: 0.6};
   let x = 430;
   if (frame > 35 && frame <= 95) {
-    // acenar + "falar"
-    pose.armR = [2.65 + Math.sin(frame * 0.45) * 0.3, -0.5];
-    pose.mouth = 'talk';
-    pose.talkAmp = 0.4 + 0.6 * Math.abs(Math.sin(frame * 0.35));
+    // acenar + "falar" olhando p/ ele
+    Object.assign(pose, wavePose(frame), talkPose(frame));
+    pose.lookX = 0.9;
     pose.headTilt = 4;
   } else if (frame > 95 && frame <= 150) {
     // apontar surpresa p/ o outro personagem
-    pose.armR = [1.35, 0.05];
-    pose.fingerR = true;
-    pose.mouth = 'o';
-    pose.expr = 'surprised';
+    Object.assign(pose, pointPose());
+    pose.lookX = 1;
     pose.headTilt = 6;
   } else if (frame > 150 && frame <= 210) {
-    // caminhar até ele
+    // caminhar até ele (joelhos FK; amp sobe/desce nas pontas)
     const t = smooth((frame - 150) / 60);
     x = 430 + 310 * t;
-    const ph = (frame - 150) * 0.5;
-    pose.walkPhase = ph;
-    pose.armL = [Math.sin(ph) * 0.45 + 0.15, 0.15];
-    pose.armR = [-Math.sin(ph) * 0.45 + 0.15, 0.15];
-    pose.mouth = 'smile';
+    const amp = smooth((frame - 150) / 12) * (1 - smooth((frame - 196) / 14));
+    Object.assign(pose, walkPose((frame - 150) * 0.5, amp));
+    pose.lookX = 0.5;
   } else if (frame > 210) {
     // abraço
     x = 740;
-    pose.armR = [1.5, 0.35];
-    pose.armL = [1.5, 0.35];
-    pose.lean = 0.35;
+    Object.assign(pose, hugPose());
     pose.headTilt = -6;
-    pose.mouth = 'smile';
+    pose.lookX = 0.8;
   }
   return {pose, x};
 }
 
 function ernestoPose(frame: number): CharacterPose {
-  const pose: CharacterPose = {...IDLE_POSE, armL: [...IDLE_POSE.armL], armR: [...IDLE_POSE.armR]};
+  const pose: CharacterPose = {...IDLE_POSE, armL: [...IDLE_POSE.armL], armR: [...IDLE_POSE.armR], lookX: 0.9};
   if (frame > 55 && frame <= 95) {
-    pose.armR = [2.65 + Math.sin(frame * 0.45 + 2) * 0.3, -0.5];
+    Object.assign(pose, wavePose(frame, 2));
   } else if (frame > 95 && frame <= 210) {
     pose.mouth = 'flat';
     pose.expr = 'worried';
     pose.headTilt = -4;
   } else if (frame > 210) {
-    pose.armR = [1.5, 0.35];
-    pose.armL = [1.5, 0.35];
+    Object.assign(pose, hugPose());
     pose.lean = 0.3;
     pose.headTilt = 6;
-    pose.mouth = 'smile';
-    pose.expr = 'happy';
   }
   return pose;
 }
@@ -91,10 +85,12 @@ export const CharacterDemo: React.FC<{themeName?: string}> = ({themeName = 'dark
           y={880}
           s={1.15}
           frame={frame}
-          skin="#D9A066"
-          hairColor="#4A2E1F"
-          hair="long"
-          shirt="#2F7FB8"
+          seed={1}
+          skin={MARINA.aparencia.pele}
+          hairColor={MARINA.aparencia.cabelo}
+          hair={MARINA.aparencia.estiloCabelo}
+          shirt={MARINA.aparencia.roupa}
+          pants={MARINA.aparencia.calca}
           pose={m.pose}
         />
         <Character
@@ -103,17 +99,19 @@ export const CharacterDemo: React.FC<{themeName?: string}> = ({themeName = 'dark
           s={1.15}
           flip
           frame={frame}
-          skin="#C98A5B"
-          hairColor="#B8B4AC"
-          hair="short"
-          shirt="#8A5A2B"
+          seed={2}
+          skin={ERNESTO.aparencia.pele}
+          hairColor={ERNESTO.aparencia.cabelo}
+          hair={ERNESTO.aparencia.estiloCabelo}
+          shirt={ERNESTO.aparencia.roupa}
+          pants={ERNESTO.aparencia.calca}
           pose={e}
         />
         <text x={m.x} y={952} textAnchor="middle" fontFamily="Montserrat, sans-serif" fontWeight={800} fontSize={34} fill={theme.sub}>
-          Marina
+          {MARINA.nome}
         </text>
         <text x={1180} y={952} textAnchor="middle" fontFamily="Montserrat, sans-serif" fontWeight={800} fontSize={34} fill={theme.sub}>
-          Ernesto
+          {ERNESTO.nome}
         </text>
       </svg>
     </AbsoluteFill>

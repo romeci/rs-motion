@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import {TutorialVideo} from './components/Template';
 import {StoryWideVideo} from './components/StoryWide';
 import {CharacterDemo} from './components/CharacterDemo';
+import {AssetsDemo} from './components/AssetsDemo';
 import timings from './data/timings.json';
 import timingsStory from './data/timings-story.json';
 import timingsParte1 from './data/timings-parte1.json';
@@ -153,6 +154,15 @@ export const RemotionRoot: React.FC = () => (
       id="CharacterDemo"
       component={CharacterDemo}
       durationInFrames={240}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{themeName: 'dark'}}
+    />
+    <Composition
+      id="AssetsDemo"
+      component={AssetsDemo}
+      durationInFrames={450}
       fps={30}
       width={1920}
       height={1080}

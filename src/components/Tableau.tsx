@@ -2,6 +2,8 @@ import React, {useMemo} from 'react';
 import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Effigy} from '@opeepsfun/open-peeps';
 import {Theme} from '../theme';
+import {Character, CharacterPose, IDLE_POSE} from './Character';
+import {getPersonagem, peepPresetOf, personagemByName, PeepPreset} from '../personagens';
 
 export type TableauFigure = {
   name: string;
@@ -28,32 +30,19 @@ function mulberry32(seed: number) {
 
 const SKIN = '#F2C49B';
 
-/* Personagens profissionais via Open Peeps (CC0, @opeepsfun/open-peeps):
-   peças montáveis (corpo/cabeça/rosto) com cores por personagem. */
-type PeepPreset = {body: string; head: string; face: string; skin: string; top: string; hair: string};
-const PEEP_PRESETS: Record<string, PeepPreset> = {
-  marina: {body: 'Explaining', head: 'Bun', face: 'Smile', skin: '#D9A066', top: '#2F7FB8', hair: '#4A2E1F'},
-  almeida: {body: 'ShirtCoat', head: 'GrayShort', face: 'Serious', skin: '#E8B48C', top: '#2F7FB8', hair: '#8C8578'},
-  morris: {body: 'BlazerBlackTee', head: 'GrayShort', face: 'Calm', skin: '#C98A5B', top: '#8A5A2B', hair: '#8C8578'},
-  clara: {body: 'Dress', head: 'BunTwo', face: 'Concerned', skin: '#F2C49B', top: '#B84A6B', hair: '#1E1A16'},
-  rafael: {body: 'Hoodie', head: 'FlatTop', face: 'Smile', skin: '#D9A066', top: '#2F7FB8', hair: '#241A12'},
-  beatriz: {body: 'PolkadotJacket', head: 'ColorMedium', face: 'Cheeky', skin: '#F2C49B', top: '#2E7D5B', hair: '#4A2E1F'},
-  tome: {body: 'Tee', head: 'Beanie', face: 'BigSmile', skin: '#B97A4A', top: '#2E7D5B', hair: '#2E7D5B'},
-  rui: {body: 'ButtonPocketShirt', head: 'FlatTop', face: 'Serious', skin: '#E8B48C', top: '#3B6EA5', hair: '#241A12'},
-  marta: {body: 'Dress', head: 'Bun', face: 'Smile', skin: '#F2C49B', top: '#B84A6B', hair: '#8C8578'},
-};
+/* Personagens via Open Peeps (CC0, @opeepsfun/open-peeps) — presets vêm do
+   elenco FIXO (src/personagens.ts); figura fora do elenco usa fallback. */
 function presetFor(fig: TableauFigure): PeepPreset {
-  const n = fig.name.toLowerCase();
-  for (const [k, v] of Object.entries(PEEP_PRESETS)) {
-    if (n.includes(k)) return v;
-  }
-  return {body: 'Explaining', head: 'Bun', face: 'Smile', skin: '#D9A066', top: fig.color, hair: '#3A2418'};
+  const hit = personagemByName(fig.name);
+  if (hit) return peepPresetOf(hit.p);
+  return {body: 'Explaining', head: 'Bun', face: 'Smile', skin: SKIN, top: fig.color, hair: fig.hairColor ?? '#3A2418'};
 }
 
 export const PeepFigure: React.FC<{preset: string; height?: number}> = ({preset, height = 380}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const p0 = PEEP_PRESETS[preset.toLowerCase()] ?? PEEP_PRESETS.marina;
+  const hit = getPersonagem(preset.toLowerCase()) ?? getPersonagem('marina');
+  const p0: PeepPreset = hit ? peepPresetOf(hit) : {body: 'Explaining', head: 'Bun', face: 'Smile', skin: '#D9A066', top: '#2F7FB8', hair: '#4A2E1F'};
   const s = spring({frame: frame - 6, fps, config: {damping: 13, stiffness: 120}});
   return (
     <div
@@ -93,77 +82,35 @@ const PeepGroup: React.FC<{fig: TableauFigure; x: number; y: number; s: number; 
   );
 };
 
-/** Personagem flat desenhado em SVG (origem = chão/pés, virado p/ +x; flip espelha). */
-const Figure: React.FC<{
+/** Figura do tableau no rig Character (elenco fixo por nome; fallback = cor da cena). */
+const RigFigure: React.FC<{
+  fig: TableauFigure;
   x: number;
   y: number;
   s?: number;
   flip?: boolean;
-  color: string;
-  hair: string;
-  hairColor: string;
-  pose: 'seated' | 'standing';
-  torch?: boolean;
-}> = ({x, y, s = 1, flip = false, color, hair, hairColor, pose, torch = false}) => {
-  const head = (
-    <>
-      {hair === 'long' ? (
-        <rect x={-41} y={-202} width={82} height={106} rx={36} fill={hairColor} transform={pose === 'seated' ? undefined : 'translate(0,-114)'} />
-      ) : null}
-      <circle cx={0} cy={pose === 'seated' ? -158 : -272} r={36} fill={SKIN} stroke="#C98F5F" strokeWidth={2} />
-      {hair === 'long' ? (
-        <path
-          d="M-36,-160 A36,36 0 0 1 36,-160 L32,-166 Q0,-184 -32,-166 Z"
-          fill={hairColor}
-          transform={pose === 'seated' ? undefined : 'translate(0,-114)'}
-        />
-      ) : hair === 'cap' ? (
-        <>
-          <path d="M-38,-162 A38,30 0 0 1 38,-162 Z" fill={hairColor} transform={pose === 'seated' ? undefined : 'translate(0,-114)'} />
-          <ellipse cx={46} cy={-160} rx={26} ry={7} fill={hairColor} transform={pose === 'seated' ? undefined : 'translate(0,-114)'} />
-        </>
-      ) : (
-        <path
-          d="M-36,-160 A36,36 0 0 1 36,-160 L34,-148 Q0,-168 -34,-148 Z"
-          fill={hairColor}
-          transform={pose === 'seated' ? undefined : 'translate(0,-114)'}
-        />
-      )}
-      <circle cx={16} cy={pose === 'seated' ? -158 : -272} r={3.6} fill="#1A1A22" />
-      <path d="M10,-140 Q20,-132 30,-140" stroke="#8A5A44" strokeWidth={3} fill="none" strokeLinecap="round" transform={pose === 'seated' ? undefined : 'translate(0,-114)'} />
-    </>
-  );
+  frame: number;
+  pose?: CharacterPose;
+  prop?: 'torch'|'umbrella';
+}> = ({fig, x, y, s = 1, flip = false, frame, pose, prop}) => {
+  const p = personagemByName(fig.name)?.p;
+  const hairStyle = (p?.aparencia.estiloCabelo ?? fig.hair ?? 'short') as 'long'|'short'|'bun'|'cap';
   return (
-    <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
-      {pose === 'standing' ? (
-        <>
-          <rect x={-38} y={-118} width={30} height={116} rx={10} fill="#232A45" />
-          <rect x={10} y={-118} width={30} height={116} rx={10} fill="#1B2138" />
-          <ellipse cx={-22} cy={0} rx={20} ry={8} fill="#14142E" />
-          <ellipse cx={26} cy={0} rx={20} ry={8} fill="#14142E" />
-          <rect x={-46} y={-236} width={92} height={126} rx={24} fill={color} />
-          <path d="M-30,-206 Q-52,-160 -44,-116" stroke={color} strokeWidth={19} fill="none" strokeLinecap="round" />
-          {torch ? (
-            <>
-              <path d="M30,-206 Q62,-196 86,-188" stroke={SKIN} strokeWidth={15} fill="none" strokeLinecap="round" />
-              <rect x={82} y={-200} width={22} height={12} rx={4} fill="#14142E" transform="rotate(8 93 -194)" />
-            </>
-          ) : (
-            <path d="M30,-206 Q52,-160 44,-116" stroke={SKIN} strokeWidth={15} fill="none" strokeLinecap="round" />
-          )}
-          <rect x={-10} y={-252} width={20} height={22} fill={SKIN} />
-          {head}
-        </>
-      ) : (
-        <>
-          <rect x={-54} y={-118} width={108} height={126} rx={26} fill={color} />
-          <path d="M30,-92 Q62,-70 86,-46" stroke={SKIN} strokeWidth={16} fill="none" strokeLinecap="round" />
-          <path d="M-30,-92 Q-54,-70 -76,-48" stroke={color} strokeWidth={19} fill="none" strokeLinecap="round" />
-          <rect x={-10} y={-138} width={20} height={24} fill={SKIN} />
-          {head}
-        </>
-      )}
-    </g>
+    <Character
+      x={x}
+      y={y}
+      s={s}
+      flip={flip}
+      frame={frame}
+      seed={fig.name.length}
+      skin={p?.aparencia.pele ?? SKIN}
+      hairColor={p?.aparencia.cabelo ?? fig.hairColor ?? '#3A2418'}
+      hair={hairStyle}
+      shirt={p?.aparencia.roupa ?? fig.color}
+      pants={p?.aparencia.calca}
+      pose={pose ?? IDLE_POSE}
+      prop={prop}
+    />
   );
 };
 
@@ -270,8 +217,8 @@ const Harbor: React.FC<{theme: Theme; figs: TableauFigure[]; frame: number}> = (
       {[140, 420, 700, 980, 1260].map((x) => (
         <rect key={x} x={x} y={546} width={26} height={96} fill="#2A1E14" />
       ))}
-      {figs[0] ? <Figure x={520} y={522} color={figs[0].color} hair={figs[0].hair ?? 'short'} hairColor={figs[0].hairColor ?? '#3A2418'} pose="standing" /> : null}
-      {figs[1] ? <Figure x={880} y={522} flip color={figs[1].color} hair={figs[1].hair ?? 'short'} hairColor={figs[1].hairColor ?? '#3A2418'} pose="standing" /> : null}
+      {figs[0] ? <RigFigure fig={figs[0]} x={520} y={522} frame={frame} pose={{...IDLE_POSE, lookX: 0.8}} /> : null}
+      {figs[1] ? <RigFigure fig={figs[1]} x={880} y={522} flip frame={frame} pose={{...IDLE_POSE, lookX: 0.8}} /> : null}
       {[0, 1, 2].map((i) => (
         <rect
           key={i}
@@ -309,12 +256,132 @@ const Stairwell: React.FC<{theme: Theme; figs: TableauFigure[]; frame: number}> 
       {[780, 920, 1060, 1200].map((x) => (
         <line key={x} x1={x} y1={330 + (1380 - x) * 0.25} x2={x} y2={430} stroke="#0E0A18" strokeWidth={8} />
       ))}
-      {figs[1] ? <Figure x={1175} y={402} s={0.85} flip color={figs[1].color} hair={figs[1].hair ?? 'short'} hairColor={figs[1].hairColor ?? '#3A2418'} pose="standing" /> : null}
-      {figs[0] ? <Figure x={1010} y={400} s={0.92} flip torch color={figs[0].color} hair={figs[0].hair ?? 'short'} hairColor={figs[0].hairColor ?? '#3A2418'} pose="standing" /> : null}
+      {figs[1] ? <RigFigure fig={figs[1]} x={1175} y={402} s={0.85} flip frame={frame} pose={{...IDLE_POSE, lookX: 0.9, headTilt: -5}} /> : null}
+      {figs[0] ? <RigFigure fig={figs[0]} x={1010} y={400} s={0.92} flip frame={frame} prop="torch" pose={{...IDLE_POSE, armR: [1.25, 0.1], lookX: 0.7, expr: 'worried'}} /> : null}
       <polygon points="931,232 255,245 255,425" fill="#FFE9A8" opacity={0.13 + 0.02 * Math.sin(frame * 0.4)} />
       {dust.map((d, i) => (
         <circle key={i} cx={d.x + Math.sin(frame * 0.02 + d.ph) * 12} cy={d.y + Math.cos(frame * 0.017 + d.ph) * 8} r={2.6} fill="#FFE9A8" opacity={0.45} />
       ))}
+    </>
+  );
+};
+
+const Garden: React.FC<{theme: Theme; figs: TableauFigure[]; frame: number}> = ({figs, frame}) => {
+  const rnd = useMemo(() => mulberry32(71), []);
+  const clouds = useMemo(() => Array.from({length: 4}, (_, i) => ({y: 56 + i * 48, off: rnd() * 1500, spd: 0.25 + rnd() * 0.3, s: 0.8 + rnd() * 0.7})), [rnd]);
+  const tufts = useMemo(() => Array.from({length: 16}, (_, i) => ({x: 40 + i * 86 + (rnd() - 0.5) * 30, ph: rnd() * 6.28})), [rnd]);
+  const flowers = useMemo(
+    () => Array.from({length: 22}, () => ({x: rnd() * 1360 + 20, y: 545 + rnd() * 115, c: ['#FFD98A', '#F2A49B', '#FFFFFF'][Math.floor(rnd() * 3)]})),
+    [rnd]
+  );
+  const birds = useMemo(() => Array.from({length: 3}, (_, i) => ({y: 105 + i * 42, off: rnd() * 1500, spd: 0.5 + rnd() * 0.3})), [rnd]);
+  return (
+    <>
+      <rect width={1400} height={470} fill="#7FA8D8" />
+      <ellipse cx={240} cy={520} rx={520} ry={120} fill="#6E9A72" />
+      <ellipse cx={1080} cy={510} rx={560} ry={130} fill="#639068" />
+      <circle cx={1220} cy={105} r={70} fill="#F5EBD0" opacity={0.25 + 0.05 * Math.sin(frame * 0.03)} />
+      <circle cx={1220} cy={105} r={38} fill="#F5EBD0" />
+      {clouds.map((c, i) => {
+        const x = ((c.off + frame * c.spd) % 1600) - 140;
+        return (
+          <g key={i} transform={`translate(${x} ${c.y}) scale(${c.s})`} fill="#FFFFFF" opacity={0.85}>
+            <ellipse cx={0} cy={0} rx={62} ry={22} />
+            <ellipse cx={-38} cy={8} rx={42} ry={16} />
+            <ellipse cx={42} cy={8} rx={46} ry={17} />
+          </g>
+        );
+      })}
+      {birds.map((b, i) => {
+        const x = ((b.off + frame * b.spd) % 1500) - 60;
+        return <path key={i} d="M0,0 Q10,-9 20,0 Q30,-9 40,0" transform={`translate(${x} ${b.y})`} stroke="#2E4A66" strokeWidth={3} fill="none" opacity={0.7} strokeLinecap="round" />;
+      })}
+      {/* cerca */}
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+        <rect key={i} x={60 + i * 142} y={462} width={16} height={92} rx={6} fill="#6B4A2E" />
+      ))}
+      <rect x={30} y={486} width={1340} height={12} rx={6} fill="#7A5638" />
+      <rect x={30} y={522} width={1340} height={12} rx={6} fill="#7A5638" />
+      {/* árvore balançando */}
+      <g transform={`rotate(${Math.sin(frame * 0.02) * 1.4} 1180 560)`}>
+        <path d="M1164,560 Q1174,470 1180,400 Q1188,470 1198,560 Z" fill="#5A3A22" />
+        <circle cx={1130} cy={350} r={78} fill="#3E6B4B" />
+        <circle cx={1235} cy={345} r={84} fill="#4E7D5B" />
+        <circle cx={1182} cy={285} r={72} fill="#3E6B4B" />
+      </g>
+      <rect y={540} width={1400} height={160} fill="#4E7D5B" />
+      <rect y={630} width={1400} height={70} fill="#40634A" />
+      {flowers.map((f, i) => (
+        <circle key={i} cx={f.x} cy={f.y} r={5} fill={f.c} opacity={0.9} />
+      ))}
+      {tufts.map((t, i) => (
+        <path
+          key={i}
+          d="M0,0 Q-5,-16 -9,-21 M0,0 Q0,-21 3,-25 M0,0 Q6,-14 11,-18"
+          transform={`translate(${t.x} 662) rotate(${Math.sin(frame * 0.06 + t.ph) * 6})`}
+          stroke="#33523C"
+          strokeWidth={3}
+          fill="none"
+          strokeLinecap="round"
+        />
+      ))}
+      {figs[0] ? <RigFigure fig={figs[0]} x={430} y={615} s={1.02} frame={frame} pose={{...IDLE_POSE, lookX: 0.8}} /> : null}
+      {figs[1] ? <RigFigure fig={figs[1]} x={920} y={615} s={1.02} flip frame={frame} pose={{...IDLE_POSE, armR: [2.6, -0.45], lookX: 0.8}} /> : null}
+    </>
+  );
+};
+
+const CityNight: React.FC<{theme: Theme; figs: TableauFigure[]; frame: number}> = ({theme, figs, frame}) => {
+  const rnd = useMemo(() => mulberry32(97), []);
+  const buildings = useMemo(() => {
+    const r2 = mulberry32(103);
+    return [0, 1, 2, 3, 4].map((i) => ({
+      x: i * 290 - 20,
+      w: 240 + r2() * 60,
+      h: 300 + r2() * 180,
+      wins: Array.from({length: 26}, () => ({cx: r2(), cy: r2(), lit: r2() > 0.45, ph: r2() * 6.28})),
+    }));
+  }, []);
+  const rain = useMemo(() => Array.from({length: 36}, () => ({x: rnd() * 1400, off: rnd() * 700, spd: 9 + rnd() * 5})), [rnd]);
+  const stars = useMemo(
+    () => Array.from({length: 40}, () => ({x: rnd() * 1400, y: rnd() * 220, r: 1 + rnd() * 2, ph: rnd() * 6.28})),
+    [rnd]
+  );
+  return (
+    <>
+      <rect width={1400} height={700} fill="#0D1226" />
+      {stars.map((s, i) => (
+        <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#FFFFFF" opacity={0.4 + 0.3 * Math.sin(frame * 0.05 + s.ph)} />
+      ))}
+      <circle cx={1230} cy={100} r={34} fill="#F5EBD0" opacity={0.92} />
+      <circle cx={1216} cy={90} r={28} fill="#0D1226" opacity={0.55} />
+      {buildings.map((b, bi) => (
+        <g key={bi}>
+          <rect x={b.x} y={560 - b.h} width={b.w} height={b.h} fill="#141B33" />
+          {b.wins.map((w, wi) =>
+            w.lit ? (
+              <rect key={wi} x={b.x + 14 + w.cx * (b.w - 34)} y={560 - b.h + 14 + w.cy * (b.h - 44)} width={12} height={16} fill="#FFD98A" opacity={0.55 + 0.35 * Math.sin(frame * 0.07 + w.ph)} />
+            ) : (
+              <rect key={wi} x={b.x + 14 + w.cx * (b.w - 34)} y={560 - b.h + 14 + w.cy * (b.h - 44)} width={12} height={16} fill="#1E2A4A" />
+            )
+          )}
+        </g>
+      ))}
+      <rect y={556} width={1400} height={10} fill="#232C4A" />
+      <rect y={566} width={1400} height={134} fill="#0A0F24" />
+      {[300, 1100].map((x, i) => (
+        <g key={i}>
+          <circle cx={x} cy={388} r={52} fill="#FFD98A" opacity={0.14 + 0.04 * Math.sin(frame * 0.11 + i * 2)} />
+          <ellipse cx={x} cy={612} rx={90} ry={14} fill="#FFD98A" opacity={0.1 + 0.04 * Math.sin(frame * 0.09 + i)} />
+          <line x1={x} y1={566} x2={x} y2={396} stroke="#2A3352" strokeWidth={7} />
+          <circle cx={x} cy={388} r={10} fill="#FFD98A" opacity={0.85 + 0.15 * Math.sin(frame * 0.13 + i * 3)} />
+        </g>
+      ))}
+      {rain.map((r, i) => (
+        <line key={i} x1={r.x} y1={(frame * r.spd + r.off) % 760 - 30} x2={r.x - 7} y2={(frame * r.spd + r.off) % 760} stroke={theme.blue} strokeWidth={2} opacity={0.35} />
+      ))}
+      {figs[0] ? <RigFigure fig={figs[0]} x={560} y={625} s={1.05} frame={frame} prop="umbrella" pose={{...IDLE_POSE, armR: [2.95, -0.25], lookX: 0.7}} /> : null}
+      {figs[1] ? <RigFigure fig={figs[1]} x={880} y={625} s={1.05} flip frame={frame} pose={{...IDLE_POSE, lookX: 0.8, expr: 'worried', mouth: 'flat'}} /> : null}
     </>
   );
 };
@@ -344,6 +411,10 @@ export const TableauVisual: React.FC<{scene: TableauScene & {env?: string}; them
             <Harbor theme={theme} figs={figs} frame={frame} />
           ) : scene.env === 'stairwell' ? (
             <Stairwell theme={theme} figs={figs} frame={frame} />
+          ) : scene.env === 'garden' ? (
+            <Garden theme={theme} figs={figs} frame={frame} />
+          ) : scene.env === 'city-night' ? (
+            <CityNight theme={theme} figs={figs} frame={frame} />
           ) : (
             <Parlor theme={theme} figs={figs} frame={frame} />
           )}
