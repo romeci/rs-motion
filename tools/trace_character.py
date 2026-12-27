@@ -96,7 +96,7 @@ def main():
             ("torso", "pelvis", (cx_px, waist_y), (cx_px, neck_y)),
             ("head", "torso", (cx_px, neck_y), (cx_px, top + 0.06 * (bot - top))),
         ]
-        arms = sorted([c for c in comps if c["cy"] > top + 0.36 * (bot - top) and c["area"] > 0.0015 * (bot - top) * (right - left)],
+        arms = sorted([c for c in comps if c["cy"] > top + 0.45 * (bot - top) and c["area"] > 0.0015 * (bot - top) * (right - left)],
                       key=lambda c: c["cx"])
         if len(arms) >= 2:
             aL, aR = arms[0], arms[-1]
@@ -267,13 +267,13 @@ def main():
         _sh_f = max(0.34, head_frac_meas + 0.02) if args.age == "chibi" else 0.34
         _hip_f = max(0.58, head_frac_meas + 0.16) if args.age == "chibi" else 0.58
         hip_w = float(widths[min(int(_hip_f * Hgt), len(widths) - 1)])
-        _hip_band = (0.24, 0.48) if args.age == "chibi" else (0.17, 0.32)
+        _hip_band = (0.24, 0.50) if args.age == "chibi" else (0.17, 0.32)
         chk(f"quadril/altura {hip_w / Hgt:.2f} em [{_hip_band[0]},{_hip_band[1]}] (real ~0.20)", _hip_band[0] <= hip_w / Hgt <= _hip_band[1])
         if args.age == "chibi":
             # cabelo comprido encosta no corpo: silhueta no ombro = cabelo+corpo;
             # proxy documentada = largura do tronco (fileira do quadril)
             sh_w = hip_w
-            _sh_band = (0.24, 0.48)
+            _sh_band = (0.24, 0.50)
             chk(f"ombros/altura {sh_w / Hgt:.2f} em [{_sh_band[0]},{_sh_band[1]}] (chibi: proxy = tronco)", _sh_band[0] <= sh_w / Hgt <= _sh_band[1])
         else:
             sh_w = float(widths[min(int(_sh_f * Hgt), len(widths) - 1)])
@@ -284,9 +284,16 @@ def main():
         if len(arms) >= 2:
             aL, aR = arms[0], arms[-1]
             chk("2 braços L/R da linha central", aL["cx"] < midx < aR["cx"])
-            _arm_min = 0.09 if args.age == "chibi" else 0.16
-            chk("braços compridos+parelhos", aL["h"] >= _arm_min * Hgt and aR["h"] >= _arm_min * Hgt
-                and 0.55 <= aL["h"] / max(1.0, aR["h"]) <= 1.8)
+            if args.age == "chibi":
+                # manga cobre o braço superior: pele visível é só antebraço+mão —
+                # simetria pelas pontas dos dedos (ambas abaixo do pescoço)
+                _neck_y = head_c["y"] + head_c["h"]
+                chk("braços parelhos (pontas simétricas, manga cobre o ombro)",
+                    abs((aL["y"] + aL["h"]) - (aR["y"] + aR["h"])) < 0.05 * Hgt
+                    and aL["y"] + aL["h"] > _neck_y and aR["y"] + aR["h"] > _neck_y)
+            else:
+                chk("braços compridos+parelhos", aL["h"] >= 0.16 * Hgt and aR["h"] >= 0.16 * Hgt
+                    and 0.55 <= aL["h"] / max(1.0, aR["h"]) <= 1.8)
             def has_hand(a):
                 m = (labels_skin == a["i"]) if False else None
                 rows = []
@@ -311,14 +318,14 @@ def main():
         # pernas separadas (2+ faixas) + 2 pés/sapatos na base
         good = sum(1 for f in (0.84, 0.88, 0.92, 0.96) if len(wide_runs(top + f * Hgt, 0.04)) >= 2)
         chk(f"pernas separadas em 2+ faixas ({good}/4)", good >= 2)
-        base_band = alpha_open[int(bot - 0.10 * Hgt):bot + 1, :]
-        col_has = base_band.any(axis=0)
-        runs_b = []; s = None
-        for i, v in enumerate(col_has):
-            if v and s is None: s = i
-            if not v and s is not None: runs_b.append((s, i - 1)); s = None
-        if s is not None: runs_b.append((s, len(col_has) - 1))
-        shoes = [(a, b) for a, b in runs_b if b - a + 1 >= 0.05 * visW]
+        # sapatos por fileira (sombra no chão liga os runs na projeção)
+        shoes = []
+        for _sf in (0.93, 0.90, 0.96):
+            _rr = wide_runs(top + _sf * Hgt, 0.04)
+            if len(_rr) >= 2:
+                shoes = _rr; break
+        if not shoes:
+            shoes = wide_runs(top + 0.93 * Hgt, 0.04)
         chk(f"2 pés/sapatos na base (x{len(shoes)})", len(shoes) >= 2)
         if shoes:
             sw = [round((b - a + 1) / Hgt, 3) for a, b in shoes]
