@@ -81,7 +81,8 @@ def sample_wrist(bones, side, windows, total_s):
     w = next(b["tail_m"] for b in bones if b["name"] == f"arm_fore_{side}")
     wx, wy = w
     wps = [(0.0, wx, wy)]
-    for (ts, te, (dx, dy)) in windows:
+    for _w in windows:
+        ts, te, (dx, dy) = _w[:3]
         wps += [(ts, wx, wy), (ts + 0.28, wx + dx, wy + dy),
                 (max(ts + 0.3, te - 0.25), wx + dx, wy + dy), (te, wx, wy)]
     wps.append((total_s, wx, wy)); wps.sort()
@@ -118,7 +119,19 @@ def ik2_deg(S, L1, L2, W, prev_E, centerx):
     _, a, E = best
     return round(math.degrees(a), 2), round(math.degrees(math.atan2(Wc[1] - E[1], Wc[0] - E[0])), 2), E
 
-def build_bd(name, spec, gestures, data=None, total_s=None, svg_name=None):
+def wrist_delta_at(windows, t):
+    """Delta de punho (graus rel. ao antebraço) no tempo t: 4º elemento da
+    janela (ts, te, (dx,dy), wrist_deg) com ataque/release suaves."""
+    for w in windows:
+        if len(w) < 4:
+            continue
+        ts, te, _d, wd = w[0], w[1], w[2], w[3]
+        if ts <= t < te:
+            env = smooth01((t - ts) / 0.28) * smooth01((te - t) / 0.25)
+            return wd * max(0.0, min(1.0, env))
+    return 0.0
+
+def build_bd(name, spec, gestures, data=None, total_s=None, svg_name=None, extra_keys=None):
     total_s = TOTAL_S if total_s is None else total_s
     lines = []
     lines.append(f'art = load_svg("{svg_name or name}.svg", ppu=100)')
@@ -143,6 +156,7 @@ def build_bd(name, spec, gestures, data=None, total_s=None, svg_name=None):
         rest_w = tuple(sfo["tail_m"])
         au_rest = round(math.degrees(math.atan2(sup["tail_m"][1] - S[1], sup["tail_m"][0] - S[0])), 2)
         af_rest = round(math.degrees(math.atan2(rest_w[1] - sfo["head_m"][1], rest_w[0] - sfo["head_m"][0])), 2)
+        _has_hand = any(b["name"] == f"hand_{side}" for b in bones)
         for (t, x, y) in sample_wrist(bones, side, wins, total_s):
             if math.hypot(x - rest_w[0], y - rest_w[1]) < 1e-6:
                 au, af, prev_E = au_rest, af_rest, tuple(sup["tail_m"])
@@ -150,9 +164,14 @@ def build_bd(name, spec, gestures, data=None, total_s=None, svg_name=None):
                 au, af, prev_E = ik2_deg(S, L1, L2, (x, y), prev_E, centerx)
             clip.append(f'  | keyframe(time={t}, link="arm_upper_{side}", angle={au})')
             clip.append(f'  | keyframe(time={t}, link="arm_fore_{side}", angle={af})')
+            if _has_hand:
+                clip.append(f'  | keyframe(time={t}, link="hand_{side}", angle={round(af + wrist_delta_at(wins, t), 2)})')
     for (t, a) in head_keys(name, spec, data=data, total_s=total_s):
         clip.append(f'  | keyframe(time={t}, link="head", angle={round(90 + a, 2)})')
         clip.append(f'  | keyframe(time={t}, link="torso", angle={round(90 + a*0.35, 2)})')
+    for link, keys in (extra_keys or {}).items():
+        for (t, a) in keys:
+            clip.append(f'  | keyframe(time={t}, link="{link}", angle={round(a, 2)})')
     clip.append('  | lint(swept_collision=false)')
     lines.append("\n".join(clip))
     return "\n".join(lines) + "\n"

@@ -31,7 +31,7 @@ def main():
     ap.add_argument("--image", required=True)
     ap.add_argument("--name", required=True)
     ap.add_argument("--dog", action="store_true")
-    ap.add_argument("--age", choices=["adulto", "idoso", "jovem", "crianca"], default="adulto",
+    ap.add_argument("--age", choices=["adulto", "idoso", "jovem", "crianca", "chibi"], default="adulto",
                     help="faixa etária p/ validar proporção da cabeça")
     ap.add_argument("--k", type=int, default=18)
     args = ap.parse_args()
@@ -84,8 +84,10 @@ def main():
     else:
         head_c = max((c for c in comps if c["y"] < top + 0.32 * (bot - top) and c["area"] > 200), key=lambda c: c["area"])
         neck_y = head_c["y"] + head_c["h"]
-        hip_y = top + 0.50 * (bot - top); waist_y = top + 0.42 * (bot - top)
-        knee_y = top + 0.74 * (bot - top); ankle_y = bot - 0.06 * (bot - top)
+        # marcos derivados do pescoço (não frações fixas do adulto — no chibi
+        # quadril/joelho a 50%/74% cairiam dentro da cabeça gigante)
+        waist_y = neck_y + 0.10 * (bot - top); hip_y = neck_y + 0.18 * (bot - top)
+        ankle_y = bot - 0.06 * (bot - top); knee_y = ankle_y - 0.55 * (ankle_y - hip_y)
         sh_y = neck_y - 0.02 * (bot - top)  # linha do ombro (logo acima da gola)
         bones = [
             ("pelvis", None, (cx_px, hip_y), (cx_px, waist_y)),
@@ -101,16 +103,22 @@ def main():
         for side, a in (("L", aL), ("R", aR)):
             sgn = -1 if side == "L" else 1
             shx = a["cx"] + sgn * 0.02 * (right - left)
-            wbx, wby = a["cx"], a["y"] + a["h"] - 6
-            # cotovelo anatômico ~42% ombro->punho (o topo da pele é o fim da
+            tipx, tipy = a["cx"], a["y"] + a["h"] - 2
+            # cotovelo anatômico ~42% ombro->mão (o topo da pele é o fim da
             # manga, NÃO o cotovelo — usar ele alongava o antebraço 3x)
-            ebx = shx + 0.42 * (wbx - shx); eby = sh_y + 0.42 * (wby - sh_y)
+            ebx = shx + 0.42 * (tipx - shx); eby = sh_y + 0.42 * (tipy - sh_y)
+            # punho ~75% cotovelo->ponta dos dedos (mão articulada própria)
+            wbx = ebx + 0.75 * (tipx - ebx); wby = eby + 0.75 * (tipy - eby)
             bones.append((f"arm_upper_{side}", "torso", (shx, sh_y), (ebx, eby)))
             bones.append((f"arm_fore_{side}", f"arm_upper_{side}", (ebx, eby), (wbx, wby)))
+            bones.append((f"hand_{side}", f"arm_fore_{side}", (wbx, wby), (tipx, tipy)))
         for side, sgn in (("L", -1), ("R", 1)):
             hx = cx_px + sgn * 0.16 * (right - left) * 0.5
             bones.append((f"leg_upper_{side}", "pelvis", (hx, hip_y), (hx + sgn * 4, knee_y)))
             bones.append((f"shin_{side}", f"leg_upper_{side}", (hx + sgn * 4, knee_y), (hx + sgn * 4, ankle_y)))
+            # pé: tornozelo -> ponta do sapato (para fora, vista frontal)
+            bones.append((f"foot_{side}", f"shin_{side}", (hx + sgn * 4, ankle_y),
+                          (hx + sgn * (4 + 0.09 * (right - left)), bot - 2)))
 
     bone_segs = [(nm, M(h[0], h[1]), M(t[0], t[1])) for nm, _p, h, t in bones]
 
@@ -158,7 +166,7 @@ def main():
         mid_face = (hx0 + hx1) / 2.0
         # proporção da cabeça (topo do alfa -> base da cabeça/pescoço) x idade
         head_frac_meas = (neck_y - top) / Hgt if Hgt else 0
-        bands = {"adulto": (0.31, 0.42), "idoso": (0.31, 0.42), "jovem": (0.28, 0.42), "crianca": (0.40, 0.52)}
+        bands = {"adulto": (0.31, 0.42), "idoso": (0.31, 0.42), "jovem": (0.28, 0.42), "crianca": (0.40, 0.52), "chibi": (0.40, 0.60)}
         lo, hi = bands[args.age]
         chk(f"proporção cabeça {head_frac_meas:.2f} em [{lo:.2f},{hi:.2f}] ({args.age})", lo <= head_frac_meas <= hi)
         # feições = componentes NÃO-pele dentro do rosto preenchido (olhos,
@@ -180,8 +188,19 @@ def main():
         # olhos ABERTOS (ponto/oval) e FECHADOS (arco) são estados diferentes
         # do mesmo órgão — ambos contam como olho presente; falhar só sem par.
         def _is_arc(c): return c["w"] >= 2 * max(1, c["h"]) and c["h"] <= 0.12 * head_c["h"]
-        eyes = [c for c in feat if in_face(c, 0.25, 0.65) and not _is_arc(c) and c["w"] <= 0.20 * head_c["w"]
-                and c["h"] <= 0.20 * head_c["h"] and 0.0004 * Hgt * visW <= c["area"] <= 0.012 * Hgt * visW]
+        _ew, _eh, _ea = (0.34, 0.38, 0.035) if args.age == "chibi" else (0.20, 0.20, 0.012)
+        eyes = [c for c in feat if in_face(c, 0.25, 0.65) and not _is_arc(c) and c["w"] <= _ew * head_c["w"]
+                and c["h"] <= _eh * head_c["h"] and 0.0004 * Hgt * visW <= c["area"] <= _ea * Hgt * visW]
+        # olhão chibi: pupila escura pode ficar fora do interior erodido (franja
+        # encosta no olho) — unir componentes escuros da caixa do rosto
+        _darkm2 = (arr[:, :, :3].astype(int).sum(axis=2) < 300) & alpha
+        _nnd, _ld, _std, _ctd = cv2.connectedComponentsWithStats(_darkm2.astype(np.uint8), connectivity=8)
+        for _i in range(1, _nnd):
+            _c = {"x": int(_std[_i][0]), "y": int(_std[_i][1]), "w": int(_std[_i][2]), "h": int(_std[_i][3]),
+                  "area": int(_std[_i][4]), "cx": float(_ctd[_i][0]), "cy": float(_ctd[_i][1])}
+            if in_face(_c, 0.25, 0.65) and not _is_arc(_c) and _c["w"] <= _ew * head_c["w"] \
+                    and _c["h"] <= _eh * head_c["h"] and 0.0004 * Hgt * visW <= _c["area"] <= _ea * Hgt * visW:
+                eyes.append(_c)
         arcs = [c for c in feat if in_face(c, 0.28, 0.52) and _is_arc(c) and 0.07 * head_c["w"] <= c["w"] <= 0.30 * head_c["w"]
                 and c["area"] >= 0.00015 * Hgt * visW]
         def _pair(lst):
@@ -232,24 +251,39 @@ def main():
         neck_cols = int(nband.any(axis=0).sum()) if nband.size else 0
         chk(f"pescoço (pele {neck_cols}px)", neck_cols >= 0.07 * visW)
         # ombros / tronco / quadril: larguras de alfa nas faixas certas
-        for nome, f, mf in (("ombros", 0.34, 0.30), ("tronco", 0.50, 0.28), ("quadril", 0.62, 0.25)):
+        # (fileiras relativas à cabeça no chibi — ombro logo abaixo do queixo)
+        _rows = (max(0.34, head_frac_meas + 0.02), max(0.50, head_frac_meas + 0.18), max(0.62, head_frac_meas + 0.30)) if args.age == "chibi" else (0.34, 0.50, 0.62)
+        for nome, f, mf in (("ombros", _rows[0], 0.30), ("tronco", _rows[1], 0.28), ("quadril", _rows[2], 0.25)):
             y = top + f * Hgt
             chk(f"{nome} (largura @{f:.2f})", widths[min(int(f * Hgt), len(widths) - 1)] >= mf * max_w)
         # --- proporções ALTURA/LARGURA e segmentos (mundo real, relativo à
         # altura; faixas largas p/ o cartoon com cabeça grande do elenco) ---
         hw = Hgt / max(1.0, visW)
-        hw_band = (2.2, 3.2) if args.age == "crianca" else (2.8, 3.9)
+        hw_band = (1.25, 2.2) if args.age == "chibi" else ((2.2, 3.2) if args.age == "crianca" else (2.8, 3.9))
         chk(f"altura/largura {hw:.2f} em [{hw_band[0]},{hw_band[1]}]", hw_band[0] <= hw <= hw_band[1])
-        sh_w = float(widths[min(int(0.34 * Hgt), len(widths) - 1)])
-        chk(f"ombros/altura {sh_w / Hgt:.2f} em [0.20,0.34] (real ~0.24)", 0.20 <= sh_w / Hgt <= 0.34)
-        hip_w = float(widths[min(int(0.58 * Hgt), len(widths) - 1)])
-        chk(f"quadril/altura {hip_w / Hgt:.2f} em [0.17,0.32] (real ~0.20)", 0.17 <= hip_w / Hgt <= 0.32)
-        chk(f"cabeça/ombros {head_c['w'] / max(1.0, sh_w):.2f} em [0.35,1.05] (real ~0.38; cartoon 3-cabeças ~0.8-1.0)", 0.35 <= head_c["w"] / max(1.0, sh_w) <= 1.05)
+        # marcos relativos à cabeça: no chibi o ombro fica logo abaixo do queixo
+        _sh_f = max(0.34, head_frac_meas + 0.02) if args.age == "chibi" else 0.34
+        _hip_f = max(0.58, head_frac_meas + 0.16) if args.age == "chibi" else 0.58
+        hip_w = float(widths[min(int(_hip_f * Hgt), len(widths) - 1)])
+        _hip_band = (0.24, 0.48) if args.age == "chibi" else (0.17, 0.32)
+        chk(f"quadril/altura {hip_w / Hgt:.2f} em [{_hip_band[0]},{_hip_band[1]}] (real ~0.20)", _hip_band[0] <= hip_w / Hgt <= _hip_band[1])
+        if args.age == "chibi":
+            # cabelo comprido encosta no corpo: silhueta no ombro = cabelo+corpo;
+            # proxy documentada = largura do tronco (fileira do quadril)
+            sh_w = hip_w
+            _sh_band = (0.24, 0.48)
+            chk(f"ombros/altura {sh_w / Hgt:.2f} em [{_sh_band[0]},{_sh_band[1]}] (chibi: proxy = tronco)", _sh_band[0] <= sh_w / Hgt <= _sh_band[1])
+        else:
+            sh_w = float(widths[min(int(_sh_f * Hgt), len(widths) - 1)])
+            chk(f"ombros/altura {sh_w / Hgt:.2f} em [0.20,0.34] (real ~0.24)", 0.20 <= sh_w / Hgt <= 0.34)
+        _hs_hi = 1.25 if args.age == "chibi" else 1.05
+        chk(f"cabeça/ombros {head_c['w'] / max(1.0, sh_w):.2f} em [0.35,{_hs_hi}] (real ~0.38; cartoon 3-cabeças ~0.8-1.0; chibi ~1)", 0.35 <= head_c["w"] / max(1.0, sh_w) <= _hs_hi)
         # braços: 2 lados, comprimentos parelhos, cada um terminando em mão
         if len(arms) >= 2:
             aL, aR = arms[0], arms[-1]
             chk("2 braços L/R da linha central", aL["cx"] < midx < aR["cx"])
-            chk("braços compridos+parelhos", aL["h"] >= 0.16 * Hgt and aR["h"] >= 0.16 * Hgt
+            _arm_min = 0.09 if args.age == "chibi" else 0.16
+            chk("braços compridos+parelhos", aL["h"] >= _arm_min * Hgt and aR["h"] >= _arm_min * Hgt
                 and 0.55 <= aL["h"] / max(1.0, aR["h"]) <= 1.8)
             def has_hand(a):
                 m = (labels_skin == a["i"]) if False else None
@@ -265,7 +299,8 @@ def main():
                 return botq >= 0.80 * base and (taper or botq >= 1.05 * base)
             chk("mãos nas pontas dos antebraços", has_hand(aL) and has_hand(aR))
             tip_f = ((aL["y"] + aL["h"] - top) + (aR["y"] + aR["h"] - top)) / 2.0 / Hgt
-            chk(f"ponta dos dedos @{tip_f:.2f} da altura em [0.50,0.70] (real: meio da coxa)", 0.50 <= tip_f <= 0.70)
+            _tip_band = (0.55, 0.85) if args.age == "chibi" else (0.50, 0.70)
+            chk(f"ponta dos dedos @{tip_f:.2f} da altura em [{_tip_band[0]},{_tip_band[1]}] (real: meio da coxa)", _tip_band[0] <= tip_f <= _tip_band[1])
             hand_len = 0.18 * (aL["h"] + aR["h"]) / 2.0
             chk(f"mão/rosto {hand_len / max(1.0, head_c['h']):.2f} (real ~1.0; cartoon menor)", 0.45 <= hand_len / max(1.0, head_c["h"]) <= 1.35, duro=False)
             chk("dedos (cartoon pode fundir em luva)", False, duro=False)
@@ -285,10 +320,12 @@ def main():
         chk(f"2 pés/sapatos na base (x{len(shoes)})", len(shoes) >= 2)
         if shoes:
             sw = [round((b - a + 1) / Hgt, 3) for a, b in shoes]
-            chk(f"extensão do sapato/altura {sw} em [0.035,0.13] (frontal ~0.055; perfil p/ fora ~comprimento do pé 0.14)", all(0.035 <= s <= 0.13 for s in sw))
+            _sw_hi = 0.17 if args.age == "chibi" else 0.13
+            chk(f"extensão do sapato/altura {sw} em [0.035,{_sw_hi}] (frontal ~0.055; perfil p/ fora ~comprimento do pé 0.14; chibi pezão)", all(0.035 <= s <= _sw_hi for s in sw))
         sep_f = next((f for f in [x / 100 for x in range(50, 97, 2)] if len(wide_runs(top + f * Hgt, 0.04)) >= 2), None)
         if sep_f is not None:
-            chk(f"perna visível {1 - sep_f:.2f} da altura em [0.22,0.52] (real: virilha ~0.50)", 0.22 <= 1 - sep_f <= 0.52)
+            _leg_band = (0.08, 0.45) if args.age == "chibi" else (0.22, 0.52)
+            chk(f"perna visível {1 - sep_f:.2f} da altura em [{_leg_band[0]},{_leg_band[1]}] (real: virilha ~0.50)", _leg_band[0] <= 1 - sep_f <= _leg_band[1])
     fails = [n for n, ok, duro in report if duro and not ok]
     for n_, ok, duro in report:
         tag = "OK " if ok else ("FALHA" if duro else "AVISO")
@@ -306,11 +343,35 @@ def main():
         color = centers[li].astype(int)
         hex_c = "#%02X%02X%02X" % (color[0], color[1], color[2])
         for cnt in contours:
-            if cv2.contourArea(cnt) < 0.00025 * (bot - top) * (right - left):
+            _ca = cv2.contourArea(cnt)
+            if _ca < 0.00025 * (bot - top) * (right - left):
                 continue
             approx = cv2.approxPolyDP(cnt, 2.2, True).reshape(-1, 2)
             if len(approx) >= 3:
                 raw_polys.append(([[float(p[0]), float(p[1])] for p in approx], hex_c, li))
+    _pupil_boxes = []
+    if not args.dog:
+        # pupilas sintéticas: componentes escuros erodidos na caixa do rosto
+        # (erosão rompe a ligação pupila-franja e separa o disco da pupila)
+        _fmask = np.zeros(alpha.shape, bool); _fmask[max(0, hy0 - 6):hy1 + 7, max(0, hx0 - 6):hx1 + 7] = True
+        _darkf = (arr[:, :, :3].astype(int).sum(axis=2) < 300) & alpha & _fmask
+        _er = cv2.erode(_darkf.astype(np.uint8), np.ones((3, 3), np.uint8))
+        _nnd, _ld, _std, _ctd = cv2.connectedComponentsWithStats(_er, connectivity=8)
+        _dark_li = int(np.argmin(centers.sum(axis=1)))
+        for _i in range(1, _nnd):
+            if _std[_i][4] < 150:
+                continue
+            _cx0, _cy0, _cw, _ch = int(_std[_i][0]), int(_std[_i][1]), int(_std[_i][2]), int(_std[_i][3])
+            _fx0 = hx0 - 6 + 0.05 * (hx1 - hx0); _fx1 = hx1 - 0.05 * (hx1 - hx0)
+            if not (_cx0 >= _fx0 and _cx0 + _cw <= _fx1 and _cw < 0.35 * (hx1 - hx0) and _ch < 0.35 * (hy1 - hy0)):
+                continue  # rede cabelo/franja, não pupila
+            _pupil_boxes.append((_cx0, _cy0, _cx0 + _cw, _cy0 + _ch))
+            _reg = ((_ld == _i).astype(np.uint8)) * 255
+            _cnts2, _ = cv2.findContours(_reg, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            for _cnt2 in _cnts2:
+                _ap2 = cv2.approxPolyDP(_cnt2, 2.2, True).reshape(-1, 2)
+                if len(_ap2) >= 3:
+                    raw_polys.append(([[float(p[0]), float(p[1])] for p in _ap2], "#0A0A0A", _dark_li))
     def _clip_half(poly, P, n, keep_neg):
         def sd(p): return (p[0] - P[0]) * n[0] + (p[1] - P[1]) * n[1]
         def inside(p): return sd(p) <= 1e-9 if keep_neg else sd(p) >= -1e-9
@@ -331,36 +392,54 @@ def main():
         return out
     def _poly_area(poly):
         return abs(sum(poly[i][0] * poly[i - 1][1] - poly[i - 1][0] * poly[i][1] for i in range(len(poly)))) / 2.0
-    shoulder_x = {}; elbow_line = {}; wrist_y = {}
+    shoulder_x = {}; elbow_line = {}; wrist_y = {}; wrist_line = {}; knee_line = {}; ankle_line = {}; leg_cx = {}
     if not args.dog:
         _bmap = {nm: (h, t) for nm, _p, h, t in bones}
+        def _unit(a, b):
+            vx, vy = b[0] - a[0], b[1] - a[1]; vl = max(1e-9, math.hypot(vx, vy))
+            return (vx / vl, vy / vl)
         for _side in ("L", "R"):
             wrist_y[_side] = _bmap[f"arm_fore_{_side}"][1][1]
-        # splits com OVERLAP nos joints (peças rígidas sobrepostas escondem
-        # a emenda): (P, n, lado_negativo_estende, só_fora_do_miolo, overlap_px)
+            _S = _bmap[f"arm_upper_{_side}"][0]; _E = _bmap[f"arm_fore_{_side}"][0]
+            _Wr = _bmap[f"arm_fore_{_side}"][1]; _Tip = _bmap[f"hand_{_side}"][1]
+            shoulder_x[_side] = _S[0]
+            elbow_line[_side] = (list(_E), _unit(_S, _Wr))
+            wrist_line[_side] = (list(_Wr), _unit(_E, _Tip))
+            _K = _bmap[f"shin_{_side}"][0]; _A = _bmap[f"shin_{_side}"][1]; _Toe = _bmap[f"foot_{_side}"][1]
+            leg_cx[_side] = _bmap[f"leg_upper_{_side}"][0][0]
+            knee_line[_side] = (list(_K), _unit(_K, _A))
+            ankle_line[_side] = (list(_A), _unit(_A, _Toe))
+        # splits com OVERLAP nos joints: (P, n, filtro, overlap_px)
+        # filtro "all" | "outer" (centroide fora do miolo) | "leg" (corredor da perna)
         _split_lines = []
         for _side in ("L", "R"):
-            _S = _bmap[f"arm_upper_{_side}"][0]; _E = _bmap[f"arm_fore_{_side}"][0]; _W = _bmap[f"arm_fore_{_side}"][1]
-            shoulder_x[_side] = _S[0]
-            _vx, _vy = _W[0] - _S[0], _W[1] - _S[1]; _vl = max(1e-9, math.hypot(_vx, _vy))
-            elbow_line[_side] = (list(_E), (_vx / _vl, _vy / _vl))
-            _sx = _S[0] + (0.02 * (right - left) if _side == "L" else -0.02 * (right - left))
-            # ombro: lado de fora = manga (L: x<sx keep_neg; R: x>sx keep_pos)
-            _split_lines.append(([_sx, _S[1]], (1.0, 0.0), False, _side == "L", 0.045 * (right - left)))
+            _sx = shoulder_x[_side] + (0.02 * (right - left) if _side == "L" else -0.02 * (right - left))
+            _split_lines.append(([_sx, _bmap[f"arm_upper_{_side}"][0][1]], (1.0, 0.0), "all", 0.045 * (right - left)))
         for _side in ("L", "R"):
-            _P, _n = elbow_line[_side]
-            _split_lines.append((_P, _n, True, True, 0.07 * (bot - top)))
+            _P, _n = elbow_line[_side]; _split_lines.append((_P, _n, "outer", 0.07 * (bot - top)))
+            _P, _n = wrist_line[_side]; _split_lines.append((_P, _n, "outer", 0.02 * (bot - top)))
+            _P, _n = knee_line[_side]; _split_lines.append((_P, _n, "leg", 0.05 * (bot - top)))
+            _P, _n = ankle_line[_side]; _split_lines.append((_P, _n, "leg", 0.04 * (bot - top)))
+        # linha da axila: abaixo dela a tira lateral do vestido é corpo, não braço
+        _split_lines.append(([cx_px, sh_y + 0.08 * (bot - top)], (0.0, 1.0), "outer", 0.03 * (bot - top)))
         _core_lo = min(shoulder_x.values()) + 0.10 * (right - left)
         _core_hi = max(shoulder_x.values()) - 0.10 * (right - left)
-        for _P, _n, _only_outer, _outer_neg, _ov in _split_lines:
+        for _P, _n, _kind, _ov in _split_lines:
             _new = []
             for _poly, _hex, _li in raw_polys:
                 _ds = [(p[0] - _P[0]) * _n[0] + (p[1] - _P[1]) * _n[1] for p in _poly]
                 _cenx = sum(p[0] for p in _poly) / len(_poly)
-                if min(_ds) >= -1e-9 or max(_ds) <= 1e-9 or (_only_outer and _core_lo <= _cenx <= _core_hi):
+                _ceny = sum(p[1] for p in _poly) / len(_poly)
+                _bw = max(p[0] for p in _poly) - min(p[0] for p in _poly)
+                _btop = min(p[1] for p in _poly)
+                _skip = False
+                if _kind == "outer" and _core_lo <= _cenx <= _core_hi:
+                    _skip = True
+                elif _kind == "leg" and not (_ceny > hip_y and _btop >= hip_y - 0.05 * (bot - top) and _bw < 0.22 * (right - left)):
+                    _skip = True
+                if min(_ds) >= -1e-9 or max(_ds) <= 1e-9 or _skip:
                     _new.append((_poly, _hex, _li))
                 else:
-                    # peça do lado negativo estende +ov além da linha; idem positiva
                     _Pn = [_P[0] - _ov * _n[0], _P[1] - _ov * _n[1]]
                     _Pp = [_P[0] + _ov * _n[0], _P[1] + _ov * _n[1]]
                     _cpn = _clip_half(_poly, _Pp, _n, True)
@@ -379,9 +458,19 @@ def main():
             continue
         _pid_count[li] = _pid_count.get(li, 0) + 1
         pid = f"r{li}_{_pid_count[li]}"
+        cen = approx.mean(axis=0)
+        # contorno preto (label mais escura) nas zonas de braço/perna vira fio
+        # ao girar a peça rígida — descartar só essas; fills ficam limpos.
+        # Na cara: descartar só pedaços sobre as pupilas (rede gigante cobriria
+        # os olhos; o resto da rede cola as bordas)
+        if not args.dog and li == int(np.argmin(centers.sum(axis=1))) and hex_c != "#0A0A0A":
+            _in_core_drop = shoulder_x.get("L", 0) + 0.06 * (right - left) <= cen[0] <= shoulder_x.get("R", 1 << 30) - 0.06 * (right - left)
+            if cen[1] >= sh_y and not _in_core_drop:
+                continue
+            if any(_x0 - 4 <= cen[0] <= _x1 + 4 and _y0 - 4 <= cen[1] <= _y1 + 4 for _x0, _y0, _x1, _y1 in _pupil_boxes):
+                continue
         d = "M " + " L ".join(f"{p[0]:.1f} {p[1]:.1f}" for p in approx) + " Z"
         parts.append(f'<path id="{pid}" d="{d}" fill="{hex_c}" stroke="none"/>')
-        cen = approx.mean(axis=0)
         cen_m = M(cen[0], cen[1])
         # peça RÍGIDA de um osso só (overlap nos joints cobre a emenda;
         # peso geodésico multi-osso colapsava as peças do braço)
@@ -389,29 +478,74 @@ def main():
         if not args.dog:
             _side = "L" if cen[0] < (left + right) / 2 else "R"
             _in_core = shoulder_x.get("L", 0) + 0.06 * (right - left) <= cen[0] <= shoulder_x.get("R", 1 << 30) - 0.06 * (right - left)
-            if cen[1] < sh_y or _in_core or cen[1] > wrist_y.get(_side, 1 << 30) + 0.06 * (bot - top):
-                cand_segs = [b for b in bone_segs if not b[0].startswith("arm_")] or bone_segs
+            _nonarm = [b for b in bone_segs if not b[0].startswith(("arm_", "hand_"))]
+            if cen[1] < hip_y:
+                _nonarm = [b for b in _nonarm if b[0] in ("pelvis", "torso", "head")] or _nonarm
+            elif cen[1] < knee_y:
+                _nonarm = [b for b in _nonarm if not b[0].startswith("foot_")] or _nonarm
+            _nonarm = _nonarm or bone_segs
+            _bw = float(approx[:, 0].max() - approx[:, 0].min()); _bh = float(approx[:, 1].max() - approx[:, 1].min())
+            _btop = float(approx[:, 1].min())
+            _leg_side = "L" if abs(cen[0] - leg_cx.get("L", 0)) < abs(cen[0] - leg_cx.get("R", 1 << 30)) else "R"
+            _leg_zone = (cen[1] > hip_y and _btop >= hip_y - 0.05 * (bot - top) and _bw < 0.22 * (right - left)
+                         and abs(cen[0] - leg_cx[_leg_side]) < 0.10 * (right - left))
+            _skin_any = float(np.linalg.norm(centers[li].astype(float) - _skincol)) < 110
+            _hairfill = float(centers[li].sum()) < 220 and not _skin_any
+            if cen[1] < neck_y:
+                # rosto/cabelo alto: TUDO no osso da cabeça (senão pupila e
+                # sobrancelha giram separadas na inclinação)
+                cand_segs = [b for b in bone_segs if b[0] == "head"] or _nonarm
+            elif cen[1] < sh_y or _in_core:
+                cand_segs = _nonarm
+            elif _leg_zone:
+                _K, _kn = knee_line[_leg_side]
+                _sdk = (cen[0] - _K[0]) * _kn[0] + (cen[1] - _K[1]) * _kn[1]
+                if _sdk < 0:
+                    _bone = f"leg_upper_{_leg_side}"
+                else:
+                    _A, _an = ankle_line[_leg_side]
+                    _sda = (cen[0] - _A[0]) * _an[0] + (cen[1] - _A[1]) * _an[1]
+                    _bone = f"shin_{_leg_side}" if _sda < 0 else f"foot_{_leg_side}"
+                cand_segs = [b for b in bone_segs if b[0] == _bone] or _nonarm
+            elif _hairfill:
+                # mecha de cabelo abaixo do queixo: pendura no torso, nunca no braço
+                cand_segs = _nonarm
             else:
                 _E, _n = elbow_line[_side]
                 _sd = (cen[0] - _E[0]) * _n[0] + (cen[1] - _E[1]) * _n[1]
                 _skin = float(np.linalg.norm(centers[li].astype(float) - _skincol)) < 110
-                _dark = float(centers[li].sum()) < 220
+                _dark = float(centers[li].sum()) < 110  # só contorno preto, não sombra de tecido
                 _fore_seg = next((b for b in bone_segs if b[0] == f"arm_fore_{_side}"), None)
                 _near_fore = _fore_seg is not None and seg_dist(cen_m, _fore_seg[1], _fore_seg[2]) < 0.25 \
-                    and (approx[:, 1].max() - approx[:, 1].min()) < 0.30 * (bot - top)
-                if _sd < 0:
+                    and _bh < 0.30 * (bot - top)
+                _hand_seg = next((b for b in bone_segs if b[0] == f"hand_{_side}"), None)
+                _near_hand = _hand_seg is not None and seg_dist(cen_m, _hand_seg[1], _hand_seg[2]) < 0.25 \
+                    and _bh < 0.15 * (bot - top)
+                _Wp, _wn = wrist_line[_side]
+                _sdw = (cen[0] - _Wp[0]) * _wn[0] + (cen[1] - _Wp[1]) * _wn[1]
+                _upper_seg = next((b for b in bone_segs if b[0] == f"arm_upper_{_side}"), None)
+                _near_upper = _upper_seg is not None and seg_dist(cen_m, _upper_seg[1], _upper_seg[2]) < 0.18 \
+                    and _bh < 0.30 * (bot - top)
+                _fw = float(np.mean([((p[0] - _Wp[0]) * _wn[0] + (p[1] - _Wp[1]) * _wn[1]) > 0 for p in approx]))
+                if _sd < 0 and (_skin or cen[1] <= sh_y + 0.08 * (bot - top) or (_dark and _near_upper)):
                     cand_segs = [b for b in bone_segs if b[0] == f"arm_upper_{_side}"] or bone_segs
+                elif _sd < 0:
+                    cand_segs = _nonarm
+                elif _fw >= 0.45 and (_skin or (_dark and _near_hand)):
+                    cand_segs = [b for b in bone_segs if b[0] == f"hand_{_side}"] or bone_segs
                 elif _skin or (_dark and _near_fore):
                     cand_segs = [b for b in bone_segs if b[0] == f"arm_fore_{_side}"] or bone_segs
                 else:
-                    # tecido/contorno abaixo do cotovelo: fica no corpo, nunca no antebraço
-                    cand_segs = [b for b in bone_segs if not b[0].startswith("arm_")] or bone_segs
+                    # tecido/caindo na zona do braço: gruda no corpo, nunca no braço
+                    cand_segs = [b for b in bone_segs if b[0] in ("torso", "pelvis")] or _nonarm
         near = sorted(cand_segs, key=lambda b: seg_dist(cen_m, b[1], b[2]))[:1]
         binds[pid] = [b[0] for b in near]
-        # camada de pintura: fundo(0) -> corpo(1) -> rosto(2) -> feições pequenas(3)
+        # camada de pintura: fundo(0) -> corpo(1) -> rosto/esclera(2) -> feições(3) -> pupila sintética(4)
         in_head = face_box[0] - 6 <= cen[0] <= face_box[2] + 6 and face_box[1] - 6 <= cen[1] <= face_box[3] + 6
         lum = float(centers[li].sum())
-        if in_head and area < 0.015 * (bot - top) * (right - left):
+        if hex_c == "#0A0A0A":
+            rank = 4
+        elif in_head and area < 0.015 * (bot - top) * (right - left):
             rank = 3
         elif in_head:
             rank = 2
@@ -421,6 +555,14 @@ def main():
             rank = 1
         layer_sorted.append((rank, -float(area), pid))
 
+    if not args.dog:
+        from collections import Counter as _Counter
+        _cnt = _Counter(b for _bl in binds.values() for b in _bl)
+        _missing = [f"{_p}_{_s}" for _p in ("hand", "foot", "shin") for _s in ("L", "R") if _cnt.get(f"{_p}_{_s}", 0) == 0]
+        print(f"  peças/osso: mão={_cnt.get('hand_L',0)}/{_cnt.get('hand_R',0)} pé={_cnt.get('foot_L',0)}/{_cnt.get('foot_R',0)} canela={_cnt.get('shin_L',0)}/{_cnt.get('shin_R',0)} coxa={_cnt.get('leg_upper_L',0)}/{_cnt.get('leg_upper_R',0)}")
+        if _missing:
+            print(f"VALIDAÇÃO FALHOU ({args.name}): ossos sem peça { _missing} — mão/pé/canela precisam existir p/ movimento completo.")
+            sys.exit(2)
     Wimg, Himg = rgba.size
     part_by_id = {}
     for pstr in parts:
@@ -458,6 +600,8 @@ def main():
             _small = (_y1 - _y0) < 0.35 * head_c["h"] and (_x1 - _x0) < 0.55 * head_c["w"]
             if _small and mc and min((px_ - mx) ** 2 + (py_ - my) ** 2 for mx, my in mc) <= (0.06 * Hgt) ** 2:
                 mouth_parts.append(pid)
+    # ordem de bind = ordem de desenho (z): trás (cabelo de fundo) -> corpo -> rosto
+    binds = {pid: binds[pid] for _rk, _na, pid in sorted(layer_sorted) if pid in binds}
     (out / f"{args.name}.bones.json").write_text(json.dumps(
         {"bones": spec_bones, "binds": binds, "mouth_parts": mouth_parts, "H": round(float(bot - top) / 100, 3), "headFrac": head_frac}, indent=1))
     print(f"{args.name}: {len(parts)} regiões, {len(bones)} ossos, headFrac={head_frac} -> assets/bonedry-src/{args.name}.svg")
