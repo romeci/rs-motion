@@ -6,7 +6,7 @@ URL/token/discovery de modelos). Servidor stdlib — sem dependências novas.
 Uso: .venv/bin/python dashboard/server.py [--port 8787]
 Abre em http://localhost:8787. Config (URL/token/modelo) fica em
 dashboard/dashboard-config.json (gitignored, token nunca sai mascarado)."""
-import argparse, hashlib, importlib.util, json, math, os, re, shutil, subprocess, sys, urllib.request, urllib.error
+import argparse, hashlib, importlib.util, json, math, os, re, shutil, subprocess, sys, threading, time, urllib.request, urllib.error, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -45,6 +45,20 @@ TOOLS = [
     {"type": "function", "function": {"name": "regenerar_audio", "description": "Regenera vozes/tempos/karaokê a partir das falas editadas.",
         "parameters": {"type": "object", "properties": {"arquivo": {"type": "string", "enum": sorted(LINE_FILES)}},
             "required": ["arquivo"]}}},
+    {"type": "function", "function": {"name": "listar_personagens", "description": "Lista o elenco registrado (personagens já criados) com voz e papel.",
+        "parameters": {"type": "object", "properties": {}, "required": []}}},
+    {"type": "function", "function": {"name": "editar_personagem", "description": "Edita campos de um personagem existente do elenco (nome, sexo, idade, barba, aparência, voz, papel).",
+        "parameters": {"type": "object", "properties": {"id": {"type": "string"}, "nome": {"type": "string"}, "sexo": {"type": "string", "enum": ["f", "m"]}, "tipo": {"type": "string", "enum": ["humano", "animal", "fantastico"]},
+            "idade": {"type": "string", "enum": ["crianca", "jovem", "adulto", "idoso"]}, "barba": {"type": "boolean"},
+            "pele": {"type": "string"}, "cabelo": {"type": "string"}, "estiloCabelo": {"type": "string", "enum": ["long", "short", "bun", "cap", "pigtails"]},
+            "roupa": {"type": "string"}, "calca": {"type": "string"}, "voz": {"type": "string", "enum": ["pt-BR-FranciscaNeural", "pt-BR-AntonioNeural"]},
+            "papel": {"type": "string"}}, "required": ["id"]}}},
+    {"type": "function", "function": {"name": "criar_personagem", "description": "Cria um personagem novo no elenco; ele passa a poder falar nas histórias.",
+        "parameters": {"type": "object", "properties": {"nome": {"type": "string"}, "sexo": {"type": "string", "enum": ["f", "m"]}, "tipo": {"type": "string", "enum": ["humano", "animal", "fantastico"]},
+            "idade": {"type": "string", "enum": ["crianca", "jovem", "adulto", "idoso"]}, "pele": {"type": "string"}, "cabelo": {"type": "string"},
+            "estiloCabelo": {"type": "string", "enum": ["long", "short", "bun", "cap", "pigtails"]}, "roupa": {"type": "string"},
+            "calca": {"type": "string"}, "voz": {"type": "string", "enum": ["pt-BR-FranciscaNeural", "pt-BR-AntonioNeural"]},
+            "papel": {"type": "string"}}, "required": ["nome", "sexo"]}}},
 ]
 
 
@@ -62,9 +76,13 @@ def probe(path: Path):
     ff = shutil.which("ffprobe")
     if ff:
         try:
-            out = subprocess.run([ff, "-v", "error", "-show_entries", "format=duration", "-of", "json", str(path)],
-                                 capture_output=True, text=True, timeout=20)
-            info["duration"] = round(float(json.loads(out.stdout)["format"]["duration"]), 1)
+            out = subprocess.run([ff, "-v", "error", "-show_entries", "format=duration",
+                                  "-show_entries", "stream=width,height,codec_name", "-select_streams", "v:0",
+                                  "-of", "json", str(path)], capture_output=True, text=True, timeout=20)
+            d = json.loads(out.stdout)
+            info["duration"] = round(float(d["format"]["duration"]), 1)
+            st = (d.get("streams") or [{}])[0]
+            info["width"], info["height"], info["codec"] = st.get("width"), st.get("height"), st.get("codec_name")
         except Exception:
             pass
     return info
@@ -135,7 +153,67 @@ def tool_edit_line(fname, idx, text):
     return f"fala {idx} de {fname} atualizada. Regenere o áudio para valer no vídeo."
 
 
-def tool_regen_audio(fname):
+JOBS = {}
+JOBS_LOCK = threading.Lock()
+
+
+def new_job(kind, title):
+    jid = uuid.uuid4().hex[:10]
+    job = {"id": jid, "kind": kind, "title": title, "state": "running", "stage": "iniciando…",
+           "percent": 0, "started": time.time(), "ended": None, "log": "", "result": "", "error": ""}
+    with JOBS_LOCK:
+        JOBS[jid] = job
+    return job
+
+
+def set_job(job, stage=None, percent=None, log=None, state=None, result=None, error=None):
+    with JOBS_LOCK:
+        if stage is not None:
+            job["stage"] = stage
+        if percent is not None:
+            job["percent"] = max(0, min(100, int(percent)))
+        if log is not None:
+            job["log"] = log[-400:]
+        if state is not None:
+            job["state"] = state
+            job["ended"] = time.time()
+        if result is not None:
+            job["result"] = result
+        if error is not None:
+            job["error"] = error
+
+
+def run_render_job(job, comp, nome, escala=1):
+    try:
+        nome = Path(nome or "video.mp4").name
+        if not nome.endswith(".mp4"):
+            nome += ".mp4"
+        args = ["npx", "remotion", "render", "src/index.ts", comp, str(ROOT / "outputs" / nome)]
+        if escala and float(escala) != 1:
+            args += [f"--scale={escala}"]
+        set_job(job, stage=f"Renderizando {comp} → {nome}", percent=1)
+        proc = subprocess.Popen(args, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        for line in proc.stdout:
+            m = re.search(r"Rendered\s+(\d+)/(\d+)", line)
+            if m:
+                done, tot = int(m.group(1)), int(m.group(2))
+                set_job(job, percent=2 + 93 * done / max(1, tot), log=line.strip(),
+                        stage=f"Renderizando frames {done}/{tot}")
+            elif "Encoding" in line or "encoding" in line:
+                set_job(job, percent=97, stage="Codificando MP4…", log=line.strip())
+            elif "Bundling" in line or "bundling" in line:
+                set_job(job, percent=1, stage="Preparando bundle…", log=line.strip())
+        rc = proc.wait()
+        if rc != 0:
+            raise RuntimeError(f"Remotion falhou (rc={rc})")
+        out = ROOT / "outputs" / nome
+        set_job(job, state="done", percent=100, stage="concluído",
+                result=f"renderizado: outputs/{nome} ({out.stat().st_size//1024} KB)")
+    except Exception as e:
+        set_job(job, state="error", stage="erro", error=str(e))
+
+
+def tool_regen_audio(fname, progress=None):
     data = load_lines(fname)
     stem = fname[:-5]
     spec = importlib.util.spec_from_file_location("dialogo2", ROOT / "tools" / "dialogo2.py")
@@ -143,8 +221,11 @@ def tool_regen_audio(fname):
     prep = d2.prep
     tmp = PUBLIC / f"_{stem}_dash_tmp"; tmp.mkdir(exist_ok=True)
     acc, wavs, out_lines = 0.8, [], []
+    n = len(data["lines"])
     for i, ln in enumerate(data["lines"]):
         speaker, text = ln.get("speaker", "clara"), ln["text"]
+        if progress:
+            progress(f"Gerando voz da fala {i+1}/{n} ({speaker})…", (i + 0.25) / n * 88)
         voice = CAST[speaker]["voz"]["edge"]
         rate = 38 if speaker == "lia" else 12
         h = hashlib.md5(f"{text}|{voice}|{rate}".encode()).hexdigest()[:8]
@@ -154,6 +235,8 @@ def tool_regen_audio(fname):
             asyncio.run(prep.gen(text, voice, mp3, rate=f"+{rate}%"))
             prep.ff("-i", str(mp3), "-ar", "22050", "-ac", "1", str(wav))
         aud = prep.wav_dur(wav)
+        if progress:
+            progress(f"Alinhando legenda da fala {i+1}/{n}…", (i + 0.85) / n * 88)
         words = []
         try:
             words = prep.align_to_script(text, prep.whisper_words(wav), aud * 1000)
@@ -164,22 +247,144 @@ def tool_regen_audio(fname):
                           "words": words, "amps": d2.envelope(wav, dur_f)})
         wavs.append(wav); acc += aud + 0.5
     total = acc - 0.5 + 1.2
-    inputs, filt = [], []
+    tracks = data.get("tracks") or {}
+    falas_muted = bool((tracks.get("falas") or {}).get("muted"))
+    if progress:
+        progress("Mixando vozes e salvando tempos…", 95)
+    inputs, filt, labels = [], [], []
     for i, wav in enumerate(wavs):
         inputs += ["-i", str(wav)]
-        filt.append(f"[{i}:a]adelay={out_lines[i]['startFrame'] * 1000 // 30}:all=1,aresample=44100,apad,atrim=0:{total:.3f}[a{i}]")
-    filt.append("".join(f"[a{i}]" for i in range(len(wavs))) + f"amix=inputs={len(wavs)}:normalize=0,atrim=0:{total:.3f}[out]")
+        ln = out_lines[i]
+        vol = 0.0 if (falas_muted or ln.get("muted")) else float(ln.get("volume", 1) or 0)
+        fi = float(ln.get("fadeIn") or 0); fo = float(ln.get("fadeOut") or 0)
+        chain = f"[{i}:a]adelay={ln['startFrame'] * 1000 // 30}:all=1,aresample=44100,volume={vol:.3f}"
+        if fi > 0:
+            chain += f",afade=t=in:st=0:d={fi:.3f}"
+        if fo > 0:
+            st_out = max(0.0, ln["startFrame"] / 30 + ln.get("audSec", 0) - fo)
+            chain += f",afade=t=out:st={st_out:.3f}:d={fo:.3f}"
+        chain += f",apad,atrim=0:{total:.3f}[a{i}]"
+        filt.append(chain); labels.append(f"[a{i}]")
+    music = data.get("music") or {}
+    mfile = music.get("file") or ""
+    mpath = None
+    if mfile and not (tracks.get("musica") or {}).get("muted"):
+        for cand in (PUBLIC / "music" / Path(mfile).name, ROOT / "outputs" / Path(mfile).name):
+            if cand.exists():
+                mpath = cand; break
+    if mpath:
+        mv = float(music.get("volume", 0.18) or 0)
+        if progress:
+            progress(f"Mixando música de fundo ({mpath.name})…", 97)
+        inputs += ["-stream_loop", "-1", "-i", str(mpath)]
+        filt.append(f"[{len(wavs)}:a]aresample=44100,volume={mv:.3f},atrim=0:{total:.3f},afade=t=out:st={max(0.0, total - 1):.3f}:d=1[mus]")
+        labels.append("[mus]")
+    filt.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0,atrim=0:{total:.3f}[out]")
     prep.ff(*inputs, "-filter_complex", ";".join(filt), "-map", "[out]", "-c:a", "pcm_s16le", str(PUBLIC / f"{stem}.wav"))
-    save_lines(fname, {"totalSec": round(total, 3), "totalFrames": int(round(total * 30)), "lines": out_lines})
+    saved = {"totalSec": round(total, 3), "totalFrames": int(round(total * 30)), "lines": out_lines}
+    if data.get("music") is not None:
+        saved["music"] = data["music"]
+    if data.get("tracks") is not None:
+        saved["tracks"] = data["tracks"]
+    save_lines(fname, saved)
     return f"áudio regenerado: public/{stem}.wav ({total:.1f}s, {len(out_lines)} falas)"
+
+
+BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 
 
 def provider_call(cfg, payload):
     url = cfg["url"].rstrip("/") + "/chat/completions"
     req = urllib.request.Request(url, data=json.dumps(payload).encode(),
-                                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {cfg['token']}"})
+                                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {cfg['token']}", "User-Agent": BROWSER_UA,
+                                          "x-opencode-session": cfg.get("session") or "rsmotion-dashboard"})
     with urllib.request.urlopen(req, timeout=180) as r:
         return json.loads(r.read())
+
+
+def run_regen_job(job, fname):
+    try:
+        msg = tool_regen_audio(fname, progress=lambda s, p: set_job(job, stage=s, percent=p))
+        set_job(job, state="done", percent=100, stage="concluído", result=msg)
+    except Exception as e:
+        set_job(job, state="error", stage="erro", error=str(e))
+
+
+def registry_full():
+    return json.loads((DATA_DIR / "personagens.json").read_text())
+
+
+def slugify(s):
+    s = re.sub(r"[^a-z0-9]+", "-", (s or "").lower().strip()).strip("-")
+    return s or "personagem"
+
+
+def clean_personagem(p):
+    sexo = p.get("sexo") if p.get("sexo") in ("f", "m") else "f"
+    voz = p.get("voz") or p.get("edge") or ("pt-BR-FranciscaNeural" if sexo == "f" else "pt-BR-AntonioNeural")
+    if voz not in ("pt-BR-FranciscaNeural", "pt-BR-AntonioNeural"):
+        voz = "pt-BR-FranciscaNeural" if sexo == "f" else "pt-BR-AntonioNeural"
+    def hx(v, d):
+        return v if isinstance(v, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", v.strip()) else d
+    ap = p.get("aparencia") or {}
+    estilo = ap.get("estiloCabelo") or p.get("estiloCabelo") or "short"
+    if estilo not in ("long", "short", "bun", "cap", "pigtails", "chifres", "antenas"):
+        estilo = "short"
+    tipo = p.get("tipo") if p.get("tipo") in ("humano", "animal", "fantastico") else None
+    out = {
+        "nome": (p.get("nome") or "Sem nome").strip(),
+        "papel": (p.get("papel") or "Personagem do rs-motion").strip(),
+        "sexo": sexo,
+        "idade": p.get("idade") if p.get("idade") in ("crianca", "jovem", "adulto", "idoso") else "adulto",
+        "barba": bool(p.get("barba")) and sexo == "m",
+        "aparencia": {"pele": hx(ap.get("pele") or p.get("pele"), "#F2C49B"), "cabelo": hx(ap.get("cabelo") or p.get("cabelo"), "#4A2E1F"),
+                      "estiloCabelo": estilo, "roupa": hx(ap.get("roupa") or p.get("roupa"), "#2F7FB8"),
+                      "calca": hx(ap.get("calca") or p.get("calca"), "#232A45")},
+        "voz": {"edge": voz, "piper": "pt_BR-faber-medium",
+                "kokoro": "pf_dora" if voz == "pt-BR-FranciscaNeural" else "pm_alex"},
+    }
+    if (p.get("visual") or {}).get("vestido"):
+        out["visual"] = {"vestido": True}
+    if (p.get("visual") or {}).get("gato"):
+        out["visual"] = {"gato": True}
+        tipo = tipo or "animal"
+    out["tipo"] = tipo or "humano"
+    return out
+
+
+def save_personagem(pid, p):
+    full = registry_full()
+    if not pid:
+        pid = slugify(p.get("nome", ""))
+    full["personagens"][pid] = clean_personagem(p)
+    (DATA_DIR / "personagens.json").write_text(json.dumps(full, ensure_ascii=False, indent=2) + "\n")
+    global CAST
+    CAST = full["personagens"]
+    return pid
+
+
+def run_convert_job(job, arquivo):
+    try:
+        src = find_video(arquivo or "")
+        if not src:
+            raise ValueError(f"vídeo não encontrado: {arquivo}")
+        dur = probe(src).get("duration") or 0
+        out = ROOT / "outputs" / (src.stem + "_540p.mp4")
+        set_job(job, stage="Convertendo para prévia 540p…", percent=1)
+        proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-stats", "-i", str(src),
+                                 "-vf", "scale=540:-2", "-c:v", "libx264", "-crf", "26", "-c:a", "aac", "-b:a", "96k", str(out)],
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        for line in proc.stdout:
+            m = re.search(r"time=(\d+):(\d+):([\d.]+)", line)
+            if m and dur:
+                t = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+                set_job(job, percent=t / dur * 100, stage=f"Convertendo… {t:.1f}s/{dur}s", log=line.strip()[-120:])
+        if proc.wait() != 0:
+            raise RuntimeError("ffmpeg falhou na conversão")
+        set_job(job, state="done", percent=100, stage="concluído",
+                result=f"convertido: outputs/{out.name} ({out.stat().st_size//1024} KB)")
+    except Exception as e:
+        set_job(job, state="error", stage="erro", error=str(e))
 
 
 def run_tool(name, args):
@@ -194,6 +399,28 @@ def run_tool(name, args):
             return tool_edit_line(args["arquivo"], args["indice"], args["texto"])
         if name == "regenerar_audio":
             return tool_regen_audio(args["arquivo"])
+        if name == "listar_personagens":
+            return "\n".join(f"- {k}: {v.get('nome')} ({v.get('sexo')}/{v.get('idade')}, {v.get('papel','')})"
+                             for k, v in CAST.items()) or "elenco vazio"
+        if name == "editar_personagem":
+            pid = args.get("id", "")
+            if pid not in CAST:
+                return f"ERRO em editar_personagem: personagem '{pid}' não existe. Liste com listar_personagens."
+            merged = dict(CAST[pid]); merged["aparencia"] = dict(CAST[pid].get("aparencia") or {})
+            for k in ("nome", "sexo", "idade", "barba", "papel"):
+                if k in args:
+                    merged[k] = args[k]
+            for k in ("pele", "cabelo", "estiloCabelo", "roupa", "calca"):
+                if k in args:
+                    merged["aparencia"][k] = args[k]
+            if args.get("voz"):
+                merged["voz"] = {"edge": args["voz"]}
+            save_personagem(pid, merged)
+            return f"personagem atualizado: {pid} ({CAST[pid]['nome']})"
+        if name == "criar_personagem":
+            pid = save_personagem(slugify(args.get("nome", "")), args)
+            v = CAST[pid]["voz"]["edge"]
+            return f"personagem criado: {pid} ({CAST[pid]['nome']}, voz {v}) — já pode falar nas histórias"
         return f"ferramenta desconhecida: {name}"
     except Exception as e:
         return f"ERRO em {name}: {e}"
@@ -219,7 +446,7 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path == "/":
             body = (DASH / "index.html").read_bytes()
-            self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_response(200); self.send_header("Cache-Control", "no-store"); self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
         elif path == "/api/videos":
             self.send_json({"videos": list_videos()})
@@ -233,7 +460,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json({"error": "Configure URL e token do provedor primeiro."}, 400)
             try:
                 req = urllib.request.Request(cfg["url"].rstrip("/") + "/models",
-                                             headers={"Authorization": f"Bearer {cfg['token']}"})
+                                             headers={"Authorization": f"Bearer {cfg['token']}", "User-Agent": BROWSER_UA})
                 with urllib.request.urlopen(req, timeout=30) as r:
                     data = json.loads(r.read())
                 ids = [m["id"] for m in data.get("data", []) if isinstance(m, dict) and m.get("id")]
@@ -247,6 +474,40 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json(load_lines(fname))
             except Exception as e:
                 self.send_json({"error": str(e)}, 400)
+        elif path == "/api/personagens":
+            self.send_json({"personagens": CAST})
+        elif path.startswith("/api/rig/"):
+            rid = path[len("/api/rig/"):]
+            allowed = {"beatriz", "ernesto", "clara", "lia", "bidu"}
+            if rid not in allowed:
+                return self.send_json({"error": "rig não disponível para este personagem"}, 404)
+            f = ROOT / "assets" / "chibi" / f"{rid}-rig.json"
+            self.send_json(json.loads(f.read_text()) if f.exists() else {"error": "rig não encontrado"}, 200 if f.exists() else 404)
+        elif path.startswith("/voz/"):
+            f = PUBLIC / "_voz_tmp" / Path(path[len("/voz/"):]).name
+            if not f.exists() or f.suffix != ".wav":
+                return self.send_json({"error": "áudio não encontrado"}, 404)
+            data = f.read_bytes()
+            self.send_response(200); self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Type", "audio/wav"); self.send_header("Content-Length", str(len(data)))
+            self.end_headers(); self.wfile.write(data)
+        elif path == "/api/musicas":
+            found = []
+            for d in (PUBLIC / "music", ROOT / "outputs"):
+                if d.exists():
+                    for p in sorted(d.iterdir()):
+                        if p.suffix.lower() in (".mp3", ".wav", ".ogg", ".m4a") and p.is_file():
+                            found.append({"name": p.name, "size": p.stat().st_size})
+            self.send_json({"musicas": found})
+        elif path.startswith("/api/jobs/"):
+            jid = path[len("/api/jobs/"):]
+            with JOBS_LOCK:
+                job = JOBS.get(jid)
+            if not job:
+                return self.send_json({"error": "job não encontrado"}, 404)
+            out = dict(job)
+            out["elapsed"] = round(time.time() - job["started"], 1)
+            self.send_json(out)
         elif path.startswith("/media/"):
             self.serve_media(path[len("/media/"):])
         else:
@@ -266,6 +527,7 @@ class Handler(BaseHTTPRequestHandler):
             code = 206
         chunk = data[start:end + 1]
         self.send_response(code)
+        self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Type", "video/mp4")
         self.send_header("Content-Length", str(len(chunk)))
         self.send_header("Accept-Ranges", "bytes")
@@ -275,6 +537,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(chunk)
 
     def do_POST(self):
+        global CAST
         path = self.path.split("?")[0]
         try:
             if path == "/api/config":
@@ -303,24 +566,102 @@ class Handler(BaseHTTPRequestHandler):
                         base = {"startFrame": last["startFrame"] + last["durFrames"], "durFrames": 90,
                                 "audSec": 3, "words": [], "amps": []}
                     base.update({"speaker": ln["speaker"], "text": ln["text"], "gesture": ln.get("gesture", "wave")})
+                    try:
+                        base["volume"] = max(0.0, min(1.5, float(ln.get("volume", base.get("volume", 1)))))
+                    except Exception:
+                        base["volume"] = 1
+                    for fk in ("fadeIn", "fadeOut"):
+                        try:
+                            base[fk] = max(0.0, min(2.0, float(ln.get(fk, base.get(fk, 0)))))
+                        except Exception:
+                            base[fk] = 0
+                    base["muted"] = bool(ln.get("muted", base.get("muted", False)))
+                    if isinstance(ln.get("startFrame"), (int, float)):
+                        base["startFrame"] = max(0, int(ln["startFrame"]))
+                    if isinstance(ln.get("durFrames"), (int, float)):
+                        base["durFrames"] = max(10, int(ln["durFrames"]))
                     new_lines.append(base)
                 data["lines"] = new_lines
+                if isinstance(body.get("music"), dict):
+                    mf = Path(str(body["music"].get("file") or "")).name
+                    try:
+                        mv = max(0.0, min(1.0, float(body["music"].get("volume", 0.18))))
+                    except Exception:
+                        mv = 0.18
+                    data["music"] = {"file": mf, "volume": mv}
+                if isinstance(body.get("tracks"), dict):
+                    t = body["tracks"]
+                    data["tracks"] = {"falas": {"muted": bool((t.get("falas") or {}).get("muted"))},
+                                      "musica": {"muted": bool((t.get("musica") or {}).get("muted"))}}
                 save_lines(fname, data)
                 return self.send_json({"ok": True})
             if path == "/api/regen":
-                return self.send_json({"ok": True, "msg": tool_regen_audio(self.read_json().get("file", "elenco-final.json"))})
+                fname = self.read_json().get("file", "elenco-final.json")
+                job = new_job("regen", f"Regenerar áudio · {fname}")
+                threading.Thread(target=run_regen_job, args=(job, fname), daemon=True).start()
+                return self.send_json({"jobId": job["id"]})
             if path == "/api/render":
                 body = self.read_json()
-                msg = tool_render(body.get("composicao"), body.get("nome"), body.get("escala", 1))
-                return self.send_json({"ok": True, "msg": msg})
+                job = new_job("render", f"Renderizar {body.get('composicao')}")
+                threading.Thread(target=run_render_job, args=(job, body.get("composicao"), body.get("nome"), body.get("escala", 1)), daemon=True).start()
+                return self.send_json({"jobId": job["id"]})
             if path == "/api/export":
                 body = self.read_json()
                 fmt = body.get("format", "reels")
                 presets = {"700p": {"escala": 0.5}, "reels": {"escala": 1}, "tiktok": {"escala": 1}}
                 p = presets.get(fmt, presets["reels"])
                 stem = Path(body.get("source", "elenco-video.mp4")).stem
-                msg = tool_render(body.get("composicao", "ElencoVideo"), f"{stem}_{fmt}.mp4", p["escala"])
-                return self.send_json({"ok": True, "msg": msg})
+                job = new_job("export", f"Exportar {fmt} · {stem}")
+                threading.Thread(target=run_render_job, args=(job, body.get("composicao", "ElencoVideo"), f"{stem}_{fmt}.mp4", p["escala"]), daemon=True).start()
+                return self.send_json({"jobId": job["id"]})
+            if path == "/api/personagens":
+                body = self.read_json()
+                pid = save_personagem(slugify(body.get("id") or (body.get("personagem") or {}).get("nome", "")), body.get("personagem") or {})
+                return self.send_json({"ok": True, "id": pid})
+            if path == "/api/personagens/delete":
+                pid = self.read_json().get("id", "")
+                used = []
+                for fn in LINE_FILES:
+                    try:
+                        if any(l.get("speaker") == pid for l in load_lines(fn)["lines"]):
+                            used.append(fn)
+                    except Exception:
+                        pass
+                if used:
+                    return self.send_json({"error": f"'{pid}' fala em {', '.join(used)} — troque as falas antes de excluir."}, 400)
+                full = registry_full()
+                if pid in full["personagens"]:
+                    del full["personagens"][pid]
+                    (DATA_DIR / "personagens.json").write_text(json.dumps(full, ensure_ascii=False, indent=2) + "\n")
+                CAST = full["personagens"]
+                return self.send_json({"ok": True})
+            if path == "/api/voz-teste":
+                body = self.read_json()
+                pid = body.get("id") or ""
+                if pid in CAST:
+                    nome, voz = CAST[pid]["nome"], CAST[pid]["voz"]["edge"]
+                    is_animal = CAST[pid].get("tipo") == "animal" or (CAST[pid].get("visual") or {}).get("gato")
+                else:
+                    nome = (body.get("nome") or "personagem").strip()
+                    voz = body.get("voz") or "pt-BR-FranciscaNeural"
+                    is_animal = body.get("tipo") == "animal"
+                text = "Miau! Miau!" if is_animal else f"Olá! Eu sou {nome}. Esta é a minha voz."
+                h = hashlib.md5(f"{text}|{voz}".encode()).hexdigest()[:10]
+                vdir = PUBLIC / "_voz_tmp"; vdir.mkdir(exist_ok=True)
+                wav = vdir / f"{h}.wav"
+                if not wav.exists():
+                    spec = importlib.util.spec_from_file_location("dialogo2", ROOT / "tools" / "dialogo2.py")
+                    d2 = importlib.util.module_from_spec(spec); spec.loader.exec_module(d2)
+                    import asyncio
+                    mp3 = vdir / f"{h}.mp3"
+                    asyncio.run(d2.prep.gen(text, voz, mp3, rate="+5%"))
+                    d2.prep.ff("-i", str(mp3), "-ar", "22050", "-ac", "1", str(wav))
+                return self.send_json({"ok": True, "file": wav.name, "text": text, "voz": voz})
+            if path == "/api/converter":
+                arquivo = self.read_json().get("arquivo")
+                job = new_job("convert", f"Converter {arquivo}")
+                threading.Thread(target=run_convert_job, args=(job, arquivo), daemon=True).start()
+                return self.send_json({"jobId": job["id"]})
             if path == "/api/chat":
                 return self.chat()
             return self.send_json({"error": "rota não encontrada"}, 404)
@@ -332,7 +673,17 @@ class Handler(BaseHTTPRequestHandler):
         if not cfg.get("url") or not cfg.get("token") or not cfg.get("model"):
             return self.send_json({"error": "Provedor não configurado: abra a seção Provedor, informe URL + token, descubra os modelos e escolha um."}, 400)
         body = self.read_json()
-        msgs = [{"role": "system", "content": SYSTEM}] + body.get("messages", [])[-20:]
+        msgs = [{"role": "system", "content": SYSTEM}]
+        sel = body.get("personagemId") or ""
+        if sel and sel in CAST:
+            p = CAST[sel]
+            msgs.append({"role": "system", "content": (
+                f"O personagem atualmente SELECIONADO na tela pelo usuário é '{sel}' ({p.get('nome')}, "
+                f"{p.get('sexo')}/{p.get('idade')}, papel: {p.get('papel','')}). Pedidos como "
+                f"'ele', 'esse personagem', 'mude a roupa dele' referem-se a '{sel}'. "
+                f"Para alterar o selecionado use editar_personagem com id='{sel}'; "
+                f"para um novo personagem use criar_personagem.")})
+        msgs += body.get("messages", [])[-20:]
         results = []
         for _ in range(5):
             resp = provider_call(cfg, {"model": cfg["model"], "messages": msgs, "tools": TOOLS, "temperature": 0.4})
