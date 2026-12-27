@@ -79,6 +79,39 @@ def human_bones():
                 "len": round(math.hypot(b[0] - a[0], b[1] - a[1]), 2)} for n, p, a, b in defs}
 
 
+def transform_rig(rig: Rig, bones, s, ax=320.0, ay=881.0, dy=0.0):
+    """Escala uniforme das peças+ossos em torno de (ax, ay) — usados p/
+    criança (0,72) e gato (0,59) manterem a base dos pés alinhada."""
+    import re
+    pat = re.compile(r"-?\d+\.?\d*")
+    for p in rig.parts:
+        toks = pat.findall(p["d"])
+        assert len(toks) % 2 == 0, p["id"]
+        vals = [float(t) for t in toks]
+        out = []
+        for i in range(0, len(vals), 2):
+            out.append(f"{ax + (vals[i] - ax) * s:.1f}")
+            out.append(f"{ay + (vals[i + 1] - ay) * s + dy:.1f}")
+        it = iter(out)
+        p["d"] = pat.sub(lambda _m: next(it), p["d"])
+        if p["sw"]:
+            p["sw"] = round(p["sw"] * s, 2)
+    for b in bones.values():
+        b["x"] = round(ax + (b["x"] - ax) * s, 2)
+        b["y"] = round(ay + (b["y"] - ay) * s + dy, 2)
+        b["len"] = round(b["len"] * s, 2)
+    return rig, bones
+
+
+def rig_bbox(rig):
+    import re
+    xs, ys = [], []
+    for p in rig.parts:
+        v = [float(t) for t in re.findall(r"-?\d+\.?\d*", p["d"])]
+        xs += v[0::2]; ys += v[1::2]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
 def save(name, rig: Rig, bones, mouth):
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {Himg}">' + "".join(
         f'<path id="{p["id"]}" d="{p["d"]}" fill="{p["fill"]}" '
@@ -241,6 +274,44 @@ def clara():
     save("clara", r, human_bones(), MOUTH)
 
 
+# -------------------------------------------------------------------- LIA
+def lia():
+    """Criança de 7 anos: 72% da altura adulta (transform no fim), maria-
+    chiquinhas, franja reta, vestido rosa do registro."""
+    skin, hair, hair_l, dress = "#F2C49B", "#6B4226", "#96684A", "#E5738C"
+    r = Rig()
+    r.P("hair_back",
+        "M 320 26 C 448 26 538 126 546 284 C 550 386 530 476 484 526 C 458 556 420 552 398 528 "
+        "C 386 514 374 516 362 528 C 330 556 310 556 278 528 C 266 516 254 514 242 528 "
+        "C 220 552 182 556 156 526 C 110 476 90 386 94 284 C 102 126 192 26 320 26 Z", hair, "torso")
+    legs(r, skin, "#C2455C")
+    r.P("neck", limb(CX, 418, CX, 492, 23, 23, 0), skin, "torso", 0)
+    r.P("neck_shadow", ellipse(CX, 448, 30, 12), "#E0A878", "torso", 0)
+    r.P("skirt", "M 224 566 C 212 618 198 662 184 702 Q 320 726 456 702 C 442 662 428 618 416 566 Q 320 588 224 566 Z", dress, "pelvis")
+    r.P("bodice", "M 232 486 Q 320 454 408 486 C 416 528 422 560 426 594 Q 320 618 214 594 C 218 560 224 528 232 486 Z", dress, "torso")
+    r.P("belt", "M 216 584 Q 320 608 424 584 L 426 604 Q 320 628 214 604 Z", "#A34A63", "torso")
+    r.P("collar", ellipse(CX, 472, 52, 20), "#FFFFFF", "torso")
+    face_base(r, skin, "#6B4226", blush=True, eye_rx=54, eye_ry=60, iris_r=40)
+    for side, sgn in (("L", -1), ("R", 1)):
+        # maria-chiquinhas: buquê lateral + lacinho
+        r.P(f"pigtail_{side}", ellipse(CX + sgn * 188, 258, 42, 82), hair, "head")
+        r.P(f"pigtail_tip_{side}", ellipse(CX + sgn * 188, 332, 26, 30), hair, "head", 0)
+        r.P(f"tie_{side}", circle(CX + sgn * 172, 176, 14), "#E84B6B", "head")
+        r.P(f"tie2_{side}", circle(CX + sgn * 196, 168, 11), "#E84B6B", "head", 0)
+        ex, ey = EYE[side]
+        r.P(f"brow_{side}", f"M {ex - sgn * 38} {ey - 80} Q {ex} {ey - 92} {ex + sgn * 40} {ey - 84}", hair, "head", 6)
+    # franja reta de criança
+    r.P("hair_front",
+        "M 152 208 C 154 112 224 40 320 36 C 416 40 486 112 488 208 "
+        "C 420 168 220 168 152 208 Z", hair, "head")
+    r.P("fringe_shine", "M 220 92 C 260 62 318 54 364 66 C 318 82 264 96 228 118 C 210 128 206 106 220 92 Z", hair_l, "head", 0)
+    r.P("nose", "M 315 334 Q 325 345 319 354", "#D98E63", "head", 4)
+    mouth_parts(r)
+    arms(r, skin, skin, sleeve_fill=dress, hand_fill=skin)
+    rig2, bones2 = transform_rig(r, human_bones(), 0.72)
+    save("lia", rig2, bones2, MOUTH)
+
+
 # -------------------------------------------------------------------- BIDU
 def bidu():
     fur, fur_d, cream, pink = "#E8933C", "#C46A1B", "#FBE8C8", "#F2A0A0"
@@ -310,8 +381,10 @@ def bidu():
     for side, sgn in (("L", -1), ("R", 1)):
         for i, dy in enumerate((-16, 0, 16)):
             r.P(f"whisker_{side}{i}", f"M {CX + sgn * 84} {472 + dy} L {CX + sgn * 196} {458 + dy * 2}", "#7A3B12", "head", 6)
-    save("bidu", r, bones, MOUTH)
+    # gato sentado = ~48% da altura adulta (era 81% — tamanho de gente)
+    rig2, bones2 = transform_rig(r, bones, 0.59, ay=822.0, dy=58.0)
+    save("bidu", rig2, bones2, MOUTH)
 
 
 if __name__ == "__main__":
-    ernesto(); clara(); bidu()
+    ernesto(); clara(); lia(); bidu()
