@@ -16,6 +16,7 @@ CONFIG_PATH = Path(os.environ.get("RSMOTION_CONFIG", DASH / "dashboard-config.js
 DATA_DIR = ROOT / "src" / "data"
 PUBLIC = ROOT / "public"
 COMPS = {"ElencoVideo", "ElencoTest", "BeatrizTest", "LineupTest", "DialogoJardim", "BiduSumiu", "Historia"}
+AUTHORED_RIGS = {"beatriz", "ernesto", "clara", "lia", "bidu"}
 COMP_DATA = {"ElencoVideo": "elenco-final.json", "ElencoTest": "elenco-test.json",
              "BeatrizTest": "beatriz-test.json", "LineupTest": "lineup-test.json",
              "DialogoJardim": "dialogo.json", "BiduSumiu": "dialogo2.json"}
@@ -53,7 +54,15 @@ SYSTEM = (
     "Fluxo p/ CRIAR história nova do zero: 1) criar_projeto(nome) 2) definir_falas com TODAS "
     "as falas (speaker = id do elenco; crie os personagens antes se faltarem) 3) gerar_rig de "
     "quem ainda não tem rig 4) regenerar_audio 5) renderizar_video composicao=Historia com "
-    "arquivo=<projeto>.json. Nunca tente editar_fala em arquivo que não existe."
+    "arquivo=<projeto>.json. Nunca tente editar_fala em arquivo que não existe. "
+    "MÉTODO OBRIGATÓRIO rs-motion: toda história tem enredo (abertura/gancho, desenvolvimento, "
+    "virada, fecho; em partes quando longa), pontuação completa nas falas (pausas nas vírgulas/"
+    "pontos; reticências no máximo 1 por história), campo cenario por fala (dia/noite/jardim/"
+    "casa/floresta) coerente com o texto, titulo de parte quando mudar de ato (cartela na tela), gesto coerente (wave só saudação/despedida, point p/ "
+    "indicar, both p/ falar calmo) e entonação fx onde couber (whisper=segredo, tense=clímax, "
+    "reveal=revelação; padrão normal). NUNCA escreva 'Nome:' dentro do texto (quem fala vai no "
+    "speaker). A fonética pt-BR é aplicada automaticamente na síntese (data/pronunciacao.json) — "
+    "escreva o texto correto, a legenda sai fiel."
 )
 
 TOOLS = [
@@ -83,9 +92,9 @@ TOOLS = [
     {"type": "function", "function": {"name": "criar_projeto", "description": "Cria um projeto de falas novo (história) vazio e devolve o nome do arquivo.",
         "parameters": {"type": "object", "properties": {"nome": {"type": "string"}}, "required": ["nome"]}}},
     {"type": "function", "function": {"name": "adicionar_fala", "description": "Acrescenta uma fala ao final de um projeto de falas existente.",
-        "parameters": {"type": "object", "properties": {"arquivo": {"type": "string"}, "speaker": {"type": "string"}, "texto": {"type": "string"}, "gesto": {"type": "string", "enum": ["wave", "point", "both", "idle", "cat"]}}, "required": ["arquivo", "speaker", "texto"]}}},
+        "parameters": {"type": "object", "properties": {"arquivo": {"type": "string"}, "speaker": {"type": "string"}, "texto": {"type": "string"}, "gesto": {"type": "string", "enum": ["wave", "point", "both", "idle", "cat"]}, "cenario": {"type": "string"}, "fx": {"type": "string"}}, "required": ["arquivo", "speaker", "texto"]}}},
     {"type": "function", "function": {"name": "definir_falas", "description": "Define TODAS as falas de um projeto de uma vez (cria o arquivo se não existir).",
-        "parameters": {"type": "object", "properties": {"arquivo": {"type": "string"}, "falas": {"type": "array", "items": {"type": "object", "properties": {"speaker": {"type": "string"}, "texto": {"type": "string"}, "gesto": {"type": "string"}}, "required": ["speaker", "texto"]}}}, "required": ["arquivo", "falas"]}}},
+        "parameters": {"type": "object", "properties": {"arquivo": {"type": "string"}, "falas": {"type": "array", "items": {"type": "object", "properties": {"speaker": {"type": "string"}, "texto": {"type": "string"}, "gesto": {"type": "string"}, "cenario": {"type": "string"}, "fx": {"type": "string"}, "titulo": {"type": "string"}}, "required": ["speaker", "texto"]}}}, "required": ["arquivo", "falas"]}}},
     {"type": "function", "function": {"name": "gerar_rig", "description": "Gera o rig animado (boneco articulado) de um personagem do elenco, a partir do cadastro dele.",
         "parameters": {"type": "object", "properties": {"personagemId": {"type": "string"}}, "required": ["personagemId"]}}},
     {"type": "function", "function": {"name": "criar_personagem", "description": "Cria um personagem novo no elenco; ele passa a poder falar nas histórias.",
@@ -278,12 +287,17 @@ def tool_regen_audio(fname, progress=None):
         if progress:
             progress(f"Gerando voz da fala {i+1}/{n} ({speaker})…", (i + 0.25) / n * 88)
         voice = CAST[speaker]["voz"]["edge"]
-        rate = 38 if speaker == "lia" else 12
-        h = hashlib.md5(f"{text}|{voice}|{rate}".encode()).hexdigest()[:8]
+        fx = (ln.get("fx") or "normal").lower()
+        fxmap = {"normal": ("+12%", "+0Hz", "+0%"), "whisper": ("+2%", "+0Hz", "-6%"),
+                 "tense": ("+16%", "+0Hz", "+0%"), "reveal": ("+14%", "+0Hz", "+0%")}
+        rate, pitch, volume = fxmap.get(fx, fxmap["normal"])
+        if speaker == "lia":
+            rate = "+38%" if fx == "normal" else "+24%"
+        h = hashlib.md5(f"{text}|{voice}|{rate}|{pitch}|{volume}".encode()).hexdigest()[:8]
         mp3, wav = tmp / f"l{i}_{h}.mp3", tmp / f"l{i}_{h}.wav"
         if not wav.exists():
             import asyncio
-            asyncio.run(prep.gen(text, voice, mp3, rate=f"+{rate}%"))
+            asyncio.run(prep.gen(text, voice, mp3, rate=rate, pitch=pitch, volume=volume))
             prep.ff("-i", str(mp3), "-ar", "22050", "-ac", "1", str(wav))
         aud = prep.wav_dur(wav)
         if progress:
@@ -518,6 +532,7 @@ def run_tool(name, args):
             lines = data["lines"]
             start = (lines[-1]["startFrame"] + lines[-1]["durFrames"]) if lines else 24
             lines.append({"speaker": args["speaker"], "text": args["texto"], "gesture": args.get("gesto") or "wave",
+                          "cenario": args.get("cenario") or "", "fx": args.get("fx") or "normal", "titulo": args.get("titulo") or "",
                           "startFrame": start, "durFrames": 90, "audSec": 3, "words": [], "amps": []})
             save_lines(args["arquivo"], data)
             return f"fala adicionada ({len(lines)} falas em {args['arquivo']})"
@@ -527,12 +542,15 @@ def run_tool(name, args):
                 if f.get("speaker") not in CAST:
                     return f"ERRO em definir_falas: speaker desconhecido '{f.get('speaker')}' (crie o personagem antes)"
                 lines.append({"speaker": f["speaker"], "text": f["texto"], "gesture": f.get("gesto") or "wave",
+                              "cenario": f.get("cenario") or "", "fx": f.get("fx") or "normal", "titulo": f.get("titulo") or "",
                               "startFrame": acc, "durFrames": 110, "audSec": 3, "words": [], "amps": []})
                 acc += 110
             save_lines(args["arquivo"], {"totalSec": acc / 30 + 1, "totalFrames": int(acc + 30), "lines": lines})
             return f"{len(lines)} falas definidas em {args['arquivo']} — regenere o áudio e renderize Historia com esse arquivo"
         if name == "gerar_rig":
             pid = args.get("personagemId", "")
+            if pid in AUTHORED_RIGS and not args.get("forcar"):
+                return f"rig autorado de {pid} protegido — mantive o original (só regeramos genérico com forcar=true)"
             r = subprocess.run([sys.executable, str(ROOT / "tools" / "chibi_generic.py"), "--id", pid],
                                cwd=ROOT, capture_output=True, text=True, timeout=180)
             if r.returncode != 0:
@@ -720,6 +738,9 @@ class Handler(BaseHTTPRequestHandler):
                         except Exception:
                             base[fk] = 0
                     base["muted"] = bool(ln.get("muted", base.get("muted", False)))
+                    base["fx"] = ln.get("fx", base.get("fx", "normal")) if isinstance(ln.get("fx", base.get("fx", "normal")), str) else "normal"
+                    base["cenario"] = str(ln.get("cenario", base.get("cenario", "")) or "")
+                    base["titulo"] = str(ln.get("titulo", base.get("titulo", "")) or "")
                     if isinstance(ln.get("startFrame"), (int, float)):
                         base["startFrame"] = max(0, int(ln["startFrame"]))
                     if isinstance(ln.get("durFrames"), (int, float)):
@@ -920,6 +941,8 @@ class Handler(BaseHTTPRequestHandler):
                 pid = self.read_json().get("id", "")
                 if pid not in CAST:
                     return self.send_json({"error": f"personagem não encontrado: {pid}"}, 400)
+                if pid in AUTHORED_RIGS and not body.get("forcar"):
+                    return self.send_json({"ok": True, "msg": f"rig autorado de {pid} protegido — original mantido"})
                 r = subprocess.run([sys.executable, str(ROOT / "tools" / "chibi_generic.py"), "--id", pid],
                                    cwd=ROOT, capture_output=True, text=True, timeout=180)
                 if r.returncode != 0:

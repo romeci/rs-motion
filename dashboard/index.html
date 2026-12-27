@@ -645,6 +645,8 @@ function syncCharFalas(){
     l.volume=+row.querySelector('.cf-vol').value/100;
     l.fadeIn=+row.querySelector('.cf-fi').value;
     l.fadeOut=+row.querySelector('.cf-fo').value;
+    l.fx=row.querySelector('.cf-fx').value;
+    l.titulo=row.querySelector('.cf-titulo').value;
     l.muted=row.querySelector('.cf-mute').checked;
   });
 }
@@ -660,12 +662,14 @@ function renderCharFalas(){
         <select class="cf-gesto" style="width:88px;margin:0">${['wave','point','both','idle','cat'].map(g=>`<option ${g===l.gesture?'selected':''}>${g}</option>`).join('')}</select>
         <button class="cf-del" title="Excluir fala" style="color:var(--bad);padding:3px 8px">✕</button>
       </div>
+      <input class="cf-titulo" placeholder="título da parte (opcional — cartela)" value="${(l.titulo||'').replace(/"/g,'&quot;')}" style="margin:5px 0 0">
       <div class="row" style="margin:5px 0 0">
         <span class="hint">Vol</span>
         <input type="range" class="cf-vol" min="0" max="150" value="${Math.round((l.volume??1)*100)}" style="flex:1;margin:0">
         <span class="hint cf-volval">${Math.round((l.volume??1)*100)}%</span>
         <select class="cf-fi" style="width:64px;margin:0" title="Fade entrada">${[0,0.25,0.5,1].map(v=>`<option value="${v}" ${(l.fadeIn||0)==v?'selected':''}>in ${v||'—'}</option>`).join('')}</select>
         <select class="cf-fo" style="width:64px;margin:0" title="Fade saída">${[0,0.25,0.5,1].map(v=>`<option value="${v}" ${(l.fadeOut||0)==v?'selected':''}>out ${v||'—'}</option>`).join('')}</select>
+        <select class="cf-fx" style="width:88px;margin:0" title="Entonação">${['normal','whisper','tense','reveal'].map(f=>`<option value="${f}" ${(l.fx||'normal')===f?'selected':''}>${f}</option>`).join('')}</select>
         <label style="display:flex;gap:4px;align-items:center;font-size:11px;color:var(--mut)"><input type="checkbox" class="cf-mute" style="width:auto;margin:0" ${l.muted?'checked':''}> mudo</label>
       </div>
     </div>`).join('')
@@ -807,7 +811,7 @@ $('btnAddCharFala').onclick=()=>{
 };
 async function saveLines(){
   syncCharFalas();
-  const payload={file:$('lineFile').value,music:musicState,tracks:tracksState,lines:linesData.lines.map(l=>({speaker:l.speaker,text:l.text,gesture:l.gesture,startFrame:l.startFrame,durFrames:l.durFrames,volume:l.volume??1,fadeIn:l.fadeIn||0,fadeOut:l.fadeOut||0,muted:!!l.muted}))};
+  const payload={file:$('lineFile').value,music:musicState,tracks:tracksState,lines:linesData.lines.map(l=>({speaker:l.speaker,text:l.text,gesture:l.gesture,startFrame:l.startFrame,durFrames:l.durFrames,volume:l.volume??1,fadeIn:l.fadeIn||0,fadeOut:l.fadeOut||0,muted:!!l.muted,fx:l.fx||'normal',cenario:l.cenario||'',titulo:l.titulo||''}))};
   await api('/api/lines',{method:'POST',body:JSON.stringify(payload)});markClean();
 }
 
