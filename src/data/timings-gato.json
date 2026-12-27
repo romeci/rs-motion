@@ -1,0 +1,1077 @@
+{
+ "voice": "pt-BR-FranciscaNeural",
+ "totalSec": 72.09011337868482,
+ "totalFrames": 2163,
+ "scenes": [
+  {
+   "visual": "title-card",
+   "title": "O GATO QUE HERDOU A CASA",
+   "sub": "uma história de herança e travessuras",
+   "phrases": [
+    {
+     "t": "Dona Marta tinha três filhos, duas casas — e um gato chamado Frederico.",
+     "fx": "normal"
+    },
+    {
+     "t": "Quando ela viajou, deixou uma carta que mudaria tudo.",
+     "fx": "whisper"
+    }
+   ],
+   "audDur": 8.866031746031746,
+   "durSec": 9.266031746031747,
+   "startFrame": 0,
+   "durFrames": 278,
+   "words": [
+    {
+     "t": "Dona",
+     "startMs": 0,
+     "endMs": 420
+    },
+    {
+     "t": "Marta",
+     "startMs": 420,
+     "endMs": 760
+    },
+    {
+     "t": "tinha",
+     "startMs": 760,
+     "endMs": 960
+    },
+    {
+     "t": "três",
+     "startMs": 960,
+     "endMs": 1260
+    },
+    {
+     "t": "filhos,",
+     "startMs": 1260,
+     "endMs": 1660
+    },
+    {
+     "t": "duas",
+     "startMs": 1660,
+     "endMs": 1920
+    },
+    {
+     "t": "casas",
+     "startMs": 1920,
+     "endMs": 2460
+    },
+    {
+     "t": "—",
+     "startMs": 2460,
+     "endMs": 2520
+    },
+    {
+     "t": "e",
+     "startMs": 2461,
+     "endMs": 2660
+    },
+    {
+     "t": "um",
+     "startMs": 2660,
+     "endMs": 2800
+    },
+    {
+     "t": "gato",
+     "startMs": 2800,
+     "endMs": 3020
+    },
+    {
+     "t": "chamado",
+     "startMs": 3020,
+     "endMs": 3320
+    },
+    {
+     "t": "Frederico.",
+     "startMs": 3320,
+     "endMs": 4000
+    },
+    {
+     "t": "Quando",
+     "startMs": 4820,
+     "endMs": 5420
+    },
+    {
+     "t": "ela",
+     "startMs": 5420,
+     "endMs": 5600
+    },
+    {
+     "t": "viajou,",
+     "startMs": 5600,
+     "endMs": 6100
+    },
+    {
+     "t": "deixou",
+     "startMs": 6280,
+     "endMs": 6540
+    },
+    {
+     "t": "uma",
+     "startMs": 6540,
+     "endMs": 6700
+    },
+    {
+     "t": "carta",
+     "startMs": 6700,
+     "endMs": 6940
+    },
+    {
+     "t": "que",
+     "startMs": 6940,
+     "endMs": 7160
+    },
+    {
+     "t": "mudaria",
+     "startMs": 7160,
+     "endMs": 7540
+    },
+    {
+     "t": "tudo.",
+     "startMs": 7540,
+     "endMs": 7940
+    }
+   ]
+  },
+  {
+   "visual": "tableau",
+   "title": "A CARTA",
+   "sub": "lida em voz alta na sala",
+   "env": "parlor",
+   "figures": [
+    {
+     "name": "Dona Marta",
+     "color": "#B84A6B",
+     "side": "left",
+     "hair": "long",
+     "hairColor": "#1E1A16"
+    },
+    {
+     "name": "Rafael",
+     "color": "#2F7FB8",
+     "side": "right",
+     "hair": "short",
+     "hairColor": "#2E2A26"
+    }
+   ],
+   "say": "A carta era curta: a casa ficava com o Frederico. Segundo Marta, ele cuidara dela melhor do que todos os filhos juntos.",
+   "audDur": 7.848027210884354,
+   "durSec": 8.248027210884354,
+   "startFrame": 278,
+   "durFrames": 247,
+   "words": [
+    {
+     "t": "A",
+     "startMs": 0,
+     "endMs": 240
+    },
+    {
+     "t": "carta",
+     "startMs": 240,
+     "endMs": 520
+    },
+    {
+     "t": "era",
+     "startMs": 520,
+     "endMs": 660
+    },
+    {
+     "t": "curta:",
+     "startMs": 660,
+     "endMs": 1120
+    },
+    {
+     "t": "a",
+     "startMs": 1340,
+     "endMs": 1420
+    },
+    {
+     "t": "casa",
+     "startMs": 1420,
+     "endMs": 1700
+    },
+    {
+     "t": "ficava",
+     "startMs": 1700,
+     "endMs": 2100
+    },
+    {
+     "t": "com",
+     "startMs": 2100,
+     "endMs": 2300
+    },
+    {
+     "t": "o",
+     "startMs": 2300,
+     "endMs": 2360
+    },
+    {
+     "t": "Frederico.",
+     "startMs": 2360,
+     "endMs": 2920
+    },
+    {
+     "t": "Segundo",
+     "startMs": 3260,
+     "endMs": 3620
+    },
+    {
+     "t": "Marta,",
+     "startMs": 3620,
+     "endMs": 4100
+    },
+    {
+     "t": "ele",
+     "startMs": 4240,
+     "endMs": 4340
+    },
+    {
+     "t": "cuidara",
+     "startMs": 4340,
+     "endMs": 4760
+    },
+    {
+     "t": "dela",
+     "startMs": 4760,
+     "endMs": 4960
+    },
+    {
+     "t": "melhor",
+     "startMs": 4960,
+     "endMs": 5320
+    },
+    {
+     "t": "do",
+     "startMs": 5320,
+     "endMs": 5560
+    },
+    {
+     "t": "que",
+     "startMs": 5560,
+     "endMs": 5680
+    },
+    {
+     "t": "todos",
+     "startMs": 5680,
+     "endMs": 5940
+    },
+    {
+     "t": "os",
+     "startMs": 5940,
+     "endMs": 6200
+    },
+    {
+     "t": "filhos",
+     "startMs": 6200,
+     "endMs": 6500
+    },
+    {
+     "t": "juntos.",
+     "startMs": 6500,
+     "endMs": 6880
+    }
+   ]
+  },
+  {
+   "visual": "window-bird",
+   "title": "O NOVO DONO",
+   "sub": "primeiro dia de reinado",
+   "say": "Frederico assumiu a casa no mesmo dia. Primeiro, expulsou o cachorro do sofá. Depois, ocupou a cama do casal — bem no meio, é claro.",
+   "audDur": 8.808027210884354,
+   "durSec": 9.208027210884355,
+   "startFrame": 525,
+   "durFrames": 276,
+   "words": [
+    {
+     "t": "Frederico",
+     "startMs": 0,
+     "endMs": 680
+    },
+    {
+     "t": "assumiu",
+     "startMs": 680,
+     "endMs": 1040
+    },
+    {
+     "t": "a",
+     "startMs": 1040,
+     "endMs": 1180
+    },
+    {
+     "t": "casa",
+     "startMs": 1180,
+     "endMs": 1300
+    },
+    {
+     "t": "no",
+     "startMs": 1300,
+     "endMs": 1580
+    },
+    {
+     "t": "mesmo",
+     "startMs": 1580,
+     "endMs": 1840
+    },
+    {
+     "t": "dia.",
+     "startMs": 1840,
+     "endMs": 2240
+    },
+    {
+     "t": "Primeiro,",
+     "startMs": 2580,
+     "endMs": 3020
+    },
+    {
+     "t": "expulsou",
+     "startMs": 3140,
+     "endMs": 3600
+    },
+    {
+     "t": "o",
+     "startMs": 3600,
+     "endMs": 3780
+    },
+    {
+     "t": "cachorro",
+     "startMs": 3780,
+     "endMs": 4100
+    },
+    {
+     "t": "do",
+     "startMs": 4100,
+     "endMs": 4260
+    },
+    {
+     "t": "sofá.",
+     "startMs": 4260,
+     "endMs": 4640
+    },
+    {
+     "t": "Depois,",
+     "startMs": 4980,
+     "endMs": 5300
+    },
+    {
+     "t": "ocupou",
+     "startMs": 5300,
+     "endMs": 5880
+    },
+    {
+     "t": "a",
+     "startMs": 5880,
+     "endMs": 6020
+    },
+    {
+     "t": "cama",
+     "startMs": 6020,
+     "endMs": 6160
+    },
+    {
+     "t": "do",
+     "startMs": 6160,
+     "endMs": 6320
+    },
+    {
+     "t": "casal",
+     "startMs": 6320,
+     "endMs": 6720
+    },
+    {
+     "t": "—",
+     "startMs": 6720,
+     "endMs": 6780
+    },
+    {
+     "t": "bem",
+     "startMs": 6721,
+     "endMs": 6960
+    },
+    {
+     "t": "no",
+     "startMs": 6960,
+     "endMs": 7100
+    },
+    {
+     "t": "meio,",
+     "startMs": 7100,
+     "endMs": 7380
+    },
+    {
+     "t": "é",
+     "startMs": 7540,
+     "endMs": 7620
+    },
+    {
+     "t": "claro.",
+     "startMs": 7620,
+     "endMs": 7940
+    }
+   ]
+  },
+  {
+   "visual": "object-hero",
+   "title": "FREDERICO, O HERDEIRO",
+   "sub": "dono oficial do sofá",
+   "icon": "cat",
+   "say": "Os filhos protestaram, mas o cartório foi direto: o gato era o herdeiro. E herdeiro que se preze não divide o território com ninguém.",
+   "audDur": 8.04,
+   "durSec": 8.44,
+   "startFrame": 802,
+   "durFrames": 253,
+   "words": [
+    {
+     "t": "Os",
+     "startMs": 0,
+     "endMs": 300
+    },
+    {
+     "t": "filhos",
+     "startMs": 300,
+     "endMs": 600
+    },
+    {
+     "t": "protestaram,",
+     "startMs": 600,
+     "endMs": 1260
+    },
+    {
+     "t": "mas",
+     "startMs": 1500,
+     "endMs": 1600
+    },
+    {
+     "t": "o",
+     "startMs": 1600,
+     "endMs": 1760
+    },
+    {
+     "t": "cartório",
+     "startMs": 1760,
+     "endMs": 2060
+    },
+    {
+     "t": "foi",
+     "startMs": 2060,
+     "endMs": 2280
+    },
+    {
+     "t": "direto:",
+     "startMs": 2280,
+     "endMs": 2760
+    },
+    {
+     "t": "o",
+     "startMs": 3040,
+     "endMs": 3160
+    },
+    {
+     "t": "gato",
+     "startMs": 3160,
+     "endMs": 3420
+    },
+    {
+     "t": "era",
+     "startMs": 3420,
+     "endMs": 3560
+    },
+    {
+     "t": "o",
+     "startMs": 3560,
+     "endMs": 3680
+    },
+    {
+     "t": "herdeiro.",
+     "startMs": 3680,
+     "endMs": 4080
+    },
+    {
+     "t": "E",
+     "startMs": 4340,
+     "endMs": 4440
+    },
+    {
+     "t": "herdeiro",
+     "startMs": 4440,
+     "endMs": 4840
+    },
+    {
+     "t": "que",
+     "startMs": 4840,
+     "endMs": 4960
+    },
+    {
+     "t": "se",
+     "startMs": 4960,
+     "endMs": 5100
+    },
+    {
+     "t": "preze",
+     "startMs": 5100,
+     "endMs": 5460
+    },
+    {
+     "t": "não",
+     "startMs": 5460,
+     "endMs": 5600
+    },
+    {
+     "t": "divide",
+     "startMs": 5600,
+     "endMs": 5980
+    },
+    {
+     "t": "o",
+     "startMs": 5980,
+     "endMs": 6160
+    },
+    {
+     "t": "território",
+     "startMs": 6160,
+     "endMs": 6640
+    },
+    {
+     "t": "com",
+     "startMs": 6640,
+     "endMs": 6800
+    },
+    {
+     "t": "ninguém.",
+     "startMs": 6800,
+     "endMs": 7100
+    }
+   ]
+  },
+  {
+   "visual": "yarn-chase",
+   "title": "A HERANÇA EM MOVIMENTO",
+   "sub": "primeira providência do novo dono",
+   "say": "A primeira providência de Frederico foi declarar guerra ao rolo de lã da vizinha. Aposentou-se o aspirador. Fraturou-se a paz da rua inteira.",
+   "audDur": 8.856009070294785,
+   "durSec": 9.256009070294786,
+   "startFrame": 1055,
+   "durFrames": 278,
+   "words": [
+    {
+     "t": "A",
+     "startMs": 0,
+     "endMs": 240
+    },
+    {
+     "t": "primeira",
+     "startMs": 240,
+     "endMs": 500
+    },
+    {
+     "t": "providência",
+     "startMs": 500,
+     "endMs": 1180
+    },
+    {
+     "t": "de",
+     "startMs": 1180,
+     "endMs": 1340
+    },
+    {
+     "t": "Frederico",
+     "startMs": 1340,
+     "endMs": 1860
+    },
+    {
+     "t": "foi",
+     "startMs": 1860,
+     "endMs": 2040
+    },
+    {
+     "t": "declarar",
+     "startMs": 2040,
+     "endMs": 2520
+    },
+    {
+     "t": "guerra",
+     "startMs": 2520,
+     "endMs": 2760
+    },
+    {
+     "t": "ao",
+     "startMs": 2760,
+     "endMs": 3020
+    },
+    {
+     "t": "rolo",
+     "startMs": 3020,
+     "endMs": 3260
+    },
+    {
+     "t": "de",
+     "startMs": 3260,
+     "endMs": 3420
+    },
+    {
+     "t": "lã",
+     "startMs": 3420,
+     "endMs": 3621
+    },
+    {
+     "t": "da",
+     "startMs": 3621,
+     "endMs": 3823
+    },
+    {
+     "t": "vizinha.",
+     "startMs": 3823,
+     "endMs": 4427
+    },
+    {
+     "t": "Aposentou-se",
+     "startMs": 4427,
+     "endMs": 5300
+    },
+    {
+     "t": "o",
+     "startMs": 5300,
+     "endMs": 5380
+    },
+    {
+     "t": "aspirador.",
+     "startMs": 5380,
+     "endMs": 5940
+    },
+    {
+     "t": "Fraturou-se",
+     "startMs": 6300,
+     "endMs": 6880
+    },
+    {
+     "t": "a",
+     "startMs": 6880,
+     "endMs": 6960
+    },
+    {
+     "t": "paz",
+     "startMs": 6960,
+     "endMs": 7140
+    },
+    {
+     "t": "da",
+     "startMs": 7140,
+     "endMs": 7300
+    },
+    {
+     "t": "rua",
+     "startMs": 7300,
+     "endMs": 7500
+    },
+    {
+     "t": "inteira.",
+     "startMs": 7500,
+     "endMs": 8000
+    }
+   ]
+  },
+  {
+   "visual": "tableau",
+   "title": "A NEGOCIAÇÃO",
+   "sub": "peixe, cama nova e um arranhador de três andares",
+   "env": "parlor",
+   "zoom": 1.1,
+   "figures": [
+    {
+     "name": "Rafael",
+     "color": "#2F7FB8",
+     "side": "left",
+     "hair": "short",
+     "hairColor": "#2E2A26"
+    },
+    {
+     "name": "Beatriz",
+     "color": "#2E7D5B",
+     "side": "right",
+     "hair": "long",
+     "hairColor": "#4A2E1F"
+    }
+   ],
+   "say": "Rafael e Beatriz tentaram negociar. Ofereceram peixe, cama nova e um arranhador de três andares. Frederico olhou por dois segundos — e dormiu.",
+   "audDur": 9.576009070294784,
+   "durSec": 9.976009070294785,
+   "startFrame": 1333,
+   "durFrames": 299,
+   "words": [
+    {
+     "t": "Rafael",
+     "startMs": 0,
+     "endMs": 520
+    },
+    {
+     "t": "e",
+     "startMs": 520,
+     "endMs": 780
+    },
+    {
+     "t": "Beatriz",
+     "startMs": 780,
+     "endMs": 1140
+    },
+    {
+     "t": "tentaram",
+     "startMs": 1140,
+     "endMs": 1620
+    },
+    {
+     "t": "negociar.",
+     "startMs": 1620,
+     "endMs": 2260
+    },
+    {
+     "t": "Ofereceram",
+     "startMs": 2560,
+     "endMs": 3120
+    },
+    {
+     "t": "peixe,",
+     "startMs": 3120,
+     "endMs": 3500
+    },
+    {
+     "t": "cama",
+     "startMs": 3660,
+     "endMs": 3820
+    },
+    {
+     "t": "nova",
+     "startMs": 3820,
+     "endMs": 4160
+    },
+    {
+     "t": "e",
+     "startMs": 4160,
+     "endMs": 4380
+    },
+    {
+     "t": "um",
+     "startMs": 4380,
+     "endMs": 4480
+    },
+    {
+     "t": "arranhador",
+     "startMs": 4480,
+     "endMs": 5000
+    },
+    {
+     "t": "de",
+     "startMs": 5000,
+     "endMs": 5180
+    },
+    {
+     "t": "três",
+     "startMs": 5180,
+     "endMs": 5460
+    },
+    {
+     "t": "andares.",
+     "startMs": 5460,
+     "endMs": 5940
+    },
+    {
+     "t": "Frederico",
+     "startMs": 6360,
+     "endMs": 6900
+    },
+    {
+     "t": "olhou",
+     "startMs": 6900,
+     "endMs": 7060
+    },
+    {
+     "t": "por",
+     "startMs": 7060,
+     "endMs": 7300
+    },
+    {
+     "t": "dois",
+     "startMs": 7300,
+     "endMs": 7560
+    },
+    {
+     "t": "segundos",
+     "startMs": 7560,
+     "endMs": 8000
+    },
+    {
+     "t": "—",
+     "startMs": 8000,
+     "endMs": 8060
+    },
+    {
+     "t": "e",
+     "startMs": 8001,
+     "endMs": 8360
+    },
+    {
+     "t": "dormiu.",
+     "startMs": 8360,
+     "endMs": 8740
+    }
+   ]
+  },
+  {
+   "visual": "stat",
+   "title": "TRÊS ANDARES",
+   "sub": "de pura ingratidão felina",
+   "say": "Três andares de arranhador, ignorados por completo. Frederico preferiu a caixa de papelão onde nascera: era maior, disseram os peritos da casa.",
+   "value": 3,
+   "suffix": " andares",
+   "label": "de puro desprezo",
+   "audDur": 9.36,
+   "durSec": 9.76,
+   "startFrame": 1632,
+   "durFrames": 293,
+   "words": [
+    {
+     "t": "Três",
+     "startMs": 0,
+     "endMs": 380
+    },
+    {
+     "t": "andares",
+     "startMs": 380,
+     "endMs": 780
+    },
+    {
+     "t": "de",
+     "startMs": 780,
+     "endMs": 960
+    },
+    {
+     "t": "arranhador,",
+     "startMs": 960,
+     "endMs": 1460
+    },
+    {
+     "t": "ignorados",
+     "startMs": 1460,
+     "endMs": 2180
+    },
+    {
+     "t": "por",
+     "startMs": 2180,
+     "endMs": 2380
+    },
+    {
+     "t": "completo.",
+     "startMs": 2380,
+     "endMs": 2940
+    },
+    {
+     "t": "Frederico",
+     "startMs": 3340,
+     "endMs": 3780
+    },
+    {
+     "t": "preferiu",
+     "startMs": 3780,
+     "endMs": 4260
+    },
+    {
+     "t": "a",
+     "startMs": 4260,
+     "endMs": 4400
+    },
+    {
+     "t": "caixa",
+     "startMs": 4400,
+     "endMs": 4700
+    },
+    {
+     "t": "de",
+     "startMs": 4700,
+     "endMs": 4860
+    },
+    {
+     "t": "papelão",
+     "startMs": 4860,
+     "endMs": 5320
+    },
+    {
+     "t": "onde",
+     "startMs": 5320,
+     "endMs": 5580
+    },
+    {
+     "t": "nascera:",
+     "startMs": 5580,
+     "endMs": 6060
+    },
+    {
+     "t": "era",
+     "startMs": 6320,
+     "endMs": 6460
+    },
+    {
+     "t": "maior,",
+     "startMs": 6460,
+     "endMs": 6860
+    },
+    {
+     "t": "disseram",
+     "startMs": 6860,
+     "endMs": 7420
+    },
+    {
+     "t": "os",
+     "startMs": 7420,
+     "endMs": 7620
+    },
+    {
+     "t": "peritos",
+     "startMs": 7620,
+     "endMs": 7960
+    },
+    {
+     "t": "da",
+     "startMs": 7960,
+     "endMs": 8120
+    },
+    {
+     "t": "casa.",
+     "startMs": 8120,
+     "endMs": 8480
+    }
+   ]
+  },
+  {
+   "visual": "cta-wide",
+   "title": "FIM",
+   "sub": "e a casa continua sendo dele",
+   "say": "E é assim que a casa continua: o gato no trono, a família de visita — e o respeito, absoluto, por parte de todos.",
+   "button": "ASSISTIR DE NOVO",
+   "audDur": 7.536009070294784,
+   "durSec": 7.9360090702947845,
+   "startFrame": 1925,
+   "durFrames": 238,
+   "words": [
+    {
+     "t": "E",
+     "startMs": 0,
+     "endMs": 240
+    },
+    {
+     "t": "é",
+     "startMs": 240,
+     "endMs": 340
+    },
+    {
+     "t": "assim",
+     "startMs": 340,
+     "endMs": 580
+    },
+    {
+     "t": "que",
+     "startMs": 580,
+     "endMs": 760
+    },
+    {
+     "t": "a",
+     "startMs": 760,
+     "endMs": 820
+    },
+    {
+     "t": "casa",
+     "startMs": 820,
+     "endMs": 1000
+    },
+    {
+     "t": "continua:",
+     "startMs": 1000,
+     "endMs": 1600
+    },
+    {
+     "t": "o",
+     "startMs": 1920,
+     "endMs": 2080
+    },
+    {
+     "t": "gato",
+     "startMs": 2080,
+     "endMs": 2300
+    },
+    {
+     "t": "no",
+     "startMs": 2300,
+     "endMs": 2420
+    },
+    {
+     "t": "trono,",
+     "startMs": 2420,
+     "endMs": 2780
+    },
+    {
+     "t": "a",
+     "startMs": 2940,
+     "endMs": 3040
+    },
+    {
+     "t": "família",
+     "startMs": 3040,
+     "endMs": 3320
+    },
+    {
+     "t": "de",
+     "startMs": 3320,
+     "endMs": 3520
+    },
+    {
+     "t": "visita",
+     "startMs": 3520,
+     "endMs": 4000
+    },
+    {
+     "t": "—",
+     "startMs": 4100,
+     "endMs": 4160
+    },
+    {
+     "t": "e",
+     "startMs": 4200,
+     "endMs": 4280
+    },
+    {
+     "t": "o",
+     "startMs": 4280,
+     "endMs": 4340
+    },
+    {
+     "t": "respeito,",
+     "startMs": 4340,
+     "endMs": 4880
+    },
+    {
+     "t": "absoluto,",
+     "startMs": 4880,
+     "endMs": 5540
+    },
+    {
+     "t": "por",
+     "startMs": 5540,
+     "endMs": 5700
+    },
+    {
+     "t": "parte",
+     "startMs": 5700,
+     "endMs": 6040
+    },
+    {
+     "t": "de",
+     "startMs": 6040,
+     "endMs": 6200
+    },
+    {
+     "t": "todos.",
+     "startMs": 6200,
+     "endMs": 6560
+    }
+   ]
+  }
+ ]
+}

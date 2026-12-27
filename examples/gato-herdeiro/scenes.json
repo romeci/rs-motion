@@ -1,0 +1,69 @@
+[
+  {
+    "visual": "title-card",
+    "title": "O GATO QUE HERDOU A CASA",
+    "sub": "uma história de herança e travessuras",
+    "phrases": [
+      {"t": "Dona Marta tinha três filhos, duas casas — e um gato chamado Frederico.", "fx": "normal"},
+      {"t": "Quando ela viajou, deixou uma carta que mudaria tudo.", "fx": "whisper"}
+    ]
+  },
+  {
+    "visual": "tableau",
+    "title": "A CARTA",
+    "sub": "lida em voz alta na sala",
+    "env": "parlor",
+    "figures": [
+      {"name": "Dona Marta", "color": "#B84A6B", "side": "left", "hair": "long", "hairColor": "#1E1A16"},
+      {"name": "Rafael", "color": "#2F7FB8", "side": "right", "hair": "short", "hairColor": "#2E2A26"}
+    ],
+    "say": "A carta era curta: a casa ficava com o Frederico. Segundo Marta, ele cuidara dela melhor do que todos os filhos juntos."
+  },
+  {
+    "visual": "window-bird",
+    "title": "O NOVO DONO",
+    "sub": "primeiro dia de reinado",
+    "say": "Frederico assumiu a casa no mesmo dia. Primeiro, expulsou o cachorro do sofá. Depois, ocupou a cama do casal — bem no meio, é claro."
+  },
+  {
+    "visual": "object-hero",
+    "title": "FREDERICO, O HERDEIRO",
+    "sub": "dono oficial do sofá",
+    "icon": "cat",
+    "say": "Os filhos protestaram, mas o cartório foi direto: o gato era o herdeiro. E herdeiro que se preze não divide o território com ninguém."
+  },
+  {
+    "visual": "yarn-chase",
+    "title": "A HERANÇA EM MOVIMENTO",
+    "sub": "primeira providência do novo dono",
+    "say": "A primeira providência de Frederico foi declarar guerra ao rolo de lã da vizinha. Aposentou-se o aspirador. Fraturou-se a paz da rua inteira."
+  },
+  {
+    "visual": "tableau",
+    "title": "A NEGOCIAÇÃO",
+    "sub": "peixe, cama nova e um arranhador de três andares",
+    "env": "parlor",
+    "zoom": 1.1,
+    "figures": [
+      {"name": "Rafael", "color": "#2F7FB8", "side": "left", "hair": "short", "hairColor": "#2E2A26"},
+      {"name": "Beatriz", "color": "#2E7D5B", "side": "right", "hair": "long", "hairColor": "#4A2E1F"}
+    ],
+    "say": "Rafael e Beatriz tentaram negociar. Ofereceram peixe, cama nova e um arranhador de três andares. Frederico olhou por dois segundos — e dormiu."
+  },
+  {
+    "visual": "stat",
+    "title": "TRÊS ANDARES",
+    "sub": "de pura ingratidão felina",
+    "say": "Três andares de arranhador, ignorados por completo. Frederico preferiu a caixa de papelão onde nascera: era maior, disseram os peritos da casa.",
+    "value": 3,
+    "suffix": " andares",
+    "label": "de puro desprezo"
+  },
+  {
+    "visual": "cta-wide",
+    "title": "FIM",
+    "sub": "e a casa continua sendo dele",
+    "say": "E é assim que a casa continua: o gato no trono, a família de visita — e o respeito, absoluto, por parte de todos.",
+    "button": "ASSISTIR DE NOVO"
+  }
+]

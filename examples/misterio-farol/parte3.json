@@ -159,12 +159,8 @@
       {
         "t": "Se o farol piscou ontem... quem estava lá dentro?",
         "fx": "whisper"
-      },
-      {
-        "t": "Continua no próximo episódio.",
-        "fx": "whisper"
       }
     ],
-    "button": "CONTINUA NO PRÓXIMO EPISÓDIO"
+    "button": "ASSISTIR DE NOVO"
   }
 ]

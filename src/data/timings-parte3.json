@@ -1,7 +1,7 @@
 {
  "voice": "pt-BR-AntonioNeural",
- "totalSec": 67.36798185941043,
- "totalFrames": 2021,
+ "totalSec": 64.43002267573696,
+ "totalFrames": 1933,
  "scenes": [
   {
    "visual": "title-card",
@@ -122,11 +122,11 @@
     {
      "t": "em",
      "startMs": 1560,
-     "endMs": 1700
+     "endMs": 1720
     },
     {
      "t": "arranhões",
-     "startMs": 1700,
+     "startMs": 1720,
      "endMs": 2140
     },
     {
@@ -157,11 +157,11 @@
     {
      "t": "devagar,",
      "startMs": 4520,
-     "endMs": 5020
+     "endMs": 5100
     },
     {
      "t": "como",
-     "startMs": 5380,
+     "startMs": 5320,
      "endMs": 5560
     },
     {
@@ -261,7 +261,7 @@
     {
      "t": "prantos.",
      "startMs": 1860,
-     "endMs": 2480
+     "endMs": 2460
     },
     {
      "t": "Almeida,",
@@ -316,11 +316,11 @@
     {
      "t": "a",
      "startMs": 7160,
-     "endMs": 7340
+     "endMs": 7360
     },
     {
      "t": "única",
-     "startMs": 7340,
+     "startMs": 7360,
      "endMs": 7540
     },
     {
@@ -389,11 +389,11 @@
     {
      "t": "mão",
      "startMs": 2240,
-     "endMs": 2400
+     "endMs": 2380
     },
     {
      "t": "tremia",
-     "startMs": 2400,
+     "startMs": 2380,
      "endMs": 2780
     },
     {
@@ -424,11 +424,11 @@
     {
      "t": "segurá-la.",
      "startMs": 4140,
-     "endMs": 4720
+     "endMs": 4700
     },
     {
      "t": "Eu",
-     "startMs": 5440,
+     "startMs": 5720,
      "endMs": 6040
     },
     {
@@ -439,11 +439,11 @@
     {
      "t": "que",
      "startMs": 6520,
-     "endMs": 6660
+     "endMs": 6680
     },
     {
      "t": "tudo",
-     "startMs": 6660,
+     "startMs": 6680,
      "endMs": 6900
     },
     {
@@ -454,11 +454,11 @@
     {
      "t": "como",
      "startMs": 7260,
-     "endMs": 7540
+     "endMs": 7520
     },
     {
      "t": "era",
-     "startMs": 7540,
+     "startMs": 7520,
      "endMs": 7720
     },
     {
@@ -526,7 +526,7 @@
     {
      "t": "lareira,",
      "startMs": 3800,
-     "endMs": 4220
+     "endMs": 4260
     },
     {
      "t": "a",
@@ -550,7 +550,7 @@
     },
     {
      "t": "estalou",
-     "startMs": 5740,
+     "startMs": 5760,
      "endMs": 6040
     },
     {
@@ -620,11 +620,11 @@
     {
      "t": "nenhum",
      "startMs": 1440,
-     "endMs": 1660
+     "endMs": 1680
     },
     {
      "t": "sinal",
-     "startMs": 1660,
+     "startMs": 1680,
      "endMs": 2000
     },
     {
@@ -635,17 +635,17 @@
     {
      "t": "filho",
      "startMs": 2180,
-     "endMs": 2380
+     "endMs": 2400
     },
     {
      "t": "à",
-     "startMs": 2380,
-     "endMs": 2504
+     "startMs": 2400,
+     "endMs": 2516
     },
     {
      "t": "porta.",
-     "startMs": 2504,
-     "endMs": 2940
+     "startMs": 2516,
+     "endMs": 2920
     },
     {
      "t": "Restavam",
@@ -655,21 +655,21 @@
     {
      "t": "o",
      "startMs": 4280,
-     "endMs": 4480
+     "endMs": 4500
     },
     {
      "t": "vento",
-     "startMs": 4480,
-     "endMs": 4760
+     "startMs": 4500,
+     "endMs": 4780
     },
     {
      "t": "e",
-     "startMs": 4760,
-     "endMs": 4820
+     "startMs": 4780,
+     "endMs": 4840
     },
     {
      "t": "dois",
-     "startMs": 4800,
+     "startMs": 4781,
      "endMs": 4980
     },
     {
@@ -758,27 +758,27 @@
     {
      "t": "Agarre-a",
      "startMs": 3060,
-     "endMs": 3820
+     "endMs": 3800
     },
     {
      "t": "e",
-     "startMs": 3820,
+     "startMs": 3800,
      "endMs": 4000
     },
     {
      "t": "jogue",
      "startMs": 4000,
-     "endMs": 4300
+     "endMs": 4320
     },
     {
      "t": "no",
-     "startMs": 4300,
+     "startMs": 4320,
      "endMs": 4400
     },
     {
      "t": "fogo.",
      "startMs": 4400,
-     "endMs": 4860
+     "endMs": 4880
     },
     {
      "t": "É",
@@ -818,7 +818,7 @@
     {
      "t": "isso.",
      "startMs": 7300,
-     "endMs": 7660
+     "endMs": 7640
     }
    ]
   },
@@ -830,17 +830,13 @@
     {
      "t": "Se baterem à sua porta esta noite, não abra.",
      "fx": "whisper"
-    },
-    {
-     "t": "Continua no próximo episódio.",
-     "fx": "whisper"
     }
    ],
-   "button": "CONTINUA NO PRÓXIMO EPISÓDIO",
-   "audDur": 6.633968253968254,
-   "durSec": 7.033968253968254,
+   "button": "ASSISTIR DE NOVO",
+   "audDur": 3.6960090702947848,
+   "durSec": 4.096009070294785,
    "startFrame": 1810,
-   "durFrames": 211,
+   "durFrames": 123,
    "words": [
     {
      "t": "Se",
@@ -870,12 +866,12 @@
     {
      "t": "esta",
      "startMs": 1400,
-     "endMs": 1620
+     "endMs": 1640
     },
     {
      "t": "noite,",
-     "startMs": 1620,
-     "endMs": 1980
+     "startMs": 1640,
+     "endMs": 1960
     },
     {
      "t": "não",
@@ -886,26 +882,6 @@
      "t": "abra.",
      "startMs": 2400,
      "endMs": 2780
-    },
-    {
-     "t": "Continua",
-     "startMs": 4000,
-     "endMs": 4580
-    },
-    {
-     "t": "no",
-     "startMs": 4580,
-     "endMs": 4740
-    },
-    {
-     "t": "próximo",
-     "startMs": 4740,
-     "endMs": 5100
-    },
-    {
-     "t": "episódio.",
-     "startMs": 5100,
-     "endMs": 5660
     }
    ]
   }

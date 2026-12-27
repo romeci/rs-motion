@@ -7,6 +7,7 @@ import timingsStory from './data/timings-story.json';
 import timingsParte1 from './data/timings-parte1.json';
 import timingsParte2 from './data/timings-parte2.json';
 import timingsParte3 from './data/timings-parte3.json';
+import timingsGato from './data/timings-gato.json';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -77,6 +78,20 @@ export const RemotionRoot: React.FC = () => (
         data: timingsParte3.scenes,
         narrationFile: 'parte3-narration.wav',
         sfxFile: 'parte3-sfx.wav',
+      }}
+    />
+    <Composition
+      id="GatoHistoria"
+      component={StoryWideVideo}
+      durationInFrames={timingsGato.totalFrames}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{
+        themeName: 'dark',
+        data: timingsGato.scenes,
+        narrationFile: 'gato-narration.wav',
+        sfxFile: 'gato-sfx.wav',
       }}
     />
   </>

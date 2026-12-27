@@ -4,8 +4,14 @@
     "title": "A PATA DO MACACO",
     "sub": "três desejos · nenhum final feliz",
     "phrases": [
-      {"t": "Numa noite de tempestade, um visitante chegou à casa trazendo uma pata capaz de realizar três desejos.", "fx": "reveal"},
-      {"t": "Segundo ele, todo desejo cobra o seu preço.", "fx": "whisper"}
+      {
+        "t": "Numa noite de tempestade, um visitante chegou à casa trazendo uma pata capaz de realizar três desejos.",
+        "fx": "reveal"
+      },
+      {
+        "t": "Segundo ele, todo desejo cobra o seu preço.",
+        "fx": "whisper"
+      }
     ]
   },
   {
@@ -20,8 +26,20 @@
     "sub": "Morris conta o que viu na Índia",
     "env": "parlor",
     "figures": [
-      {"name": "Sr. Almeida", "color": "#2F7FB8", "side": "left", "hair": "short", "hairColor": "#6B5A44"},
-      {"name": "Morris", "color": "#8A5A2B", "side": "right", "hair": "short", "hairColor": "#8C8578"}
+      {
+        "name": "Sr. Almeida",
+        "color": "#2F7FB8",
+        "side": "left",
+        "hair": "short",
+        "hairColor": "#6B5A44"
+      },
+      {
+        "name": "Morris",
+        "color": "#8A5A2B",
+        "side": "right",
+        "hair": "short",
+        "hairColor": "#8C8578"
+      }
     ],
     "say": "Morris aqueceu as mãos na lareira e contou a história da pata. Ele vira um homem desejar dinheiro — e recebê-lo."
   },
@@ -32,8 +50,14 @@
     "icon": "paw",
     "wishesLeft": 3,
     "phrases": [
-      {"t": "Dentro da caixa, uma pata seca de macaco, com os dedos curvados como garras.", "fx": "normal"},
-      {"t": "Desejos, disse Morris, têm um preço que ninguém vê até pagá-lo.", "fx": "tense"}
+      {
+        "t": "Dentro da caixa, uma pata seca de macaco, com os dedos curvados como garras.",
+        "fx": "normal"
+      },
+      {
+        "t": "Desejos, disse Morris, têm um preço que ninguém vê até pagá-lo.",
+        "fx": "tense"
+      }
     ]
   },
   {
@@ -43,8 +67,20 @@
     "env": "parlor",
     "zoom": 1.12,
     "figures": [
-      {"name": "Sr. Almeida", "color": "#2F7FB8", "side": "left", "hair": "short", "hairColor": "#6B5A44"},
-      {"name": "Morris", "color": "#8A5A2B", "side": "right", "hair": "short", "hairColor": "#8C8578"}
+      {
+        "name": "Sr. Almeida",
+        "color": "#2F7FB8",
+        "side": "left",
+        "hair": "short",
+        "hairColor": "#6B5A44"
+      },
+      {
+        "name": "Morris",
+        "color": "#8A5A2B",
+        "side": "right",
+        "hair": "short",
+        "hairColor": "#8C8578"
+      }
     ],
     "say": "O sargento atirou a pata na lareira, diante de todos. Mas Almeida foi mais rápido e a apanhou das brasas."
   },
@@ -59,8 +95,14 @@
     "title": "A NOTÍCIA",
     "sub": "Herbert não volta para o jantar",
     "phrases": [
-      {"t": "Às onze horas, bateram à porta: era o mensageiro da fábrica.", "fx": "tense"},
-      {"t": "Herbert morrera esmagado pelas máquinas. A indenização era exatamente a quantia desejada.", "fx": "whisper"}
+      {
+        "t": "Às onze horas, bateram à porta: era o mensageiro da fábrica.",
+        "fx": "tense"
+      },
+      {
+        "t": "Herbert morrera esmagado pelas máquinas. A indenização era exatamente a quantia desejada.",
+        "fx": "whisper"
+      }
     ]
   },
   {
@@ -68,9 +110,11 @@
     "title": "O PREÇO DO DESEJO",
     "sub": "duzentas libras exatas",
     "phrases": [
-      {"t": "Quem pagou o preço do primeiro desejo?", "fx": "tense"},
-      {"t": "Continua no próximo episódio.", "fx": "whisper"}
+      {
+        "t": "Quem pagou o preço do primeiro desejo?",
+        "fx": "tense"
+      }
     ],
-    "button": "CONTINUA NO PRÓXIMO EPISÓDIO"
+    "button": "DESCOBRIR A VERDADE"
   }
 ]

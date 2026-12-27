@@ -1,7 +1,7 @@
 {
  "voice": "pt-BR-AntonioNeural",
- "totalSec": 73.03210884353742,
- "totalFrames": 2191,
+ "totalSec": 70.09410430839003,
+ "totalFrames": 2103,
  "scenes": [
   {
    "visual": "title-card",
@@ -75,11 +75,11 @@
     {
      "t": "silêncio.",
      "startMs": 3100,
-     "endMs": 3540
+     "endMs": 3520
     },
     {
      "t": "E",
-     "startMs": 4240,
+     "startMs": 4340,
      "endMs": 4800
     },
     {
@@ -90,11 +90,11 @@
     {
      "t": "não",
      "startMs": 5060,
-     "endMs": 5300
+     "endMs": 5280
     },
     {
      "t": "tirava",
-     "startMs": 5300,
+     "startMs": 5280,
      "endMs": 5560
     },
     {
@@ -135,11 +135,11 @@
     {
      "t": "estava",
      "startMs": 7220,
-     "endMs": 7500
+     "endMs": 7480
     },
     {
      "t": "guardada.",
-     "startMs": 7500,
+     "startMs": 7480,
      "endMs": 8020
     }
    ]
@@ -267,11 +267,11 @@
     {
      "t": "chegar",
      "startMs": 8080,
-     "endMs": 8440
+     "endMs": 8460
     },
     {
      "t": "para",
-     "startMs": 8440,
+     "startMs": 8460,
      "endMs": 8700
     },
     {
@@ -355,17 +355,17 @@
     },
     {
      "t": "Noite",
-     "startMs": 2920,
+     "startMs": 2840,
      "endMs": 3480
     },
     {
      "t": "após",
      "startMs": 3480,
-     "endMs": 3780
+     "endMs": 3800
     },
     {
      "t": "noite,",
-     "startMs": 3780,
+     "startMs": 3800,
      "endMs": 4120
     },
     {
@@ -411,11 +411,11 @@
     {
      "t": "o",
      "startMs": 6140,
-     "endMs": 6280
+     "endMs": 6300
     },
     {
      "t": "filho",
-     "startMs": 6280,
+     "startMs": 6300,
      "endMs": 6500
     },
     {
@@ -509,7 +509,7 @@
     {
      "t": "vezes,",
      "startMs": 3140,
-     "endMs": 3520
+     "endMs": 3540
     },
     {
      "t": "sem",
@@ -523,7 +523,7 @@
     },
     {
      "t": "Eu",
-     "startMs": 5380,
+     "startMs": 5420,
      "endMs": 5720
     },
     {
@@ -539,11 +539,11 @@
     {
      "t": "meu",
      "startMs": 6380,
-     "endMs": 6500
+     "endMs": 6520
     },
     {
      "t": "filho",
-     "startMs": 6500,
+     "startMs": 6520,
      "endMs": 6780
     },
     {
@@ -606,11 +606,11 @@
     {
      "t": "nada",
      "startMs": 1520,
-     "endMs": 1720
+     "endMs": 1700
     },
     {
      "t": "aconteceu.",
-     "startMs": 1720,
+     "startMs": 1700,
      "endMs": 2300
     },
     {
@@ -620,7 +620,7 @@
     },
     {
      "t": "na",
-     "startMs": 3860,
+     "startMs": 3840,
      "endMs": 4020
     },
     {
@@ -701,7 +701,7 @@
     {
      "t": "terra.",
      "startMs": 9040,
-     "endMs": 9260
+     "endMs": 9280
     }
    ]
   },
@@ -752,16 +752,16 @@
     {
      "t": "ritmadas.",
      "startMs": 3540,
-     "endMs": 4200
+     "endMs": 4040
     },
     {
      "t": "Como",
-     "startMs": 4520,
-     "endMs": 5480
+     "startMs": 4320,
+     "endMs": 5460
     },
     {
      "t": "punhos",
-     "startMs": 5480,
+     "startMs": 5460,
      "endMs": 5960
     },
     {
@@ -827,11 +827,11 @@
     {
      "t": "Clara",
      "startMs": 0,
-     "endMs": 400
+     "endMs": 420
     },
     {
      "t": "correu",
-     "startMs": 400,
+     "startMs": 420,
      "endMs": 780
     },
     {
@@ -847,21 +847,21 @@
     {
      "t": "porta,",
      "startMs": 1140,
-     "endMs": 1300
+     "endMs": 1320
     },
     {
      "t": "chorando.",
-     "startMs": 1680,
+     "startMs": 1700,
      "endMs": 2120
     },
     {
      "t": "Almeida",
-     "startMs": 2880,
-     "endMs": 3376
+     "startMs": 2920,
+     "endMs": 3384
     },
     {
      "t": "a",
-     "startMs": 3376,
+     "startMs": 3384,
      "endMs": 3500
     },
     {
@@ -934,17 +934,13 @@
     {
      "t": "O que está do lado de fora da porta?",
      "fx": "tense"
-    },
-    {
-     "t": "Continua no próximo episódio.",
-     "fx": "whisper"
     }
    ],
-   "button": "CONTINUA NO PRÓXIMO EPISÓDIO",
-   "audDur": 5.625986394557823,
-   "durSec": 6.025986394557823,
+   "button": "DESCOBRIR A VERDADE",
+   "audDur": 2.687981859410431,
+   "durSec": 3.087981859410431,
    "startFrame": 2010,
-   "durFrames": 181,
+   "durFrames": 93,
    "words": [
     {
      "t": "O",
@@ -974,42 +970,22 @@
     {
      "t": "de",
      "startMs": 920,
-     "endMs": 1140
+     "endMs": 1120
     },
     {
      "t": "fora",
-     "startMs": 1140,
-     "endMs": 1320
+     "startMs": 1120,
+     "endMs": 1340
     },
     {
      "t": "da",
-     "startMs": 1320,
-     "endMs": 1480
+     "startMs": 1340,
+     "endMs": 1500
     },
     {
      "t": "porta?",
-     "startMs": 1480,
-     "endMs": 1840
-    },
-    {
-     "t": "Continua",
-     "startMs": 3140,
-     "endMs": 3580
-    },
-    {
-     "t": "no",
-     "startMs": 3580,
-     "endMs": 3720
-    },
-    {
-     "t": "próximo",
-     "startMs": 3720,
-     "endMs": 4100
-    },
-    {
-     "t": "episódio.",
-     "startMs": 4100,
-     "endMs": 4680
+     "startMs": 1500,
+     "endMs": 1820
     }
    ]
   }

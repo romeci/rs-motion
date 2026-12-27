@@ -46,6 +46,11 @@ sem balões de chat e sem dots de progresso (removidos por design).
   palavra órfã sozinha na última linha).
 
 ## Regras visuais inegociáveis
+- **Nunca sobrepor elementos**: objeto/visual sobre texto (ou texto sobre
+  objeto) é proibido — zoom só dentro da moldura do palco; conferir nos stills.
+- **Sem bolinhas de slide/dots** e **sem balões de chat** — nunca, salvo pedido explícito.
+- **Conto fechado não termina com "continua no próximo episódio"** — final conclusivo,
+  com gancho temático quando for série (sem numeração de episódio).
 - Tudo **centrado** (padding simétrico), larguras ≤700px no Short.
 - Safe zones: topo ≥150px, direita ≥918px livre, base 380px livre (Short).
 - Entradas com spring + stagger; **determinístico** (nada de `Math.random`).

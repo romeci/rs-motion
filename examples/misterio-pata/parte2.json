@@ -4,8 +4,14 @@
     "title": "O SEGUNDO DESEJO",
     "sub": "trazer de volta quem partiu",
     "phrases": [
-      {"t": "Dez dias depois, a casa dos Almeida ainda chorava em silêncio.", "fx": "reveal"},
-      {"t": "E Clara não tirava os olhos da gaveta onde a pata estava guardada.", "fx": "whisper"}
+      {
+        "t": "Dez dias depois, a casa dos Almeida ainda chorava em silêncio.",
+        "fx": "reveal"
+      },
+      {
+        "t": "E Clara não tirava os olhos da gaveta onde a pata estava guardada.",
+        "fx": "whisper"
+      }
     ]
   },
   {
@@ -20,8 +26,20 @@
     "sub": "Clara implora",
     "env": "parlor",
     "figures": [
-      {"name": "Dona Clara", "color": "#B84A6B", "side": "left", "hair": "long", "hairColor": "#1E1A16"},
-      {"name": "Sr. Almeida", "color": "#2F7FB8", "side": "right", "hair": "short", "hairColor": "#6B5A44"}
+      {
+        "name": "Dona Clara",
+        "color": "#B84A6B",
+        "side": "left",
+        "hair": "long",
+        "hairColor": "#1E1A16"
+      },
+      {
+        "name": "Sr. Almeida",
+        "color": "#2F7FB8",
+        "side": "right",
+        "hair": "short",
+        "hairColor": "#6B5A44"
+      }
     ],
     "say": "Clara encontrou a pata na gaveta do marido. Noite após noite, ela implorou que ele a usasse para trazer o filho de volta."
   },
@@ -32,8 +50,14 @@
     "icon": "paw",
     "wishesLeft": 2,
     "phrases": [
-      {"t": "Com a pata tremendo nas mãos, Clara repetiu o desejo três vezes, sem parar.", "fx": "normal"},
-      {"t": "Eu desejo que meu filho volte. Eu desejo que ele volte.", "fx": "whisper"}
+      {
+        "t": "Com a pata tremendo nas mãos, Clara repetiu o desejo três vezes, sem parar.",
+        "fx": "normal"
+      },
+      {
+        "t": "Eu desejo que meu filho volte. Eu desejo que ele volte.",
+        "fx": "whisper"
+      }
     ]
   },
   {
@@ -47,8 +71,14 @@
     "title": "AS BATIDAS",
     "sub": "não era a chuva",
     "phrases": [
-      {"t": "Batidas na porta. Lentas, pesadas, ritmadas.", "fx": "tense"},
-      {"t": "Como punhos de quem já não tem dedos.", "fx": "whisper"}
+      {
+        "t": "Batidas na porta. Lentas, pesadas, ritmadas.",
+        "fx": "tense"
+      },
+      {
+        "t": "Como punhos de quem já não tem dedos.",
+        "fx": "whisper"
+      }
     ]
   },
   {
@@ -58,8 +88,20 @@
     "env": "parlor",
     "zoom": 1.12,
     "figures": [
-      {"name": "Dona Clara", "color": "#B84A6B", "side": "left", "hair": "long", "hairColor": "#1E1A16"},
-      {"name": "Sr. Almeida", "color": "#2F7FB8", "side": "right", "hair": "short", "hairColor": "#6B5A44"}
+      {
+        "name": "Dona Clara",
+        "color": "#B84A6B",
+        "side": "left",
+        "hair": "long",
+        "hairColor": "#1E1A16"
+      },
+      {
+        "name": "Sr. Almeida",
+        "color": "#2F7FB8",
+        "side": "right",
+        "hair": "short",
+        "hairColor": "#6B5A44"
+      }
     ],
     "say": "Clara correu para a porta, chorando. Almeida a segurou pelos ombros e, de repente, lembrou-se do terceiro e último desejo."
   },
@@ -68,9 +110,11 @@
     "title": "O QUE ESTÁ LÁ FORA?",
     "sub": "a maçaneta está girando",
     "phrases": [
-      {"t": "O que está do lado de fora da porta?", "fx": "tense"},
-      {"t": "Continua no próximo episódio.", "fx": "whisper"}
+      {
+        "t": "O que está do lado de fora da porta?",
+        "fx": "tense"
+      }
     ],
-    "button": "CONTINUA NO PRÓXIMO EPISÓDIO"
+    "button": "DESCOBRIR A VERDADE"
   }
 ]

@@ -149,12 +149,8 @@
       {
         "t": "Quem apagou a luz do farol naquela noite? E por quê?",
         "fx": "tense"
-      },
-      {
-        "t": "Continua no próximo episódio.",
-        "fx": "whisper"
       }
     ],
-    "button": "CONTINUA NO PRÓXIMO EPISÓDIO"
+    "button": "DESCOBRIR A VERDADE"
   }
 ]

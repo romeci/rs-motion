@@ -4,8 +4,14 @@
     "title": "O ÚLTIMO DESEJO",
     "sub": "antes que a porta se abra",
     "phrases": [
-      {"t": "Na terceira noite, as batidas voltaram.", "fx": "reveal"},
-      {"t": "E a maçaneta começou a girar sozinha.", "fx": "whisper"}
+      {
+        "t": "Na terceira noite, as batidas voltaram.",
+        "fx": "reveal"
+      },
+      {
+        "t": "E a maçaneta começou a girar sozinha.",
+        "fx": "whisper"
+      }
     ]
   },
   {
@@ -20,8 +26,20 @@
     "sub": "Clara implora · Almeida se lembra",
     "env": "parlor",
     "figures": [
-      {"name": "Dona Clara", "color": "#B84A6B", "side": "left", "hair": "long", "hairColor": "#1E1A16"},
-      {"name": "Sr. Almeida", "color": "#2F7FB8", "side": "right", "hair": "short", "hairColor": "#6B5A44"}
+      {
+        "name": "Dona Clara",
+        "color": "#B84A6B",
+        "side": "left",
+        "hair": "long",
+        "hairColor": "#1E1A16"
+      },
+      {
+        "name": "Sr. Almeida",
+        "color": "#2F7FB8",
+        "side": "right",
+        "hair": "short",
+        "hairColor": "#6B5A44"
+      }
     ],
     "say": "Clara agarrava-se à porta, aos prantos. Almeida, trêmulo, vasculhava os bolsos em busca da pata: era a única chance que restava."
   },
@@ -32,8 +50,14 @@
     "icon": "paw",
     "wishesLeft": 1,
     "phrases": [
-      {"t": "Almeida pegou a pata. A mão tremia tanto que ele mal conseguia segurá-la.", "fx": "normal"},
-      {"t": "Eu desejo que tudo volte como era antes.", "fx": "whisper"}
+      {
+        "t": "Almeida pegou a pata. A mão tremia tanto que ele mal conseguia segurá-la.",
+        "fx": "normal"
+      },
+      {
+        "t": "Eu desejo que tudo volte como era antes.",
+        "fx": "whisper"
+      }
     ]
   },
   {
@@ -48,8 +72,20 @@
     "sub": "depois daquela noite",
     "env": "parlor",
     "figures": [
-      {"name": "Dona Clara", "color": "#B84A6B", "side": "left", "hair": "long", "hairColor": "#1E1A16"},
-      {"name": "Sr. Almeida", "color": "#2F7FB8", "side": "right", "hair": "short", "hairColor": "#6B5A44"}
+      {
+        "name": "Dona Clara",
+        "color": "#B84A6B",
+        "side": "left",
+        "hair": "long",
+        "hairColor": "#1E1A16"
+      },
+      {
+        "name": "Sr. Almeida",
+        "color": "#2F7FB8",
+        "side": "right",
+        "hair": "short",
+        "hairColor": "#6B5A44"
+      }
     ],
     "say": "A rua estava vazia: nenhum sinal do filho à porta. Restavam o vento e dois velhos abraçados no escuro da sala."
   },
@@ -58,8 +94,14 @@
     "title": "MORRIS AVISOU",
     "sub": "na primeira noite",
     "phrases": [
-      {"t": "Morris avisara desde a primeira noite:", "fx": "normal"},
-      {"t": "Agarre-a e jogue no fogo. É a única maneira de acabar com isso.", "fx": "whisper"}
+      {
+        "t": "Morris avisara desde a primeira noite:",
+        "fx": "normal"
+      },
+      {
+        "t": "Agarre-a e jogue no fogo. É a única maneira de acabar com isso.",
+        "fx": "whisper"
+      }
     ],
     "text": "“Agarre-a e jogue no fogo. É a única maneira de acabar com isso.”",
     "author": "— sargento-mor Morris, na primeira visita"
@@ -69,9 +111,11 @@
     "title": "O QUE BATEU À PORTA?",
     "sub": "nunca abrimos",
     "phrases": [
-      {"t": "Se baterem à sua porta esta noite, não abra.", "fx": "whisper"},
-      {"t": "Continua no próximo episódio.", "fx": "whisper"}
+      {
+        "t": "Se baterem à sua porta esta noite, não abra.",
+        "fx": "whisper"
+      }
     ],
-    "button": "CONTINUA NO PRÓXIMO EPISÓDIO"
+    "button": "ASSISTIR DE NOVO"
   }
 ]

@@ -79,7 +79,7 @@ npm run render:short               # ou render:story
 
 Short (9:16): `hook` · `checklist` · `morph-doc` · `table` · `cta`
 Story (16:9): `title-card` (cenário animado) · `tableau` (ambientes parlor/harbor/stairwell com personagens em cena) ·
-`storm-door` · `fireplace` · `object-hero` · `graveyard` · `door-horror` · `stat` (+`value/suffix/label`) ·
+`storm-door` · `fireplace` · `object-hero` · `graveyard` · `door-horror` · `window-bird` · `yarn-chase` · `stat` (+`value/suffix/label`) ·
 `quote` (+`text/author`) · `cta-wide` (+`button`)
 
 ### Temas (`src/theme.ts`)
@@ -100,6 +100,12 @@ src/components/StoryWide.tsx (Story: shell/veruais 16:9) ─┴─► Remotion r
   tudo no eixo central do canvas; larguras máximas mantêm fora das zonas
   dos botões/UI do Instagram (base 380px livre).
 - **Movimento:** `spring()` físico com stagger; **determinístico** (sem `Math.random`).
+- **Sem sobreposição:** visual nunca cobre texto nem o contrário (zoom só
+  dentro da moldura do palco); **sem bolinhas de slide/dots** e **sem balões
+  de chat** — salvo pedido explícito do usuário.
+- **Gramática/oratória sempre:** frases completas e variadas, pontuação
+  guiando as pausas, legenda quebrada por sintaxe. Conto fechado **nunca**
+  termina com “continua no próximo episódio”.
 - **Áudio:** narração + música (loop, ducking) + SFX sintetizados por tipo de cena.
 - **Ênfases de voz:** qualquer cena pode trocar `say` por
   `phrases: [{t, fx}]` — `whisper`/`tense`/`reveal` variam **só o ritmo**
@@ -112,7 +118,9 @@ src/components/StoryWide.tsx (Story: shell/veruais 16:9) ─┴─► Remotion r
 ├─ examples/
 │  ├─ short-ia/scenes.json     exemplo tutorial (9:16)
 │  ├─ story-futuro/scenes.json exemplo história (16:9)
-│  └─ misterio-farol/          história de mistério em 3 partes (16:9, c/ cenário e personagens)
+│  ├─ misterio-farol/          mistério em 3 partes (exemplo anterior)
+│  ├─ misterio-pata/           A Pata do Macaco — conto em 3 partes c/ visuais de cena
+│  └─ gato-herdeiro/           história única e divertida sobre um gato (~72s)
 ├─ docs/TEMPLATE.md            método operacional completo
 ├─ skills/rs-motion/SKILL.md   skill do agente (cópia versionada)
 ├─ src/

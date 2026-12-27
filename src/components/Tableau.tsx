@@ -268,10 +268,11 @@ export const TableauVisual: React.FC<{scene: TableauScene & {env?: string}; them
         overflow: 'hidden',
         border: '1px solid rgba(255,255,255,0.10)',
         boxShadow: '0 30px 70px rgba(0,0,0,0.45)',
-        transform: `scale(${scene.zoom ?? 1})`,
       }}
     >
-      <div style={{position: 'absolute', inset: 0, transform: `scale(${push})`}}>
+      {/* zoom/push SÓ dentro da moldura (overflow hidden): nunca invadir
+          o cabeçalho nem a legenda — sobreposição de elementos é proibida. */}
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${push * (scene.zoom ?? 1)})`}}>
         <svg viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" style={{width: '100%', height: '100%', display: 'block'}}>
           {scene.env === 'harbor' ? (
             <Harbor theme={theme} figs={figs} frame={frame} />

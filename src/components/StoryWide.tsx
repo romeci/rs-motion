@@ -10,7 +10,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import {ArrowRight, Bot, Mail, PencilLine, Quote, Sparkles, Table2, User, Zap} from 'lucide-react';
+import {ArrowRight, Bot, Cat, Mail, PencilLine, Quote, Sparkles, Table2, User, Zap} from 'lucide-react';
 import {THEMES, Theme} from '../theme';
 import {Background, Footer, Header, fontFamily} from './Template';
 import {TableauVisual} from './Tableau';
@@ -477,6 +477,7 @@ const ObjectHero: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
     'table-2': <Table2 size={238} strokeWidth={1.2} color={theme.text} />,
     sparkles: <Sparkles size={238} strokeWidth={1.2} color={theme.text} />,
     zap: <Zap size={238} strokeWidth={1.2} color={theme.text} />,
+    cat: <Cat size={238} strokeWidth={1.2} color={theme.text} />,
   };
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 28}}>
@@ -501,22 +502,7 @@ const ObjectHero: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
         />
         {scene.icon === 'paw' ? <PawSvg size={262} /> : iconMap[scene.icon ?? 'sparkles'] ?? iconMap.sparkles}
       </div>
-      {scene.wishesLeft !== undefined ? (
-        <div style={{display: 'flex', gap: 18, alignItems: 'center'}}>
-          {[0, 1, 2].map((i) => (
-            <div
-              key={i}
-              style={{
-                width: i < (scene.wishesLeft ?? 0) ? 34 : 24,
-                height: i < (scene.wishesLeft ?? 0) ? 34 : 24,
-                borderRadius: '50%',
-                background: i < (scene.wishesLeft ?? 0) ? theme.accent : theme.muted,
-                opacity: i < (scene.wishesLeft ?? 0) ? 1 : 0.4,
-              }}
-            />
-          ))}
-        </div>
-      ) : null}
+      {/* Sem bolinhas de contagem/dots por padrão — nunca usar, salvo pedido explícito. */}
     </div>
   );
 };
@@ -651,6 +637,140 @@ const DoorHorror: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
   );
 };
 
+const CatSilhouette: React.FC<{x: number; y: number; s?: number; flip?: boolean; frame: number}> = ({
+  x,
+  y,
+  s = 1,
+  flip = false,
+  frame,
+}) => (
+  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+    <path
+      d="M-52,4 Q-92,-4 -80,-46"
+      stroke="#141020"
+      strokeWidth={17}
+      fill="none"
+      strokeLinecap="round"
+      transform={`rotate(${Math.sin(frame * 0.07) * 10} -52 4)`}
+    />
+    <ellipse cx={0} cy={-44} rx={58} ry={52} fill="#141020" />
+    <rect x={32} y={-66} width={17} height={62} rx={8} fill="#141020" />
+    <polygon points="26,-128 34,-162 54,-134" fill="#141020" />
+    <polygon points="58,-138 76,-164 80,-132" fill="#141020" />
+    <circle cx={50} cy={-108} r={34} fill="#141020" />
+    <ellipse cx={64} cy={-110} rx={6} ry={3.2} fill="#FFD98A" />
+    <path d="M74,-98 L102,-104 M74,-92 L104,-90" stroke="#8A84A8" strokeWidth={2.4} strokeLinecap="round" />
+  </g>
+);
+
+const WindowBird: React.FC<{theme: Theme}> = ({theme}) => {
+  const frame = useCurrentFrame();
+  const drops = useMemo(() => {
+    const rnd = mulberry32(7);
+    return Array.from({length: 26}, () => ({x: rnd() * 100, off: rnd() * 440, spd: 5 + rnd() * 4}));
+  }, []);
+  const birdX = 145 + Math.sin(frame * 0.02) * 105;
+  const hop = Math.abs(Math.sin(frame * 0.12)) * 16;
+  return (
+    <div style={{position: 'relative', width: 780, height: 400, display: 'flex', alignItems: 'flex-end', justifyContent: 'center'}}>
+      <div
+        style={{
+          position: 'relative',
+          width: 560,
+          height: 320,
+          background: '#0B1026',
+          border: '5px solid #453A66',
+          borderRadius: 14,
+          overflow: 'hidden',
+          marginBottom: 22,
+        }}
+      >
+        <div style={{position: 'absolute', top: 34, right: 52, width: 64, height: 64, borderRadius: '50%', background: '#F5EBD0', opacity: 0.92}} />
+        {drops.map((d, i) => (
+          <div
+            key={i}
+            style={{
+              position: 'absolute',
+              left: `${d.x}%`,
+              top: ((frame * d.spd + d.off) % 460) - 30,
+              width: 3,
+              height: 38,
+              background: theme.blue,
+              opacity: 0.4,
+              transform: 'rotate(11deg)',
+              borderRadius: 2,
+            }}
+          />
+        ))}
+        <div style={{position: 'absolute', left: '50%', top: 0, width: 8, height: '100%', background: '#453A66', transform: 'translateX(-50%)'}} />
+        <div style={{position: 'absolute', top: '50%', left: 0, width: '100%', height: 8, background: '#453A66', transform: 'translateY(-50%)'}} />
+        <svg viewBox="0 0 120 84" width={120} height={84} style={{position: 'absolute', left: birdX, top: 150 - hop}}>
+          <polygon points="24,44 2,30 10,54 28,56" fill="#49628C" />
+          <ellipse cx={55} cy={48} rx={34} ry={22} fill="#49628C" />
+          <circle cx={86} cy={32} r={17} fill="#49628C" />
+          <polygon points="100,28 120,36 100,42" fill="#FF8C28" />
+          <line x1={50} y1={68} x2={48} y2={84} stroke="#49628C" strokeWidth={4} />
+          <line x1={62} y1={68} x2={64} y2={84} stroke="#49628C" strokeWidth={4} />
+        </svg>
+      </div>
+      <div style={{position: 'absolute', bottom: 0, width: 660, height: 26, background: '#3A2418', borderRadius: 8}} />
+      <svg viewBox="0 0 220 190" width={300} height={259} style={{position: 'absolute', right: 36, bottom: 20}}>
+        <CatSilhouette x={118} y={182} flip frame={frame} />
+      </svg>
+    </div>
+  );
+};
+
+const YarnChase: React.FC<{theme: Theme}> = ({theme}) => {
+  const frame = useCurrentFrame();
+  const prog = (frame % 170) / 170;
+  const ballX = 90 + prog * 1150;
+  const ballBounce = Math.abs(Math.sin(prog * Math.PI * 5)) * 24;
+  const catX = 60 + prog * 760;
+  const catJump = Math.sin(prog * Math.PI) * 120;
+  return (
+    <div style={{position: 'relative', width: '100%', height: 410, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', bottom: 0, left: 0, right: 0, height: 120, background: '#1A1428'}} />
+      <div style={{position: 'absolute', bottom: 148, left: 0, right: 0, height: 10, background: '#2A1E3E'}} />
+      <svg viewBox="0 0 1400 120" preserveAspectRatio="none" style={{position: 'absolute', bottom: 84, left: 0, width: '100%', height: 120}}>
+        <path d="M0,90 Q200,58 420,84 T840,78 T1400,88" stroke="#E85D75" strokeWidth={4} fill="none" opacity={0.55} />
+      </svg>
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+        <div
+          key={i}
+          style={{
+            position: 'absolute',
+            bottom: 34 + (i % 2) * 26,
+            left: `${6 + i * 9.5}%`,
+            width: 26,
+            height: 16,
+            borderRadius: '50%',
+            background: '#0B0F20',
+            opacity: frame > i * 18 ? 0.65 : 0,
+            transform: 'rotate(-18deg)',
+          }}
+        />
+      ))}
+      <svg viewBox="0 0 220 190" width={330} height={285} style={{position: 'absolute', left: catX, top: 410 - 120 - 190 - catJump + 40, transform: 'rotate(-10deg)'}}>
+        <CatSilhouette x={112} y={178} frame={frame} />
+      </svg>
+      <div
+        style={{
+          position: 'absolute',
+          left: ballX,
+          top: 410 - 120 - 62 - ballBounce,
+          width: 62,
+          height: 62,
+          borderRadius: '50%',
+          background: 'repeating-linear-gradient(45deg, #E85D75 0 8px, #C7435C 8px 16px)',
+          transform: `rotate(${prog * 540}deg)`,
+          boxShadow: '0 10px 24px rgba(0,0,0,0.45)',
+        }}
+      />
+    </div>
+  );
+};
+
 const SceneVisual: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
   switch (scene.visual) {
     case 'tableau':
@@ -671,6 +791,10 @@ const SceneVisual: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => 
       return <GraveyardVisual theme={theme} />;
     case 'door-horror':
       return <DoorHorror scene={scene} theme={theme} />;
+    case 'window-bird':
+      return <WindowBird theme={theme} />;
+    case 'yarn-chase':
+      return <YarnChase theme={theme} />;
     default:
       return <TitleCard scene={scene} theme={theme} />;
   }

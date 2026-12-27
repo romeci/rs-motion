@@ -1,7 +1,7 @@
 {
  "voice": "pt-BR-AntonioNeural",
- "totalSec": 71.78408163265306,
- "totalFrames": 2154,
+ "totalSec": 68.84607709750567,
+ "totalFrames": 2065,
  "scenes": [
   {
    "visual": "title-card",
@@ -109,13 +109,13 @@
     },
     {
      "t": "Segundo",
-     "startMs": 6440,
+     "startMs": 6480,
      "endMs": 7120
     },
     {
      "t": "ele,",
      "startMs": 7120,
-     "endMs": 7460
+     "endMs": 7440
     },
     {
      "t": "todo",
@@ -162,11 +162,11 @@
     {
      "t": "A",
      "startMs": 0,
-     "endMs": 280
+     "endMs": 320
     },
     {
      "t": "chuva",
-     "startMs": 280,
+     "startMs": 320,
      "endMs": 580
     },
     {
@@ -321,11 +321,11 @@
     {
      "t": "a",
      "startMs": 2260,
-     "endMs": 2400
+     "endMs": 2380
     },
     {
      "t": "história",
-     "startMs": 2400,
+     "startMs": 2380,
      "endMs": 2660
     },
     {
@@ -356,11 +356,11 @@
     {
      "t": "homem",
      "startMs": 4680,
-     "endMs": 4840
+     "endMs": 4820
     },
     {
      "t": "desejar",
-     "startMs": 4840,
+     "startMs": 4820,
      "endMs": 5220
     },
     {
@@ -478,8 +478,8 @@
     },
     {
      "t": "Desejos,",
-     "startMs": 5840,
-     "endMs": 6360
+     "startMs": 5860,
+     "endMs": 6380
     },
     {
      "t": "disse",
@@ -514,11 +514,11 @@
     {
      "t": "ninguém",
      "startMs": 8300,
-     "endMs": 8540
+     "endMs": 8520
     },
     {
      "t": "vê",
-     "startMs": 8540,
+     "startMs": 8520,
      "endMs": 8780
     },
     {
@@ -574,21 +574,21 @@
     {
      "t": "atirou",
      "startMs": 780,
-     "endMs": 1040
+     "endMs": 1060
     },
     {
      "t": "a",
-     "startMs": 1040,
+     "startMs": 1060,
      "endMs": 1220
     },
     {
      "t": "pata",
      "startMs": 1220,
-     "endMs": 1460
+     "endMs": 1480
     },
     {
      "t": "na",
-     "startMs": 1460,
+     "startMs": 1480,
      "endMs": 1580
     },
     {
@@ -685,7 +685,7 @@
     },
     {
      "t": "diante",
-     "startMs": 1220,
+     "startMs": 1200,
      "endMs": 1500
     },
     {
@@ -701,21 +701,21 @@
     {
      "t": "Almeida",
      "startMs": 2380,
-     "endMs": 2660
+     "endMs": 2760
     },
     {
      "t": "desejou",
-     "startMs": 2660,
+     "startMs": 2760,
      "endMs": 3120
     },
     {
      "t": "duzentas",
      "startMs": 3120,
-     "endMs": 3560
+     "endMs": 3540
     },
     {
      "t": "libras,",
-     "startMs": 3560,
+     "startMs": 3540,
      "endMs": 4200
     },
     {
@@ -730,7 +730,7 @@
     },
     {
      "t": "Era",
-     "startMs": 5800,
+     "startMs": 5820,
      "endMs": 6220
     },
     {
@@ -797,11 +797,11 @@
     {
      "t": "Às",
      "startMs": 0,
-     "endMs": 180
+     "endMs": 380
     },
     {
      "t": "onze",
-     "startMs": 180,
+     "startMs": 380,
      "endMs": 480
     },
     {
@@ -826,7 +826,7 @@
     },
     {
      "t": "era",
-     "startMs": 2300,
+     "startMs": 2320,
      "endMs": 2400
     },
     {
@@ -851,7 +851,7 @@
     },
     {
      "t": "Herbert",
-     "startMs": 4680,
+     "startMs": 4700,
      "endMs": 5020
     },
     {
@@ -862,21 +862,21 @@
     {
      "t": "esmagado",
      "startMs": 5520,
-     "endMs": 6040
+     "endMs": 6060
     },
     {
      "t": "pelas",
-     "startMs": 6040,
-     "endMs": 6440
+     "startMs": 6060,
+     "endMs": 6420
     },
     {
      "t": "máquinas.",
-     "startMs": 6440,
+     "startMs": 6420,
      "endMs": 6940
     },
     {
      "t": "A",
-     "startMs": 7780,
+     "startMs": 7820,
      "endMs": 8020
     },
     {
@@ -919,17 +919,13 @@
     {
      "t": "Quem pagou o preço do primeiro desejo?",
      "fx": "tense"
-    },
-    {
-     "t": "Continua no próximo episódio.",
-     "fx": "whisper"
     }
    ],
-   "button": "CONTINUA NO PRÓXIMO EPISÓDIO",
-   "audDur": 5.625986394557823,
-   "durSec": 6.025986394557823,
+   "button": "DESCOBRIR A VERDADE",
+   "audDur": 2.687981859410431,
+   "durSec": 3.087981859410431,
    "startFrame": 1973,
-   "durFrames": 181,
+   "durFrames": 93,
    "words": [
     {
      "t": "Quem",
@@ -965,26 +961,6 @@
      "t": "desejo?",
      "startMs": 1400,
      "endMs": 1920
-    },
-    {
-     "t": "Continua",
-     "startMs": 2860,
-     "endMs": 3580
-    },
-    {
-     "t": "no",
-     "startMs": 3580,
-     "endMs": 3720
-    },
-    {
-     "t": "próximo",
-     "startMs": 3720,
-     "endMs": 4100
-    },
-    {
-     "t": "episódio.",
-     "startMs": 4100,
-     "endMs": 4640
     }
    ]
   }
