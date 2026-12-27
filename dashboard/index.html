@@ -356,12 +356,21 @@ function selectLine(i,seek){
   buildTimeline();
   if(seek){player.currentTime=l.startFrame/30;movePlayhead();}
 }
-$('btnApplyProp').onclick=()=>{
+function applyProps(announce){
   if(selIdx<0)return;const l=linesData.lines[selIdx];
   l.text=$('pText').value;l.speaker=$('pSpeaker').value;l.gesture=$('pGesture').value;
   markDirty();selectLine(selIdx,false);
+  if(announce)$('lineMsg').innerHTML='<span class="ok">Aplicado na timeline.</span> Para valer no vídeo: <b>Salvar falas → Regenerar áudio → Renderizar</b>.';
+}
+$('btnApplyProp').onclick=()=>applyProps(true);
+$('pText').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))applyProps(true);});
+$('btnPlayFrom').onclick=()=>{
+  if(selIdx<0)return;
+  applyProps(false); // toca já com o texto digitado aplicado no clipe
+  player.currentTime=linesData.lines[selIdx].startFrame/30;
+  player.play();
+  $('lineMsg').innerHTML='<span class="ok">Tocando daqui.</span> O áudio do vídeo só muda após <b>Regenerar áudio + Renderizar</b>.';
 };
-$('btnPlayFrom').onclick=()=>{if(selIdx>=0){player.currentTime=linesData.lines[selIdx].startFrame/30;player.play();}};
 $('btnDelLine').onclick=()=>{if(selIdx<0)return;linesData.lines.splice(selIdx,1);selIdx=-1;$('propForm').style.display='none';$('propEmpty').style.display='block';markDirty();buildTimeline();};
 function markDirty(){$('saveState').textContent='● alterações não salvas';$('saveState').style.color='var(--acc)';}
 function markClean(){$('saveState').textContent='';}
