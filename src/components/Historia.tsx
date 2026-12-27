@@ -99,9 +99,9 @@ const hatSVG = (x: number, y: number, rot: number, s = 1) => (
 const ObjLayer: React.FC<{names: string[]; frame: number; sceneLocal: number; durFrames: number}> = ({names, frame, sceneLocal, durFrames}) => {
   if (!names.length) return null;
   const has = (n: string) => names.includes(n);
-  const prog = Math.min(1, sceneLocal / Math.max(1, durFrames * 0.85));
-  const hx = 150 + prog * 600;
-  const hy = 560 - Math.sin(prog * Math.PI) * 280 + prog * 760;
+  const prog = Math.min(1, sceneLocal / Math.max(1, durFrames * 0.97));
+  const hx = 150 + prog * (862 - 150);
+  const hy = 560 - Math.sin(prog * Math.PI) * 300 + prog * (1448 - 560);
   return (
     <svg style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
       {has('sombra') ? <path d="M800 1420 C860 1380 940 1400 955 1480 C965 1540 930 1600 860 1610 C790 1620 740 1550 760 1480 C765 1455 780 1435 800 1420 Z" fill="#141824" opacity=".88" /> : null}
@@ -129,6 +129,7 @@ const ObjLayer: React.FC<{names: string[]; frame: number; sceneLocal: number; du
       {has('chapeu-voando') ? hatSVG(hx, hy, -18 + prog * 30, 1) : null}
       {has('chapeu-roseira') ? hatSVG(862, 1448, -14, 1.05) : null}
       {has('chapeu-mao') ? hatSVG(735, 1530, 16, 0.95) : null}
+      {has('chapeu-cabeca') ? hatSVG(540, 985, -6, 1.15) : null}
       {has('chapeu') && !has('chapeu-roseira') && !has('chapeu-mao') && !has('chapeu-voando') ? hatSVG(845, 1745, -8, 1) : null}
       {has('bidu') ? (
         <g>
