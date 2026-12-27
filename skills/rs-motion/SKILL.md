@@ -35,6 +35,13 @@ vídeos — o rs-motion é a fonte única (PIL/Manim foram protótipos aposentad
 5. **Render**: `npm run render:short` / `render:story` (tema via `--props`).
    Entregar com GIF de prévia + MP4.
 
+## Formato padrão
+- **Todo vídeo nasce em Instagram Reels 1080×1920** (`reels`), salvo pedido contrário.
+- Outros formatos (TikTok, YT Shorts, Stories, Feed 4:5/1:1, YouTube 16:9) são
+  composições prontas com os mesmos dados/áudio — specs e safe zones em
+  `docs/FORMATOS.md`. Adaptar = renderizar a composição da plataforma
+  (pré-voo: `tools/check_layout.py --format <chave>`).
+
 ## Regras de qualidade (inegociáveis)
 - Layout **centrado** (padding simétrico); safe areas do `src/theme.ts`.
 - **Padrão verificável:** `tools/check_layout.py` roda no fim do prep e

@@ -11,7 +11,7 @@ import {
 } from 'remotion';
 import {loadFont} from '@remotion/google-fonts/Montserrat';
 import {Check, Mail, MailOpen, PencilLine, Sparkles, Table2} from 'lucide-react';
-import {SAFE, THEMES, TYPE, Theme} from '../theme';
+import {DEFAULT_FORMAT, FORMATS, FormatKey, SAFE, THEMES, TYPE, Theme} from '../theme';
 import timingsData from '../data/timings.json';
 
 export const {fontFamily} = loadFont('normal', {weights: ['400', '700', '900'], subsets: ['latin']});
@@ -275,18 +275,20 @@ export function estimateStageH(
   return Math.max(220, canvasH - padTop - padBottom - headerH - footerH - 72);
 }
 
-const Shell: React.FC<{scene: SceneData; idx: number; theme: Theme; children: React.ReactNode}> = ({
+const Shell: React.FC<{scene: SceneData; idx: number; theme: Theme; format?: FormatKey; children: React.ReactNode}> = ({
   scene,
   idx,
   theme,
+  format,
   children,
 }) => {
   const {height: canvasH, width: canvasW} = useVideoConfig();
-  const stageH = estimateStageH(scene, canvasH, canvasW, SAFE.top, SAFE.bottom, SAFE.left);
+  const safe = FORMATS[format ?? DEFAULT_FORMAT].safe;
+  const stageH = estimateStageH(scene, canvasH, canvasW, safe.top, safe.bottom, safe.left);
   return (
     <AbsoluteFill
       style={{
-        padding: `${SAFE.top}px ${SAFE.right}px ${SAFE.bottom}px ${SAFE.left}px`,
+        padding: `${safe.top}px ${safe.right}px ${safe.bottom}px ${safe.left}px`,
         display: 'flex',
         flexDirection: 'column',
         gap: 36,
@@ -714,7 +716,7 @@ const SceneVisual: React.FC<{scene: SceneData; theme: Theme}> = ({scene, theme})
 };
 
 /* ---------------- composição ---------------- */
-export const TutorialVideo: React.FC<{themeName?: string}> = ({themeName = 'dark'}) => {
+export const TutorialVideo: React.FC<{themeName?: string; format?: FormatKey}> = ({themeName = 'dark', format}) => {
   const theme = THEMES[themeName] ?? THEMES.dark;
   const scenes = (timingsData as unknown as {scenes: SceneData[]}).scenes;
   return (
@@ -725,7 +727,7 @@ export const TutorialVideo: React.FC<{themeName?: string}> = ({themeName = 'dark
       <Audio src={staticFile('sfx.wav')} volume={0.8} />
       {scenes.map((scene, i) => (
         <Sequence key={i} from={scene.startFrame} durationInFrames={scene.durFrames}>
-          <Shell scene={scene} idx={i} theme={theme}>
+          <Shell scene={scene} idx={i} theme={theme} format={format}>
             <SceneVisual scene={scene} theme={theme} />
           </Shell>
         </Sequence>

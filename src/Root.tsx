@@ -81,6 +81,60 @@ export const RemotionRoot: React.FC = () => (
       }}
     />
     <Composition
+      id="TikTok"
+      component={TutorialVideo}
+      durationInFrames={timings.totalFrames}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{themeName: 'dark', format: 'tiktok'}}
+    />
+    <Composition
+      id="YTShorts"
+      component={TutorialVideo}
+      durationInFrames={timings.totalFrames}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{themeName: 'dark', format: 'ytshorts'}}
+    />
+    <Composition
+      id="StoryIG"
+      component={TutorialVideo}
+      durationInFrames={timings.totalFrames}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{themeName: 'dark', format: 'storyig'}}
+    />
+    <Composition
+      id="Feed45"
+      component={TutorialVideo}
+      durationInFrames={timings.totalFrames}
+      fps={30}
+      width={1080}
+      height={1350}
+      defaultProps={{themeName: 'dark', format: 'feed45'}}
+    />
+    <Composition
+      id="Square"
+      component={TutorialVideo}
+      durationInFrames={timings.totalFrames}
+      fps={30}
+      width={1080}
+      height={1080}
+      defaultProps={{themeName: 'dark', format: 'square'}}
+    />
+    <Composition
+      id="YouTube"
+      component={StoryWideVideo}
+      durationInFrames={timingsStory.totalFrames}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{themeName: 'dark', format: 'youtube'}}
+    />
+    <Composition
       id="GatoHistoria"
       component={StoryWideVideo}
       durationInFrames={timingsGato.totalFrames}

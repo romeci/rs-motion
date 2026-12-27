@@ -52,6 +52,14 @@ sem balões de chat e sem dots de progresso (removidos por design).
 - Heterófona nova (ex.: `preze` → `prése`, `sede`, `molho`, `afeto`) entra no
   dicionário **no mesmo commit** da cena que a usa — nunca confiar só na ortografia.
 
+## Formatos (padrão: Instagram Reels)
+- Todo vídeo nasce em **Reels 1080×1920** (`reels`), salvo pedido contrário.
+- Outros formatos são **composições prontas** (`TikTok`, `YTShorts`, `StoryIG`,
+  `Feed45`, `Square`, `YouTube`) com o mesmo `scenes.json`/áudio — adaptar é
+  só renderizar a composição da plataforma. Specs e safe zones: `docs/FORMATOS.md`.
+- Antes de renderizar formato ≠ padrão, rode o pré-voo:
+  `python3 tools/check_layout.py --format <chave> src/data/<timings>.json`.
+
 ## Regras visuais inegociáveis
 - **Nunca sobrepor elementos**: objeto/visual sobre texto (ou texto sobre
   objeto) é proibido — zoom só dentro da moldura do palco; palco com

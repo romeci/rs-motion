@@ -250,7 +250,7 @@ def main():
     (ROOT / "src" / "data" / tname).write_text(json.dumps(data, ensure_ascii=False, indent=1))
     try:
         import check_layout
-        if not check_layout.check_file(ROOT / "src" / "data" / tname, "short" if a.name == "short" else "wide"):
+        if not check_layout.check_file(ROOT / "src" / "data" / tname, "reels" if a.name == "short" else "youtube"):
             raise SystemExit("check_layout falhou — corrija a cena (altura/escala) antes de renderizar")
     except ImportError:
         print("aviso: check_layout não encontrado, pulando verificação", flush=True)

@@ -21,9 +21,16 @@ visual entre todos os vídeos.
 
 | Formato | Canvas | Composição | Uso |
 |---|---|---|---|
-| Short | 1080×1920 (9:16) | `ShortTutorial` / `ShortLight` | Reels, Shorts, TikTok |
-| Story | 1920×1080 (16:9) | `StoryWide` | Histórias, apresentações, YouTube |
-| Square | 1080×1080 (1:1) | _(roadmap)_ | Feed |
+| **Reels ⭐ padrão** | 1080×1920 (9:16) | `ShortTutorial` | **todo vídeo nasce aqui** (Instagram Reels) |
+| TikTok | 1080×1920 (9:16) | `TikTok` | mesmo conteúdo, safe do TikTok |
+| YT Shorts | 1080×1920 (9:16) | `YTShorts` | mesmo conteúdo, safe do Shorts |
+| Stories IG | 1080×1920 (9:16) | `StoryIG` | tela cheia, safe de Story |
+| YouTube | 1920×1080 (16:9) | `StoryWide` / `YouTube` | histórias e apresentações |
+| Feed 4:5 | 1080×1350 | `Feed45` | feed (grade corta o centro 1:1) |
+| Quadrado | 1080×1080 (1:1) | `Square` | feed |
+
+Specs oficiais, safe zones e fontes: **`docs/FORMATOS.md`**. Adaptar um vídeo
+p/ outra plataforma = renderizar a composição dela (mesmos dados/áudio).
 
 ## Início rápido
 

@@ -11,7 +11,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 import {ArrowRight, Bot, Cat, Mail, PencilLine, Quote, Sparkles, Table2, User, Zap} from 'lucide-react';
-import {THEMES, Theme} from '../theme';
+import {FORMATS, FormatKey, THEMES, Theme} from '../theme';
 import {Background, FitHeight, Footer, Header, StageContext, VISUAL_HEIGHTS, estimateStageH, fontFamily} from './Template';
 import {TableauVisual} from './Tableau';
 import timingsStory from '../data/timings-story.json';
@@ -51,20 +51,22 @@ function mulberry32(seed: number) {
   };
 }
 
-const WideShell: React.FC<{scene: Scene; idx: number; theme: Theme; total?: number; children: React.ReactNode}> = ({
+const WideShell: React.FC<{scene: Scene; idx: number; theme: Theme; total?: number; format?: FormatKey; children: React.ReactNode}> = ({
   scene,
   idx,
   theme,
   total,
+  format,
   children,
 }) => {
   const {height: canvasH, width: canvasW} = useVideoConfig();
+  const safe = FORMATS[format ?? 'youtube'].safe;
   const stageScene = scene.visual === 'title-card' ? {...scene, title: '', sub: ''} : scene;
-  const stageH = estimateStageH(stageScene, canvasH, canvasW, 72, 120, 110);
+  const stageH = estimateStageH(stageScene, canvasH, canvasW, safe.top, safe.bottom, safe.left);
   return (
     <AbsoluteFill
       style={{
-        padding: '72px 110px 120px',
+        padding: `${safe.top}px ${safe.right}px ${safe.bottom}px ${safe.left}px`,
         display: 'flex',
         flexDirection: 'column',
         gap: 36,
@@ -833,7 +835,8 @@ export const StoryWideVideo: React.FC<{
   data?: Scene[];
   narrationFile?: string;
   sfxFile?: string;
-}> = ({themeName = 'dark', data, narrationFile = 'story-narration.wav', sfxFile = 'story-sfx.wav'}) => {
+  format?: FormatKey;
+}> = ({themeName = 'dark', data, narrationFile = 'story-narration.wav', sfxFile = 'story-sfx.wav', format}) => {
   const theme = THEMES[themeName] ?? THEMES.dark;
   const scenes = data ?? (timingsStory as unknown as {scenes: Scene[]}).scenes;
   return (
@@ -844,7 +847,7 @@ export const StoryWideVideo: React.FC<{
       <Audio src={staticFile(sfxFile)} volume={0.8} />
       {scenes.map((scene, i) => (
         <Sequence key={i} from={scene.startFrame} durationInFrames={scene.durFrames}>
-          <WideShell scene={scene} idx={i} theme={theme} total={scenes.length}>
+          <WideShell scene={scene} idx={i} theme={theme} total={scenes.length} format={format}>
             <SceneVisual scene={scene} theme={theme} />
           </WideShell>
         </Sequence>

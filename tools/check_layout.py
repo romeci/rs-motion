@@ -34,9 +34,16 @@ VISUAL_HEIGHTS = {
 # tableau/title-card ocupam 100% do palco por construção (responsivos) — isentos.
 EXEMPT = {"tableau", "title-card"}
 FORMATS = {
-    "short": {"h": 1920, "padTop": 170, "padBottom": 380, "availW": 940, "titleCPL": 24, "subCPL": 42},
-    "wide": {"h": 1080, "padTop": 72, "padBottom": 120, "availW": 1700, "titleCPL": 44, "subCPL": 76},
+    "reels": {"w": 1080, "h": 1920, "padTop": 170, "padBottom": 380, "padSide": 70},
+    "tiktok": {"w": 1080, "h": 1920, "padTop": 220, "padBottom": 360, "padSide": 70},
+    "ytshorts": {"w": 1080, "h": 1920, "padTop": 160, "padBottom": 320, "padSide": 70},
+    "storyig": {"w": 1080, "h": 1920, "padTop": 210, "padBottom": 260, "padSide": 70},
+    "youtube": {"w": 1920, "h": 1080, "padTop": 80, "padBottom": 120, "padSide": 110},
+    "feed45": {"w": 1080, "h": 1350, "padTop": 60, "padBottom": 70, "padSide": 70},
+    "square": {"w": 1080, "h": 1080, "padTop": 60, "padBottom": 60, "padSide": 70},
 }
+FORMAT_GROUP = {"reels": "short", "tiktok": "short", "ytshorts": "short", "storyig": "short",
+                "feed45": "short", "square": "short", "youtube": "wide"}
 
 def wrap_count(text, cpl):
     words = (text or "").split()
@@ -88,8 +95,12 @@ def caption_lines(words):
 
 def check_file(path, fmt=None):
     data = json.loads(Path(path).read_text())
-    fmt = fmt or ("short" if Path(path).name == "timings.json" else "wide")
+    if fmt not in FORMATS:
+        fmt = "reels" if (fmt == "short" or Path(path).name == "timings.json") else "youtube"
     F = FORMATS[fmt]
+    group = FORMAT_GROUP[fmt]
+    title_cpl = max(8, (F["w"] - 2 * F["padSide"]) // 38)
+    sub_cpl = max(8, (F["w"] - 2 * F["padSide"]) // 22)
     pron = {}
     pp = ROOT / "data" / "pronunciacao.json"
     if pp.exists():
@@ -119,11 +130,11 @@ def check_file(path, fmt=None):
                 fails.append(f"{label}: palavra órfã na última linha: {ln['words'][0]['t']!r}")
         if visual in EXEMPT:
             continue
-        budget = VISUAL_HEIGHTS.get(fmt, {}).get(visual)
+        budget = {**VISUAL_HEIGHTS.get("short", {}), **VISUAL_HEIGHTS.get("wide", {})}.get(visual)
         if budget is None:
             fails.append(f"{label}: visual sem altura registrada em VISUAL_HEIGHTS (tools/check_layout.py)")
             continue
-        header_h = wrap_count(sc.get("title", ""), F["titleCPL"]) * 66 + 14 + wrap_count(sc.get("sub", ""), F["subCPL"]) * 44
+        header_h = wrap_count(sc.get("title", ""), title_cpl) * 66 + 14 + wrap_count(sc.get("sub", ""), sub_cpl) * 44
         footer_h = len(lines) * 45 + max(0, len(lines) - 1) * 6 + max(0, nsent - 1) * 12
         avail = F["h"] - F["padTop"] - F["padBottom"] - header_h - footer_h - 72
         scale = avail / budget if budget else 1
@@ -137,8 +148,16 @@ def check_file(path, fmt=None):
     return not fails
 
 def main(argv):
-    files = argv[1:] or sorted(str(p) for p in (ROOT / "src" / "data").glob("timings*.json"))
-    ok = all([check_file(f) for f in files])
+    fmt, files = None, []
+    it = iter(argv[1:])
+    for a in it:
+        if a == "--format":
+            fmt = next(it)
+        else:
+            files.append(a)
+    if not files:
+        files = sorted(str(p) for p in (ROOT / "src" / "data").glob("timings*.json"))
+    ok = all([check_file(f, fmt) for f in files])
     print("check_layout:", "PASSOU" if ok else "FALHOU — corrija cenas/temas antes de renderizar")
     return 0 if ok else 1
 
