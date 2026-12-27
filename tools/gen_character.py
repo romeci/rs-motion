@@ -67,11 +67,24 @@ def piece_from(src, box):
     out.putalpha(Image.fromarray(a2))
     return out
 
+def apply_mask(rgba_img, mask):
+    out = rgba_img.copy()
+    a = np.minimum(np.asarray(out)[:, :, 3], mask).astype(np.uint8)
+    out.putalpha(Image.fromarray(a))
+    return out
+
+def erase_mask(rgba_img, mask):
+    out = rgba_img.copy()
+    a = (np.asarray(out)[:, :, 3].astype(np.int32) * (255 - mask.astype(np.int32)) // 255).clip(0, 255).astype(np.uint8)
+    out.putalpha(Image.fromarray(a))
+    return out
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--image", required=True)
     ap.add_argument("--name", required=True)
     ap.add_argument("--whole", action="store_true", help="só recorta o fundo (animal/objeto inteiro)")
+    ap.add_argument("--dog", action="store_true", help="cachorro: fatia cabeça (pela coleira vermelha) e rabo (direita)")
     args = ap.parse_args()
     src = Image.open(args.image)
     rgba = keyout(src)
@@ -82,6 +95,28 @@ def main():
         rgba.save(outdir / "whole.png")
         (outdir / "meta.json").write_text(json.dumps({"whole": True, "w": W, "h": H}))
         print(f"{args.name}: inteiro recortado {W}x{H} -> {outdir}")
+        return
+    if args.dog:
+        arr = np.asarray(rgba.convert("RGB")).astype(np.int16)
+        red = (arr[:, :, 0] > 150) & (arr[:, :, 0] > arr[:, :, 1] + 45) & (arr[:, :, 0] > arr[:, :, 2] + 45)
+        rows = np.where(red.sum(axis=1) > 18)[0]
+        cut = int(rows.max()) + 14 if len(rows) else int(0.55 * H)
+        a = np.asarray(rgba)[:, :, 3]
+        ys, xs = np.where(a > 40)
+        x0, x1, y0 = int(xs.min()), int(xs.max()), int(ys.min())
+        tail_c = (int(x0 + 0.84 * (x1 - x0)), int(y0 + 0.68 * H))
+        tail_piv = [round((x0 + 0.74 * (x1 - x0)) / W, 4), round((y0 + 0.72 * H) / H, 4)]
+        tmask = np.zeros((H, W), np.uint8)
+        cv2.ellipse(tmask, tail_c, (int(0.10 * W), int(0.13 * H)), -20, 0, 360, 255, -1)
+        tmask = cv2.GaussianBlur(tmask, (0, 0), 3)
+        head_piece = piece_from(rgba, (0, 0, W, cut + 14))
+        tail_piece = apply_mask(rgba, tmask)
+        base = erase_mask(rgba.copy(), tmask)
+        erase_rect(base, 0, 0, W, cut)
+        base.save(outdir / "base.png"); head_piece.save(outdir / "head.png"); tail_piece.save(outdir / "tail.png")
+        meta = {"dog": True, "w": W, "h": H, "neck": [0.5, round(cut / H, 4)], "tailPivot": tail_piv}
+        (outdir / "meta.json").write_text(json.dumps(meta))
+        print(f"{args.name}: cachorro fatiado headcut={cut} tailC={tail_c} piv={tail_piv}")
         return
 
     mask = skin_mask(rgba)
@@ -130,25 +165,27 @@ def main():
         m = cv2.bitwise_and(m, alpha_d)
         return cv2.GaussianBlur(m, (0, 0), 2)
 
-    def apply_mask(rgba_img, mask):
-        out = rgba_img.copy()
-        a = np.minimum(np.asarray(out)[:, :, 3], mask).astype(np.uint8)
-        out.putalpha(Image.fromarray(a))
-        return out
-
-    def erase_mask(rgba_img, mask):
-        out = rgba_img.copy()
-        a = (np.asarray(out)[:, :, 3].astype(np.int32) * (255 - mask.astype(np.int32)) // 255).clip(0, 255).astype(np.uint8)
-        out.putalpha(Image.fromarray(a))
-        return out
-
-    def arm_piece(c):
+    def arm_pieces(c):
+        """Dois segmentos: braço superior (manga, pivô no ombro) + antebraço/mão
+        (pele, pivô no cotovelo) — FK de verdade, sem cunha de roupa."""
         px = int(c["cx"]); py = int(max(neck_y - int(0.06 * H), c["y"] - int(0.07 * H)))
-        mask = arm_mask(c, px, py)
-        return apply_mask(rgba, mask), (px, py), mask
+        ex, ey = int(c["cx"]), int(c["y"] + 6)  # cotovelo ≈ topo da pele (fim da manga)
+        alpha_d = cv2.dilate((np.asarray(rgba)[:, :, 3] > 0).astype(np.uint8) * 255, np.ones((7, 7), np.uint8))
+        # antebraço: pele dilatada, só abaixo do cotovelo
+        skin = (labels == c["i"]).astype(np.uint8) * 255
+        fore = cv2.dilate(skin, np.ones((11, 11), np.uint8))
+        fore[:max(0, ey - 3), :] = 0
+        fore = cv2.bitwise_and(fore, alpha_d)
+        fore = cv2.GaussianBlur(fore, (0, 0), 2)
+        # braço superior: corredor ombro->cotovelo dentro do alpha
+        pts = np.array([[px - 27, py], [px + 27, py], [ex + 19, ey + 12], [ex - 19, ey + 12]], np.int32)
+        up = np.zeros((H, W), np.uint8); cv2.fillPoly(up, [pts], 255)
+        up = cv2.bitwise_and(up, alpha_d)
+        up = cv2.GaussianBlur(up, (0, 0), 2)
+        return apply_mask(rgba, up), apply_mask(rgba, fore), (px, py), (ex, ey), cv2.bitwise_or(up, fore)
 
-    pieceL, pivL, maskL = arm_piece(armL_c)
-    pieceR, pivR, maskR = arm_piece(armR_c)
+    upL, foreL, pivL, elbL, maskL = arm_pieces(armL_c)
+    upR, foreR, pivR, elbR, maskR = arm_pieces(armR_c)
     hx0, hx1 = max(0, head["x"] - 18), min(W, head["x"] + head["w"] + 18)
     head_piece = piece_from(rgba, (hx0, 0, hx1, neck_y + 18))
 
@@ -157,11 +194,14 @@ def main():
     base = erase_mask(base, maskL)
     base = erase_mask(base, maskR)
 
-    pieceL.save(outdir / "armL.png"); pieceR.save(outdir / "armR.png")
+    upL.save(outdir / "armL.png"); upR.save(outdir / "armR.png")
+    foreL.save(outdir / "foreL.png"); foreR.save(outdir / "foreR.png")
     head_piece.save(outdir / "head.png"); base.save(outdir / "base.png")
-    meta = {"whole": False, "w": W, "h": H,
+    meta = {"whole": False, "v": 2, "w": W, "h": H,
             "pivotL": [round(pivL[0] / W, 4), round(pivL[1] / H, 4)],
             "pivotR": [round(pivR[0] / W, 4), round(pivR[1] / H, 4)],
+            "elbowL": [round(elbL[0] / W, 4), round(elbL[1] / H, 4)],
+            "elbowR": [round(elbR[0] / W, 4), round(elbR[1] / H, 4)],
             "neck": [round(head["cx"] / W, 4), round(neck_pivot_y / H, 4)]}
     (outdir / "meta.json").write_text(json.dumps(meta))
     print(f"{args.name}: fatiado {W}x{H} head={head['area']} arms=({armL_c['area']},{armR_c['area']}) pivL={pivL} pivR={pivR} neckY={neck_y}")

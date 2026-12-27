@@ -121,6 +121,9 @@ fatiar em peças animáveis:
   Demo narrada: composição `EstilosDemo` (tools/styles_audio.py) — entradas
   com mola, respiração/balanço contínuos, gesto por fala da narração e
   karaokê. Quadrinhos sai em modo inteiro (luvas/capa não fatiam bem).
+- Fatias v2 (`gen_character.py`): braços em **dois segmentos** (ombro +
+  cotovelo FK aninhado no `SlicedCharacter`) — wave/point/call com dobra
+  natural; cachorro com cabeça e rabo articulados (`--dog`, rabo abana).
 - Limites honestos: boca é a da imagem (falar = bob + legenda karaokê);
   giros de braço grandes mostram emenda no ombro (manter ≤~60°); poses
   laterais andar/costas não existem (só frontal). Demo: composição `GenDemo`.

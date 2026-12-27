@@ -1,7 +1,7 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Audio, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {fontFamily} from './Template';
-import {CharMeta, SlicedCharacter, SliceGesture} from './SlicedCharacter';
+import {CharMeta, SlicedCharacter, SlicedDog, SliceGesture} from './SlicedCharacter';
 import {RoseBush} from './Dialogo2';
 import {getPersonagem} from '../personagens';
 import beatrizMeta from '../../public/chars/beatriz-cn/meta.json';
@@ -59,7 +59,7 @@ export const BiduCartoon: React.FC = () => {
 
   const revealStart = lines[4].startFrame;
   const revealT = smooth((frame - revealStart) / 22);
-  const dogX = 1745 + (1545 - 1745) * revealT;
+  const dogX = 1745 + (1500 - 1745) * revealT;
   const dogHopY = revealT > 0 && revealT < 1 ? -Math.sin(revealT * Math.PI) * 34 : 0;
 
   const entrance = (delay: number, fromX: number) => {
@@ -83,10 +83,14 @@ export const BiduCartoon: React.FC = () => {
 
   const castAt = (id: keyof typeof CHARS, height: number, delay: number, fromX: number, ph: number) => {
     const s = entrance(delay, fromX);
+    const hop = -Math.sin(Math.min(1, Math.max(0, s)) * Math.PI) * 34;
+    const amt = line.speaker === id
+      ? smooth(localFrame / 8) * (1 - smooth((localFrame - (line.durFrames - 10)) / 10))
+      : 1;
     return (
-      <div style={{position: 'absolute', left: POS_X[id], bottom: 176, transform: `translateX(calc(-50% + ${(1 - s) * fromX}px)) rotate(${(1 - s) * -4}deg) scale(${0.92 + 0.08 * s})`, transformOrigin: '50% 100%'}}>
+      <div style={{position: 'absolute', left: POS_X[id], bottom: 176, transform: `translateX(calc(-50% + ${(1 - s) * fromX}px)) translateY(${hop}px) rotate(${(1 - s) * -4}deg) scale(${0.92 + 0.08 * s})`, transformOrigin: '50% 100%'}}>
         <div style={{transform: `rotate(${sway(ph)}deg) scaleY(${breathe(ph)})`, transformOrigin: '50% 100%'}}>
-          <SlicedCharacter name={`${id}-cn`} meta={METAS[id]} height={height} frame={frame} gesture={gestureFor(id)} talkAmp={talkFor(id)} />
+          <SlicedCharacter name={`${id}-cn`} meta={METAS[id]} height={height} frame={frame} gesture={gestureFor(id)} gestureAmt={amt} talkAmp={talkFor(id)} />
         </div>
       </div>
     );
@@ -129,7 +133,7 @@ export const BiduCartoon: React.FC = () => {
         </svg>
 
         <div style={{position: 'absolute', left: dogX, bottom: 176 + dogHopY, transform: 'translateX(-50%)'}}>
-          <SlicedCharacter name="bidu-cn" meta={biduMeta as unknown as CharMeta} height={285} frame={frame} gesture={revealT > 0.3 ? 'wave' : 'idle'} />
+          <SlicedDog name="bidu-cn" meta={biduMeta as unknown as CharMeta} height={285} frame={frame} excited={revealT > 0.25 || curIdx >= 3} headTilt={curIdx === 2 ? -7 : curIdx >= 4 ? 3 : 0} />
         </div>
         <svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}>
           <RoseBush />
