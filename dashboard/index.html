@@ -105,7 +105,7 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
 <body>
 <header>
   <div class="logo">rs-motion <span>Studio</span></div>
-  <div class="proj" id="projName">elenco-final.json</div>
+  <select id="lineFile" title="Projeto (história) atual" style="width:200px;margin:0"></select>
   <span class="hint" id="saveState"></span>
   <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
     <span class="dot" id="provDot"></span><span class="hint" id="provStatus">provedor não configurado</span>
@@ -132,19 +132,13 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
         <button class="primary" id="btnDelSelected" style="background:var(--bad);border-color:var(--bad);color:#fff">Excluir selecionados</button>
         <button id="btnCancelSel">Cancelar</button>
       </div>
+      <div class="row" style="margin-top:14px"><button id="btnWipeAll" style="color:var(--bad)">Apagar tudo (manter personagens)</button></div>
     </div>
     <div class="pane" id="pane-persons" style="display:none">
       <h3>Elenco — personagens</h3>
-      <label>Projeto (história) atual</label>
-      <select id="lineFile"></select>
-      <div class="row"><button id="btnNewProj">Novo projeto</button><button id="btnDelProj" style="color:var(--bad)">Excluir falas atuais</button></div>
-      <div id="projForm" style="display:none">
-        <input id="newProjName" placeholder="nome-do-projeto (ex.: misterio-casa)">
-        <div class="row"><button class="primary" id="btnCreateProj">Criar projeto</button><button id="btnCancelProj">Cancelar</button></div>
-      </div>
       <div id="castList"></div>
       <div class="row"><button id="btnCastNew" class="primary">+ Novo personagem</button></div>
-      <div class="row" style="margin-top:14px"><button id="btnWipeAll" style="color:var(--bad)">Apagar tudo (manter personagens)</button></div>
+
       <p class="hint">Clique num personagem: prévia, voz e edição aparecem nas <b>Propriedades</b> (direita) — e o agente passa a saber que ele está selecionado.</p>
     </div>
     <div class="pane" id="pane-cfg" style="display:none">
@@ -201,6 +195,8 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
         </div>
         <div id="propPersonagem" style="display:none">
           <h3 style="font-size:11px;color:var(--mut);letter-spacing:.08em">PERSONAGEM SELECIONADO</h3>
+          <div id="persEmpty" class="hint">Nenhum personagem selecionado.<br>Escolha um da lista ou clique em “+ Novo personagem”.</div>
+          <div id="persFormWrap" style="display:none">
           <div id="castPreview" style="background:#0a0d12;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;margin-bottom:10px"></div>
           <div class="row" id="rigBtns" style="display:none;margin:0 0 8px">
             <button id="btnRigStatic">Parado</button><button id="btnRigWave">Acenando</button><button id="btnRigPoint">Apontando</button>
@@ -238,9 +234,11 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
           <div class="row"><button class="primary" id="btnApplyProp" style="flex:1">Aplicar e gerar vídeo</button></div>
           <div class="hint">Texto, gesto, volume, fades e mudo de cada fala — tudo junto do personagem. Aplicar salva, regenera a voz e renderiza.</div>
         </div>
+          </div>
         <h3 style="font-size:11px;color:var(--mut);letter-spacing:.08em;margin-top:18px">PROJETO</h3>
         <label>Arquivo de falas</label>
         <div class="hint" id="projFile" style="margin-bottom:8px"></div>
+        <div class="row"><button id="btnDelProj" style="color:var(--bad)">Excluir falas atuais</button></div>
         <div id="lineMsg" class="hint" style="margin-top:8px">Aplicar já salva, regenera a voz e renderiza — com o progresso no cartão de job.</div>
       </div>
       <div class="tabpage" id="tab-agent">
@@ -289,6 +287,19 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
     <div id="jobStage">iniciando…</div>
     <div id="jobMeta"><span id="jobPct">0%</span><span id="jobElapsed">0:00</span></div>
     <div id="jobLog"></div>
+  </div>
+</div>
+
+<div class="modal" id="projModal">
+  <div class="mbox">
+    <h3 style="margin-top:0">Novo projeto (história)</h3>
+    <label>Nome do projeto</label>
+    <input id="newProjName" placeholder="nome-do-projeto (ex.: misterio-casa)">
+    <div class="row" style="justify-content:flex-end">
+      <button id="btnCancelProj">Cancelar</button>
+      <button class="primary" id="btnCreateProj">Criar projeto</button>
+    </div>
+    <p class="hint">Depois de criar: escolha o personagem, adicione as falas dele e clique em Aplicar e gerar vídeo.</p>
   </div>
 </div>
 
@@ -703,7 +714,7 @@ async function loadLines(){
     linesData=null;selIdx=-1;
     $('trkFalas').innerHTML='';
     $('charFalas').innerHTML='<div class="hint">Nenhum arquivo de falas no projeto. Crie um novo projeto acima.</div>';
-    $('projName').textContent='sem projeto';$('projFile').textContent='—';
+    $('projFile').textContent='—';
     drawWave();renderMusicTrack();$('clipVideo').innerHTML='';$('clipVideo').style.width='0px';updateTimelineVisibility();return;
   }
   try{
@@ -712,31 +723,29 @@ async function loadLines(){
     linesData=null;selIdx=-1;
     $('trkFalas').innerHTML='';
     $('charFalas').innerHTML='<div class="hint">“'+f+'” não existe mais (foi apagado). Escolha outro arquivo acima ou crie um novo projeto.</div>';
-    $('projName').textContent=f;$('projFile').textContent='arquivo excluído';
+    $('projFile').textContent='arquivo excluído';
     drawWave();renderMusicTrack();$('clipVideo').innerHTML='';$('clipVideo').style.width='0px';updateTimelineVisibility();return;
   }
   musicState=linesData.music||{file:'',volume:0.18};
   tracksState=linesData.tracks||{falas:{muted:false},musica:{muted:false}};
   updateMuteBtns();
-  $('projName').textContent=f;$('projFile').textContent=f+' · '+linesData.lines.length+' falas · '+fmtT(linesData.totalSec);
+  $('projFile').textContent=f+' · '+linesData.lines.length+' falas · '+fmtT(linesData.totalSec);
   selIdx=-1;buildTimeline();markClean();updateTimelineVisibility();
 }
-$('btnNewProj').onclick=()=>{const p=$('projForm');p.style.display=p.style.display==='none'?'block':'none';$('newProjName').focus();};
+
 $('btnNewProjectTop').onclick=()=>{
-  document.querySelector('[data-pane="persons"]').click();
-  $('projForm').style.display='block';
+  $('projModal').classList.add('on');
   $('newProjName').focus();
-  $('pane-persons').scrollTop=0;
 };
-$('btnCancelProj').onclick=()=>{$('projForm').style.display='none';};
+$('btnCancelProj').onclick=()=>{$('projModal').classList.remove('on');};
 $('btnCreateProj').onclick=async()=>{
   const nome=$('newProjName').value.trim();
   if(!nome)return;
   showLoader('Criando projeto de falas','criando '+nome+'…');
   try{
     const r=await api('/api/lines/new',{method:'POST',body:JSON.stringify({nome})});
-    hideLoader();$('projForm').style.display='none';$('newProjName').value='';
-    await loadLineFiles();$('lineFile').value=r.file;await loadLines();
+    hideLoader();$('projModal').classList.remove('on');$('newProjName').value='';
+    await loadLineFiles();$('lineFile').value=r.file;await loadLines();document.querySelector('[data-pane="persons"]').click();
   }catch(e){hideLoader();$('lineMsg').innerHTML='<span class="err">'+e.message+'</span>';}
 };
 $('btnWipeAll').onclick=async()=>{
@@ -947,9 +956,16 @@ function fillCastForm(id){
   $('cEstilo').value=ap.estiloCabelo||'short';$('cVoz').value=(p.voz&&p.voz.edge)||'pt-BR-FranciscaNeural';$('cPapel').value=p.papel||'';
   $('cVestido').checked=!!(p.visual&&p.visual.vestido);
   $('cTipo').value=p.tipo||((p.visual&&p.visual.gato)?'animal':'humano');
-  drawPreview();showProp('personagem');$('rbody').scrollTop=0;renderCharFalas();loadRigPreview(id);
+  drawPreview();$('persEmpty').style.display='none';$('persFormWrap').style.display='block';showProp('personagem');$('rbody').scrollTop=0;renderCharFalas();loadRigPreview(id);
 }
-function clearCastForm(){editingId='';selPersonagemId='';$('castFormTitle').textContent='Novo personagem';['cId','cNome','cPapel'].forEach(i=>$(i).value='');$('cBarba').checked=false;$('cVestido').checked=false;$('cTipo').value='humano';$('castMsg').textContent='';stopRigAnim();$('rigPreview').style.display='none';$('rigBtns').style.display='none';$('castPreview').style.display='block';drawPreview();showProp('personagem');$('rbody').scrollTop=0;}
+function showPersEmpty(){
+  const w=$('persFormWrap'),e=$('persEmpty');
+  if(w)w.style.display='none';
+  if(e)e.style.display='block';
+  stopRigAnim();
+  const cp=$('castPreview');if(cp)cp.innerHTML='';
+}
+function clearCastForm(){editingId='';selPersonagemId='';$('castFormTitle').textContent='Novo personagem';['cId','cNome','cPapel'].forEach(i=>$(i).value='');$('cBarba').checked=false;$('cVestido').checked=false;$('cTipo').value='humano';$('castMsg').textContent='';stopRigAnim();$('rigPreview').style.display='none';$('rigBtns').style.display='none';$('castPreview').style.display='block';drawPreview();$('persEmpty').style.display='none';$('persFormWrap').style.display='block';showProp('personagem');$('rbody').scrollTop=0;}
 function animalSVG(d,h){
   const fur=d.pele, accent=d.cabelo, belly=d.roupa, ink='#33231B';
   return `<svg viewBox="90 100 460 760" style="height:${h||205}px;width:auto;max-width:100%" preserveAspectRatio="xMidYMid meet">
@@ -1054,7 +1070,8 @@ function stopTalkAnim(){
   if(rigData&&$('rigPreview').style.display!=='none')renderRigPose('static');
 }
 
-async function loadCast(){try{const r=await api('/api/personagens');CASTREG=r.personagens||{};renderCastList();fillSpeakerSelects();}catch(e){const m=$('castMsg');if(m)m.innerHTML='<span class="err">'+e.message+'</span>';}}
+async function loadCast(){try{const r=await api('/api/personagens');CASTREG=r.personagens||{};renderCastList();fillSpeakerSelects();
+    if(selPersonagemId&&!CASTREG[selPersonagemId]){selPersonagemId='';editingId='';showPersEmpty();}}catch(e){const m=$('castMsg');if(m)m.innerHTML='<span class="err">'+e.message+'</span>';}}
 $('btnCastNew').onclick=clearCastForm;
 $('btnCastSave').onclick=async()=>{
   const p={nome:$('cNome').value,sexo:$('cSexo').value,idade:$('cIdade').value,barba:$('cBarba').checked,
@@ -1076,7 +1093,7 @@ $('btnGenRig').onclick=async()=>{
 };
 $('btnCastDelete').onclick=async()=>{
   const id=editingId||$('cId').value;if(!id){$('castMsg').textContent='selecione um personagem da lista';return;}
-  try{await api('/api/personagens/delete',{method:'POST',body:JSON.stringify({id})});$('castMsg').innerHTML='<span class="ok">excluído: '+id+'</span>';clearCastForm();loadCast();}
+  try{await api('/api/personagens/delete',{method:'POST',body:JSON.stringify({id})});$('castMsg').innerHTML='<span class="ok">excluído: '+id+'</span>';showPersEmpty();loadCast();}
   catch(e){$('castMsg').innerHTML='<span class="err">'+e.message+'</span>';}
 };
 
