@@ -68,8 +68,13 @@ vídeos — o rs-motion é a fonte única (PIL/Manim foram protótipos aposentad
   (só como referência de estudo). Asset novo: licença anotada + altura
   registrada + still de QA.
 - **Vídeo entregue = vídeo verificado:** `tools/verify_video.py --expect
-  <WxH>` (dimensões/fps/SAR anti-achatamento + frames p/ olhar) antes de
-  copiar/enviar; cópia de chat nunca com scale anamórfico.
+  <WxH> --max-dur <teto>` (dimensões/fps/SAR anti-achatamento/duração +
+  frames p/ olhar) antes de copiar/enviar; cópia de chat nunca com scale
+  anamórfico.
+- **Duração é teto, não meta:** nunca passar do tempo pedido (plataforma
+  corta o excesso); mirar ~95% do limite com respiros naturais. Se não
+  couber no ritmo natural, encurta o TEXTO — nunca acelerar fala nem
+  espremer legenda só p/ caber no relógio.
 - Flex/grid p/ layout — nunca posicionar objeto por coordenada solta.
 - Springs físicos com stagger; código **determinístico** (sem `Math.random`).
 - Ícones Lucide React; tipografia Montserrat; temas por tokens (`dark/light/bold`).

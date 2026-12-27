@@ -84,6 +84,12 @@ sem balões de chat e sem dots de progresso (removidos por design).
   de copiar/enviar. Cópia p/ chat = master direto ou scale proporcional —
   **nunca** `scale=` definindo W e H de proporções diferentes (achatou o
   Bibo em 720×360 uma vez; não repete).
+- **Duração é TETO, não meta:** o vídeo NUNCA passa do tempo pedido
+  (plataforma corta o excesso — ex.: pedido de 30s ⇒ teto de 30s, mirando
+  ~28–29s). Mais curto é ok; estourado, não. Se o conteúdo não couber no
+  ritmo natural, encurta-se o TEXTO — nunca acelerar fala/espremer legenda
+  só p/ caber. Conferir com `verify_video.py --max-dur <teto>` (o prep e o
+  `dialogo.py` já nascem com teto: `--max`).
 
 ## Regras visuais inegociáveis
 - **Nunca sobrepor elementos**: objeto/visual sobre texto (ou texto sobre

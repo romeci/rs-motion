@@ -7,7 +7,7 @@ Saídas: public/dialogo-narration.wav (vozes+música mix), src/data/dialogo.json
 Vozes do elenco fixo (src/data/personagens.json): marina=Francisca, ernesto=Antônio.
 Gestos/expressões por fala são definidos na composição (src/components/Dialogo.tsx).
 """
-import asyncio, importlib.util, json, math, wave
+import argparse, asyncio, hashlib, importlib.util, json, math, wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,11 +23,11 @@ LINES = [
     ("marina",  "Debaixo do tapete? Quem esconde chave debaixo do tapete?"),
     ("ernesto", "Eu escondi. O problema é que esqueci onde escondi."),
     ("marina",  "Olha atrás de você. Bem ali, no vaso de flores."),
-    ("ernesto", "Atrás de mim? Na minha própria casa? Obrigado, Marina!"),
+    ("ernesto", "Atrás de mim? Obrigado, Marina!"),
     ("marina",  "Da próxima vez, guarde num lugar óbvio... como o bolso."),
 ]
-GAP = 0.25      # respiro entre falas (s)
-TAIL = 0.8      # onda final dos dois (s)
+GAP = 0.2       # respiro entre falas (s)
+TAIL = 0.7      # onda final dos dois (s)
 
 def envelope(wav_path, frames):
     """RMS por frame (30fps) normalizado 0..1 — amplitude da boca do falante."""
@@ -53,21 +53,47 @@ def envelope(wav_path, frames):
     return out
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--max", type=float, default=30.0,
+                    help="teto de duração em segundos (plataforma corta o excesso; menor é ok)")
+    args = ap.parse_args()
     pub = ROOT / "public"; pub.mkdir(exist_ok=True)
     tmp = pub / "_dialogo_tmp"; tmp.mkdir(exist_ok=True)
+    # Duração é TETO, não meta: começa no ritmo natural (+12%) e só acelera
+    # se precisar caber; se nem +21% couber, falha pedindo texto mais curto —
+    # nunca espremer fala/legenda só p/ bater o relógio.
+    chosen = None
+    for rate in (12, 15, 18, 21):
+        rdir = tmp / f"r{rate}"; rdir.mkdir(exist_ok=True)
+        durs = []
+        for i, (speaker, text) in enumerate(LINES):
+            voice = CAST[speaker]["voz"]["edge"]
+            h = hashlib.md5(f"{text}|{voice}|{rate}".encode()).hexdigest()[:8]
+            mp3, wav = rdir / f"l{i}_{h}.mp3", rdir / f"l{i}_{h}.wav"
+            if not wav.exists():
+                asyncio.run(prep.gen(text, voice, mp3, rate=f"+{rate}%"))
+                prep.ff("-i", str(mp3), "-ar", "22050", "-ac", "1", str(wav))
+            durs.append(prep.wav_dur(wav))
+        total = sum(durs) + GAP * (len(LINES) - 1) + TAIL
+        print(f"ritmo +{rate}%: falas {sum(durs):.2f}s + respiros {GAP*(len(LINES)-1):.2f}s + cauda {TAIL}s = {total:.2f}s (teto {args.max:g}s)", flush=True)
+        if total <= args.max:
+            chosen = (rate, rdir); break
+    if not chosen:
+        raise SystemExit(f"não coube em {args.max:g}s nem a +21% — encurte LINES (mais curto é ok; estourado, a plataforma corta).")
+    rate, rdir = chosen
     lines_out, wavs, acc = [], [], 0.0
     for i, (speaker, text) in enumerate(LINES):
         voice = CAST[speaker]["voz"]["edge"]
-        mp3, wav = tmp / f"l{i}.mp3", tmp / f"l{i}.wav"
-        words_edge = asyncio.run(prep.gen(text, voice, mp3, rate="+12%"))
-        prep.ff("-i", str(mp3), "-ar", "22050", "-ac", "1", str(wav))
+        h = hashlib.md5(f"{text}|{voice}|{rate}".encode()).hexdigest()[:8]
+        wav = rdir / f"l{i}_{h}.wav"
         aud = prep.wav_dur(wav)
         words = []
         try:
-            words = prep.align_to_script(text, prep.whisper_words(wav), aud*1000) or words_edge
+            words = prep.align_to_script(text, prep.whisper_words(wav), aud*1000)
         except Exception as e:
-            print(f"whisper indisponível (fala{i}: {e}); usando SentenceBoundary")
-            words = words_edge
+            print(f"whisper indisponível (fala{i}: {e})")
+        if not words:  # fallback: captura os tempos do próprio Edge
+            words = asyncio.run(prep.gen(text, voice, rdir / f"l{i}_{h}_b.mp3", rate=f"+{rate}%"))
         dur_f = int(math.ceil((aud + GAP) * FPS))
         start = int(round(acc * FPS))
         lines_out.append({
@@ -78,6 +104,7 @@ def main():
         wavs.append(wav); acc += aud + GAP
         print(f"fala{i} [{speaker}] {aud:.2f}s '{text[:42]}...'", flush=True)
     total_sec = acc - GAP + TAIL
+    assert total_sec <= args.max + 0.05, f"estourou o teto de {args.max:g}s: {total_sec:.2f}s"
     # concat vozes com respiros; cauda de onda em silêncio
     inputs, filt = [], []
     for i, wav in enumerate(wavs):
@@ -94,7 +121,7 @@ def main():
     data = {"totalSec": round(total_sec, 3), "totalFrames": int(round(total_sec * FPS)), "lines": lines_out}
     (ROOT / "src" / "data").mkdir(exist_ok=True)
     (ROOT / "src" / "data" / "dialogo.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
-    print(f"total {total_sec:.1f}s ({data['totalFrames']} frames) -> public/dialogo-narration.wav, src/data/dialogo.json")
+    print(f"total {total_sec:.1f}s de {args.max:g}s (ritmo +{rate}%, {data['totalFrames']} frames) -> public/dialogo-narration.wav, src/data/dialogo.json")
 
 if __name__ == "__main__":
     main()

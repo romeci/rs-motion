@@ -57,6 +57,8 @@ def main():
     ap.add_argument("files", nargs="+")
     ap.add_argument("--expect", default="", help="WxH esperado (ex.: 1920x1080)")
     ap.add_argument("--fps", type=float, default=30.0, help="fps mínimo")
+    ap.add_argument("--max-dur", type=float, default=0.0,
+                    help="teto de duração em segundos (plataforma corta o excesso; menor é ok)")
     ap.add_argument("--frames-dir", default="/tmp/verify_frames")
     a = ap.parse_args()
     exp = None
@@ -85,6 +87,8 @@ def main():
             fails.append(f"fps {fps:.2f} < mínimo {a.fps:g}")
         if dur <= 0:
             fails.append("duração inválida")
+        if a.max_dur and dur > a.max_dur + 0.05:
+            fails.append(f"duração {dur:.2f}s ESTOURA o teto de {a.max_dur:g}s (a plataforma cortaria o final)")
         frames = mid_frames(p, Path(a.frames_dir), p.stem, dur) if dur > 0 else []
         if len(frames) < 3:
             fails.append(f"frames de inspeção: {len(frames)}/3 extraídos")
