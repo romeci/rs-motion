@@ -169,6 +169,9 @@ fatiar em peças animáveis:
 - **Entrega com mídia embutida no chat (sempre)**: vídeos, stills e
   arquivos vão embutidos inline na resposta ao usuário — nunca só o
   caminho no disco (regra registrada no AGENTS.md global e na skill).
+  Procedimento testado: embutir = ler o arquivo com a ferramenta de
+  leitura na mesma resposta; markdown sozinho não renderiza vídeo nesta
+  interface; vídeo grande/Full HD ganha cópia 540×960 crf26 p/ o chat.
 - Avaliado e **rejeitado**: pack CC0 modular do OpenGameArt (sprites de jogo
   brancos/genéricos em canvas 2048, frames laterais) — arte inferior ao
   gerado e sem leitura de identidade. Kenney 3D também fora (visual Blender).
