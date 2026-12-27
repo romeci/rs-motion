@@ -16,7 +16,7 @@ const DATA = dialogo2Data as unknown as {totalSec: number; totalFrames: number; 
 
 const CHARS = {beatriz: getPersonagem('beatriz')!, lia: getPersonagem('lia')!, ernesto: getPersonagem('ernesto')!};
 const METAS = {beatriz: beatrizMeta as unknown as CharMeta, lia: liaMeta as unknown as CharMeta, ernesto: ernestoMeta as unknown as CharMeta};
-const POS_X: Record<string, number> = {beatriz: 420, lia: 795, ernesto: 1185};
+const POS_X: Record<string, number> = {beatriz: 410, lia: 785, ernesto: 1170};
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const smooth = (x: number) => { const t = clamp01(x); return t * t * (3 - 2 * t); };
 
@@ -75,7 +75,7 @@ export const BiduCartoon: React.FC = () => {
     const s = lines[i].startFrame;
     pan = interpolate(frame, [s - 15, s + 15], [i === 0 ? panFor(lines[0].speaker) : panFor(lines[i - 1].speaker), panFor(lines[i].speaker)], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   }
-  const pushIn = 1.08 + 0.06 * (frame / DATA.totalFrames);
+  const pushIn = 1.14 + 0.06 * (frame / DATA.totalFrames);
   const titleO = interpolate(frame, [80, 108], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
   const sp = CHARS[line.speaker as keyof typeof CHARS];
@@ -139,9 +139,9 @@ export const BiduCartoon: React.FC = () => {
           <RoseBush />
         </svg>
 
-        {castAt('beatriz', 640, 2, -150, 0)}
+        {castAt('beatriz', 620, 2, -150, 0)}
         {castAt('lia', 400, 12, 0, 2)}
-        {castAt('ernesto', 610, 22, 150, 4)}
+        {castAt('ernesto', 590, 22, 150, 4)}
       </div>
 
       <div style={{position: 'absolute', top: 44, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: titleO}}>

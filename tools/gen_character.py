@@ -168,7 +168,7 @@ def main():
     def arm_pieces(c):
         """Dois segmentos: braço superior (manga, pivô no ombro) + antebraço/mão
         (pele, pivô no cotovelo) — FK de verdade, sem cunha de roupa."""
-        px = int(c["cx"]); py = int(max(neck_y - int(0.06 * H), c["y"] - int(0.07 * H)))
+        px = int(c["cx"]); py = int(min(neck_y + int(0.10 * H), max(neck_y - int(0.06 * H), c["y"] - int(0.07 * H))))
         ex, ey = int(c["cx"]), int(c["y"] + 6)  # cotovelo ≈ topo da pele (fim da manga)
         alpha_d = cv2.dilate((np.asarray(rgba)[:, :, 3] > 0).astype(np.uint8) * 255, np.ones((7, 7), np.uint8))
         # antebraço: pele dilatada, só abaixo do cotovelo
@@ -194,6 +194,14 @@ def main():
     base = erase_mask(base, maskL)
     base = erase_mask(base, maskR)
 
+    # proporção visual da cabeça (peça da cabeça / altura total do alfa)
+    _a = np.asarray(rgba)[:, :, 3] > 40
+    _ys = np.where(_a.any(axis=1))[0]
+    _ha = np.asarray(head_piece)[:, :, 3] > 40
+    _hy = np.where(_ha.any(axis=1))[0]
+    head_frac = round(float((_hy.max() - _hy.min() + 1) / (_ys.max() - _ys.min() + 1)), 3) if len(_hy) and len(_ys) else 0
+    print(f"  proporção cabeça/corpo: {head_frac:.0%} (alvo adulto/idoso ~33-40%, criança ~42-50%)")
+
     upL.save(outdir / "armL.png"); upR.save(outdir / "armR.png")
     foreL.save(outdir / "foreL.png"); foreR.save(outdir / "foreR.png")
     head_piece.save(outdir / "head.png"); base.save(outdir / "base.png")
@@ -202,7 +210,8 @@ def main():
             "pivotR": [round(pivR[0] / W, 4), round(pivR[1] / H, 4)],
             "elbowL": [round(elbL[0] / W, 4), round(elbL[1] / H, 4)],
             "elbowR": [round(elbR[0] / W, 4), round(elbR[1] / H, 4)],
-            "neck": [round(head["cx"] / W, 4), round(neck_pivot_y / H, 4)]}
+            "neck": [round(head["cx"] / W, 4), round(neck_pivot_y / H, 4)],
+            "headFrac": head_frac}
     (outdir / "meta.json").write_text(json.dumps(meta))
     print(f"{args.name}: fatiado {W}x{H} head={head['area']} arms=({armL_c['area']},{armR_c['area']}) pivL={pivL} pivR={pivR} neckY={neck_y}")
 

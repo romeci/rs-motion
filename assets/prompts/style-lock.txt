@@ -12,3 +12,5 @@ Regras de consistência (mesmo estilo p/ todo o elenco, sem exceção):
 Elenco travado: beatriz-cn, ernesto-cn, lia-cn, bidu-cn (public/chars/).
 
 Proporções de cena (1080p, chão y=904): adulta 640px, idoso 610px, criança ~62% da adulta (400px), cão sentado ~285px (cabeça ≈ altura do queixo da criança). Medir headFrac de cada sprite (meta.json: 0.35-0.50 na família cartoon) e conferir lado a lado ANTES de fatiar; personagem falando precisa de boca visível na geração.
+
+Proporção (medida no sprite, headFrac no meta.json): adulto/idoso cabeça ≈ 33-40% da altura; criança ≈ 42-50%. Alturas de cena (1080p, chão y=904): adulta 620px, idoso 590px, criança 400px (~64% da adulta), cão sentado 285px. Conferir lado a lado antes de fatiar; falante precisa de boca visível.
