@@ -54,7 +54,9 @@ sem balões de chat e sem dots de progresso (removidos por design).
 
 ## Regras visuais inegociáveis
 - **Nunca sobrepor elementos**: objeto/visual sobre texto (ou texto sobre
-  objeto) é proibido — zoom só dentro da moldura do palco; conferir nos stills.
+  objeto) é proibido — zoom só dentro da moldura do palco; palco com
+  `overflow: hidden` + gap de 36px. Componente deve caber no palco **com a
+  legenda mais longa possível** (altura total ≤ ~70% do palco); conferir nos stills.
 - **Sem bolinhas de slide/dots** e **sem balões de chat** — nunca, salvo pedido explícito.
 - **Conto fechado não termina com "continua no próximo episódio"** — final conclusivo,
   com gancho temático quando for série (sem numeração de episódio).

@@ -12,7 +12,7 @@ import {
 } from 'remotion';
 import {ArrowRight, Bot, Cat, Mail, PencilLine, Quote, Sparkles, Table2, User, Zap} from 'lucide-react';
 import {THEMES, Theme} from '../theme';
-import {Background, Footer, Header, fontFamily} from './Template';
+import {Background, FitHeight, Footer, Header, StageContext, VISUAL_HEIGHTS, estimateStageH, fontFamily} from './Template';
 import {TableauVisual} from './Tableau';
 import timingsStory from '../data/timings-story.json';
 
@@ -57,33 +57,38 @@ const WideShell: React.FC<{scene: Scene; idx: number; theme: Theme; total?: numb
   theme,
   total,
   children,
-}) => (
-  <AbsoluteFill
-    style={{
-      padding: '72px 110px 120px',
-      display: 'flex',
-      flexDirection: 'column',
-      gap: 36,
-      fontFamily,
-    }}
-  >
-    {scene.visual !== 'title-card' ? <Header scene={scene} theme={theme} /> : null}
-    <div
+}) => {
+  const {height: canvasH, width: canvasW} = useVideoConfig();
+  const stageScene = scene.visual === 'title-card' ? {...scene, title: '', sub: ''} : scene;
+  const stageH = estimateStageH(stageScene, canvasH, canvasW, 72, 120, 110);
+  return (
+    <AbsoluteFill
       style={{
-        flex: 1,
-        minHeight: 0,
-        width: '100%',
+        padding: '72px 110px 120px',
         display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        overflow: 'hidden',
+        flexDirection: 'column',
+        gap: 36,
+        fontFamily,
       }}
     >
-      {children}
-    </div>
-    <Footer scene={scene} idx={idx} theme={theme} total={total} />
-  </AbsoluteFill>
-);
+      {scene.visual !== 'title-card' ? <Header scene={scene} theme={theme} /> : null}
+      <div
+        style={{
+          flex: 1,
+          minHeight: 0,
+          width: '100%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          overflow: 'hidden',
+        }}
+      >
+        <StageContext.Provider value={stageH}>{children}</StageContext.Provider>
+      </div>
+      <Footer scene={scene} idx={idx} theme={theme} total={total} />
+    </AbsoluteFill>
+  );
+};
 
 const LighthouseBackdrop: React.FC = () => {
   const frame = useCurrentFrame();
@@ -211,13 +216,13 @@ const Stat: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
   const suffix = scene.suffix ?? '';
   const display = `${Math.round(n)}${suffix}`;
   const inline = suffix.length <= 2;
-  const mainSize = inline ? Math.min(170, 430 / Math.max(1, display.length)) : 170;
+  const mainSize = inline ? Math.min(128, 330 / Math.max(1, display.length)) : 128;
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center'}}>
       <div
         style={{
-          width: 340,
-          height: 340,
+          width: 260,
+          height: 260,
           borderRadius: '50%',
           border: `5px solid ${theme.accent}`,
           display: 'flex',
@@ -233,15 +238,15 @@ const Stat: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
           {inline ? suffix : ''}
         </div>
         {!inline && suffix ? (
-          <div style={{fontSize: 52, fontWeight: 800, lineHeight: 1.1, color: theme.accent, marginTop: 2}}>
+          <div style={{fontSize: 40, fontWeight: 800, lineHeight: 1.1, color: theme.accent, marginTop: 2}}>
             {suffix.trim()}
           </div>
         ) : null}
       </div>
       <div
         style={{
-          marginTop: 28,
-          fontSize: 48,
+          marginTop: 20,
+          fontSize: 40,
           fontWeight: 800,
           color: theme.text,
           opacity: labelS,
@@ -783,32 +788,44 @@ const YarnChase: React.FC<{theme: Theme}> = ({theme}) => {
 };
 
 const SceneVisual: React.FC<{scene: Scene; theme: Theme}> = ({scene, theme}) => {
+  let content: React.ReactNode;
   switch (scene.visual) {
     case 'tableau':
       return <TableauVisual scene={scene} theme={theme} />;
     case 'stat':
-      return <Stat scene={scene} theme={theme} />;
+      content = <Stat scene={scene} theme={theme} />;
+      break;
     case 'quote':
-      return <QuoteVisual scene={scene} theme={theme} />;
+      content = <QuoteVisual scene={scene} theme={theme} />;
+      break;
     case 'cta-wide':
-      return <CtaWide scene={scene} theme={theme} />;
+      content = <CtaWide scene={scene} theme={theme} />;
+      break;
     case 'storm-door':
-      return <StormDoor theme={theme} />;
+      content = <StormDoor theme={theme} />;
+      break;
     case 'fireplace':
-      return <FireplaceVisual theme={theme} />;
+      content = <FireplaceVisual theme={theme} />;
+      break;
     case 'object-hero':
-      return <ObjectHero scene={scene} theme={theme} />;
+      content = <ObjectHero scene={scene} theme={theme} />;
+      break;
     case 'graveyard':
-      return <GraveyardVisual theme={theme} />;
+      content = <GraveyardVisual theme={theme} />;
+      break;
     case 'door-horror':
-      return <DoorHorror scene={scene} theme={theme} />;
+      content = <DoorHorror scene={scene} theme={theme} />;
+      break;
     case 'window-bird':
-      return <WindowBird theme={theme} />;
+      content = <WindowBird theme={theme} />;
+      break;
     case 'yarn-chase':
-      return <YarnChase theme={theme} />;
+      content = <YarnChase theme={theme} />;
+      break;
     default:
       return <TitleCard scene={scene} theme={theme} />;
   }
+  return <FitHeight natural={VISUAL_HEIGHTS[scene.visual] ?? 500}>{content}</FitHeight>;
 };
 
 export const StoryWideVideo: React.FC<{

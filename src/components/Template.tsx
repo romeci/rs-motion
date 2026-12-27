@@ -1,4 +1,4 @@
-import React, {useMemo} from 'react';
+import React, {createContext, useContext, useMemo} from 'react';
 import {
   AbsoluteFill,
   Audio,
@@ -209,38 +209,108 @@ export const Footer: React.FC<{scene: SceneData; idx: number; theme: Theme; tota
   );
 };
 
+/** Altura disponível do palco por cena (canvas − safe areas − cabeçalho − legenda − gaps).
+ *  Todo visual informativo escala p/ caber nela via FitHeight — nunca estoura nem sobrepõe. */
+export const StageContext = createContext(900);
+export const VISUAL_HEIGHTS: Record<string, number> = {
+  hook: 560, checklist: 460, 'morph-doc': 493, table: 650, cta: 560, stat: 330,
+  'storm-door': 520, fireplace: 500, 'object-hero': 430, graveyard: 500,
+  'door-horror': 470, 'window-bird': 400, 'yarn-chase': 410, quote: 380, 'cta-wide': 320,
+};
+export const FitHeight: React.FC<{natural: number; children: React.ReactNode}> = ({natural, children}) => {
+  const stageH = useContext(StageContext);
+  const s = Math.min(1, stageH / natural);
+  return (
+    <div style={{transform: `scale(${s})`, display: 'flex', justifyContent: 'center', width: '100%'}}>
+      {children}
+    </div>
+  );
+};
+function wrapCount(text: string, cpl: number) {
+  const words = (text || '').split(/\s+/).filter(Boolean);
+  if (!words.length) return 1;
+  let lines = 1;
+  let cur = 0;
+  for (const w of words) {
+    const add = w.length + (cur ? 1 : 0);
+    if (cur && cur + add > cpl) {
+      lines += 1;
+      cur = w.length;
+    } else {
+      cur += add;
+    }
+  }
+  return lines;
+}
+export function estimateStageH(
+  scene: SceneData,
+  canvasH: number,
+  canvasW: number,
+  padTop: number,
+  padBottom: number,
+  padSide: number
+) {
+  const availW = canvasW - padSide * 2;
+  const headerH =
+    wrapCount(scene.title, Math.floor(availW / 38)) * 66 + 14 + wrapCount(scene.sub, Math.floor(availW / 22)) * 44;
+  let capLines = 0;
+  let capSents = 0;
+  let curChars = 0;
+  let curLen = 0;
+  for (const w of scene.words) {
+    curChars += w.t.length + 1;
+    curLen += 1;
+    if (/[.!?]+$/.test(w.t)) {
+      capSents += 1;
+      capLines += Math.max(1, Math.ceil(curChars / 28));
+      curChars = 0;
+      curLen = 0;
+    }
+  }
+  if (curLen) {
+    capSents += 1;
+    capLines += Math.max(1, Math.ceil(curChars / 28));
+  }
+  const footerH = capLines * 45 + Math.max(0, capLines - 1) * 6 + Math.max(0, capSents - 1) * 12;
+  return Math.max(220, canvasH - padTop - padBottom - headerH - footerH - 72);
+}
+
 const Shell: React.FC<{scene: SceneData; idx: number; theme: Theme; children: React.ReactNode}> = ({
   scene,
   idx,
   theme,
   children,
-}) => (
-  <AbsoluteFill
-    style={{
-      padding: `${SAFE.top}px ${SAFE.right}px ${SAFE.bottom}px ${SAFE.left}px`,
-      display: 'flex',
-      flexDirection: 'column',
-      gap: 36,
-      fontFamily,
-    }}
-  >
-    <Header scene={scene} theme={theme} />
-    <div
+}) => {
+  const {height: canvasH, width: canvasW} = useVideoConfig();
+  const stageH = estimateStageH(scene, canvasH, canvasW, SAFE.top, SAFE.bottom, SAFE.left);
+  return (
+    <AbsoluteFill
       style={{
-        flex: 1,
-        minHeight: 0,
-        width: '100%',
+        padding: `${SAFE.top}px ${SAFE.right}px ${SAFE.bottom}px ${SAFE.left}px`,
         display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        overflow: 'hidden',
+        flexDirection: 'column',
+        gap: 36,
+        fontFamily,
       }}
     >
-      {children}
-    </div>
-    <Footer scene={scene} idx={idx} theme={theme} />
-  </AbsoluteFill>
-);
+      <Header scene={scene} theme={theme} />
+      <div
+        style={{
+          flex: 1,
+          minHeight: 0,
+          width: '100%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          overflow: 'hidden',
+        }}
+      >
+        <StageContext.Provider value={stageH}>{children}</StageContext.Provider>
+      </div>
+      <Footer scene={scene} idx={idx} theme={theme} />
+    </AbsoluteFill>
+  );
+};
 
 /* ---------------- visuais por tipo de cena ---------------- */
 const HookVisual: React.FC<{theme: Theme}> = ({theme}) => {
@@ -623,18 +693,24 @@ const CtaVisual: React.FC<{theme: Theme}> = ({theme}) => {
 };
 
 const SceneVisual: React.FC<{scene: SceneData; theme: Theme}> = ({scene, theme}) => {
+  let content: React.ReactNode;
   switch (scene.visual) {
     case 'checklist':
-      return <ChecklistVisual theme={theme} />;
+      content = <ChecklistVisual theme={theme} />;
+      break;
     case 'morph-doc':
-      return <MorphDocVisual theme={theme} />;
+      content = <MorphDocVisual theme={theme} />;
+      break;
     case 'table':
-      return <TableVisual theme={theme} />;
+      content = <TableVisual theme={theme} />;
+      break;
     case 'cta':
-      return <CtaVisual theme={theme} />;
+      content = <CtaVisual theme={theme} />;
+      break;
     default:
-      return <HookVisual theme={theme} />;
+      content = <HookVisual theme={theme} />;
   }
+  return <FitHeight natural={VISUAL_HEIGHTS[scene.visual] ?? 560}>{content}</FitHeight>;
 };
 
 /* ---------------- composição ---------------- */
