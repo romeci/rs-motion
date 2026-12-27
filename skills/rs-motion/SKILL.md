@@ -67,6 +67,9 @@ vídeos — o rs-motion é a fonte única (PIL/Manim foram protótipos aposentad
   → publish; cena `rive`); asset CC BY/sem licença verificada não entra
   (só como referência de estudo). Asset novo: licença anotada + altura
   registrada + still de QA.
+- **Vídeo entregue = vídeo verificado:** `tools/verify_video.py --expect
+  <WxH>` (dimensões/fps/SAR anti-achatamento + frames p/ olhar) antes de
+  copiar/enviar; cópia de chat nunca com scale anamórfico.
 - Flex/grid p/ layout — nunca posicionar objeto por coordenada solta.
 - Springs físicos com stagger; código **determinístico** (sem `Math.random`).
 - Ícones Lucide React; tipografia Montserrat; temas por tokens (`dark/light/bold`).

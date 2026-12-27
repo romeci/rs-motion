@@ -78,6 +78,12 @@ sem balões de chat e sem dots de progresso (removidos por design).
   `speaker` do elenco.
 - Asset novo entra com: licença anotada, altura registrada nos dois
   `VISUAL_HEIGHTS` e still de QA.
+- **Entrega verificada (obrigatório):** todo MP4 entregue passa por
+  `tools/verify_video.py --expect <WxH do formato>` (dimensões, fps ≥30,
+  SAR 1:1 anti-achatamento) + inspeção visual dos frames extraídos ANTES
+  de copiar/enviar. Cópia p/ chat = master direto ou scale proporcional —
+  **nunca** `scale=` definindo W e H de proporções diferentes (achatou o
+  Bibo em 720×360 uma vez; não repete).
 
 ## Regras visuais inegociáveis
 - **Nunca sobrepor elementos**: objeto/visual sobre texto (ou texto sobre
