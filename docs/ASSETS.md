@@ -127,6 +127,38 @@ fatiar em peças animáveis:
 - Limites honestos: boca é a da imagem (falar = bob + legenda karaokê);
   giros de braço grandes mostram emenda no ombro (manter ≤~60°); poses
   laterais andar/costas não existem (só frontal). Demo: composição `GenDemo`.
+- **Validação de corpo/proporção (dura, `trace_character.py`)**: fonte
+  reprovada (exit 2) se: tocar a borda/cortar (sem pés), proporção da cabeça
+  fora da faixa etária (adulto/idoso 0,31–0,42; criança 0,40–0,52), olhos sem
+  par simétrico, sem boca (falante), sem pescoço, <2 braços/mãos, pernas não
+  separadas ou <2 pés. **Altura/largura e segmentos** (mundo real, relativos
+  à altura; cânone: virilha ≈½ altura, ponta dos dedos = meio da coxa,
+  mão ≈ rosto, ombro ≈2 cabeças, quadril/ombro F≈1,03): altura/largura
+  adulto 2,8–3,9 (criança 2,2–3,2), ombros/altura 0,20–0,34,
+  quadril/altura 0,17–0,32, cabeça/ombros 0,35–0,80, dedos @0,50–0,70 da
+  altura, sapato/altura 0,035–0,10, perna visível 0,22–0,52. Desvios de
+  estilo cartoon (mão/rosto, dedos fundidos, nariz/orelha sob cabelo) =
+  AVISO explícito no relatório, nunca aprovados em silêncio. Objetos de
+  cena seguem escala real: porta 2,10 m, maçaneta ~1,00 m, cadeira assento
+  0,45 m, mesa 0,75 m, janela peitoril ~1,10 m.
+- **Rig traçado (BoneDry) — método provado no teste da Beatriz**
+  (`BeatrizTest`, 2026-12-27): fonte gerada full-body → `trace_character.py`
+  (validação dura acima) → SVG fatiado **nos joints** (clipping no cotovelo
+  e na lateral do ombro, com overlap) → peças **rígidas de um osso só** por
+  zona (rosto/cabelo = cabeça/torso; miolo do torso sem braço; braço
+  superior/manga = `arm_upper`; antebraço/mão = `arm_fore`; tecido abaixo
+  do cotovelo nunca gruda no antebraço). Peso geodésico multi-osso foi
+  testado e **colapsa** as peças do braço — não usar. Animação: FK
+  keyframed em ângulo de mundo (`ik2_deg` em `bonedry_story.py`; `ik_track`
+  do BoneDry não reproduziu o repouso) + cabeça pelas falas. O export
+  `.bd2d.json` traz posição de repouso + ângulo de mundo: o consumidor
+  (`SkinnedFigure.tsx`) **compõe a cadeia FK** para achar a origem de cada
+  joint (sem isso o antebraço gira no cotovelo errado e descola). Boca:
+  `mouth_parts` no bones.json = só peças pequenas sobre a boca detectada
+  (peça grande do rosto NÃO entra — senão o flap esmaga o rosto inteiro);
+  flap = escala Y da malha pela amplitude RMS da fala. Olhos: **arco alto
+  na franja é sobrancelha, não olho fechado** (olho fechado fica na linha
+  dos olhos, ≥0,28 da altura do rosto); sobrancelha conta separado.
 - Avaliado e **rejeitado**: pack CC0 modular do OpenGameArt (sprites de jogo
   brancos/genéricos em canvas 2048, frames laterais) — arte inferior ao
   gerado e sem leitura de identidade. Kenney 3D também fora (visual Blender).

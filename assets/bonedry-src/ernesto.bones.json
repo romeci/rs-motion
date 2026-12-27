@@ -1,0 +1,176 @@
+{
+ "bones": [
+  {
+   "name": "pelvis",
+   "parent": null,
+   "head_m": [
+    2.56,
+    3.865
+   ],
+   "tail_m": [
+    2.56,
+    4.4754
+   ]
+  },
+  {
+   "name": "torso",
+   "parent": "pelvis",
+   "head_m": [
+    2.56,
+    4.4754
+   ],
+   "tail_m": [
+    2.56,
+    5.55
+   ]
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "head_m": [
+    2.56,
+    5.55
+   ],
+   "tail_m": [
+    2.56,
+    7.2222
+   ]
+  },
+  {
+   "name": "arm_upper_L",
+   "parent": "torso",
+   "head_m": [
+    1.2631,
+    6.0078
+   ],
+   "tail_m": [
+    1.3651,
+    2.81
+   ]
+  },
+  {
+   "name": "arm_fore_L",
+   "parent": "arm_upper_L",
+   "head_m": [
+    1.3651,
+    2.81
+   ],
+   "tail_m": [
+    1.3651,
+    2.37
+   ]
+  },
+  {
+   "name": "arm_upper_R",
+   "parent": "torso",
+   "head_m": [
+    3.8441,
+    6.0078
+   ],
+   "tail_m": [
+    3.7421,
+    2.81
+   ]
+  },
+  {
+   "name": "arm_fore_R",
+   "parent": "arm_upper_R",
+   "head_m": [
+    3.7421,
+    2.81
+   ],
+   "tail_m": [
+    3.7421,
+    2.37
+   ]
+  },
+  {
+   "name": "leg_upper_L",
+   "parent": "pelvis",
+   "head_m": [
+    2.152,
+    3.865
+   ],
+   "tail_m": [
+    2.112,
+    2.0338
+   ]
+  },
+  {
+   "name": "shin_L",
+   "parent": "leg_upper_L",
+   "head_m": [
+    2.112,
+    2.0338
+   ],
+   "tail_m": [
+    2.112,
+    0.5078
+   ]
+  },
+  {
+   "name": "leg_upper_R",
+   "parent": "pelvis",
+   "head_m": [
+    2.968,
+    3.865
+   ],
+   "tail_m": [
+    3.008,
+    2.0338
+   ]
+  },
+  {
+   "name": "shin_R",
+   "parent": "leg_upper_R",
+   "head_m": [
+    3.008,
+    2.0338
+   ],
+   "tail_m": [
+    3.008,
+    0.5078
+   ]
+  }
+ ],
+ "binds": {
+  "r0_11": [
+   "pelvis"
+  ],
+  "r1_0": [
+   "pelvis"
+  ],
+  "r2_0": [
+   "arm_fore_R"
+  ],
+  "r2_1": [
+   "arm_fore_L"
+  ],
+  "r2_3": [
+   "arm_upper_R"
+  ],
+  "r2_4": [
+   "arm_upper_L"
+  ],
+  "r2_5": [
+   "head"
+  ],
+  "r3_69": [
+   "shin_L"
+  ],
+  "r4_215": [
+   "torso"
+  ],
+  "r4_332": [
+   "head"
+  ],
+  "r5_27": [
+   "shin_R"
+  ],
+  "r5_29": [
+   "shin_L"
+  ]
+ },
+ "H": 7.63,
+ "headFrac": 0.279
+}

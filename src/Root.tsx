@@ -8,11 +8,12 @@ import {RiveDemo} from './components/RiveDemo';
 import {Dialogo} from './components/Dialogo';
 import {Dialogo2} from './components/Dialogo2';
 import {GenDemo} from './components/GenDemo';
+import {BeatrizTest} from './components/BeatrizTest';
 import {StylesDemo} from './components/StylesDemo';
-import {BiduCartoon} from './components/BiduCartoon';
 import stylesData from './data/styles.json';
 import dialogoData from './data/dialogo.json';
 import dialogo2Data from './data/dialogo2.json';
+import beatrizTestData from './data/beatriz-test.json';
 import timings from './data/timings.json';
 import timingsStory from './data/timings-story.json';
 import timingsParte1 from './data/timings-parte1.json';
@@ -203,6 +204,14 @@ export const RemotionRoot: React.FC = () => (
       height={1080}
     />
     <Composition
+      id="BeatrizTest"
+      component={BeatrizTest}
+      durationInFrames={(beatrizTestData as {totalFrames: number}).totalFrames}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
       id="GenDemo"
       component={GenDemo}
       durationInFrames={360}
@@ -214,14 +223,6 @@ export const RemotionRoot: React.FC = () => (
       id="EstilosDemo"
       component={StylesDemo}
       durationInFrames={(stylesData as {totalFrames: number}).totalFrames}
-      fps={30}
-      width={1920}
-      height={1080}
-    />
-    <Composition
-      id="BiduCartoon"
-      component={BiduCartoon}
-      durationInFrames={(dialogo2Data as {totalFrames: number}).totalFrames}
       fps={30}
       width={1920}
       height={1080}
