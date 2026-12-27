@@ -69,7 +69,9 @@ SYSTEM = (
     "vários projetos (nome-parte1, nome-parte2...), cada um seu MP4; nunca 'Parte 1/2/3' dentro "
     "de um vídeo só nem no texto das falas. Fim de cada parte (exceto a última): a última fala é "
     "gancho que instiga o próximo episódio (pergunta ou revelação parcial), sem concluir. Última "
-    "parte: só o fecho, sem gancho e sem 'continua no próximo episódio'. ORATÓRIA: frases curtas "
+    "parte: só o fecho, sem gancho e sem 'continua no próximo episódio'. O gancho de fim de parte "
+    "é FALADO na última fala (pergunta ou 'mas isso é assunto para o próximo episódio'), nunca só visual. "
+    "História única (sem partes) fecha completa, sem gancho. ORATÓRIA: frases curtas "
     "e completas, pontuação natural; evite vírgula antes de vocativo no meio da frase (pausa errada "
     "no TTS) — use frase separada ou reescreva sem o vocativo."
 )
