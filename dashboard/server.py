@@ -49,7 +49,11 @@ SYSTEM = (
     "Responda sempre em português. Use SOMENTE as ferramentas fornecidas (listar vídeos, "
     "renderizar, gerar still, editar fala, regenerar áudio). Se pedirem algo fora desse "
     "escopo, recuse gentilmente e ofereça ajuda com vídeos. Seja direto e execute: quando "
-    "o usuário pedir um vídeo/render/edição, chame a ferramenta em vez de só prometer."
+    "o usuário pedir um vídeo/render/edição, chame a ferramenta em vez de só prometer. "
+    "Fluxo p/ CRIAR história nova do zero: 1) criar_projeto(nome) 2) definir_falas com TODAS "
+    "as falas (speaker = id do elenco; crie os personagens antes se faltarem) 3) gerar_rig de "
+    "quem ainda não tem rig 4) regenerar_audio 5) renderizar_video composicao=Historia com "
+    "arquivo=<projeto>.json. Nunca tente editar_fala em arquivo que não existe."
 )
 
 TOOLS = [
@@ -63,10 +67,10 @@ TOOLS = [
         "parameters": {"type": "object", "properties": {"composicao": {"type": "string", "enum": sorted(COMPS)},
             "frame": {"type": "integer"}}, "required": ["composicao", "frame"]}}},
     {"type": "function", "function": {"name": "editar_fala", "description": "Troca o texto de uma fala na timeline (arquivo de dados).",
-        "parameters": {"type": "object", "properties": {"arquivo": {"type": "string", "enum": sorted(LINE_FILES)},
+        "parameters": {"type": "object", "properties": {"arquivo": {"type": "string", "description": "arquivo de falas em src/data (ex.: misterio-casa.json)"},
             "indice": {"type": "integer"}, "texto": {"type": "string"}}, "required": ["arquivo", "indice", "texto"]}}},
     {"type": "function", "function": {"name": "regenerar_audio", "description": "Regenera vozes/tempos/karaokê a partir das falas editadas.",
-        "parameters": {"type": "object", "properties": {"arquivo": {"type": "string", "enum": sorted(LINE_FILES)}},
+        "parameters": {"type": "object", "properties": {"arquivo": {"type": "string", "description": "arquivo de falas em src/data (ex.: misterio-casa.json)"}},
             "required": ["arquivo"]}}},
     {"type": "function", "function": {"name": "listar_personagens", "description": "Lista o elenco registrado (personagens já criados) com voz e papel.",
         "parameters": {"type": "object", "properties": {}, "required": []}}},
@@ -76,6 +80,12 @@ TOOLS = [
             "pele": {"type": "string"}, "cabelo": {"type": "string"}, "estiloCabelo": {"type": "string", "enum": ["long", "short", "bun", "cap", "pigtails"]},
             "roupa": {"type": "string"}, "calca": {"type": "string"}, "voz": {"type": "string", "enum": ["pt-BR-FranciscaNeural", "pt-BR-AntonioNeural"]},
             "papel": {"type": "string"}}, "required": ["id"]}}},
+    {"type": "function", "function": {"name": "criar_projeto", "description": "Cria um projeto de falas novo (história) vazio e devolve o nome do arquivo.",
+        "parameters": {"type": "object", "properties": {"nome": {"type": "string"}}, "required": ["nome"]}}},
+    {"type": "function", "function": {"name": "adicionar_fala", "description": "Acrescenta uma fala ao final de um projeto de falas existente.",
+        "parameters": {"type": "object", "properties": {"arquivo": {"type": "string"}, "speaker": {"type": "string"}, "texto": {"type": "string"}, "gesto": {"type": "string", "enum": ["wave", "point", "both", "idle", "cat"]}}, "required": ["arquivo", "speaker", "texto"]}}},
+    {"type": "function", "function": {"name": "definir_falas", "description": "Define TODAS as falas de um projeto de uma vez (cria o arquivo se não existir).",
+        "parameters": {"type": "object", "properties": {"arquivo": {"type": "string"}, "falas": {"type": "array", "items": {"type": "object", "properties": {"speaker": {"type": "string"}, "texto": {"type": "string"}, "gesto": {"type": "string"}}, "required": ["speaker", "texto"]}}}, "required": ["arquivo", "falas"]}}},
     {"type": "function", "function": {"name": "gerar_rig", "description": "Gera o rig animado (boneco articulado) de um personagem do elenco, a partir do cadastro dele.",
         "parameters": {"type": "object", "properties": {"personagemId": {"type": "string"}}, "required": ["personagemId"]}}},
     {"type": "function", "function": {"name": "criar_personagem", "description": "Cria um personagem novo no elenco; ele passa a poder falar nas histórias.",
@@ -334,6 +344,30 @@ def tool_regen_audio(fname, progress=None):
 BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 
 
+def mem_path(projeto):
+    slug = (projeto or "geral")[:-5] if (projeto or "").endswith(".json") else (projeto or "geral")
+    slug = re.sub(r"[^a-z0-9-]", "-", slug.lower()).strip("-") or "geral"
+    return PUBLIC / "agent-memory" / f"{slug}.json"
+
+
+def load_memory(projeto):
+    p = mem_path(projeto)
+    if p.exists():
+        try:
+            return json.loads(p.read_text())
+        except Exception:
+            pass
+    return {"messages": [], "acoes": [], "atualizadoEm": 0}
+
+
+def save_memory(projeto, mem):
+    p = mem_path(projeto)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    mem["atualizadoEm"] = int(time.time())
+    mem["messages"] = mem.get("messages", [])[-60:]
+    p.write_text(json.dumps(mem, ensure_ascii=False, indent=1))
+
+
 def provider_call(cfg, payload):
     url = cfg["url"].rstrip("/") + "/chat/completions"
     req = urllib.request.Request(url, data=json.dumps(payload).encode(),
@@ -366,7 +400,19 @@ def clean_personagem(p):
     if voz not in ("pt-BR-FranciscaNeural", "pt-BR-AntonioNeural"):
         voz = "pt-BR-FranciscaNeural" if sexo == "f" else "pt-BR-AntonioNeural"
     def hx(v, d):
-        return v if isinstance(v, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", v.strip()) else d
+        if isinstance(v, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", v.strip()):
+            return v.strip()
+        s = str(v or "").lower()
+        cores = {"castanho escuro": "#4a2e1f", "clara": "#ffdfc4", "media": "#c98a5b", "morena": "#8a5a3b",
+                 "escura": "#5d3a22", "negra": "#4a2c17", "castanho": "#6b4226", "preto": "#1e1a16",
+                 "loiro": "#d9b36a", "ruivo": "#b45a32", "grisalho": "#b8b4ac", "cinza": "#8c8578",
+                 "vermelho": "#c0392b", "azul": "#2f7fb8", "jeans": "#3b6ea5", "verde": "#3e9b6b",
+                 "amarelo": "#e8c33c", "rosa": "#e5738c", "roxo": "#7a4fa3", "laranja": "#e8933c",
+                 "branco": "#f5f5f5", "marrom": "#8a5a2b", "escuro": "#3a3a3a"}
+        for nome, hexv in cores.items():
+            if nome in s:
+                return hexv
+        return d
     ap = p.get("aparencia") or {}
     estilo = ap.get("estiloCabelo") or p.get("estiloCabelo") or "short"
     if estilo not in ("long", "short", "bun", "cap", "pigtails", "chifres", "antenas"):
@@ -458,6 +504,33 @@ def run_tool(name, args):
                 merged["voz"] = {"edge": args["voz"]}
             save_personagem(pid, merged)
             return f"personagem atualizado: {pid} ({CAST[pid]['nome']})"
+        if name == "criar_projeto":
+            nome = slugify(args.get("nome", ""))
+            if not nome:
+                return "ERRO em criar_projeto: nome vazio"
+            fp = DATA_DIR / f"{nome}.json"
+            if fp.exists():
+                return f"projeto já existe: {nome}.json (use definir_falas/adicionar_fala nele)"
+            fp.write_text(json.dumps({"totalSec": 0, "totalFrames": 0, "lines": []}, ensure_ascii=False, indent=1))
+            return f"projeto criado: {nome}.json — agora use definir_falas ou adicionar_fala"
+        if name == "adicionar_fala":
+            data = load_lines(args["arquivo"])
+            lines = data["lines"]
+            start = (lines[-1]["startFrame"] + lines[-1]["durFrames"]) if lines else 24
+            lines.append({"speaker": args["speaker"], "text": args["texto"], "gesture": args.get("gesto") or "wave",
+                          "startFrame": start, "durFrames": 90, "audSec": 3, "words": [], "amps": []})
+            save_lines(args["arquivo"], data)
+            return f"fala adicionada ({len(lines)} falas em {args['arquivo']})"
+        if name == "definir_falas":
+            lines, acc = [], 24
+            for f in args.get("falas") or []:
+                if f.get("speaker") not in CAST:
+                    return f"ERRO em definir_falas: speaker desconhecido '{f.get('speaker')}' (crie o personagem antes)"
+                lines.append({"speaker": f["speaker"], "text": f["texto"], "gesture": f.get("gesto") or "wave",
+                              "startFrame": acc, "durFrames": 110, "audSec": 3, "words": [], "amps": []})
+                acc += 110
+            save_lines(args["arquivo"], {"totalSec": acc / 30 + 1, "totalFrames": int(acc + 30), "lines": lines})
+            return f"{len(lines)} falas definidas em {args['arquivo']} — regenere o áudio e renderize Historia com esse arquivo"
         if name == "gerar_rig":
             pid = args.get("personagemId", "")
             r = subprocess.run([sys.executable, str(ROOT / "tools" / "chibi_generic.py"), "--id", pid],
@@ -541,10 +614,11 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json({"personagens": CAST})
         elif path.startswith("/api/rig/"):
             rid = path[len("/api/rig/"):]
-            allowed = {"beatriz", "ernesto", "clara", "lia", "bidu"}
-            if rid not in allowed:
+            if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", rid or ""):
                 return self.send_json({"error": "rig não disponível para este personagem"}, 404)
-            f = ROOT / "assets" / "chibi" / f"{rid}-rig.json"
+            f = PUBLIC / "rigs" / f"{rid}.json"
+            if not f.exists():
+                f = ROOT / "assets" / "chibi" / f"{rid}-rig.json"
             self.send_json(json.loads(f.read_text()) if f.exists() else {"error": "rig não encontrado"}, 200 if f.exists() else 404)
         elif path.startswith("/voz/"):
             f = PUBLIC / "_voz_tmp" / Path(path[len("/voz/"):]).name
@@ -562,6 +636,13 @@ class Handler(BaseHTTPRequestHandler):
                         if p.suffix.lower() in (".mp3", ".wav", ".ogg", ".m4a") and p.is_file():
                             found.append({"name": p.name, "size": p.stat().st_size})
             self.send_json({"musicas": found})
+        elif path == "/api/chat/history":
+            from urllib.parse import urlparse, parse_qs
+            proj = parse_qs(urlparse(self.path).query).get("projeto", ["geral"])[0]
+            key = proj if is_line_file(proj) else "geral"
+            mem = load_memory(key)
+            mem["projeto"] = key
+            self.send_json(mem)
         elif path.startswith("/api/jobs/"):
             jid = path[len("/api/jobs/"):]
             with JOBS_LOCK:
@@ -780,6 +861,9 @@ class Handler(BaseHTTPRequestHandler):
                                 cand.unlink(); apagados.append(cand.name)
                         for d in PUBLIC.glob(f"_{stem}*tmp"):
                             shutil.rmtree(d, ignore_errors=True)
+                        mp = mem_path(stem + ".json")
+                        if mp.exists():
+                            mp.unlink(); apagados.append(mp.name)
                     else:
                         aviso = "sem falas/voz vinculados a este nome de arquivo"
                 return self.send_json({"ok": True, "deleted": p.name, "apagados": apagados, "aviso": aviso})
@@ -799,9 +883,12 @@ class Handler(BaseHTTPRequestHandler):
                 fp = DATA_DIR / fname
                 if fp.exists():
                     fp.unlink()
-                wav = PUBLIC / (fname[:-5] + ".wav")
-                if wav.exists():
-                    wav.unlink()
+                for wav in {PUBLIC / (fname[:-5] + ".wav"), PUBLIC / AUDIO_FILE.get(fname, fname[:-5] + ".wav")}:
+                    if wav.exists():
+                        wav.unlink()
+                mp = mem_path(fname)
+                if mp.exists():
+                    mp.unlink()
                 for d in PUBLIC.glob(f"_{fname[:-5]}*tmp"):
                     shutil.rmtree(d, ignore_errors=True)
                 return self.send_json({"ok": True})
@@ -824,6 +911,9 @@ class Handler(BaseHTTPRequestHandler):
                                         cand.unlink(); apagados.append(cand.name)
                                 for d in PUBLIC.glob(f"_{dstem}*tmp"):
                                     shutil.rmtree(d, ignore_errors=True)
+                                mp = mem_path(dstem + ".json")
+                                if mp.exists():
+                                    mp.unlink(); apagados.append(mp.name)
                                 break
                 return self.send_json({"ok": True, "apagados": apagados})
             if path == "/api/rig/gerar":
@@ -858,6 +948,9 @@ class Handler(BaseHTTPRequestHandler):
                         wav.unlink(); apagados.append(wav.name)
                 for d in PUBLIC.glob("_*tmp"):
                     shutil.rmtree(d, ignore_errors=True)
+                memdir = PUBLIC / "agent-memory"
+                if memdir.exists():
+                    shutil.rmtree(memdir, ignore_errors=True)
                 return self.send_json({"ok": True, "apagados": apagados})
             if path == "/api/chat":
                 return self.chat()
@@ -880,14 +973,35 @@ class Handler(BaseHTTPRequestHandler):
                 f"'ele', 'esse personagem', 'mude a roupa dele' referem-se a '{sel}'. "
                 f"Para alterar o selecionado use editar_personagem com id='{sel}'; "
                 f"para um novo personagem use criar_personagem.")})
+        projeto = body.get("projetoId") or ""
+        proj_key = projeto if is_line_file(projeto) else "geral"
+        mem = load_memory(proj_key)
+        if proj_key != "geral":
+            try:
+                falas = load_lines(proj_key).get("lines", [])
+                quem = sorted({l.get("speaker", "") for l in falas if l.get("speaker")})
+                msgs.append({"role": "system", "content": (
+                    f"Projeto atual da conversa: {proj_key} com {len(falas)} falas; "
+                    f"personagens que falam nele: {', '.join(quem) or 'nenhum ainda'}. "
+                    "Use esse arquivo nas ferramentas de falas/render (Historia).")})
+            except Exception:
+                pass
+        if mem.get("acoes"):
+            ult = mem["acoes"][-8:]
+            msgs.append({"role": "system", "content": "Memória da sessão deste projeto — ações já feitas: " +
+                         "; ".join(f"{a.get('tool')}({json.dumps(a.get('args', {}), ensure_ascii=False)[:90]})" for a in ult)})
         msgs += body.get("messages", [])[-20:]
         results = []
-        for _ in range(5):
+        for _ in range(12):
             resp = provider_call(cfg, {"model": cfg["model"], "messages": msgs, "tools": TOOLS, "temperature": 0.4})
             msg = resp["choices"][0]["message"]
             calls = msg.get("tool_calls") or []
             if not calls:
-                return self.send_json({"reply": msg.get("content") or "", "tools": results})
+                mem["messages"] = (mem.get("messages", []) + body.get("messages", [])[-1:] +
+                                   [{"role": "assistant", "content": msg.get("content") or ""}])
+                mem["acoes"] = (mem.get("acoes", []) + [{"tool": t["name"], "args": t["args"], "resumo": str(t["result"])[:160]} for t in results])
+                save_memory(proj_key, mem)
+                return self.send_json({"reply": msg.get("content") or "", "tools": results, "projeto": proj_key})
             msgs.append(msg)
             for c in calls:
                 fn = c["function"]["name"]
@@ -898,7 +1012,11 @@ class Handler(BaseHTTPRequestHandler):
                 out = run_tool(fn, args)
                 results.append({"name": fn, "args": args, "result": out[:500]})
                 msgs.append({"role": "tool", "tool_call_id": c.get("id", fn), "content": out})
-        return self.send_json({"reply": "Limite de ferramentas atingido nesta rodada — peça para continuar.", "tools": results})
+        mem["messages"] = (mem.get("messages", []) + body.get("messages", [])[-1:] +
+                           [{"role": "assistant", "content": "Limite de ferramentas atingido nesta rodada — peça para continuar."}])
+        mem["acoes"] = (mem.get("acoes", []) + [{"tool": t["name"], "args": t["args"], "resumo": str(t["result"])[:160]} for t in results])
+        save_memory(proj_key, mem)
+        return self.send_json({"reply": "Limite de ferramentas atingido nesta rodada — peça para continuar.", "tools": results, "projeto": proj_key})
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@ FROM node:22-bookworm-slim
 
 ENV TZ=America/Sao_Paulo PYTHONUNBUFFERED=1 NODE_ENV=production \
     PORT=8787 HOST=0.0.0.0 \
-    RSMOTION_CONFIG=/app/public/dashboard-config.json \
+    RSMOTION_CONFIG=/app/public/dashboard-config.json REMOTION_CONCURRENCY=2 \
     HF_HOME=/app/.cache/huggingface XDG_CACHE_HOME=/app/.cache
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
