@@ -109,6 +109,7 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
   <span class="hint" id="saveState"></span>
   <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
     <span class="dot" id="provDot"></span><span class="hint" id="provStatus">provedor não configurado</span>
+    <button id="btnNewProjectTop" class="primary">+ Novo projeto</button>
     <button class="primary" id="btnExportOpen">Exportar</button>
   </div>
 </header>
@@ -116,7 +117,6 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
 <div id="work">
   <nav id="tools">
     <button data-pane="media" class="sel" title="Mídia"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></button>
-    <button data-pane="falas" title="Falas"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
     <button data-pane="persons" title="Personagens"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
     <button data-pane="cfg" title="Provedor"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </nav>
@@ -133,22 +133,18 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
         <button id="btnCancelSel">Cancelar</button>
       </div>
     </div>
-    <div class="pane" id="pane-falas" style="display:none">
-      <h3>Falas da timeline</h3>
+    <div class="pane" id="pane-persons" style="display:none">
+      <h3>Elenco — personagens</h3>
+      <label>Projeto (história) atual</label>
       <select id="lineFile"></select>
-      <div class="row"><button id="btnNewProj">Novo projeto de falas</button><button id="btnDelProj" style="color:var(--bad)">Excluir falas atuais</button></div>
+      <div class="row"><button id="btnNewProj">Novo projeto</button><button id="btnDelProj" style="color:var(--bad)">Excluir falas atuais</button></div>
       <div id="projForm" style="display:none">
         <input id="newProjName" placeholder="nome-do-projeto (ex.: misterio-casa)">
         <div class="row"><button class="primary" id="btnCreateProj">Criar projeto</button><button id="btnCancelProj">Cancelar</button></div>
       </div>
-      <div id="falaList"></div>
-      <div class="row"><button id="btnAddLine">+ Fala</button></div>
-      <p class="hint">Clique numa fala da lista ou da timeline para editar nas Propriedades.</p>
-    </div>
-    <div class="pane" id="pane-persons" style="display:none">
-      <h3>Elenco — personagens</h3>
       <div id="castList"></div>
       <div class="row"><button id="btnCastNew" class="primary">+ Novo personagem</button></div>
+      <div class="row" style="margin-top:14px"><button id="btnWipeAll" style="color:var(--bad)">Apagar tudo (manter personagens)</button></div>
       <p class="hint">Clique num personagem: prévia, voz e edição aparecem nas <b>Propriedades</b> (direita) — e o agente passa a saber que ele está selecionado.</p>
     </div>
     <div class="pane" id="pane-cfg" style="display:none">
@@ -189,31 +185,6 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
           <div id="vMeta" class="hint" style="white-space:pre-line;margin-bottom:8px"></div>
           <div class="row"><button class="primary" id="btnWatchVideo">Assistir no monitor</button><button id="btnConvertVideo">Converter p/ prévia 540p</button><button id="btnDelVideo" style="color:var(--bad)">Excluir vídeo</button></div>
           <div id="vMsg" class="hint"></div>
-        </div>
-        <div id="propFala">
-        <h3 style="font-size:11px;color:var(--mut);letter-spacing:.08em">FALA SELECIONADA</h3>
-        <div id="propEmpty" class="hint">Selecione um clipe na timeline ou uma fala na lista.</div>
-        <div id="propForm" style="display:none">
-          <label>Texto da fala</label>
-          <textarea id="pText" rows="3"></textarea>
-          <label>Quem fala (voz)</label>
-          <select id="pSpeaker"><option>beatriz</option><option>ernesto</option><option>clara</option><option>lia</option></select>
-          <label>Gesto</label>
-          <select id="pGesture"><option>wave</option><option>point</option><option>both</option><option>idle</option><option>cat</option></select>
-          <label>Volume da fala <span id="pVolVal">100%</span></label>
-          <input type="range" id="pVolume" min="0" max="150" value="100" style="margin:2px 0 8px">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-            <div><label>Fade entrada</label><select id="pFadeIn"><option value="0">sem</option><option value="0.25">0,25s</option><option value="0.5">0,5s</option><option value="1">1s</option></select></div>
-            <div><label>Fade saída</label><select id="pFadeOut"><option value="0">sem</option><option value="0.25">0,25s</option><option value="0.5">0,5s</option><option value="1">1s</option></select></div>
-          </div>
-          <label style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:12px"><input type="checkbox" id="pMuted" style="width:auto;margin:0"> Mutar esta fala</label>
-          <div class="hint" id="pMeta"></div>
-          <div class="row">
-            <button class="primary" id="btnApplyProp" style="flex:1">Aplicar e gerar vídeo</button>
-            <button id="btnSplitLine">Dividir no playhead</button>
-            <button id="btnDelLine" style="color:var(--bad)">Excluir fala</button>
-          </div>
-        </div>
         </div>
         <div id="propMusica" style="display:none">
           <h3 style="font-size:11px;color:var(--mut);letter-spacing:.08em">TRILHA DE MÚSICA</h3>
@@ -261,7 +232,11 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
           <label>Papel</label><input id="cPapel" placeholder="ex.: Vizinho pescador">
           <div class="row"><button class="primary" id="btnCastSave">Salvar personagem</button><button id="btnHearVoice">▶ Ouvir voz</button><button id="btnGenRig">Gerar rig animado</button><button id="btnCastDelete" style="color:var(--bad)">Excluir</button></div>
           <div id="castMsg" class="hint"></div>
-          <p class="hint">Salvo, o personagem aparece na hora em “Quem fala” nas histórias.</p>
+          <h3 style="font-size:11px;color:var(--mut);letter-spacing:.08em;margin-top:16px">FALAS DESTE PERSONAGEM NESTE PROJETO</h3>
+          <div id="charFalas"></div>
+          <div class="row"><button id="btnAddCharFala">+ Fala deste personagem</button><button id="btnSplitLine">Dividir no playhead</button></div>
+          <div class="row"><button class="primary" id="btnApplyProp" style="flex:1">Aplicar e gerar vídeo</button></div>
+          <div class="hint">Texto, gesto, volume, fades e mudo de cada fala — tudo junto do personagem. Aplicar salva, regenera a voz e renderiza.</div>
         </div>
         <h3 style="font-size:11px;color:var(--mut);letter-spacing:.08em;margin-top:18px">PROJETO</h3>
         <label>Arquivo de falas</label>
@@ -408,8 +383,11 @@ async function loadVideos(){
 $('btnRefresh').onclick=loadVideos;
 let selMode=false;const selSet=new Set();
 let delResolve=null;
-function askDelete(title,text){
-  return new Promise(res=>{delResolve=res;$('delTitle').textContent=title;$('delText').textContent=text;$('delModal').classList.add('on');});
+function askDelete(title,text,wipe){
+  return new Promise(res=>{delResolve=res;$('delTitle').textContent=title;$('delText').textContent=text;
+    $('delFull').style.display=wipe?'none':'';
+    $('delOnly').textContent=wipe?'Apagar tudo':'Só o vídeo';
+    $('delModal').classList.add('on');});
 }
 $('delCancel').onclick=()=>{$('delModal').classList.remove('on');delResolve&&delResolve(null);};
 $('delOnly').onclick=()=>{$('delModal').classList.remove('on');delResolve&&delResolve(false);};
@@ -467,7 +445,6 @@ $('btnWatchVideo').onclick=()=>{player.currentTime=0;player.play();};
 $('btnConvertVideo').onclick=()=>{if(curVideo)startJob('Converter prévia 540p','/api/converter',{arquivo:curVideo},()=>loadVideos());};
 function showProp(kind){
   $('propVideo').style.display=kind==='video'?'block':'none';
-  $('propFala').style.display=kind==='fala'?'block':'none';
   $('propPersonagem').style.display=kind==='personagem'?'block':'none';
   $('propMusica').style.display=kind==='musica'?'block':'none';
   document.querySelector('[data-tab="props"]').click();
@@ -589,8 +566,7 @@ function buildTimeline(){
     trk.appendChild(c);
   });
   drawWave();renderMusicTrack();
-  $('falaList').innerHTML=linesData.lines.map((l,i)=>`<div class="thumb" style="margin-bottom:6px;padding:7px 9px;${i===selIdx?'border-color:var(--acc)':''}" data-i="${i}"><b>${i+1}. ${l.speaker}</b> <span style="color:var(--mut)">${l.gesture}</span><div style="font-size:12px">${l.text}</div></div>`).join('');
-  document.querySelectorAll('#falaList .thumb').forEach(el=>el.onclick=()=>selectLine(+el.dataset.i,true));
+  renderCharFalas();
   movePlayhead();
 }
 function drawWave(){
@@ -614,29 +590,69 @@ $('ruler').onclick=e=>{
 };
 
 /* propriedades da fala */
+function syncCharFalas(){
+  if(!linesData)return;
+  document.querySelectorAll('#charFalas .charFala').forEach(row=>{
+    const i=+row.dataset.i;const l=linesData.lines[i];if(!l)return;
+    l.text=row.querySelector('.cf-text').value;
+    l.gesture=row.querySelector('.cf-gesto').value;
+    l.volume=+row.querySelector('.cf-vol').value/100;
+    l.fadeIn=+row.querySelector('.cf-fi').value;
+    l.fadeOut=+row.querySelector('.cf-fo').value;
+    l.muted=row.querySelector('.cf-mute').checked;
+  });
+}
+function renderCharFalas(){
+  const box=$('charFalas');if(!box)return;
+  if(!linesData||!selPersonagemId){box.innerHTML='<div class="hint">Selecione um personagem para ver e editar as falas dele.</div>';return;}
+  const mine=linesData.lines.map((l,i)=>({l,i})).filter(x=>x.l.speaker===selPersonagemId);
+  box.innerHTML=mine.length?mine.map(({l,i})=>`
+    <div class="charFala" data-i="${i}" style="border:1px solid ${i===selIdx?'var(--acc)':'var(--line)'};border-radius:8px;padding:7px 9px;margin-bottom:7px;cursor:pointer;background:${i===selIdx?'var(--panel3)':'transparent'}">
+      <div class="row" style="margin:0">
+        <b style="font-size:11px">${i+1}.</b>
+        <input class="cf-text" value="${(l.text||'').replace(/"/g,'&quot;')}" style="flex:1;margin:0">
+        <select class="cf-gesto" style="width:88px;margin:0">${['wave','point','both','idle','cat'].map(g=>`<option ${g===l.gesture?'selected':''}>${g}</option>`).join('')}</select>
+        <button class="cf-del" title="Excluir fala" style="color:var(--bad);padding:3px 8px">✕</button>
+      </div>
+      <div class="row" style="margin:5px 0 0">
+        <span class="hint">Vol</span>
+        <input type="range" class="cf-vol" min="0" max="150" value="${Math.round((l.volume??1)*100)}" style="flex:1;margin:0">
+        <span class="hint cf-volval">${Math.round((l.volume??1)*100)}%</span>
+        <select class="cf-fi" style="width:64px;margin:0" title="Fade entrada">${[0,0.25,0.5,1].map(v=>`<option value="${v}" ${(l.fadeIn||0)==v?'selected':''}>in ${v||'—'}</option>`).join('')}</select>
+        <select class="cf-fo" style="width:64px;margin:0" title="Fade saída">${[0,0.25,0.5,1].map(v=>`<option value="${v}" ${(l.fadeOut||0)==v?'selected':''}>out ${v||'—'}</option>`).join('')}</select>
+        <label style="display:flex;gap:4px;align-items:center;font-size:11px;color:var(--mut)"><input type="checkbox" class="cf-mute" style="width:auto;margin:0" ${l.muted?'checked':''}> mudo</label>
+      </div>
+    </div>`).join('')
+    :'<div class="hint">Este personagem ainda não fala neste projeto. Use “+ Fala deste personagem”.</div>';
+  box.querySelectorAll('.charFala').forEach(row=>{
+    const i=+row.dataset.i;
+    row.addEventListener('click',e=>{if(e.target.closest('input,select,button'))return;selectLine(i,false);});
+    row.querySelector('.cf-del').onclick=e=>{e.stopPropagation();deleteLine(i);};
+    row.querySelector('.cf-vol').oninput=e=>{row.querySelector('.cf-volval').textContent=e.target.value+'%';markDirty();};
+    row.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',markDirty));
+  });
+}
+function deleteLine(i){
+  syncCharFalas();
+  if(!linesData||i<0||i>=linesData.lines.length)return;
+  linesData.lines.splice(i,1);
+  if(selIdx>=linesData.lines.length)selIdx=linesData.lines.length-1;
+  markDirty();buildTimeline();
+}
 function selectLine(i,seek){
-  selIdx=i;const l=linesData.lines[i];
-  $('propEmpty').style.display='none';$('propForm').style.display='block';
-  $('pText').value=l.text;
-  if(![...$('pSpeaker').options].some(o=>o.value===l.speaker)){const o=document.createElement('option');o.value=l.speaker;o.textContent=l.speaker;$('pSpeaker').appendChild(o);}
-  $('pSpeaker').value=l.speaker;$('pGesture').value=l.gesture;
-  $('pVolume').value=Math.round((l.volume??1)*100);$('pVolVal').textContent=$('pVolume').value+'%';
-  $('pFadeIn').value=String(l.fadeIn||0);$('pFadeOut').value=String(l.fadeOut||0);$('pMuted').checked=!!l.muted;
-  $('pMeta').textContent=`início ${fmtT(l.startFrame/30)} · duração ${(l.durFrames/30).toFixed(1)}s`;
-  showProp('fala');
-  buildTimeline();
+  syncCharFalas();
+  selIdx=i;const l=linesData.lines[i];if(!l)return;
+  if(CASTREG[l.speaker])fillCastForm(l.speaker);
+  else{showProp('personagem');renderCharFalas();}
   if(seek){player.currentTime=l.startFrame/30;movePlayhead();}
 }
 function applyProps(){
-  if(selIdx<0)return;const l=linesData.lines[selIdx];
-  l.text=$('pText').value;l.speaker=$('pSpeaker').value;l.gesture=$('pGesture').value;
-  l.volume=+$('pVolume').value/100;l.fadeIn=+$('pFadeIn').value;l.fadeOut=+$('pFadeOut').value;l.muted=$('pMuted').checked;
-  markDirty();selectLine(selIdx,false);
+  syncCharFalas();
+  markDirty();buildTimeline();
 }
 const COMP_BY_FILE={'elenco-final.json':'ElencoVideo','elenco-test.json':'ElencoTest','beatriz-test.json':'BeatrizTest','lineup-test.json':'LineupTest'};
 function compForFile(){return COMP_BY_FILE[$('lineFile').value]||'Historia';}
 async function applyAndGenerate(){
-  if(selIdx<0)return;
   applyProps();
   try{await saveLines();}catch(e){$('lineMsg').innerHTML='<span class="err">'+e.message+'</span>';return;}
   startJob('Regenerar áudio','/api/regen',{file:$('lineFile').value},()=>{
@@ -646,9 +662,6 @@ async function applyAndGenerate(){
   });
 }
 $('btnApplyProp').onclick=applyAndGenerate;
-$('pText').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))applyAndGenerate();});
-$('btnDelLine').onclick=()=>{if(selIdx<0)return;linesData.lines.splice(selIdx,1);selIdx=-1;$('propForm').style.display='none';$('propEmpty').style.display='block';markDirty();buildTimeline();};
-$('pVolume').oninput=e=>{$('pVolVal').textContent=e.target.value+'%';};
 $('btnSplitLine').onclick=()=>{
   if(selIdx<0||!linesData)return;const l=linesData.lines[selIdx];
   const t=player.currentTime,start=l.startFrame/30,dur=l.durFrames/30;
@@ -662,7 +675,7 @@ $('btnSplitLine').onclick=()=>{
 };
 document.addEventListener('keydown',e=>{
   if((e.key==='Delete'||e.key==='Backspace')&&selIdx>=0&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
-    e.preventDefault();$('btnDelLine').click();
+    e.preventDefault();deleteLine(selIdx);
   }
 });
 function markDirty(){$('saveState').textContent='● alterações não salvas';$('saveState').style.color='var(--acc)';}
@@ -682,7 +695,7 @@ async function loadLines(){
   if(!f){
     linesData=null;selIdx=-1;
     $('trkFalas').innerHTML='';
-    $('falaList').innerHTML='<div class="hint">Nenhum arquivo de falas no projeto. Crie um novo projeto acima.</div>';
+    $('charFalas').innerHTML='<div class="hint">Nenhum arquivo de falas no projeto. Crie um novo projeto acima.</div>';
     $('projName').textContent='sem projeto';$('projFile').textContent='—';
     drawWave();renderMusicTrack();return;
   }
@@ -691,7 +704,7 @@ async function loadLines(){
   }catch(e){
     linesData=null;selIdx=-1;
     $('trkFalas').innerHTML='';
-    $('falaList').innerHTML='<div class="hint">“'+f+'” não existe mais (foi apagado). Escolha outro arquivo acima ou crie um novo projeto.</div>';
+    $('charFalas').innerHTML='<div class="hint">“'+f+'” não existe mais (foi apagado). Escolha outro arquivo acima ou crie um novo projeto.</div>';
     $('projName').textContent=f;$('projFile').textContent='arquivo excluído';
     drawWave();renderMusicTrack();return;
   }
@@ -702,6 +715,12 @@ async function loadLines(){
   selIdx=-1;buildTimeline();markClean();
 }
 $('btnNewProj').onclick=()=>{const p=$('projForm');p.style.display=p.style.display==='none'?'block':'none';$('newProjName').focus();};
+$('btnNewProjectTop').onclick=()=>{
+  document.querySelector('[data-pane="persons"]').click();
+  $('projForm').style.display='block';
+  $('newProjName').focus();
+  $('pane-persons').scrollTop=0;
+};
 $('btnCancelProj').onclick=()=>{$('projForm').style.display='none';};
 $('btnCreateProj').onclick=async()=>{
   const nome=$('newProjName').value.trim();
@@ -712,6 +731,15 @@ $('btnCreateProj').onclick=async()=>{
     hideLoader();$('projForm').style.display='none';$('newProjName').value='';
     await loadLineFiles();$('lineFile').value=r.file;await loadLines();
   }catch(e){hideLoader();$('lineMsg').innerHTML='<span class="err">'+e.message+'</span>';}
+};
+$('btnWipeAll').onclick=async()=>{
+  const ok=await askDelete('Apagar tudo e recomeçar','Apaga TODOS os vídeos e todos os projetos de falas/voz. Os PERSONAGENS ficam.',true);
+  if(ok===null)return;
+  showLoader('Apagando tudo','vídeos e falas/voz… personagens ficam.');
+  try{
+    await api('/api/limpar-tudo',{method:'POST',body:JSON.stringify({})});
+    hideLoader();location.reload();
+  }catch(e){hideLoader();$('castMsg').innerHTML='<span class="err">'+e.message+'</span>';}
 };
 $('btnDelProj').onclick=async()=>{
   const f=$('lineFile').value;if(!f)return;
@@ -725,14 +753,16 @@ $('btnDelProj').onclick=async()=>{
   }catch(e){hideLoader();$('lineMsg').innerHTML='<span class="err">'+e.message+'</span>';}
 };
 $('lineFile').onchange=loadLines;
-$('btnAddLine').onclick=()=>{
-  if(!linesData)return;
+$('btnAddCharFala').onclick=()=>{
+  if(!linesData||!selPersonagemId)return;
+  syncCharFalas();
   const last=linesData.lines[linesData.lines.length-1];
   const start=last?last.startFrame+last.durFrames:24;
-  linesData.lines.push({speaker:SPEAKERS[0]||'beatriz',text:'nova fala',gesture:'wave',startFrame:start,durFrames:90,audSec:3,words:[],amps:[]});
+  linesData.lines.push({speaker:selPersonagemId,text:'nova fala',gesture:'wave',startFrame:start,durFrames:90,audSec:3,words:[],amps:[],volume:1,fadeIn:0,fadeOut:0,muted:false});
   linesData.totalSec=(start+90)/30+1;markDirty();buildTimeline();selectLine(linesData.lines.length-1,false);
 };
 async function saveLines(){
+  syncCharFalas();
   const payload={file:$('lineFile').value,music:musicState,tracks:tracksState,lines:linesData.lines.map(l=>({speaker:l.speaker,text:l.text,gesture:l.gesture,startFrame:l.startFrame,durFrames:l.durFrames,volume:l.volume??1,fadeIn:l.fadeIn||0,fadeOut:l.fadeOut||0,muted:!!l.muted}))};
   await api('/api/lines',{method:'POST',body:JSON.stringify(payload)});markClean();
 }
@@ -889,9 +919,6 @@ drawPreview();
 function fillSpeakerSelects(){
   const ids=Object.keys(CASTREG).filter(id=>CASTREG[id].tipo!=='animal'&&!(CASTREG[id].visual&&CASTREG[id].visual.gato));
   if(ids.length)SPEAKERS=ids;
-  const cur=$('pSpeaker').value;
-  $('pSpeaker').innerHTML=SPEAKERS.map(id=>`<option value="${id}">${(CASTREG[id]||{}).nome||id}</option>`).join('');
-  if(cur&&SPEAKERS.includes(cur))$('pSpeaker').value=cur;
 }
 function renderCastList(){
   $('castList').innerHTML=Object.entries(CASTREG).map(([id,p])=>{
@@ -903,6 +930,7 @@ function renderCastList(){
   document.querySelectorAll('#castList .hear').forEach(b=>b.onclick=e=>{e.stopPropagation();fillCastForm(b.dataset.hid);hearVoice(b.dataset.hid);});
 }
 function fillCastForm(id){
+  syncCharFalas();
   editingId=id;const p=CASTREG[id];if(!p)return;
   if(selPersonagemId!==id){selPersonagemId=id;const b=document.createElement('div');b.className='tool';b.textContent='Personagem selecionado: '+p.nome+' — o que você pedir vale para ele (ou crie um novo no formulário).';$('chat').appendChild(b);}
   $('castFormTitle').textContent='Editar: '+p.nome;
@@ -912,7 +940,7 @@ function fillCastForm(id){
   $('cEstilo').value=ap.estiloCabelo||'short';$('cVoz').value=(p.voz&&p.voz.edge)||'pt-BR-FranciscaNeural';$('cPapel').value=p.papel||'';
   $('cVestido').checked=!!(p.visual&&p.visual.vestido);
   $('cTipo').value=p.tipo||((p.visual&&p.visual.gato)?'animal':'humano');
-  drawPreview();showProp('personagem');$('rbody').scrollTop=0;loadRigPreview(id);
+  drawPreview();showProp('personagem');$('rbody').scrollTop=0;renderCharFalas();loadRigPreview(id);
 }
 function clearCastForm(){editingId='';selPersonagemId='';$('castFormTitle').textContent='Novo personagem';['cId','cNome','cPapel'].forEach(i=>$(i).value='');$('cBarba').checked=false;$('cVestido').checked=false;$('cTipo').value='humano';$('castMsg').textContent='';stopRigAnim();$('rigPreview').style.display='none';$('rigBtns').style.display='none';$('castPreview').style.display='block';drawPreview();showProp('personagem');$('rbody').scrollTop=0;}
 function animalSVG(d,h){

@@ -827,6 +827,30 @@ class Handler(BaseHTTPRequestHandler):
                 if r.returncode != 0:
                     return self.send_json({"error": (r.stdout + r.stderr)[-600:]}, 500)
                 return self.send_json({"ok": True, "msg": f"rig gerado: public/rigs/{pid}.json"})
+            if path == "/api/limpar-tudo":
+                apagados = []
+                for d in (ROOT / "outputs", ROOT / "exports"):
+                    if d.exists():
+                        for p in d.glob("*.mp4"):
+                            p.unlink(); apagados.append(p.name)
+                for fp in sorted(DATA_DIR.glob("*.json")):
+                    if not is_line_file(fp.name):
+                        continue
+                    try:
+                        d = json.loads(fp.read_text())
+                    except Exception:
+                        continue
+                    ln = d.get("lines") if isinstance(d, dict) else None
+                    if not isinstance(ln, list) or (ln and not (isinstance(ln[0], dict) and "speaker" in ln[0] and "text" in ln[0])):
+                        continue
+                    stem = fp.name[:-5]
+                    fp.unlink(); apagados.append(fp.name)
+                    wav = PUBLIC / AUDIO_FILE.get(fp.name, stem + ".wav")
+                    if wav.exists():
+                        wav.unlink(); apagados.append(wav.name)
+                for d in PUBLIC.glob("_*tmp"):
+                    shutil.rmtree(d, ignore_errors=True)
+                return self.send_json({"ok": True, "apagados": apagados})
             if path == "/api/chat":
                 return self.chat()
             return self.send_json({"error": "rota não encontrada"}, 404)
