@@ -16,7 +16,7 @@ const DATA = dialogo2Data as unknown as {totalSec: number; totalFrames: number; 
 
 const CHARS = {beatriz: getPersonagem('beatriz')!, lia: getPersonagem('lia')!, ernesto: getPersonagem('ernesto')!};
 const METAS = {beatriz: beatrizMeta as unknown as CharMeta, lia: liaMeta as unknown as CharMeta, ernesto: ernestoMeta as unknown as CharMeta};
-const POS_X: Record<string, number> = {beatriz: 405, lia: 825, ernesto: 1245};
+const POS_X: Record<string, number> = {beatriz: 420, lia: 795, ernesto: 1185};
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const smooth = (x: number) => { const t = clamp01(x); return t * t * (3 - 2 * t); };
 
@@ -69,13 +69,13 @@ export const BiduCartoon: React.FC = () => {
   const breathe = (ph: number) => 1 + Math.sin(frame * 0.045 + ph) * 0.007;
   const sway = (ph: number) => Math.sin(frame * 0.04 + ph) * 1.1;
 
-  const panFor = (id: string) => (id === 'beatriz' ? -28 : id === 'ernesto' ? 30 : 4);
+  const panFor = (id: string) => (id === 'beatriz' ? -18 : id === 'ernesto' ? 20 : 2);
   let pan = panFor(lines[0].speaker);
   for (let i = 0; i <= curIdx && i < lines.length; i++) {
     const s = lines[i].startFrame;
     pan = interpolate(frame, [s - 15, s + 15], [i === 0 ? panFor(lines[0].speaker) : panFor(lines[i - 1].speaker), panFor(lines[i].speaker)], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   }
-  const pushIn = 1 + 0.04 * (frame / DATA.totalFrames);
+  const pushIn = 1.08 + 0.06 * (frame / DATA.totalFrames);
   const titleO = interpolate(frame, [80, 108], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
   const sp = CHARS[line.speaker as keyof typeof CHARS];
@@ -129,15 +129,15 @@ export const BiduCartoon: React.FC = () => {
         </svg>
 
         <div style={{position: 'absolute', left: dogX, bottom: 176 + dogHopY, transform: 'translateX(-50%)'}}>
-          <SlicedCharacter name="bidu-cn" meta={biduMeta as unknown as CharMeta} height={300} frame={frame} gesture={revealT > 0.3 ? 'wave' : 'idle'} />
+          <SlicedCharacter name="bidu-cn" meta={biduMeta as unknown as CharMeta} height={285} frame={frame} gesture={revealT > 0.3 ? 'wave' : 'idle'} />
         </div>
         <svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}>
           <RoseBush />
         </svg>
 
-        {castAt('beatriz', 560, 2, -150, 0)}
-        {castAt('lia', 430, 12, 0, 2)}
-        {castAt('ernesto', 560, 22, 150, 4)}
+        {castAt('beatriz', 640, 2, -150, 0)}
+        {castAt('lia', 400, 12, 0, 2)}
+        {castAt('ernesto', 610, 22, 150, 4)}
       </div>
 
       <div style={{position: 'absolute', top: 44, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: titleO}}>

@@ -10,3 +10,5 @@ Regras de consistência (mesmo estilo p/ todo o elenco, sem exceção):
    se um destoar (contorno fino, rosto realista), regenerar só esse.
 5. Animal/objeto do elenco entra com o mesmo sufixo de estilo.
 Elenco travado: beatriz-cn, ernesto-cn, lia-cn, bidu-cn (public/chars/).
+
+Proporções de cena (1080p, chão y=904): adulta 640px, idoso 610px, criança ~62% da adulta (400px), cão sentado ~285px (cabeça ≈ altura do queixo da criança). Medir headFrac de cada sprite (meta.json: 0.35-0.50 na família cartoon) e conferir lado a lado ANTES de fatiar; personagem falando precisa de boca visível na geração.
