@@ -182,266 +182,122 @@
   }
  ],
  "binds": {
-  "r3_15": [
-   "pelvis"
-  ],
-  "r2_1": [
-   "pelvis"
-  ],
-  "r1_14": [
+  "r1_1": [
+   "head",
    "torso"
-  ],
-  "r1_3": [
-   "torso"
-  ],
-  "r1_15": [
-   "torso"
-  ],
-  "r1_17": [
-   "torso"
-  ],
-  "r1_4": [
-   "torso"
-  ],
-  "r1_8": [
-   "torso"
-  ],
-  "r1_11": [
-   "torso"
-  ],
-  "r1_13": [
-   "torso"
-  ],
-  "r1_2": [
-   "torso"
-  ],
-  "r1_6": [
-   "torso"
-  ],
-  "r1_12": [
-   "torso"
-  ],
-  "r1_16": [
-   "torso"
-  ],
-  "r1_5": [
-   "torso"
-  ],
-  "r1_7": [
-   "torso"
-  ],
-  "r0_28": [
-   "arm_fore_R"
-  ],
-  "r0_6": [
-   "arm_fore_L"
-  ],
-  "r0_17": [
-   "arm_fore_L"
-  ],
-  "r0_33": [
-   "arm_fore_R"
-  ],
-  "r0_7": [
-   "arm_fore_L"
-  ],
-  "r0_35": [
-   "arm_fore_R"
-  ],
-  "r0_3": [
-   "shin_L"
-  ],
-  "r0_1": [
-   "shin_R"
-  ],
-  "r0_9": [
-   "hand_L"
-  ],
-  "r0_36": [
-   "hand_R"
-  ],
-  "r0_18": [
-   "arm_fore_L"
-  ],
-  "r0_30": [
-   "arm_fore_R"
-  ],
-  "r0_4": [
-   "shin_L"
-  ],
-  "r0_2": [
-   "shin_R"
-  ],
-  "r0_26": [
-   "arm_fore_R"
-  ],
-  "r0_20": [
-   "hand_L"
-  ],
-  "r0_31": [
-   "hand_R"
-  ],
-  "r0_13": [
-   "arm_fore_L"
-  ],
-  "r0_32": [
-   "arm_fore_R"
-  ],
-  "r0_5": [
-   "arm_fore_L"
-  ],
-  "r0_22": [
-   "arm_fore_R"
-  ],
-  "r0_24": [
-   "arm_fore_R"
-  ],
-  "r0_11": [
-   "arm_fore_L"
-  ],
-  "r0_15": [
-   "arm_fore_L"
-  ],
-  "r0_8": [
-   "arm_fore_L"
-  ],
-  "r0_34": [
-   "arm_fore_R"
-  ],
-  "r10_4": [
-   "foot_L"
   ],
   "r10_2": [
-   "foot_R"
-  ],
-  "r10_3": [
-   "foot_L"
-  ],
-  "r0_19": [
-   "arm_fore_L"
-  ],
-  "r10_1": [
-   "foot_R"
-  ],
-  "r0_29": [
-   "arm_fore_R"
-  ],
-  "r14_1": [
-   "shin_R"
-  ],
-  "r14_2": [
+   "foot_L",
    "shin_L"
   ],
+  "r10_1": [
+   "foot_R",
+   "shin_R"
+  ],
+  "r2_1": [
+   "pelvis",
+   "torso",
+   "leg_upper_L",
+   "leg_upper_R"
+  ],
+  "r0_3": [
+   "hand_L",
+   "arm_fore_L"
+  ],
+  "r0_4": [
+   "hand_R",
+   "arm_fore_R"
+  ],
+  "r0_2": [
+   "shin_L",
+   "leg_upper_L",
+   "foot_L"
+  ],
+  "r0_1": [
+   "shin_R",
+   "leg_upper_R",
+   "foot_R"
+  ],
   "r14_3": [
+   "torso",
+   "pelvis",
+   "head",
+   "arm_upper_L",
+   "arm_upper_R"
+  ],
+  "r0_5": [
+   "torso",
+   "pelvis",
+   "head",
+   "arm_upper_L",
+   "arm_upper_R"
+  ],
+  "r14_1": [
+   "shin_R",
+   "leg_upper_R",
+   "foot_R"
+  ],
+  "r14_2": [
+   "shin_L",
+   "leg_upper_L",
+   "foot_L"
+  ],
+  "r0_8": [
+   "head",
    "torso"
-  ],
-  "r0_21": [
-   "arm_upper_R"
-  ],
-  "r0_23": [
-   "arm_upper_R"
-  ],
-  "r0_25": [
-   "arm_upper_R"
-  ],
-  "r0_27": [
-   "arm_upper_R"
-  ],
-  "r0_37": [
-   "torso"
-  ],
-  "r0_10": [
-   "arm_upper_L"
-  ],
-  "r0_12": [
-   "arm_upper_L"
-  ],
-  "r0_14": [
-   "arm_upper_L"
-  ],
-  "r0_16": [
-   "arm_upper_L"
-  ],
-  "r3_16": [
-   "head"
-  ],
-  "r3_1": [
-   "head"
-  ],
-  "r0_41": [
-   "head"
-  ],
-  "r1_9": [
-   "head"
-  ],
-  "r1_1": [
-   "head"
-  ],
-  "r1_10": [
-   "head"
-  ],
-  "r14_7": [
-   "head"
-  ],
-  "r14_4": [
-   "head"
-  ],
-  "r0_38": [
-   "head"
-  ],
-  "r0_39": [
-   "head"
-  ],
-  "r9_1": [
-   "head"
-  ],
-  "r0_42": [
-   "head"
-  ],
-  "r14_5": [
-   "head"
-  ],
-  "r14_6": [
-   "head"
-  ],
-  "r8_1": [
-   "head"
-  ],
-  "r0_40": [
-   "head"
-  ],
-  "r6_1": [
-   "head"
   ],
   "r6_4": [
-   "head"
+   "head",
+   "torso"
+  ],
+  "r6_5": [
+   "head",
+   "torso"
   ],
   "r6_3": [
-   "head"
+   "head",
+   "torso"
   ],
-  "r6_2": [
-   "head"
+  "r14_5": [
+   "head",
+   "torso"
   ],
-  "r3_28": [
-   "head"
+  "r14_4": [
+   "head",
+   "torso"
   ],
-  "r3_29": [
-   "head"
+  "r0_7": [
+   "head",
+   "torso"
   ],
-  "r3_30": [
-   "head"
+  "r0_6": [
+   "head",
+   "torso"
   ],
-  "r3_27": [
-   "head"
+  "r9_1": [
+   "head",
+   "torso"
   ],
-  "r3_31": [
-   "head"
+  "r8_1": [
+   "head",
+   "torso"
+  ],
+  "r3_3": [
+   "head",
+   "torso"
+  ],
+  "r3_4": [
+   "head",
+   "torso"
+  ],
+  "r3_2": [
+   "head",
+   "torso"
   ]
  },
  "mouth_parts": [
   "r8_1",
-  "r9_1",
-  "r3_31"
+  "r9_1"
  ],
  "H": 7.09,
  "headFrac": 0.547

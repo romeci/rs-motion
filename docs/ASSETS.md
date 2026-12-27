@@ -159,6 +159,12 @@ fatiar em peças animáveis:
   flap = escala Y da malha pela amplitude RMS da fala. Olhos: **arco alto
   na franja é sobrancelha, não olho fechado** (olho fechado fica na linha
   dos olhos, ≥0,28 da altura do rosto); sobrancelha conta separado.
+- **Beatriz final = imagem gerada + skinning suave** (`--nosplit` +
+  `tools/reweight.py`): malha única por região de cor (sem cortes nos
+  joints), pesos LBS por distância aos segmentos dos ossos candidatos da
+  zona, pupila/esclera sintéticas concêntricas na camada da frente.
+  Peças rígidas fatiadas e o SVG autorado foram abandonados (emendas/
+  fios e visual de boneco); a imagem segue como arte final.
 - Avaliado e **rejeitado**: pack CC0 modular do OpenGameArt (sprites de jogo
   brancos/genéricos em canvas 2048, frames laterais) — arte inferior ao
   gerado e sem leitura de identidade. Kenney 3D também fora (visual Blender).

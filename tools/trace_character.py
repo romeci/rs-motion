@@ -31,6 +31,8 @@ def main():
     ap.add_argument("--image", required=True)
     ap.add_argument("--name", required=True)
     ap.add_argument("--dog", action="store_true")
+    ap.add_argument("--nosplit", action="store_true",
+                    help="sem cortes nos joints: malha por região + skinning suave (reweight.py)")
     ap.add_argument("--age", choices=["adulto", "idoso", "jovem", "crianca", "chibi"], default="adulto",
                     help="faixa etária p/ validar proporção da cabeça")
     ap.add_argument("--k", type=int, default=18)
@@ -346,16 +348,24 @@ def main():
             _ca = cv2.contourArea(cnt)
             if _ca < 0.00025 * (bot - top) * (right - left):
                 continue
-            approx = cv2.approxPolyDP(cnt, 2.2, True).reshape(-1, 2)
-            if len(approx) >= 3:
-                raw_polys.append(([[float(p[0]), float(p[1])] for p in approx], hex_c, li))
+            # dilata 3px: simplificação independente de cada contorno abre
+            # rachaduras entre regiões vizinhas — overlap cobre as frestas
+            _cm = np.zeros(label_img.shape, np.uint8)
+            cv2.drawContours(_cm, [cnt], -1, 255, -1)
+            _cm = cv2.dilate(_cm, np.ones((3, 3), np.uint8), iterations=9)
+            _dcs, _ = cv2.findContours(_cm, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            for _dc in _dcs:
+                approx = cv2.approxPolyDP(_dc, 2.2, True).reshape(-1, 2)
+                if len(approx) >= 3:
+                    raw_polys.append(([[float(p[0]), float(p[1])] for p in approx], hex_c, li))
     _pupil_boxes = []
     if not args.dog:
         # pupilas sintéticas: componentes escuros erodidos na caixa do rosto
         # (erosão rompe a ligação pupila-franja e separa o disco da pupila)
         _fmask = np.zeros(alpha.shape, bool); _fmask[max(0, hy0 - 6):hy1 + 7, max(0, hx0 - 6):hx1 + 7] = True
         _darkf = (arr[:, :, :3].astype(int).sum(axis=2) < 300) & alpha & _fmask
-        _er = cv2.erode(_darkf.astype(np.uint8), np.ones((3, 3), np.uint8))
+        _er = cv2.erode(_darkf.astype(np.uint8), np.ones((3, 3), np.uint8), iterations=2)
+        _er = cv2.dilate(_er, np.ones((3, 3), np.uint8), iterations=1)
         _nnd, _ld, _std, _ctd = cv2.connectedComponentsWithStats(_er, connectivity=8)
         _dark_li = int(np.argmin(centers.sum(axis=1)))
         for _i in range(1, _nnd):
@@ -366,12 +376,28 @@ def main():
             if not (_cx0 >= _fx0 and _cx0 + _cw <= _fx1 and _cw < 0.35 * (hx1 - hx0) and _ch < 0.35 * (hy1 - hy0)):
                 continue  # rede cabelo/franja, não pupila
             _pupil_boxes.append((_cx0, _cy0, _cx0 + _cw, _cy0 + _ch))
-            _reg = ((_ld == _i).astype(np.uint8)) * 255
-            _cnts2, _ = cv2.findContours(_reg, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-            for _cnt2 in _cnts2:
-                _ap2 = cv2.approxPolyDP(_cnt2, 2.2, True).reshape(-1, 2)
-                if len(_ap2) >= 3:
-                    raw_polys.append(([[float(p[0]), float(p[1])] for p in _ap2], "#0A0A0A", _dark_li))
+            # círculo centrado na ESCLERA correspondente (centroide escuro é
+            # viesado pelos cílios p/ cima-fora); raio = 0,40*largura da esclera
+            _pcx, _pcy = float(_ctd[_i][0]), float(_ctd[_i][1])
+            _pr = max(6.0, _cw * 0.41)
+            _wm = (arr[:, :, :3].astype(int).sum(axis=2) > 680) & alpha & _fmask
+            _nnw, _lw, _stw, _ctw = cv2.connectedComponentsWithStats(_wm.astype(np.uint8), connectivity=8)
+            _best = None
+            for _j in range(1, _nnw):
+                if _stw[_j][4] >= 500 and 50 <= _stw[_j][2] <= 180:
+                    _dd = math.hypot(float(_ctw[_j][0]) - _pcx, float(_ctw[_j][1]) - _pcy)
+                    if _best is None or _dd < _best[0]:
+                        _best = (_dd, float(_ctw[_j][0]), float(_ctw[_j][1]), int(_stw[_j][2]),
+                                 (int(_stw[_j][0]), int(_stw[_j][1]), int(_stw[_j][2]), int(_stw[_j][3])))
+            if _best is not None and _best[0] < 0.35 * (hx1 - hx0):
+                _sb = _best[4]
+                _pcx, _pcy, _pr = _sb[0] + _sb[2] / 2, _sb[1] + _sb[3] / 2, max(6.0, _sb[2] * 0.38)
+            _circ = [[_pcx + _pr * math.cos(2 * math.pi * _k / 24), _pcy + _pr * math.sin(2 * math.pi * _k / 24)] for _k in range(24)]
+            raw_polys.append((_circ, "#0A0A0A", _dark_li))
+            # esclera sintética concêntrica (anel real triangula com buraco)
+            _sr = _pr * 1.45
+            _scirc = [[_pcx + _sr * math.cos(2 * math.pi * _k / 24), _pcy + _sr * math.sin(2 * math.pi * _k / 24)] for _k in range(24)]
+            raw_polys.append((_scirc, "#FFFFFF", int(np.argmax(centers.sum(axis=1)))))
     def _clip_half(poly, P, n, keep_neg):
         def sd(p): return (p[0] - P[0]) * n[0] + (p[1] - P[1]) * n[1]
         def inside(p): return sd(p) <= 1e-9 if keep_neg else sd(p) >= -1e-9
@@ -424,6 +450,8 @@ def main():
         _split_lines.append(([cx_px, sh_y + 0.08 * (bot - top)], (0.0, 1.0), "outer", 0.03 * (bot - top)))
         _core_lo = min(shoulder_x.values()) + 0.10 * (right - left)
         _core_hi = max(shoulder_x.values()) - 0.10 * (right - left)
+        if args.nosplit:
+            _split_lines = []
         for _P, _n, _kind, _ov in _split_lines:
             _new = []
             for _poly, _hex, _li in raw_polys:
@@ -467,7 +495,15 @@ def main():
             _in_core_drop = shoulder_x.get("L", 0) + 0.06 * (right - left) <= cen[0] <= shoulder_x.get("R", 1 << 30) - 0.06 * (right - left)
             if cen[1] >= sh_y and not _in_core_drop:
                 continue
-            if any(_x0 - 4 <= cen[0] <= _x1 + 4 and _y0 - 4 <= cen[1] <= _y1 + 4 for _x0, _y0, _x1, _y1 in _pupil_boxes):
+            if any(approx[:, 0].max() >= _x0 - 12 and approx[:, 0].min() <= _x1 + 12
+                   and approx[:, 1].max() >= _y0 - 12 and approx[:, 1].min() <= _y1 + 12
+                   for _x0, _y0, _x1, _y1 in _pupil_boxes):
+                continue
+        # esclera real (branco) na pupila: anel triangula com buraco — fora (sintética cobre)
+        if not args.dog and li == int(np.argmax(centers.sum(axis=1))) and hex_c != "#FFFFFF":
+            if any(approx[:, 0].max() >= _x0 - 12 and approx[:, 0].min() <= _x1 + 12
+                   and approx[:, 1].max() >= _y0 - 12 and approx[:, 1].min() <= _y1 + 12
+                   for _x0, _y0, _x1, _y1 in _pupil_boxes):
                 continue
         d = "M " + " L ".join(f"{p[0]:.1f} {p[1]:.1f}" for p in approx) + " Z"
         parts.append(f'<path id="{pid}" d="{d}" fill="{hex_c}" stroke="none"/>')
@@ -489,13 +525,14 @@ def main():
             _leg_side = "L" if abs(cen[0] - leg_cx.get("L", 0)) < abs(cen[0] - leg_cx.get("R", 1 << 30)) else "R"
             _leg_zone = (cen[1] > hip_y and _btop >= hip_y - 0.05 * (bot - top) and _bw < 0.22 * (right - left)
                          and abs(cen[0] - leg_cx[_leg_side]) < 0.10 * (right - left))
-            _skin_any = float(np.linalg.norm(centers[li].astype(float) - _skincol)) < 110
+            _skin_any = float(np.linalg.norm(centers[li].astype(float) - _skincol)) < 150
             _hairfill = float(centers[li].sum()) < 220 and not _skin_any
+            _dressfill = not _skin_any and float(centers[li].sum()) >= 220
             if cen[1] < neck_y:
                 # rosto/cabelo alto: TUDO no osso da cabeça (senão pupila e
                 # sobrancelha giram separadas na inclinação)
                 cand_segs = [b for b in bone_segs if b[0] == "head"] or _nonarm
-            elif cen[1] < sh_y or _in_core:
+            elif cen[1] < sh_y or (_in_core and not _skin_any):
                 cand_segs = _nonarm
             elif _leg_zone:
                 _K, _kn = knee_line[_leg_side]
@@ -510,14 +547,17 @@ def main():
             elif _hairfill:
                 # mecha de cabelo abaixo do queixo: pendura no torso, nunca no braço
                 cand_segs = _nonarm
+            elif _dressfill:
+                # tecido do vestido: corpo sempre, nunca braço/mão (sem spike)
+                cand_segs = [b for b in bone_segs if b[0] in ("torso", "pelvis")] or _nonarm
             else:
                 _E, _n = elbow_line[_side]
                 _sd = (cen[0] - _E[0]) * _n[0] + (cen[1] - _E[1]) * _n[1]
-                _skin = float(np.linalg.norm(centers[li].astype(float) - _skincol)) < 110
+                _skin = float(np.linalg.norm(centers[li].astype(float) - _skincol)) < 150
                 _dark = float(centers[li].sum()) < 110  # só contorno preto, não sombra de tecido
                 _fore_seg = next((b for b in bone_segs if b[0] == f"arm_fore_{_side}"), None)
                 _near_fore = _fore_seg is not None and seg_dist(cen_m, _fore_seg[1], _fore_seg[2]) < 0.25 \
-                    and _bh < 0.30 * (bot - top)
+                    and _bh < 0.18 * (bot - top)
                 _hand_seg = next((b for b in bone_segs if b[0] == f"hand_{_side}"), None)
                 _near_hand = _hand_seg is not None and seg_dist(cen_m, _hand_seg[1], _hand_seg[2]) < 0.25 \
                     and _bh < 0.15 * (bot - top)
@@ -525,9 +565,11 @@ def main():
                 _sdw = (cen[0] - _Wp[0]) * _wn[0] + (cen[1] - _Wp[1]) * _wn[1]
                 _upper_seg = next((b for b in bone_segs if b[0] == f"arm_upper_{_side}"), None)
                 _near_upper = _upper_seg is not None and seg_dist(cen_m, _upper_seg[1], _upper_seg[2]) < 0.18 \
-                    and _bh < 0.30 * (bot - top)
+                    and _bh < 0.15 * (bot - top)
                 _fw = float(np.mean([((p[0] - _Wp[0]) * _wn[0] + (p[1] - _Wp[1]) * _wn[1]) > 0 for p in approx]))
-                if _sd < 0 and (_skin or cen[1] <= sh_y + 0.08 * (bot - top) or (_dark and _near_upper)):
+                if _skin_any and abs(cen[0] - cx_px) < 0.06 * (right - left) and cen[1] < sh_y + 0.12 * (bot - top):
+                    cand_segs = _nonarm  # pescoço/peito central de pele
+                elif _sd < 0 and (_skin or cen[1] <= sh_y + 0.08 * (bot - top) or (_dark and _near_upper)):
                     cand_segs = [b for b in bone_segs if b[0] == f"arm_upper_{_side}"] or bone_segs
                 elif _sd < 0:
                     cand_segs = _nonarm
@@ -539,12 +581,26 @@ def main():
                     # tecido/caindo na zona do braço: gruda no corpo, nunca no braço
                     cand_segs = [b for b in bone_segs if b[0] in ("torso", "pelvis")] or _nonarm
         near = sorted(cand_segs, key=lambda b: seg_dist(cen_m, b[1], b[2]))[:1]
-        binds[pid] = [b[0] for b in near]
+        _zb = near[0][0]
+        if args.nosplit and not args.dog:
+            # candidatos do skinning suave: osso da zona + pai + filhos
+            _par = {nm: par for nm, par, _h, _t in bones}
+            _cands = [_zb]
+            if _par.get(_zb):
+                _cands.append(_par[_zb])
+            _cands += [nm for nm, par, _h, _t in bones if par == _zb]
+            binds[pid] = list(dict.fromkeys(_cands))
+        else:
+            binds[pid] = [_zb]
         # camada de pintura: fundo(0) -> corpo(1) -> rosto/esclera(2) -> feições(3) -> pupila sintética(4)
         in_head = face_box[0] - 6 <= cen[0] <= face_box[2] + 6 and face_box[1] - 6 <= cen[1] <= face_box[3] + 6
         lum = float(centers[li].sum())
         if hex_c == "#0A0A0A":
             rank = 4
+        elif not args.dog and li == int(np.argmin(centers.sum(axis=1))):
+            rank = 0  # rede de contorno: atrás do cabelo marrom
+        elif not args.dog and _hairfill:
+            rank = 0.5
         elif in_head and area < 0.015 * (bot - top) * (right - left):
             rank = 3
         elif in_head:

@@ -107,7 +107,7 @@ export const SkinnedFigure: React.FC<{rig: BdRig; height: number; frame: number;
   };
   const skinAt = (fi: number): V2[][] => {
     const mats = fkMats(fi);
-    return meshes.map((s, si) => {
+    const all = meshes.map((s, si) => {
       const jl = s.joint_links;
       const boneMats: M2[] = jl.map((li, slot) => {
         const w = mats.get(li);
@@ -125,14 +125,24 @@ export const SkinnedFigure: React.FC<{rig: BdRig; height: number; frame: number;
         }
         return {x, y};
       });
-      // boca sincronizada: escala vertical das malhas da boca pela amplitude da voz
-      if (mouthAmp !== undefined && mouthParts && mouthParts.includes(s.name) && pts.length) {
-        const cy = pts.reduce((a, p) => a + p.y, 0) / pts.length;
-        const sy = 0.3 + 0.85 * mouthAmp;
-        return pts.map((p) => ({x: p.x, y: cy + (p.y - cy) * sy}));
-      }
       return pts;
     });
+    // boca sincronizada: escala Y conjunta das peças da boca em torno do
+    // centro COMBINADO (não por peça — senão a língua vira um risco solto)
+    if (mouthAmp !== undefined && mouthParts && mouthParts.length) {
+      const mys: number[] = [];
+      all.forEach((pts, si) => {
+        if (mouthParts.includes(meshes[si].name)) pts.forEach((p) => mys.push(p.y));
+      });
+      if (mys.length) {
+        const cy = mys.reduce((a, b) => a + b, 0) / mys.length;
+        const sy = 0.3 + 0.85 * mouthAmp;
+        return all.map((pts, si) =>
+          mouthParts.includes(meshes[si].name) ? pts.map((p) => ({x: p.x, y: cy + (p.y - cy) * sy})) : pts,
+        );
+      }
+    }
+    return all;
   };
 
   const {viewBox, framePaths} = useMemo(() => {

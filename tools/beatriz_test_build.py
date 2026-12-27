@@ -64,7 +64,7 @@ def main():
          "L": [win(2) + (off_rest(-0.10, 0.03), -12)]}
     g0, g1 = win(2)
     extra = gait_keys(bones, g0, g1)
-    bd = bs.build_bd("beatriz", sp, G, data=data, total_s=data["totalSec"], extra_keys=extra).replace("res=14", "res=24")
+    bd = bs.build_bd("beatriz", sp, G, data=data, total_s=data["totalSec"], extra_keys=extra).replace("res=14", "res=48")
     (ROOT / "assets/bonedry-src/beatriz-test.bd").write_text(bd)
     out = ROOT / "assets/bonedry-src/beatriz-test.bd2d.json"
     r = subprocess.run([str(bs.BIN), "eval", "--strict", "--out", str(out),
