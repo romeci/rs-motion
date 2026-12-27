@@ -109,6 +109,13 @@ fatiar em peças animáveis:
   emite `base/armL/armR/head.png + meta.json` (pivôs) em `public/chars/<nome>/`.
   Animação em `src/components/SlicedCharacter.tsx` (gestos idle/wave/point/
   call/talk; cabeça bob pela amplitude da fala).
+- **Estilos são parâmetro do prompt** (personagens ORIGINAIS em cada um —
+  estilo não se copia IP): cartoon TV anos 2000 (`thick clean outlines, big
+  head and small body`), anime japonês (`cel shading, large sparkling
+  eyes`), quadrinhos americano (`bold ink outlines, halftone dot shading`).
+  Demo narrada: composição `EstilosDemo` (tools/styles_audio.py) — entradas
+  com mola, respiração/balanço contínuos, gesto por fala da narração e
+  karaokê. Quadrinhos sai em modo inteiro (luvas/capa não fatiam bem).
 - Limites honestos: boca é a da imagem (falar = bob + legenda karaokê);
   giros de braço grandes mostram emenda no ombro (manter ≤~60°); poses
   laterais andar/costas não existem (só frontal). Demo: composição `GenDemo`.
