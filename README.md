@@ -5,7 +5,7 @@ shorts, histórias completas e tutoriais complexos — **dirigido por dados**:
 você escreve as cenas (texto + visual), o sistema cuida de layout, animação,
 voz, legenda karaokê sincronizada, SFX e render.
 
-> Status: **v0.1.0** — núcleo Short (9:16) + Story (16:9) em produção.
+> Status: **v0.2** — Short (9:16) + Story (16:9) + **Studio em Docker** (`dashboard/`, porta 8787) com histórias cênicas chibi (`Historia`), elenco autoral, objetos em cena com métrica proporcional e agente por projeto.
 > Este README é um documento vivo: toda feature nova atualiza este arquivo
 > no mesmo commit (regra da skill `rs-motion`).
 
@@ -148,6 +148,8 @@ src/components/StoryWide.tsx (Story: shell/veruais 16:9) ─┴─► Remotion r
   guiando as pausas, legenda quebrada por sintaxe. Conto fechado **nunca**
   termina com “continua no próximo episódio”.
 - **Áudio:** narração + música (loop, ducking) + SFX sintetizados por tipo de cena.
+- **Histórias cênicas + Studio:** falas em `src/data/<projeto>.json` (`speaker`, texto na oratória de `docs/ORATORIA.md`, `gesture`, `fx`, `cenario`, `objetos[]`) viram áudio por personagem + karaokê e a composição `Historia` (cenário/hora por fala, falante entra em quadro, câmera suave) — editável na timeline do Studio, com agente por projeto e exclusão em cascata (vídeo + falas + voz + legendas via `public/render-manifest.json`; personagens nunca são apagados). Elenco chibi autoral articulado por partes: Beatriz, Ernesto, Clara, Lia (criança, 72%) e o gato Bidu, com proporções fixas na mesma baseline.
+- **Objetos em cena com métrica (obrigatório):** tudo que a fala menciona aparece desenhado (`objetos[]`: `chapeu-voando`, `chapeu-roseira`, `chapeu-cabeca`, `roseira`, `porta`, `vento`, `bidu`, `sombra`, `lamparina`, `carta`, `chave`) no tamanho proporcional fixo da régua do mundo (adulto = 855u; tabela completa em `docs/ORATORIA.md` §8) — mesmo objeto, mesmo tamanho em toda cena, voo terminando no destino (o chapéu pousa na roseira e termina vestido na cabeça, desenhado sobre o cabelo).
 - **Ênfases de voz:** qualquer cena pode trocar `say` por
   `phrases: [{t, fx}]` — `whisper`/`tense`/`reveal` variam **só o ritmo**
   por frase no Edge TTS (pitch/volume intocados: a voz nunca "troca de corpo").
@@ -165,12 +167,14 @@ src/components/StoryWide.tsx (Story: shell/veruais 16:9) ─┴─► Remotion r
 │  ├─ misterio-farol/          mistério em 3 partes (exemplo anterior)
 │  ├─ misterio-pata/           A Pata do Macaco — conto em 3 partes c/ visuais de cena
 │  └─ gato-herdeiro/           história única e divertida sobre um gato (~72s)
+├─ dashboard/                  Studio web (server.py + index.html): API, timeline, agente, Docker
 ├─ docs/TEMPLATE.md            método operacional completo
 ├─ skills/rs-motion/SKILL.md   skill do agente (cópia versionada)
 ├─ src/
 │  ├─ theme.ts                 tokens de tema + formatos + safe areas
 │  ├─ components/Template.tsx  Short: Shell, karaokê, 5 visuais
 │  ├─ components/StoryWide.tsx Story: shell + 5 visuais 16:9
+│  ├─ components/Historia.tsx histórias cênicas chibi (cenário/hora por fala, objetos em cena)
 │  ├─ Root.tsx                 registro das composições
 │  └─ data/timings*.json       tempos reais (gerados pelo prep)
 ├─ tools/prep.py               voz + Whisper/karaokê + SFX + música
@@ -190,7 +194,7 @@ src/components/StoryWide.tsx (Story: shell/veruais 16:9) ─┴─► Remotion r
 ## Roadmap
 
 - [ ] Composição Square (1:1) reusando os visuais do Short
-- [ ] Personagens ricamente animados (SVG rigged por partes, boca sincronizada)
+- [x] Personagens ricamente animados (SVG rigged por partes, boca sincronizada) — elenco chibi autoral
 - [ ] Visuais: `chart-line`, `code-block`, `terminal`, `timeline`, `comparison`, `map-pin`
 - [ ] Exportação de legendas `.srt` sidecar
 - [ ] Render em lote via API/CLI (`rs-motion render scenes.json --voice antonio --theme light`)

@@ -1,6 +1,6 @@
 ---
 name: rs-motion
-description: Use when creating animated videos with rs-motion (shorts 9:16, stories 16:9, tutorials, explainers, motion graphics) — the Remotion template system in ~/www/rs-motion (github romeci/rs-motion). Covers declarative scenes, Edge TTS voices (Francisca/Antônio), Whisper-synced karaoke captions, themes and QA stills.
+description: Use when creating animated videos with rs-motion (shorts 9:16, stories 16:9, chibi character stories in the Docker studio, tutorials, motion graphics) — the Remotion template system in ~/www/rs-motion (github romeci/rs-motion). Covers declarative scenes, the Historia scenic comp with in-scene objects at fixed metric, Edge TTS voices (Francisca/Antônio), Whisper-synced karaoke captions, themes and QA stills.
 ---
 
 # rs-motion — vídeos animados profissionais (Remotion)
@@ -90,6 +90,35 @@ vídeos — o rs-motion é a fonte única (PIL/Manim foram protótipos aposentad
 - Ícones Lucide React; tipografia Montserrat; temas por tokens (`dark/light/bold`).
 - QA visual em stills é obrigatório — não entregar sem olhar os frames.
 
+## Histórias cênicas + Studio (chibi — fluxo atual p/ histórias com personagens)
+- Composição `Historia` + falas em `src/data/<projeto>.json` via API do Studio
+  (`POST /api/lines/new` → `/api/lines` → `/api/regen` → `/api/render` com
+  `composicao: Historia`): NÃO usar `scenes.json`/Peeps p/ essas histórias.
+- Cada fala: `speaker` do elenco, texto na oratória de `docs/ORATORIA.md`
+  (1 ideia/frase, 8–15 palavras, sem fragmento vocativo solto, sem vírgula
+  antes de "e" aditivo, números por extenso), `gesture` (wave só
+  saudação/despedida; point = indicar; both = falar calmo), `fx`
+  (whisper/tense/reveal/normal) e `cenario` coerente com a hora da história
+  (`noite` em mistério noturno — `jardim` é cenário de DIA, com sol).
+- **`objetos[]` obrigatório:** tudo que a fala menciona aparece desenhado
+  (`porta lamparina vento roseira sombra bidu chave carta chapeu-voando
+  chapeu-roseira chapeu-cabeca`). Objeto SEMPRE na métrica da régua do mundo
+  (adulto 855u; tabela em `docs/ORATORIA.md` §8: chapéu Ø350 = 1× o rosto,
+  porta 430×650, Bidu ~250, lamparina ~135, carta ~120, chave ~45) — mesmo
+  objeto, mesmo tamanho em toda cena; voo termina no destino; chapéu vestido
+  desenhado sobre o cabelo; Bidu-objeto é gato (orelhas pontudas); sombra
+  sobre a roseira. Miniatura ou gigante sem motivo reprova no QA.
+- Elenco chibi autoral (Beatriz, Ernesto, Clara, Lia criança 72%, Bidu gato):
+  rigs articulados por partes (`assets/chibi/` → `public/rigs/`). Animação
+  por deformação de foto/imagem gerada é PROIBIDA pelo usuário — só rig FK.
+- Partes = vídeos separados, sem rótulo "Parte N" dentro do vídeo; parte
+  termina com gancho falado do próximo, última só fecha. Vídeo único fecha
+  a história, sem gancho de continuação.
+- Excluir vídeo no Studio apaga em cascata vídeo+falas+voz+legendas
+  (resolução por `public/render-manifest.json`); personagens nunca são
+  apagados. Runtime: container Kiri `rsmotion` (`https://rsmotion.kiri.local`,
+  API local `127.0.0.1:48731`) — dirigir pela API, nunca pelo navegador.
+
 ## Evoluir o sistema
 - Visual novo: componente em `src/components/` + registro no `switch` +
   impactos em `tools/prep.py` (`IMPACTS`) + still de QA.
@@ -98,3 +127,17 @@ vídeos — o rs-motion é a fonte única (PIL/Manim foram protótipos aposentad
   (+ `docs/TEMPLATE.md` se o método mudar), (2) commit, (3) push — nesta
   ordem, em toda entrega. Nada fica só local.
 - Commits no fork pessoal com autor `Romeci Santos <git@romeci.com.br>`.
+
+## Mídia no chat (obrigatório — nunca esquecer)
+
+- Toda entrega (vídeo, stills, áudio, arquivos) SEMPRE embutida inline na
+  resposta ao usuário — nunca só citar caminho de disco.
+- **Como embutir (testado):** chamar a ferramenta de leitura NO ARQUIVO
+  na mesma resposta — markdown `![...](<caminho>)` sozinho NÃO renderiza
+  vídeo nesta interface. Vídeo >~2 MB/Full HD: gerar cópia 540×960 crf26
+  p/ o chat e ler a cópia (Full HD fica no disco). **Vídeo MP4 não embute
+  na bolha da mensagem** (markdown = alt-text; leitura = descartada;
+  GIF = miniatura). O que toca (provado): `tools.browser.tabs.open({path})`
+  via execute — player no painel de arquivos do app, ao lado do chat,
+  com som. Arquivo dentro do workspace da sessão. Checklist obrigatório
+  antes de enviar: a mídia foi lida com a ferramenta nesta resposta?
