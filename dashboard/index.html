@@ -124,6 +124,7 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
     <button data-pane="persons" title="Personagens"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
     <button id="btnAgentView" title="Agente (tela cheia)"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
     <button data-pane="cfg" title="Provedor"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    <button data-pane="ritmo" title="Ritmo e timing"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg></button>
   </nav>
 
   <aside id="left">
@@ -157,6 +158,33 @@ canvas.wave{position:absolute;inset:3px 0 3px 0;width:100%;height:38px}
       <select id="cfgModel"><option value="">— descubra ou digite abaixo —</option></select>
       <input id="cfgModelTxt" placeholder="ou digite o id manualmente">
       <div id="cfgMsg" class="hint"></div>
+    </div>
+    <div class="pane" id="pane-ritmo" style="display:none">
+      <h3>Ritmo e timing</h3>
+      <p class="hint" style="margin-top:0">Pace review, referência de estudo, timing manual por palavra (phrasing), still sem legenda, stems e pacote editável.</p>
+      <label>Referência (URL, ou nome.mp4 em outputs/ p/ comparar lado a lado)</label>
+      <input id="refUrl" placeholder="https://… ou referencia.mp4">
+      <label>Nota da referência</label>
+      <input id="refNota" placeholder="ex.: cortes a cada ~2s, legenda palavra única">
+      <div class="row"><button id="btnRefSave">Salvar referência</button><button id="btnPace" class="primary">↻ Pace review</button></div>
+      <div id="refMsg" class="hint"></div>
+      <div id="paceReport" class="hint" style="margin-top:8px;line-height:1.5">—</div>
+      <div id="refPlayerWrap" style="display:none;margin-top:8px"><label>Referência (lado a lado)</label><video id="refPlayer" controls playsinline style="width:100%;background:#000;border-radius:8px"></video></div>
+      <h3 style="font-size:11px;color:var(--mut);letter-spacing:.08em;margin-top:18px">TIMING MANUAL — PHRASING</h3>
+      <select id="phrLine" style="width:100%"></select>
+      <audio id="phrAudio" controls style="width:100%;margin-top:8px"></audio>
+      <canvas id="phrWave" width="640" height="70" style="width:100%;background:#0b0d12;border:1px solid var(--line);border-radius:8px;margin-top:8px"></canvas>
+      <div id="phrRuler" style="position:relative;height:58px;background:#0b0d12;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:6px"></div>
+      <p class="hint">Arraste as palavras na régua (zoom da fala selecionada). Salvar grava o override; regenerar o áudio aplica.</p>
+      <div class="row"><button id="btnPhrSave" class="primary">Salvar timing</button><button id="btnPhrClear">Limpar override da fala</button></div>
+      <div id="phrMsg" class="hint" style="margin-top:6px"></div>
+      <h3 style="font-size:11px;color:var(--mut);letter-spacing:.08em;margin-top:18px">STILL / DESENHO SEM LEGENDA</h3>
+      <div class="row"><label style="margin:0"><input type="checkbox" id="stillNoCap" style="width:auto"> esconder legenda</label><button id="btnStill">Gerar still da fala</button></div>
+      <img id="stillImg" style="width:100%;border-radius:8px;margin-top:8px;display:none" alt="still da fala selecionada">
+      <h3 style="font-size:11px;color:var(--mut);letter-spacing:.08em;margin-top:18px">STEMS E PACOTE</h3>
+      <div class="row"><button id="btnStems">Regenerar áudio (gera stems)</button></div>
+      <div class="row"><button id="btnPacote" class="primary">Baixar pacote editável (.zip)</button></div>
+      <div id="pacoteMsg" class="hint" style="margin-top:6px"></div>
     </div>
   </aside>
 
@@ -1157,6 +1185,130 @@ $('btnCastDelete').onclick=async()=>{
 showLoader('Carregando dashboard','vídeos, falas, elenco e provedor…');
 (async()=>{await loadLineFiles();await Promise.allSettled([loadVideos(),loadLines(),loadCfg(),loadCast(),loadMusicas()]);hideLoader();})();
 bubble('bot','Olá! Sou o agente exclusivo do rs-motion Studio. Me peça, por exemplo: “troque a fala 3”, “regenere o áudio” ou “renderize o ElencoVideo Full HD” — eu executo e mostro aqui.');
+</script>
+<script>
+/* Ritmo e timing: pace review + phrasing manual + still sem legenda + pacote (absorvido do Cinetic) */
+const PHR={lines:[],overrides:{},words:[],sel:0,dur:0,audioDur:0,peaks:null};
+const curFile=()=>$('lineFile').value;
+async function loadPace(){
+  const el=$('paceReport'); if(!el) return;
+  try{
+    const r=await api('/api/pace?file='+encodeURIComponent(curFile()));
+    if(r.referencia){$('refUrl').value=r.referencia.url||'';$('refNota').value=r.referencia.nota||'';}
+    const refUrl=r.referencia&&r.referencia.url||'';
+    if(refUrl.toLowerCase().endsWith('.mp4')){$('refPlayerWrap').style.display='block';$('refPlayer').src='/media/'+refUrl.split('/').pop();}
+    else $('refPlayerWrap').style.display='none';
+    const t=r.totals||{};
+    let h='<b>Pace review</b> · total '+(r.totalSec||'—')+'s · falas '+t.falasSec+'s · silêncios '+t.silencioSec+'s';
+    if(t.maiorPausa)h+=' · maior pausa: fala '+t.maiorPausa.idx+' ('+t.maiorPausa.sec+'s)';
+    if(t.maisRapida)h+=' · mais rápida: fala '+t.maisRapida.idx+' ('+t.maisRapida.wps+' pal/s)';
+    h+='<br><span style="color:var(--mut)">clique numa fala p/ abrir no phrasing</span>';
+    (r.rows||[]).forEach(row=>{
+      h+='<div class="paceRow" data-i="'+row.idx+'" style="cursor:pointer;padding:5px 6px;border-top:1px solid var(--line)">'
+        +'<b>'+row.idx+'</b> '+row.speaker+' · '+row.startSec+'s · '+row.durSec+'s · pausa '+row.gapBefore+'s · '+row.wordsPerSec+' pal/s<br>'
+        +'<span style="color:var(--mut)">'+String(row.text||'').replace(/</g,'&lt;')+'</span></div>';
+    });
+    el.innerHTML=h;
+    el.querySelectorAll('.paceRow').forEach(d=>d.onclick=()=>{const i=+d.dataset.i;$('phrLine').value=String(i);loadLineWords(i);drawWavePeaks();const a=$('phrAudio');a.currentTime=PHR.lines[i]?PHR.lines[i].startFrame/30:0;a.play().catch(()=>{});});
+  }catch(e){el.textContent='erro no pace: '+e.message;}
+}
+function drawWavePeaks(){
+  const cv=$('phrWave'); if(!cv||!PHR.peaks) return;
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  ctx.fillStyle='#0b0d12';ctx.fillRect(0,0,W,H);
+  const bars=160,bw=W/bars;
+  ctx.fillStyle='#2f6fed';
+  PHR.peaks.forEach((p,i)=>{const h=Math.max(2,p*(H-8));ctx.fillRect(i*bw,(H-h)/2,bw-1,h);});
+  const ln=PHR.lines[PHR.sel];
+  if(ln&&PHR.audioDur){const x=(ln.startFrame/30)/PHR.audioDur*W;ctx.fillStyle='#ffd43b';ctx.fillRect(x,0,3,H);
+    const x2=((ln.startFrame+(ln.durFrames||0))/30)/PHR.audioDur*W;ctx.fillRect(x2,0,2,H);}
+}
+async function drawWave(url){
+  try{
+    const buf=await (await fetch(url)).arrayBuffer();
+    const ac=new (window.AudioContext||window.webkitAudioContext)();
+    const dec=await ac.decodeAudioData(buf);
+    const ch=dec.getChannelData(0),bars=160,per=Math.floor(ch.length/bars);
+    PHR.peaks=Array.from({length:bars},(_,i)=>{let m=0;for(let j=i*per;j<(i+1)*per;j+=16)m=Math.max(m,Math.abs(ch[j]||0));return m;});
+    drawWavePeaks();
+  }catch(e){/* waveform é apoio visual; a régua funciona sem ele */}
+}
+function renderRuler(){
+  const el=$('phrRuler'); el.innerHTML='';
+  if(!PHR.dur){el.innerHTML='<span class="hint" style="padding:8px;display:block">selecione uma fala</span>';return;}
+  PHR.words.forEach((w,i)=>{
+    const chip=document.createElement('div');
+    const left=Math.max(0,w.startMs/PHR.dur*100),wd=Math.max(3,(w.endMs-w.startMs)/PHR.dur*100);
+    chip.style.cssText='position:absolute;top:8px;bottom:8px;left:'+left+'%;width:'+wd+'%;background:#2f6fed;color:#fff;border-radius:6px;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:ew-resize;padding:0 2px;overflow:hidden;white-space:nowrap';
+    chip.textContent=w.t; chip.title=w.t+' — arraste p/ mudar o timing';
+    chip.onpointerdown=e=>{
+      e.preventDefault(); chip.setPointerCapture(e.pointerId);
+      const rect=el.getBoundingClientRect(),startX=e.clientX,startMs=w.startMs,wordDur=w.endMs-w.startMs;
+      const mv=ev=>{
+        const ns=Math.max(0,Math.min(PHR.dur-wordDur,startMs+(ev.clientX-startX)/rect.width*PHR.dur));
+        w.startMs=Math.round(ns); w.endMs=Math.round(ns+wordDur);
+        chip.style.left=(w.startMs/PHR.dur*100)+'%';
+      };
+      const up=()=>{chip.removeEventListener('pointermove',mv);chip.removeEventListener('pointerup',up);};
+      chip.addEventListener('pointermove',mv); chip.addEventListener('pointerup',up);
+    };
+    el.appendChild(chip);
+  });
+}
+function loadLineWords(i){
+  PHR.sel=i; const ln=PHR.lines[i]; if(!ln) return;
+  PHR.dur=Math.max(300,Math.round((ln.audSec||((ln.durFrames||90)/30))*1000));
+  const ov=PHR.overrides[String(i)];
+  const src=(ov&&ov.length?ov:(ln.words||[]));
+  PHR.words=src.map(w=>({t:w.t,startMs:w.startMs,endMs:w.endMs}));
+  renderRuler();
+}
+async function loadPhrasing(){
+  if(!$('phrLine')) return;
+  try{
+    const r=await api('/api/phrasing?file='+encodeURIComponent(curFile()));
+    PHR.lines=r.lines||[]; PHR.overrides=r.overrides||{}; PHR.audioDur=r.duration||0;
+    $('phrAudio').src='/api/audio/'+r.audio;
+    const sel=$('phrLine'); sel.innerHTML='';
+    PHR.lines.forEach((ln,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent='Fala '+i+' — '+ln.speaker+(PHR.overrides[String(i)]?' ●timing manual':'');sel.appendChild(o);});
+    loadLineWords(0); drawWave('/api/audio/'+r.audio);
+    $('phrMsg').textContent=PHR.peaks?'':'';
+  }catch(e){$('phrMsg').textContent='erro: '+e.message;}
+}
+$('lineFile').addEventListener('change',()=>{loadPace();loadPhrasing();});
+let ritmoLoaded=false;
+document.querySelector('button[data-pane="ritmo"]')?.addEventListener('click',()=>{if(!ritmoLoaded){ritmoLoaded=true;loadPace();loadPhrasing();}});
+$('btnPace').onclick=loadPace;
+$('btnRefSave').onclick=async()=>{try{await api('/api/referencia',{method:'POST',body:JSON.stringify({file:curFile(),url:$('refUrl').value,nota:$('refNota').value})});$('refMsg').innerHTML='<span class="ok">referência salva (regenere o áudio quando quiser — ela é preservada).</span>';loadPace();}catch(e){$('refMsg').innerHTML='<span class="err">'+e.message+'</span>';}};
+$('phrLine').onchange=e=>{loadLineWords(+e.target.value);drawWavePeaks();};
+$('btnPhrSave').onclick=async()=>{
+  PHR.overrides[String(PHR.sel)]=PHR.words;
+  try{const r=await api('/api/phrasing',{method:'POST',body:JSON.stringify({file:curFile(),overrides:PHR.overrides})});
+    $('phrMsg').innerHTML='<span class="ok">timing salvo ('+r.falas+' falas com override) — regenerar o áudio aplica.</span>';loadPhrasing();}
+  catch(e){$('phrMsg').innerHTML='<span class="err">'+e.message+'</span>';}
+};
+$('btnPhrClear').onclick=async()=>{
+  delete PHR.overrides[String(PHR.sel)];
+  try{await api('/api/phrasing',{method:'POST',body:JSON.stringify({file:curFile(),overrides:PHR.overrides})});$('phrMsg').textContent='override limpo — volta o alinhamento automático.';loadPhrasing();}
+  catch(e){$('phrMsg').innerHTML='<span class="err">'+e.message+'</span>';}
+};
+$('btnStill').onclick=async()=>{
+  const ln=PHR.lines[PHR.sel]; if(!ln){$('phrMsg').textContent='carregue o phrasing primeiro.';return;}
+  const frame=ln.startFrame+Math.floor((ln.durFrames||90)/2);
+  const btn=$('btnStill'); btn.disabled=true; const old=btn.textContent; btn.textContent='gerando still…';
+  try{
+    const r=await api('/api/still',{method:'POST',body:JSON.stringify({file:curFile(),frame,hideCaptions:$('stillNoCap').checked})});
+    const img=$('stillImg'); img.src='/api/download/'+r.still; img.style.display='block';
+    $('phrMsg').innerHTML='<span class="ok">still: '+r.still+'</span>';
+  }catch(e){$('phrMsg').innerHTML='<span class="err">'+e.message+'</span>';}
+  btn.disabled=false; btn.textContent=old;
+};
+$('btnStems').onclick=()=>startJob('Regenerar áudio (gera stems)','/api/regen',{file:curFile()},()=>{loadPace();loadPhrasing();$('pacoteMsg').innerHTML='<span class="ok">stems gerados: -stem-falas.wav'+' (e -stem-musica.wav se houver música).</span>';});
+$('btnPacote').onclick=async()=>{
+  try{const r=await api('/api/pacote',{method:'POST',body:JSON.stringify({file:curFile()})});
+    $('pacoteMsg').innerHTML='<span class="ok">pacote pronto: </span><a href="/api/download/'+r.zip+'">baixar '+r.zip+'</a>';}
+  catch(e){$('pacoteMsg').innerHTML='<span class="err">'+e.message+'</span>';}
+};
 </script>
 </body>
 </html>

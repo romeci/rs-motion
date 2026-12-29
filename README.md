@@ -105,7 +105,8 @@ npm run render:short               # ou render:story
 
 ### Catálogo de visuais
 
-Short (9:16): `hook` · `checklist` · `morph-doc` · `table` · `cta`
+Short (9:16): `hook` · `checklist` · `morph-doc` · `table` · `cta` ·
+`word-mask` · `type-path` · `letter-wave` (kinetic type — absorvido do Cinetic; texto-fonte em `text`, fallback `sub`/`title`)
 Story (16:9): `title-card` (cenário animado) · `tableau` (ambientes parlor/harbor/stairwell com personagens em cena) ·
 `storm-door` · `fireplace` · `object-hero` · `graveyard` · `door-horror` · `window-bird` · `yarn-chase` · `stat` (+`value/suffix/label`) ·
 `quote` (+`text/author`) · `cta-wide` (+`button`)
@@ -148,6 +149,17 @@ src/components/StoryWide.tsx (Story: shell/veruais 16:9) ─┴─► Remotion r
   guiando as pausas, legenda quebrada por sintaxe. Conto fechado **nunca**
   termina com “continua no próximo episódio”.
 - **Áudio:** narração + música (loop, ducking) + SFX sintetizados por tipo de cena.
+- **Ritmo e timing (painel “Ritmo e timing” do Studio, absorvido do Cinetic):**
+  *pace review* por fala (duração, pausa antes, palavras/s, total de silêncio),
+  campo `referencia` {url, nota} no projeto (estudo de timing/movimento — arte
+  sempre original), **phrasing manual** (arrastar palavras sobre waveform/régua
+  da fala; salva override em `src/data/<stem>-phrasing.json` que vence o
+  alinhamento automático no regen), still de 1 frame com/sem legenda
+  (`hideCaptions`), **stems** `-stem-falas.wav`/`-stem-musica.wav` gerados no
+  regen e **pacote editável** `.zip` (falas + phrasing + wav/stems + props).
+- **Spring por cena:** `scenes.json` aceita `spring: {stiffness, damping, mass}`
+  (cabeçalho, legenda e visuais kinetic usam a config da cena; demais visuais
+  mantêm seus defaults).
 - **Histórias cênicas + Studio:** falas em `src/data/<projeto>.json` (`speaker`, texto na oratória de `docs/ORATORIA.md`, `gesture`, `fx`, `cenario`, `objetos[]`) viram áudio por personagem + karaokê e a composição `Historia` (cenário/hora por fala, falante entra em quadro, câmera suave) — editável na timeline do Studio, com agente por projeto e exclusão em cascata (vídeo + falas + voz + legendas via `public/render-manifest.json`; personagens nunca são apagados). Elenco chibi autoral articulado por partes: Beatriz, Ernesto, Clara, Lia (criança, 72%) e o gato Bidu, com proporções fixas na mesma baseline.
 - **Objetos em cena com métrica (obrigatório):** tudo que a fala menciona aparece desenhado (`objetos[]`: `chapeu-voando`, `chapeu-roseira`, `chapeu-cabeca`, `roseira`, `porta`, `vento`, `bidu`, `sombra`, `lamparina`, `carta`, `chave`) no tamanho proporcional fixo da régua do mundo (adulto = 855u; tabela completa em `docs/ORATORIA.md` §8) — mesmo objeto, mesmo tamanho em toda cena, voo terminando no destino (o chapéu pousa na roseira e termina vestido na cabeça, desenhado sobre o cabelo).
 - **Ênfases de voz:** qualquer cena pode trocar `say` por

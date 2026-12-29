@@ -6,7 +6,7 @@ URL/token/discovery de modelos). Servidor stdlib — sem dependências novas.
 Uso: .venv/bin/python dashboard/server.py [--port 8787]
 Abre em http://localhost:8787. Config (URL/token/modelo) fica em
 dashboard/dashboard-config.json (gitignored, token nunca sai mascarado)."""
-import argparse, hashlib, importlib.util, json, math, os, re, shutil, subprocess, sys, threading, time, urllib.request, urllib.error, uuid
+import argparse, hashlib, importlib.util, json, math, os, re, shutil, subprocess, sys, threading, time, urllib.request, urllib.error, uuid, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -217,6 +217,107 @@ def save_lines(fname, data):
     (DATA_DIR / fname).write_text(json.dumps(data, ensure_ascii=False, indent=1))
 
 
+def phrasing_path(fname):
+    return DATA_DIR / f"{fname[:-5]}-phrasing.json"
+
+
+def load_phrasing(fname):
+    p = phrasing_path(fname)
+    if not p.exists():
+        return {}
+    try:
+        d = json.loads(p.read_text())
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def sanitize_words(raw):
+    out = []
+    if not isinstance(raw, list):
+        return out
+    for w in raw:
+        if not isinstance(w, dict):
+            continue
+        try:
+            s = max(0, int(w.get("startMs", 0)))
+            e = max(s + 60, int(w.get("endMs", s + 60)))
+        except Exception:
+            continue
+        if str(w.get("t", "")).strip():
+            out.append({"t": str(w.get("t")).strip(), "startMs": s, "endMs": e})
+    # ordem do roteiro preservada: arrastar uma palavra p/ depois NÃO reordena a frase
+    return out
+
+
+def apply_phrasing(fname, idx, words):
+    """Override manual de timing (phrasing, absorvido do Cinetic): se houver
+    arquivo <stem>-phrasing.json, ele vence o alinhamento automático."""
+    clean = sanitize_words(load_phrasing(fname).get(str(idx)))
+    return clean or words
+
+
+def pace_report(fname):
+    """Relatório de ritmo p/ pace review: duração, silêncio antes, palavras/s por fala."""
+    data = load_lines(fname)
+    rows, prev_end, falas_sec, gaps = [], 0.0, 0.0, []
+    for i, ln in enumerate(data.get("lines", [])):
+        start = (ln.get("startFrame", 0) or 0) / 30
+        dur = float(ln.get("audSec") or ((ln.get("durFrames", 0) or 0) / 30))
+        words = ln.get("words") or []
+        gap = max(0.0, start - prev_end) if i else start
+        wps = len(words) / max(dur, 0.1)
+        rows.append({"idx": i, "speaker": ln.get("speaker"), "text": ln.get("text", ""),
+                     "startSec": round(start, 2), "durSec": round(dur, 2), "gapBefore": round(gap, 2),
+                     "words": len(words), "chars": len(ln.get("text", "")), "wordsPerSec": round(wps, 2)})
+        falas_sec += dur; gaps.append(gap); prev_end = start + dur
+    fastest = max(rows, key=lambda r: r["wordsPerSec"]) if rows else None
+    longest = max(rows, key=lambda r: r["gapBefore"]) if rows else None
+    return {"file": fname, "totalSec": data.get("totalSec"), "referencia": data.get("referencia"),
+            "rows": rows, "totals": {"falasSec": round(falas_sec, 2), "silencioSec": round(sum(gaps), 2),
+                                     "maiorPausa": {"idx": longest["idx"], "sec": longest["gapBefore"]} if longest else None,
+                                     "maisRapida": {"idx": fastest["idx"], "wps": fastest["wordsPerSec"]} if fastest else None}}
+
+
+def tool_pacote(fname):
+    """Zip editável do projeto (falas, timing manual, wav/stems, props) p/ remix."""
+    stem = fname[:-5]
+    out = ROOT / "outputs" / f"{stem}-pacote.zip"
+    out.parent.mkdir(exist_ok=True)
+    data = load_lines(fname)
+    manifest = "\n".join([
+        f"Pacote editável rs-motion — {fname}",
+        f"Referência de estudo (timing/movimento, arte original): {(data.get('referencia') or {}).get('url', '—')}",
+        "Conteúdo: falas (.json), timing manual (-phrasing.json, se houver), áudio misto (.wav),",
+        "stems -stem-falas.wav/-stem-musica.wav (se houver), props-historia.json.",
+        "Assets de terceiros seguem as licenças registradas no projeto (padrão rs-motion: CC0/domínio público/criação própria).",
+        "",
+    ])
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        z.write(DATA_DIR / fname, arcname=fname)
+        if phrasing_path(fname).exists():
+            z.write(phrasing_path(fname), arcname=phrasing_path(fname).name)
+        for suffix in (".wav", "-stem-falas.wav", "-stem-musica.wav"):
+            p = PUBLIC / f"{stem}{suffix}"
+            if p.exists():
+                z.write(p, arcname=p.name)
+        z.writestr("props-historia.json", json.dumps(render_props("Historia", fname), ensure_ascii=False, indent=1))
+        z.writestr("README.txt", manifest)
+    return out.name
+
+
+def tool_still_props(fname, frame, hide_captions=False):
+    props = render_props("Historia", fname)
+    props["hideCaptions"] = bool(hide_captions)
+    stem = fname[:-5]
+    nome = f"{stem}-still-{int(frame)}{'-nocap' if hide_captions else ''}.png"
+    out = ROOT / "outputs" / nome
+    run_remotion(["npx", "remotion", "still", "src/index.ts", "Historia", str(out.relative_to(ROOT)),
+                  f"--frame={int(frame)}", "--scale=0.5", "--props=" + json.dumps(props, ensure_ascii=False)],
+                 timeout=300)
+    return nome
+
+
 def tool_edit_line(fname, idx, text):
     data = load_lines(fname)
     data["lines"][int(idx)]["text"] = text
@@ -344,6 +445,7 @@ def tool_regen_audio(fname, progress=None):
             words = prep.align_to_script(text, prep.whisper_words(wav), aud * 1000)
         except Exception:
             pass
+        words = apply_phrasing(fname, i, words)
         dur_f = int(math.ceil((aud + 0.5) * 30)); start = int(round(acc * 30))
         out_lines.append({**ln, "startFrame": start, "durFrames": dur_f, "audSec": round(aud, 3),
                           "words": words, "amps": d2.envelope(wav, dur_f)})
@@ -383,9 +485,27 @@ def tool_regen_audio(fname, progress=None):
         labels.append("[mus]")
     filt.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0,atrim=0:{total:.3f}[out]")
     prep.ff(*inputs, "-filter_complex", ";".join(filt), "-map", "[out]", "-c:a", "pcm_s16le", str(PUBLIC / f"{stem}.wav"))
+    try:  # stems separados (falas / música) p/ remix — absorvido do Cinetic
+        vinputs, vfilt, vlabels = [], [], []
+        for i, wav in enumerate(wavs):
+            vinputs += ["-i", str(wav)]
+            ln = out_lines[i]
+            vol = float(ln.get("volume", 1) or 0)
+            vfilt.append(f"[{i}:a]adelay={ln['startFrame'] * 1000 // 30}:all=1,aresample=44100,volume={vol:.3f},apad,atrim=0:{total:.3f}[a{i}]")
+            vlabels.append(f"[a{i}]")
+        vfilt.append("".join(vlabels) + f"amix=inputs={len(vlabels)}:normalize=0,atrim=0:{total:.3f}[out]")
+        prep.ff(*vinputs, "-filter_complex", ";".join(vfilt), "-map", "[out]", "-c:a", "pcm_s16le", str(PUBLIC / f"{stem}-stem-falas.wav"))
+        if mpath:
+            prep.ff("-stream_loop", "-1", "-i", str(mpath), "-filter_complex",
+                    f"[0:a]aresample=44100,volume={float(music.get('volume', 0.18) or 0):.3f},atrim=0:{total:.3f}[out]",
+                    "-map", "[out]", "-c:a", "pcm_s16le", str(PUBLIC / f"{stem}-stem-musica.wav"))
+    except Exception:
+        pass
     saved = {"totalSec": round(total, 3), "totalFrames": int(round(total * 30)), "lines": out_lines}
     if data.get("music") is not None:
         saved["music"] = data["music"]
+    if data.get("referencia"):
+        saved["referencia"] = data["referencia"]
     if data.get("tracks") is not None:
         saved["tracks"] = data["tracks"]
     save_lines(fname, saved)
@@ -715,6 +835,43 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json(load_lines(fname))
             except Exception as e:
                 self.send_json({"error": str(e)}, 400)
+        elif path == "/api/pace":
+            from urllib.parse import urlparse, parse_qs
+            fname = parse_qs(urlparse(self.path).query).get("file", ["elenco-final.json"])[0]
+            try:
+                self.send_json(pace_report(fname))
+            except Exception as e:
+                self.send_json({"error": str(e)}, 400)
+        elif path == "/api/phrasing":
+            from urllib.parse import urlparse, parse_qs
+            fname = parse_qs(urlparse(self.path).query).get("file", ["elenco-final.json"])[0]
+            try:
+                data = load_lines(fname)
+                self.send_json({"file": fname, "audio": f"{fname[:-5]}.wav", "duration": data.get("totalSec"),
+                                "overrides": load_phrasing(fname), "lines": data.get("lines", [])})
+            except Exception as e:
+                self.send_json({"error": str(e)}, 400)
+        elif path.startswith("/api/audio/"):
+            name = Path(path[len("/api/audio/"):]).name
+            f = PUBLIC / name
+            if f.suffix != ".wav" or not f.exists():
+                return self.send_json({"error": "áudio não encontrado"}, 404)
+            data_b = f.read_bytes()
+            self.send_response(200); self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Type", "audio/wav"); self.send_header("Content-Length", str(len(data_b)))
+            self.end_headers(); self.wfile.write(data_b)
+        elif path.startswith("/api/download/"):
+            name = Path(path[len("/api/download/"):]).name
+            f = next((p for p in (ROOT / "outputs" / name, PUBLIC / name) if p.exists() and p.suffix in (".zip", ".png", ".wav")), None)
+            if not f:
+                return self.send_json({"error": "arquivo não encontrado"}, 404)
+            data_b = f.read_bytes()
+            ctype = {".zip": "application/zip", ".png": "image/png", ".wav": "audio/wav"}.get(f.suffix, "application/octet-stream")
+            self.send_response(200); self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Disposition", f'attachment; filename="{name}"')
+            self.send_header("Content-Length", str(len(data_b)))
+            self.end_headers(); self.wfile.write(data_b)
         elif path == "/api/personagens":
             self.send_json({"personagens": CAST})
         elif path.startswith("/api/rig/"):
@@ -868,6 +1025,38 @@ class Handler(BaseHTTPRequestHandler):
                 job = new_job("export", f"Exportar {fmt} · {stem}")
                 threading.Thread(target=run_render_job, args=(job, body.get("composicao", "ElencoVideo"), f"{stem}_{fmt}.mp4", p["escala"], body.get("arquivo")), daemon=True).start()
                 return self.send_json({"jobId": job["id"]})
+            if path == "/api/phrasing":
+                body = self.read_json()
+                fname = body.get("file", "")
+                if not is_line_file(fname):
+                    return self.send_json({"error": "arquivo de falas inválido"}, 400)
+                clean = {}
+                for k, v in (body.get("overrides") or {}).items():
+                    try:
+                        idx = int(k)
+                    except Exception:
+                        continue
+                    w = sanitize_words(v)
+                    if w:
+                        clean[str(idx)] = w
+                phrasing_path(fname).write_text(json.dumps(clean, ensure_ascii=False, indent=1))
+                return self.send_json({"ok": True, "falas": len(clean)})
+            if path == "/api/referencia":
+                body = self.read_json()
+                fname = body.get("file", "")
+                if not is_line_file(fname):
+                    return self.send_json({"error": "arquivo de falas inválido"}, 400)
+                data = load_lines(fname)
+                data["referencia"] = {"url": str(body.get("url") or "")[:500], "nota": str(body.get("nota") or "")[:500]}
+                save_lines(fname, data)
+                return self.send_json({"ok": True})
+            if path == "/api/pacote":
+                fname = self.read_json().get("file", "elenco-final.json")
+                return self.send_json({"ok": True, "zip": tool_pacote(fname)})
+            if path == "/api/still":
+                body = self.read_json()
+                nome = tool_still_props(body.get("file", "elenco-final.json"), int(body.get("frame", 0)), bool(body.get("hideCaptions")))
+                return self.send_json({"ok": True, "still": nome})
             if path == "/api/personagens":
                 body = self.read_json()
                 pid = save_personagem(slugify(body.get("id") or (body.get("personagem") or {}).get("nome", "")), body.get("personagem") or {})

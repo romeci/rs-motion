@@ -10,7 +10,7 @@ const smooth01 = (x: number) => {
 
 export type StoryLine = {speaker: string; text: string; gesture: string; startFrame: number; durFrames: number;
   words: {t: string; startMs: number; endMs: number}[]; amps: number[]; volume?: number; muted?: boolean; cenario?: string; fx?: string; titulo?: string; objetos?: string[]};
-export type HistoriaProps = {lines?: StoryLine[]; totalFrames?: number; audioFile?: string; title?: string; names?: Record<string, string>};
+export type HistoriaProps = {lines?: StoryLine[]; totalFrames?: number; audioFile?: string; title?: string; names?: Record<string, string>; hideCaptions?: boolean};
 
 export const historiaMetadata = ({props}: {props: HistoriaProps}) => ({
   durationInFrames: props.totalFrames || 600,
@@ -174,7 +174,7 @@ const ObjLayer: React.FC<{names: string[]; frame: number; sceneLocal: number; du
 /** História cênica: cada fala é uma CENA — cenário próprio animado, câmera
  * com zoom suave, falante entra em quadro (slide+fade), age (gesto/boca) e
  * a legenda karaokê acompanha. Título de parte quando a fala traz titulo. */
-export const Historia: React.FC<HistoriaProps> = ({lines = [], audioFile = '', title = 'HISTÓRIA', names = {}}) => {
+export const Historia: React.FC<HistoriaProps> = ({lines = [], audioFile = '', title = 'HISTÓRIA', names = {}, hideCaptions = false}) => {
   const frame = useCurrentFrame();
   const {width: W, height: H, fps} = useVideoConfig();
   const t = frame / fps;
@@ -258,6 +258,7 @@ export const Historia: React.FC<HistoriaProps> = ({lines = [], audioFile = '', t
           </div>
         </div>
       ) : null}
+      {hideCaptions ? null : (
       <div style={{position: 'absolute', left: '6%', right: '6%', bottom: '3.5%', display: 'flex', justifyContent: 'center'}}>
         <div style={{backgroundColor: 'rgba(10,12,30,0.82)', borderRadius: 18, padding: `${H * 0.012}px ${W * 0.035}px`, maxWidth: '92%', textAlign: 'center'}}>
           {curLine ? (
@@ -273,6 +274,7 @@ export const Historia: React.FC<HistoriaProps> = ({lines = [], audioFile = '', t
           )}
         </div>
       </div>
+      )}
     </AbsoluteFill>
   );
 };

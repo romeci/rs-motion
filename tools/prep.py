@@ -39,6 +39,9 @@ IMPACTS = {
     "table": [(0.4, "pop"), (1.6, "pop"), (2.9, "pop")],
     "cta": [(0.5, "pop"), (0.9, "pop"), (1.3, "pop"), (2.2, "pop"), (3.2, "whoosh")],
     "cta-wide": [(0.5, "pop"), (0.9, "pop"), (1.3, "pop"), (2.2, "pop"), (3.2, "whoosh")],
+    "word-mask": [(0.2, "pop"), (0.9, "whoosh"), (1.8, "pop"), (2.7, "whoosh")],
+    "type-path": [(0.3, "whoosh"), (1.6, "pop")],
+    "letter-wave": [(0.3, "pop"), (0.5, "pop"), (0.7, "pop"), (0.9, "pop"), (1.1, "pop"), (1.3, "pop")],
 }
 
 _PRONUN_PATH = ROOT / "data" / "pronunciacao.json"

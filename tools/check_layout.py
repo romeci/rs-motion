@@ -27,7 +27,8 @@ STOP = {"quando", "e", "mas", "que", "de", "do", "da", "em", "com", "por", "para
 AMBIGUOUS = {"preze", "sede", "molho", "afeto", "gesto", "colher", "sabia", "corro"}
 FORBIDDEN = {"dialogue"}
 VISUAL_HEIGHTS = {
-    "short": {"hook": 560, "checklist": 460, "morph-doc": 493, "table": 650, "cta": 560, "stat": 330},
+    "short": {"hook": 560, "checklist": 460, "morph-doc": 493, "table": 650, "cta": 560, "stat": 330,
+              "word-mask": 380, "type-path": 340, "letter-wave": 360},
     "wide": {
         "storm-door": 520, "fireplace": 500, "object-hero": 430, "graveyard": 500,
         "door-horror": 420, "window-bird": 400, "yarn-chase": 410, "stat": 330,

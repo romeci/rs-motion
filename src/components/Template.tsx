@@ -17,14 +17,25 @@ import timingsData from '../data/timings.json';
 export const {fontFamily} = loadFont('normal', {weights: ['400', '700', '900'], subsets: ['latin']});
 
 type Word = {t: string; startMs: number; endMs: number};
+type SpringCfg = {damping?: number; stiffness?: number; mass?: number};
 type SceneData = {
   visual: string;
   title: string;
   sub: string;
+  /** Texto-fonte dos visuais kinetic (word-mask/type-path/letter-wave); fallback: sub/title. */
+  text?: string;
+  /** Spring física desta cena (absorvido do Cinetic): sobrescreve os defaults do visual. */
+  spring?: SpringCfg;
   startFrame: number;
   durFrames: number;
   words: Word[];
 };
+
+const springCfg = (scene: SceneData, def: Required<SpringCfg>): Required<SpringCfg> => ({
+  damping: scene.spring?.damping ?? def.damping,
+  stiffness: scene.spring?.stiffness ?? def.stiffness,
+  mass: scene.spring?.mass ?? def.mass,
+});
 
 function mulberry32(seed: number) {
   return () => {
@@ -78,7 +89,7 @@ export const Background: React.FC<{theme: Theme}> = ({theme}) => {
 export const Header: React.FC<{scene: SceneData; theme: Theme}> = ({scene, theme}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const s = spring({frame, fps, config: {damping: 16, stiffness: 90}});
+  const s = spring({frame, fps, config: springCfg(scene, {damping: 16, stiffness: 90, mass: 1})});
   return (
     <div
       style={{
@@ -106,14 +117,14 @@ export const Header: React.FC<{scene: SceneData; theme: Theme}> = ({scene, theme
   );
 };
 
-const CaptionWord: React.FC<{w: Word; theme: Theme}> = ({w, theme}) => {
+const CaptionWord: React.FC<{w: Word; theme: Theme; cfg?: Required<SpringCfg>}> = ({w, theme, cfg}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const startF = Math.round((w.startMs / 1000) * fps);
   const age = frame - startF;
   const ms = (frame / fps) * 1000;
   const active = w.startMs <= ms && ms < w.endMs;
-  const s = age < 0 ? 0 : spring({frame: age, fps, config: {damping: 16, stiffness: 180}});
+  const s = age < 0 ? 0 : spring({frame: age, fps, config: cfg ?? {damping: 16, stiffness: 180, mass: 1}});
   return (
     <span
       style={{
@@ -200,7 +211,7 @@ export const Footer: React.FC<{scene: SceneData; idx: number; theme: Theme; tota
             }}
           >
             {line.words.map((w, i) => (
-              <CaptionWord key={i} w={w} theme={theme} />
+              <CaptionWord key={i} w={w} theme={theme} cfg={springCfg(scene, {damping: 16, stiffness: 180, mass: 1})} />
             ))}
           </div>
         ))}
@@ -214,6 +225,7 @@ export const Footer: React.FC<{scene: SceneData; idx: number; theme: Theme; tota
 export const StageContext = createContext(900);
 export const VISUAL_HEIGHTS: Record<string, number> = {
   hook: 560, checklist: 460, 'morph-doc': 493, table: 650, cta: 560, stat: 330,
+  'word-mask': 380, 'type-path': 340, 'letter-wave': 360,
   'storm-door': 520, fireplace: 500, 'object-hero': 430, graveyard: 500,
   'door-horror': 470, 'window-bird': 400, 'yarn-chase': 410, quote: 380, 'cta-wide': 320, 'peep-hero': 430, lottie: 430, rive: 430,
 };
@@ -694,6 +706,109 @@ const CtaVisual: React.FC<{theme: Theme}> = ({theme}) => {
   );
 };
 
+/* kinetic type (absorvido do Cinetic): palavra como palco, texto em trajetória, onda de letras */
+const WordMaskVisual: React.FC<{scene: SceneData; theme: Theme}> = ({scene, theme}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const cfg = springCfg(scene, {damping: 15, stiffness: 110, mass: 1});
+  const words = (scene.text || scene.sub || scene.title || '').split(/\s+/).filter(Boolean);
+  const keywords = words.filter((w) => w.replace(/[^\p{L}]/gu, '').length >= 3);
+  const list = keywords.length ? keywords : words.length ? words : ['PALAVRA'];
+  const idx = Math.floor(frame / 30) % list.length;
+  const word = list[idx].toUpperCase();
+  const local = frame % 30;
+  const s = spring({frame: local, fps, config: cfg});
+  const fs = word.length <= 4 ? 168 : word.length <= 7 ? 128 : 98;
+  const blobs = useMemo(() => {
+    const rnd = mulberry32(11);
+    const cols = [theme.accent, theme.blue, theme.green, '#FFD24D'];
+    return Array.from({length: 9}, (_, i) => ({
+      x: rnd() * 680, y: rnd() * 340, r: 55 + rnd() * 95,
+      sp: 0.012 + rnd() * 0.02, ph: rnd() * Math.PI * 2, col: cols[i % cols.length],
+    }));
+  }, [theme]);
+  return (
+    <svg viewBox="0 0 680 340" width={680} height={340}>
+      <defs>
+        <clipPath id="wm-clip">
+          <text x={340} y={215} textAnchor="middle" fontSize={fs} fontWeight={900} fontFamily={fontFamily}>{word}</text>
+        </clipPath>
+      </defs>
+      <rect x={10} y={60} width={660} height={220} rx={34} fill={theme.surface} opacity={0.55} />
+      <g clipPath="url(#wm-clip)" transform={`translate(340 170) scale(${0.7 + 0.3 * s}) translate(-340 -170)`}>
+        <rect x={0} y={0} width={680} height={340} fill={theme.surface} />
+        {blobs.map((b, i) => (
+          <circle key={i} cx={b.x + Math.sin(frame * b.sp + b.ph) * 55} cy={b.y + Math.cos(frame * b.sp * 0.8 + b.ph) * 40} r={b.r} fill={b.col} opacity={0.9} />
+        ))}
+      </g>
+      <text x={340} y={215} textAnchor="middle" fontSize={fs} fontWeight={900} fontFamily={fontFamily} fill="none" stroke={theme.text} strokeWidth={2.5} opacity={0.85}>{word}</text>
+    </svg>
+  );
+};
+
+const TypePathVisual: React.FC<{scene: SceneData; theme: Theme}> = ({scene, theme}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const cfg = springCfg(scene, {damping: 14, stiffness: 80, mass: 1});
+  const text = (scene.text || scene.sub || scene.title || '').toUpperCase();
+  const prog = clamp01(spring({frame: frame - 8, fps, config: cfg}));
+  const P0 = [30, 250], C = [340, 60], P2 = [650, 250];
+  const bx = (1 - prog) ** 2 * P0[0] + 2 * (1 - prog) * prog * C[0] + prog ** 2 * P2[0];
+  const by = (1 - prog) ** 2 * P0[1] + 2 * (1 - prog) * prog * C[1] + prog ** 2 * P2[1];
+  const ease = prog * prog * (3 - 2 * prog);
+  const fs = text.length > 22 ? 34 : text.length > 14 ? 46 : 52;
+  const estLen = text.length * fs * 0.64;
+  const finalOff = Math.max(-18, Math.min(18, 50 - (estLen / 690) * 50));
+  const startOff = -45 + ease * (finalOff + 45);
+  return (
+    <svg viewBox="0 0 680 340" width={680} height={340}>
+      <defs>
+        <path id="tp-arc" d="M30 250 Q340 60 650 250" fill="none" />
+      </defs>
+      <use href="#tp-arc" fill="none" stroke={theme.muted} strokeWidth={3} strokeDasharray="2 10" opacity={0.6} />
+      <path d="M30 250 Q340 60 650 250" fill="none" stroke={theme.accent} strokeWidth={6} strokeLinecap="round"
+        strokeDasharray={690} strokeDashoffset={690 * (1 - ease)} />
+      <text fontSize={fs} fontWeight={900} fontFamily={fontFamily} fill={theme.text} letterSpacing={2}>
+        <textPath href="#tp-arc" startOffset={`${startOff}%`}>{text}</textPath>
+      </text>
+      <circle cx={bx} cy={by} r={13} fill={theme.accent} stroke={theme.text} strokeWidth={4} opacity={prog > 0.02 && prog < 0.98 ? 1 : 0} />
+    </svg>
+  );
+};
+
+const LetterWaveVisual: React.FC<{scene: SceneData; theme: Theme}> = ({scene, theme}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const cfg = springCfg(scene, {damping: 13, stiffness: 120, mass: 1});
+  const text = scene.text || scene.title || '';
+  const size = text.length > 18 ? 52 : 72;
+  const vowels = new Set('AEIOUÁÉÍÓÚÂÊÔÃÕ'.split(''));
+  return (
+    <div style={{width: '100%', maxWidth: 700, textAlign: 'center', lineHeight: 1.12, padding: '20px 10px'}}>
+      {text.split('').map((ch, i) => {
+        if (ch === ' ') return <span key={i} style={{display: 'inline-block', width: '0.35em'}} />;
+        const s = spring({frame: frame - i * 3, fps, config: cfg});
+        const wave = Math.sin(frame / 7 - i * 0.55) * 10 * clamp01(s);
+        return (
+          <span
+            key={i}
+            style={{
+              display: 'inline-block',
+              fontSize: size,
+              fontWeight: 900,
+              color: vowels.has(ch.toUpperCase()) ? theme.accent : theme.text,
+              opacity: clamp01(s),
+              transform: `translateY(${(1 - clamp01(s)) * 46 + wave}px) rotate(${(1 - clamp01(s)) * -8}deg) scale(${0.6 + 0.4 * clamp01(s)})`,
+            }}
+          >
+            {ch}
+          </span>
+        );
+      })}
+    </div>
+  );
+};
+
 const SceneVisual: React.FC<{scene: SceneData; theme: Theme}> = ({scene, theme}) => {
   let content: React.ReactNode;
   switch (scene.visual) {
@@ -709,6 +824,15 @@ const SceneVisual: React.FC<{scene: SceneData; theme: Theme}> = ({scene, theme})
     case 'cta':
       content = <CtaVisual theme={theme} />;
       break;
+    case 'word-mask':
+      content = <WordMaskVisual scene={scene} theme={theme} />;
+      break;
+    case 'type-path':
+      content = <TypePathVisual scene={scene} theme={theme} />;
+      break;
+    case 'letter-wave':
+      content = <LetterWaveVisual scene={scene} theme={theme} />;
+      break;
     default:
       content = <HookVisual theme={theme} />;
   }
@@ -716,9 +840,9 @@ const SceneVisual: React.FC<{scene: SceneData; theme: Theme}> = ({scene, theme})
 };
 
 /* ---------------- composição ---------------- */
-export const TutorialVideo: React.FC<{themeName?: string; format?: FormatKey}> = ({themeName = 'dark', format}) => {
+export const TutorialVideo: React.FC<{themeName?: string; format?: FormatKey; data?: SceneData[]}> = ({themeName = 'dark', format, data}) => {
   const theme = THEMES[themeName] ?? THEMES.dark;
-  const scenes = (timingsData as unknown as {scenes: SceneData[]}).scenes;
+  const scenes = data ?? (timingsData as unknown as {scenes: SceneData[]}).scenes;
   return (
     <AbsoluteFill style={{fontFamily}}>
       <Background theme={theme} />

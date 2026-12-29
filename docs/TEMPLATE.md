@@ -127,3 +127,25 @@ sem balões de chat e sem dots de progresso (removidos por design).
 Ver "Adicionar recursos" no README. Regra de ouro — **os 3 passos de entrega
 de toda mudança:** (1) atualizar README + este doc, (2) commit, (3) push.
 Nada fica só local; o repositório é a fonte da verdade do método.
+
+## Ritmo, timing manual e kinetic (absorvido do Cinetic)
+- **Pace review** (Studio → painel “Ritmo e timing”): duração, pausa antes,
+  palavras/s e silêncio total por fala; clique abre a fala no phrasing já
+  tocando o áudio. Campo `referencia: {url, nota}` no projeto — só estudo de
+  timing/movimento de referência, arte sempre original (licença CC0 mantida).
+- **Phrasing manual:** arrastar as palavras na régua da fala salva override em
+  `src/data/<stem>-phrasing.json` (`{"<idx>": [{t, startMs, endMs}]}`); o regen
+  aplica o override sobre o alinhamento Whisper (`apply_phrasing`). Limpar o
+  override volta ao automático. Hierarquia: manual > Whisper > SentenceBoundary.
+- **Still de QA:** 1 frame do meio da fala, com/sem legenda (`hideCaptions` na
+  composição `Historia`) — conferir paleta/desenho antes do render cheio.
+- **Stems/pacote:** todo regen do Studio grava `<stem>-stem-falas.wav` (e
+  `-stem-musica.wav` quando há música); “Baixar pacote editável” gera
+  `outputs/<stem>-pacote.zip` (falas + phrasing + wav/stems + props + manifesto).
+- **Kinetic type (Short):** `word-mask` (palavras ciclando como máscara de
+  blobs em movimento), `type-path` (texto ao longo de arco, com ponto-guia),
+  `letter-wave` (letras em onda com stagger). Texto-fonte: `text` → `sub` →
+  `title`. Altura registrada em `VISUAL_HEIGHTS` (Template + check_layout) e
+  impactos em `IMPACTS` (prep.py), como todo visual novo.
+- **Spring por cena:** `spring: {stiffness, damping, mass}` no `scenes.json`
+  vale p/ cabeçalho, legenda e visuais kinetic daquela cena.
